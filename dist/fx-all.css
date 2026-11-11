@@ -10231,6 +10231,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="clapperboard"] .fx-cb5-n { padding: 3px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 @keyframes fx-clap-shut { 60% { transform: rotate(0); } 100% { transform: rotate(-14deg); } }
 
+/* trailer-button : un bouton de bande-annonce */
+[data-fx="trailer-button"] { display: inline-flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 700; }
+[data-fx="trailer-button"] button { width: 62px; height: 62px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+[data-fx="trailer-button"] button[aria-pressed="false"] { animation: fx-trailer-halo 2s infinite; }
+[data-fx="trailer-button"] svg { width: 100%; transform: rotate(-90deg); }
+[data-fx="trailer-button"] circle { fill: color-mix(in srgb, currentColor 10%, transparent); stroke: color-mix(in srgb, currentColor 30%, transparent); stroke-width: 3; }
+[data-fx="trailer-button"] .p { fill: none; stroke: var(--fx-accent); stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--fx-q, 0)); }
+[data-fx="trailer-button"] .i { fill: currentColor; transform: rotate(90deg); transform-origin: 30px 30px; }
+@keyframes fx-trailer-halo { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--fx-accent) 25%, transparent); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->988<!-- /total --> effets.
+La bibliothèque contient <!-- total -->989<!-- /total --> effets.
 
 ## Règles
 
@@ -626,6 +626,7 @@ La bibliothèque contient <!-- total -->988<!-- /total --> effets.
 | `crossfader` | Micro-interaction | Un crossfader mixe deux platines avec une courbe qui évite les trous de son |
 | `fifths-circle` | Micro-interaction | Le cercle des quintes montre une tonalité, ses voisines et sa relative mineure |
 | `clapperboard` | Micro-interaction | Un clap claque à chaque prise, et le plan s'incrémente à la demande |
+| `trailer-button` | Micro-interaction | Un bouton de lecture bat doucement, puis son anneau suit la lecture de la bande-annonce |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |

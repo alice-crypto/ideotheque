@@ -37,4 +37,20 @@
     },
     trigger: function (el) { el._fxClap(); }
   });
+
+  // Un bouton de bande-annonce dont l'anneau suit la lecture
+  FX.register('trailer-button', {
+    setup: function (el) {
+      var d = U.num(el, 'fxSeconds', 12), p = 0, on = false, iv;
+      el.innerHTML = '<button type="button" aria-pressed="false" aria-label="Lire la bande-annonce"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle class="p" cx="30" cy="30" r="27" pathLength="1"/><path class="i" d="M25 20 41 30 25 40Z"/></svg></button><span>' + (el.dataset.fxLabel || 'Bande-annonce') + ' · ' + Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0') + '</span>';
+      var b = el.querySelector('button'), ic = el.querySelector('.i');
+      b.addEventListener('click', function () {
+        on = !on;
+        b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Mettre en pause' : 'Lire la bande-annonce');
+        ic.setAttribute('d', on ? 'M23 20h5v20h-5ZM32 20h5v20h-5Z' : 'M25 20 41 30 25 40Z');
+        clearInterval(iv);
+        if (on) iv = setInterval(function () { p = Math.min(1, p + .1 / d); el.style.setProperty('--fx-q', p); if (p >= 1) { p = 0; b.click(); } }, 100);
+      });
+    }
+  });
 })(window.FX);

@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="clapperboard" data-fx-title="Les Rives"></div>',
     '<div data-fx="clapperboard" style="color:var(--ink)"></div>',
     { trigger: 'Clap', a11y: 'Boutons réels, plan et prise annoncés.' }),
+  E('trailer-button', 'Micro-interaction',
+    'Un bouton de lecture bat doucement, puis son anneau suit la lecture de la bande-annonce.',
+    'Une invitation, puis une attente qui avance.',
+    '- `data-fx-seconds` (12), `data-fx-label`',
+    'Films, séries, jeux vidéo, lancements.',
+    'D\'en faire le lecteur : reliez-le à une vraie vidéo avec ses sous-titres.',
+    '<div data-fx="trailer-button" data-fx-seconds="128"></div>',
+    '<div data-fx="trailer-button" style="color:var(--ink)"></div>',
+    { a11y: 'Bouton nommé, `aria-pressed` et libellé mis à jour.' }),
 ];
