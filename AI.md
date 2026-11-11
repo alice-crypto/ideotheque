@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->907<!-- /total --> effets.
+La bibliothèque contient <!-- total -->908<!-- /total --> effets.
 
 ## Règles
 
@@ -717,6 +717,7 @@ La bibliothèque contient <!-- total -->907<!-- /total --> effets.
 | `door-reveal` | Image | Une porte numérotée s'ouvre sur une image, au survol, au focus ou au toucher |
 | `poster-parallax` | Image | Une affiche de voyage en aplats a des plans qui se déplacent avec le pointeur |
 | `fabric-weave` | Image | Un rond de tissu montre l'armure choisie, dessinée fil par fil |
+| `lookbook-split` | Image | Un lookbook tourne ses doubles pages, qui s'ouvrent depuis le pli |
 | `burger-morph` | Navigation | Les trois barres du bouton de menu se transforment en croix quand le menu est ouvert |
 | `menu-reveal` | Navigation | Un menu plein écran s'ouvre en cercle depuis le bouton, puis ses liens arrivent en cascade |
 | `smart-header` | Navigation | L'en-tête se cache quand on descend dans la page et réapparaît dès qu'on remonte |

@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="knit-rows" data-fx-text="Fait main"></div>',
     '<div data-fx="knit-rows" data-fx-text="Fait main" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Le texte porte le message, le tricot est décoratif.' }),
+  E('lookbook-split', 'Image',
+    'Un lookbook tourne ses doubles pages, qui s\'ouvrent depuis le pli.',
+    'Feuilleter un catalogue de saison.',
+    '- `data-fx-items` : « image gauche:image droite:légende » séparés par `|`',
+    'Mode, catalogues, portfolios.',
+    'Des images lourdes chargées toutes à la fois.',
+    '<div data-fx="lookbook-split" data-fx-items="a.jpg:b.jpg:Été"></div>',
+    '<div data-fx="lookbook-split" style="color:var(--ink)"></div>',
+    { a11y: 'Images décrites par la légende, boutons nommés, page annoncée.' }),
 ];

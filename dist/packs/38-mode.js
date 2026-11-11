@@ -344,4 +344,22 @@
       if (el.dataset.fxText) U.make('p', '', el).textContent = el.dataset.fxText;
     }
   });
+
+  // Un lookbook à double page qui se tourne
+  FX.register('lookbook-split', {
+    setup: function (el) {
+      var P = (el.dataset.fxItems || 'assets/dune.svg:assets/bloom.svg:Été, lin naturel|assets/wave.svg:assets/orbit.svg:Automne, laine bouillie|assets/city.svg:assets/prism.svg:Hiver, soirée').split('|').map(function (r) { return r.split(':'); }), n = 0;
+      el.innerHTML = '<div class="fx-lk"><img alt=""><img alt=""></div><div class="fx-lk-b"><button type="button" aria-label="Page précédente">‹</button><span aria-live="polite"></span><button type="button" aria-label="Page suivante">›</button></div>';
+      var I = el.querySelectorAll('img'), s = el.querySelector('span'), B = el.querySelectorAll('button'), box = el.querySelector('.fx-lk');
+      var show = function () {
+        I[0].src = P[n][0]; I[1].src = P[n][1];
+        I[0].alt = P[n][2] + ', page gauche'; I[1].alt = P[n][2] + ', page droite';
+        s.textContent = (n + 1) + ' / ' + P.length + ' · ' + P[n][2];
+        box.classList.remove('fx-go'); void box.offsetWidth; box.classList.add('fx-go');
+      };
+      B[0].addEventListener('click', function () { n = (n + P.length - 1) % P.length; show(); });
+      B[1].addEventListener('click', function () { n = (n + 1) % P.length; show(); });
+      show();
+    }
+  });
 })(window.FX);
