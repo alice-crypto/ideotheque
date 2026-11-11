@@ -22,4 +22,24 @@
     },
     trigger: function (el) { el._fxRoll(); }
   });
+
+  // Une jauge de vie : les dégâts laissent une traîne qui rattrape
+  FX.register('health-bar', {
+    setup: function (el) {
+      var max = U.num(el, 'fxMax', 100), hp = U.num(el, 'fxValue', 80);
+      el.innerHTML = '<div class="fx-hb" role="meter" aria-label="Points de vie" aria-valuemin="0" aria-valuemax="' + max + '"><i class="lag"></i><i class="hp"></i><b></b></div><div class="fx-hb-b"><button type="button" data-d="-18">Coup</button><button type="button" data-d="12">Soin</button></div>';
+      var bar = el.querySelector('.fx-hb'), b = el.querySelector('b');
+      var set = function (v) {
+        var hurt = v < hp;
+        hp = U.clamp(v, 0, max);
+        el.style.setProperty('--fx-q', hp / max);
+        el.classList.toggle('fx-low', hp / max < .25);
+        bar.setAttribute('aria-valuenow', hp);
+        b.textContent = hp + ' / ' + max;
+        if (hurt) { bar.classList.remove('fx-hit'); void bar.offsetWidth; bar.classList.add('fx-hit'); }
+      };
+      el.addEventListener('click', function (e) { var x = e.target.closest('button'); if (x) set(hp + +x.dataset.d); });
+      set(hp);
+    }
+  });
 })(window.FX);
