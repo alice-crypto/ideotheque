@@ -142,4 +142,22 @@
       el.innerHTML = '<ul>' + h + '</ul><p>' + (close ? 'Écart dans la marge d\'erreur : impossible de départager.' : 'Écart supérieur à la marge d\'erreur.') + '</p><small>Marge ± ' + String(m).replace('.', ',') + ' points. Sondage fictif.</small>';
     }
   });
+
+  // Une carte en tuiles : chaque région, une case colorée
+  FX.register('region-tiles', {
+    entrance: true,
+    setup: function (el) {
+      var R = (el.dataset.fxItems || 'NO:1:1:42|NE:3:1:58|OU:0:2:35|CE:2:2:51|ES:4:2:63|SO:1:3:29|SU:3:3:47').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], +p[2], +p[3]]; }), lo = Math.min.apply(null, R.map(function (r) { return r[3]; })), hi = Math.max.apply(null, R.map(function (r) { return r[3]; })), box = U.make('div', 'fx-rt3', el), o = U.make('output', '', el);
+      o.setAttribute('aria-live', 'polite');
+      o.textContent = 'Touchez une région';
+      R.forEach(function (r, i) {
+        var b = U.make('button', '', box), q = (r[3] - lo) / (hi - lo || 1);
+        b.type = 'button'; b.textContent = r[0]; b.setAttribute('aria-label', 'Région ' + r[0] + ', ' + r[3] + ' %');
+        b.style.gridColumn = r[1] + 1; b.style.gridRow = r[2] + 1;
+        b.style.setProperty('--fx-q', q.toFixed(2)); b.style.setProperty('--fx-tc', q > .5 ? '#fff' : '#0d2a55'); b.style.setProperty('--fx-i', i);
+        b.addEventListener('click', function () { o.innerHTML = 'Région <b>' + r[0] + '</b> : ' + r[3] + ' %'; });
+      });
+      U.make('small', '', el).textContent = 'Valeurs fictives. Plus foncé = plus élevé.';
+    }
+  });
 })(window.FX);
