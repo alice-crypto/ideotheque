@@ -9323,6 +9323,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="fiber-composition"] li i { width: 10px; height: 10px; }
 [data-fx="fiber-composition"] p { margin: 5px 0 0; font-weight: 700; }
 
+/* color-season : une palette selon son sous-ton */
+[data-fx="color-season"] { display: grid; gap: 7px; justify-items: center; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="color-season"] .fx-cs4 { display: flex; gap: 3px; }
+[data-fx="color-season"] button { padding: 3px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="color-season"] [aria-checked="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
+[data-fx="color-season"] .fx-cs4-p { position: relative; width: 140px; height: 90px; }
+[data-fx="color-season"] .fx-cs4-p i { position: absolute; left: 62px; bottom: 0; width: 18px; height: 86px; border-radius: 3px; transform-origin: 50% 100%; box-shadow: 0 1px 3px #0005; animation: fx-season-fan .5s var(--fx-ease-out) both; transform: rotate(calc((var(--fx-i) - 2) * 18deg)); }
+@keyframes fx-season-fan { from { transform: rotate(0); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

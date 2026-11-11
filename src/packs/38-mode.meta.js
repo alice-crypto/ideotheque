@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="fiber-composition" data-fx-items="Coton:72:n|Élasthanne:8:s"></div>',
     '<div data-fx="fiber-composition" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Composition écrite dans une liste.' }),
+  E('color-season', 'Micro-interaction',
+    'Un sous-ton choisi ouvre un éventail de couleurs qui lui conviennent.',
+    'Le conseil d\'une styliste, en un geste.',
+    'Aucun réglage dans l\'attribut : les palettes sont des exemples.',
+    'Mode, maquillage, conseil en image.',
+    'De présenter ces palettes comme une vérité : ce sont des repères.',
+    '<div data-fx="color-season"></div>',
+    '<div data-fx="color-season" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, palette annoncée.' }),
 ];

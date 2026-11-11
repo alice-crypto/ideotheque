@@ -212,4 +212,23 @@
       el.innerHTML = '<div class="fx-fc2" aria-hidden="true">' + F.map(function (f, i) { return '<i style="flex:' + f[1] + ' 1 0;background:' + C[i % 4] + ';--fx-i:' + i + '"></i>'; }).join('') + '</div><ul>' + F.map(function (f, i) { return '<li><i style="background:' + C[i % 4] + '"></i>' + f[1] + ' % ' + f[0] + '</li>'; }).join('') + '</ul><p>' + nat + ' % de fibres naturelles</p>';
     }
   });
+
+  // Une palette de vêtements selon son sous-ton
+  FX.register('color-season', {
+    setup: function (el) {
+      var P = { Chaud: ['#c2662d', '#d9a23a', '#7a8b3a', '#8b4a2b', '#e8c99a'], Froid: ['#2b4a8b', '#8a2d5c', '#3b7d7a', '#5a5f9a', '#e5e7ef'], Neutre: ['#6b6f74', '#a15a5a', '#4d7a6b', '#c9b49b', '#2c3448'] };
+      el.innerHTML = '<div class="fx-cs4" role="radiogroup" aria-label="Sous-ton"></div><div class="fx-cs4-p" aria-hidden="true"></div><output aria-live="polite"></output>';
+      var g = el.querySelector('.fx-cs4'), p = el.querySelector('.fx-cs4-p'), o = el.querySelector('output');
+      Object.keys(P).forEach(function (k, i) {
+        var b = U.make('button', '', g);
+        b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = k;
+        b.addEventListener('click', function () {
+          g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); });
+          p.innerHTML = P[k].map(function (c, j) { return '<i style="background:' + c + ';--fx-i:' + j + '"></i>'; }).join('');
+          o.textContent = 'Palette pour un sous-ton ' + k.toLowerCase();
+        });
+        if (!i) b.click();
+      });
+    }
+  });
 })(window.FX);
