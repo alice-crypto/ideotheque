@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="dolly-zoom"></div>',
     '<div data-fx="dolly-zoom" style="width:215px"></div>',
     { a11y: 'Décoratif, masqué.' }),
+  E('color-grade', 'Image',
+    'Des préréglages étalonnent l\'image, et un appui long montre l\'original.',
+    'Le travail du coloriste, rendu visible.',
+    '- `data-fx-image`',
+    'Post-production, photographie, présets à vendre.',
+    'De confondre ces filtres simples avec un vrai étalonnage professionnel.',
+    '<div data-fx="color-grade" data-fx-image="plan.jpg"></div>',
+    '<div data-fx="color-grade" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé ; la comparaison est un complément.' }),
 ];

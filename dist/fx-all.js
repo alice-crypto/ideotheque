@@ -17671,6 +17671,24 @@
     },
     scroll: function (el, info) { el.style.setProperty('--fx-q', info.pass.toFixed(3)); }
   });
+
+  // Choisir un étalonnage de couleur et le comparer à l'original
+  FX.register('color-grade', {
+    setup: function (el) {
+      var G = { Original: 'none', Chaud: 'sepia(.35) saturate(1.3) hue-rotate(-8deg)', Froid: 'saturate(.85) hue-rotate(15deg) brightness(1.03)', 'Bleu nuit': 'saturate(.6) hue-rotate(35deg) brightness(.85) contrast(1.15)', 'Noir et blanc': 'grayscale(1) contrast(1.2)' };
+      el.innerHTML = '<div class="fx-cg2"><img alt="" src="' + (el.dataset.fxImage || 'assets/bloom.svg') + '"></div><div class="fx-cg2-b" role="radiogroup" aria-label="Étalonnage"></div>';
+      var img = el.querySelector('img'), g = el.querySelector('.fx-cg2-b');
+      Object.keys(G).forEach(function (k, i) {
+        var b = U.make('button', '', g);
+        b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = k;
+        b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); img.style.filter = G[k]; });
+        if (i === 1) b.click();
+      });
+      img.addEventListener('pointerdown', function () { img.dataset.f = img.style.filter; img.style.filter = 'none'; });
+      img.addEventListener('pointerup', function () { img.style.filter = img.dataset.f || ''; });
+      img.addEventListener('pointerleave', function () { if (img.dataset.f !== undefined) img.style.filter = img.dataset.f; });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
