@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="step-sequencer" data-fx-bpm="110"></div>',
     '<div data-fx="step-sequencer" style="color:var(--ink)"></div>',
     { a11y: 'Pas nommés avec `aria-pressed`, bouton de lecture réel.' }),
+  E('beat-letters', 'Texte',
+    'Les lettres du titre sautent au tempo, par groupes de quatre temps.',
+    'Le titre bat la mesure, comme une salle qui danse.',
+    '- `data-fx-bpm` (118)',
+    'Artistes, soirées, festivals.',
+    'Un long texte : le mouvement continu fatigue vite.',
+    '<h2 data-fx="beat-letters" data-fx-bpm="118">Ce soir</h2>',
+    '<h2 class="demo-title" data-fx="beat-letters">Ce soir</h2>',
+    { a11y: 'Texte complet dans `aria-label`. La bibliothèque coupe le saut en mouvement réduit.' }),
 ];

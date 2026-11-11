@@ -207,3 +207,8 @@
 [data-fx="step-sequencer"] .fx-sq .fx-now { outline: 2px solid currentColor; outline-offset: -1px; }
 [data-fx="step-sequencer"] .fx-sq button.fx-now[aria-pressed="true"] { background: #fff; }
 [data-fx="step-sequencer"] .fx-sq-p { justify-self: start; padding: 4px 14px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+/* beat-letters : des lettres au tempo */
+[data-fx="beat-letters"] { display: inline-block; }
+[data-fx="beat-letters"] .fx-char { display: inline-block; animation: fx-beat-letter calc(var(--fx-beat, .5s) * 4) cubic-bezier(.3, 0, .3, 1) calc(var(--fx-i) * var(--fx-beat, .5s)) infinite; }
+@keyframes fx-beat-letter { 0%, 22%, 100% { transform: none; color: inherit; } 8% { transform: translateY(-.18em) scale(1.08); color: var(--fx-accent); } }

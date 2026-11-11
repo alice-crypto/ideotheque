@@ -403,4 +403,14 @@
       });
     }
   });
+
+  // Un titre dont les lettres sautent au tempo
+  FX.register('beat-letters', {
+    setup: function (el) {
+      el.setAttribute('aria-label', el.textContent.trim());
+      U.splitChars(el);
+      el.querySelectorAll('.fx-char').forEach(function (c, i) { c.setAttribute('aria-hidden', 'true'); c.style.setProperty('--fx-i', i % 4); });
+      el.style.setProperty('--fx-beat', (60 / U.num(el, 'fxBpm', 118)) + 's');
+    }
+  });
 })(window.FX);
