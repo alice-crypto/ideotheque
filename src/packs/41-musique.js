@@ -147,4 +147,27 @@
       draw();
     }
   });
+
+  // Une forme d'onde qu'on parcourt du doigt
+  FX.register('waveform-scrub', {
+    setup: function (el) {
+      var n = 64, seed = U.num(el, 'fxSeed', 4), d = U.num(el, 'fxDuration', 214), R = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, box = U.make('div', 'fx-wv', el), o = U.make('output', '', el), q = .3;
+      for (var i = 0; i < n; i++) U.make('i', '', box).style.height = (20 + Math.abs(Math.sin(i * .35)) * 50 + R() * 30) + '%';
+      box.tabIndex = 0;
+      box.setAttribute('role', 'slider'); box.setAttribute('aria-label', 'Position dans le morceau'); box.setAttribute('aria-valuemin', 0); box.setAttribute('aria-valuemax', d);
+      var f = function (s) { return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+      var set = function (v) {
+        q = U.clamp(v, 0, 1);
+        Array.prototype.forEach.call(box.children, function (b, i) { b.classList.toggle('fx-on', i / n < q); });
+        o.textContent = f(q * d) + ' / ' + f(d);
+        box.setAttribute('aria-valuenow', Math.round(q * d)); box.setAttribute('aria-valuetext', f(q * d));
+      };
+      var at = function (e) { var r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width); };
+      box.addEventListener('pointerdown', function (e) { at(e); box._d = true; });
+      box.addEventListener('pointermove', function (e) { if (box._d) at(e); });
+      window.addEventListener('pointerup', function () { box._d = false; });
+      box.addEventListener('keydown', function (e) { var k = { ArrowLeft: -5, ArrowRight: 5 }[e.key]; if (k) { e.preventDefault(); set(q + k / d); } });
+      set(q);
+    }
+  });
 })(window.FX);
