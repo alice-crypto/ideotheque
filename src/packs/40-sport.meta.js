@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="week-load"></div>',
     '<div data-fx="week-load" style="color:var(--ink)"></div>',
     { a11y: 'Séances en boutons `aria-pressed`, repos désactivés, bilan annoncé.' }),
+  E('rep-counter', 'Micro-interaction',
+    'Un grand bouton compte les répétitions, valide la série et lance le repos.',
+    'Le coach dans la poche, qui compte à votre place.',
+    '- `data-fx-reps` (10), `data-fx-sets` (3), `data-fx-rest` (60)',
+    'Musculation, kiné, échauffements.',
+    'D\'en faire un programme : c\'est un simple compteur.',
+    '<div data-fx="rep-counter" data-fx-reps="10" data-fx-sets="3"></div>',
+    '<div data-fx="rep-counter" style="color:var(--ink)"></div>',
+    { a11y: 'Vrai bouton, état et repos annoncés.' }),
 ];

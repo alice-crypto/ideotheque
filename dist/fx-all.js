@@ -16600,6 +16600,24 @@
       go();
     }
   });
+
+  // Compter ses répétitions, puis se reposer entre les séries
+  FX.register('rep-counter', {
+    setup: function (el) {
+      var R = U.num(el, 'fxReps', 10), S = U.num(el, 'fxSets', 3), rest = U.num(el, 'fxRest', 60), n = 0, s = 1, end = 0, iv;
+      el.innerHTML = '<button type="button" class="fx-rc2"><b>0</b><small>sur ' + R + '</small></button><p aria-live="polite"></p>';
+      var b = el.querySelector('button'), c = b.querySelector('b'), p = el.querySelector('p');
+      var say = function () { p.textContent = end > Date.now() ? 'Repos : ' + Math.ceil((end - Date.now()) / 1000) + ' s' : s > S ? 'Séance terminée' : 'Série ' + s + ' sur ' + S; el.style.setProperty('--fx-q', n / R); };
+      b.addEventListener('click', function () {
+        if (s > S || end > Date.now()) return;
+        n++; c.textContent = n;
+        b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go');
+        if (n >= R) { n = 0; s++; if (s <= S) { end = Date.now() + rest * 1000; clearInterval(iv); iv = setInterval(function () { say(); if (end <= Date.now()) { clearInterval(iv); c.textContent = 0; say(); } }, 250); } }
+        say();
+      });
+      say();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
