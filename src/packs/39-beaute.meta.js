@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="sample-box" data-fx-max="3"></div>',
     '<div data-fx="sample-box" style="color:var(--ink)"></div>',
     { a11y: 'Boutons `aria-pressed`, désactivés à la limite, reste annoncé.' }),
+  E('compact-open', 'Entrée',
+    'Un poudrier s\'ouvre et montre son message dans le miroir du couvercle.',
+    'Un geste de coquetterie, élégant et intime.',
+    '- `--fx-gold`, `--fx-powder`\n- le texte de l\'élément s\'affiche dans le miroir',
+    'Maquillage, cadeaux, ouverture de page.',
+    'Un long texte : le miroir n\'en accueille que quelques mots.',
+    '<div data-fx="compact-open">Votre teinte</div>',
+    '<div data-fx="compact-open" style="margin-top:110px">Votre teinte</div>',
+    { trigger: 'Rejouer', a11y: 'Le texte reste lu ; le poudrier est décoratif.' }),
 ];

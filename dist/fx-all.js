@@ -16469,6 +16469,15 @@
       show();
     }
   });
+
+  // Un poudrier qui s'ouvre sur son miroir et son message
+  FX.register('compact-open', {
+    entrance: true,
+    setup: function (el) {
+      var t = el.innerHTML;
+      el.innerHTML = '<div class="fx-co2"><i class="fx-co2-l"><span>' + t + '</span></i><i class="fx-co2-b"></i></div>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
