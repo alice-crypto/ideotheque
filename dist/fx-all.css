@@ -10325,6 +10325,12 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="scene-timeline"] output { min-height: 3em; }
 [data-fx="scene-timeline"] b { font-size: 13px; }
 
+/* spoiler-reveal : un passage masqué */
+[data-fx="spoiler-reveal"] { position: relative; display: block; }
+[data-fx="spoiler-reveal"] .fx-sp4 { display: block; filter: blur(6px); user-select: none; transition: filter .6s; outline: none; }
+[data-fx="spoiler-reveal"].fx-shown .fx-sp4 { filter: none; user-select: auto; }
+[data-fx="spoiler-reveal"] button { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 5px 12px; border: 0; border-radius: 99px; background: #111; color: #fff; font: inherit; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 8px #0008; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

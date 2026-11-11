@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="scene-timeline" data-fx-items="Ouverture:6:Le port"></div>',
     '<div data-fx="scene-timeline" style="color:var(--ink)"></div>',
     { a11y: 'Séquences en boutons nommés, description annoncée.' }),
+  E('spoiler-reveal', 'Micro-interaction',
+    'Un passage qui dévoile l\'intrigue reste flou jusqu\'au clic sur l\'avertissement.',
+    'Le respect de ceux qui n\'ont pas encore vu le film.',
+    '- `data-fx-label`',
+    'Critiques, forums, fiches de séries.',
+    'De masquer autre chose que des révélations : le reste doit être lisible.',
+    '<p data-fx="spoiler-reveal">Le phare était allumé depuis le début.</p>',
+    '<p data-fx="spoiler-reveal" style="margin:0;width:215px;color:var(--ink);font-size:13px">Le gardien du phare était le narrateur depuis la première scène.</p>',
+    { a11y: 'Le texte est masqué aux lecteurs d\'écran jusqu\'à l\'affichage, et reçoit le focus ensuite.' }),
 ];

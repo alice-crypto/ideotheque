@@ -180,4 +180,14 @@
       o.textContent = S.length + ' séquences, ' + tot + ' minutes';
     }
   });
+
+  // Un passage qui dévoile l'intrigue, masqué jusqu'au clic
+  FX.register('spoiler-reveal', {
+    setup: function (el) {
+      var t = el.innerHTML;
+      el.innerHTML = '<span class="fx-sp4" aria-hidden="true">' + t + '</span><button type="button">' + (el.dataset.fxLabel || 'Révèle l\'intrigue : afficher') + '</button>';
+      var b = el.querySelector('button'), s = el.querySelector('.fx-sp4');
+      b.addEventListener('click', function () { el.classList.add('fx-shown'); s.removeAttribute('aria-hidden'); b.remove(); s.tabIndex = -1; s.focus(); });
+    }
+  });
 })(window.FX);
