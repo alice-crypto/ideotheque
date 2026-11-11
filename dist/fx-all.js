@@ -17477,6 +17477,16 @@
       el.setAttribute('role', 'group');
     }
   });
+
+  // Un générique de fin qui défile avec la page
+  FX.register('credits-roll', {
+    setup: function (el) {
+      var R = (el.dataset.fxItems || 'Réalisation:Camille Roy|Scénario:Noa Petit|Image:Sam Lefort|Musique:Rives|Montage:Inès Faure|Production:Atelier fictif').split('|').map(function (r) { return r.split(':'); }), inner = U.make('dl', 'fx-cr4', el);
+      R.forEach(function (r) { var d = U.make('div', '', inner); d.innerHTML = '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; });
+      U.make('p', 'fx-cr4-e', inner).textContent = el.dataset.fxEnd || 'Fin';
+    },
+    scroll: function (el, info) { el.style.setProperty('--fx-q', info.pass.toFixed(3)); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="age-rating" data-fx-age="12" data-fx-items="Violence"></div>',
     '<div data-fx="age-rating" style="color:var(--ink)"></div>',
     { a11y: 'Groupe nommé avec la limite et les avertissements en toutes lettres.' }),
+  E('credits-roll', 'Défilement',
+    'Un générique de fin défile au rythme de la page, rôle après rôle.',
+    'La lumière se rallume, on reste encore un peu.',
+    '- `data-fx-items` : « rôle:nom » séparés par `|`\n- `data-fx-end` (Fin), `--fx-h`',
+    'Films, remerciements, pieds de page, crédits d\'équipe.',
+    'D\'y cacher des informations légales : elles doivent rester lisibles autrement.',
+    '<div data-fx="credits-roll" data-fx-items="Réalisation:Camille Roy"></div>',
+    '<div data-fx="credits-roll" style="width:215px"></div>',
+    { a11y: 'Vraie liste de définitions, lisible par les lecteurs d\'écran en entier.' }),
 ];
