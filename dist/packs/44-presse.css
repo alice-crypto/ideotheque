@@ -91,3 +91,16 @@
 [data-fx="hemicycle"] ul { display: flex; flex-wrap: wrap; gap: 2px 9px; margin: 4px 0; padding: 0; list-style: none; }
 [data-fx="hemicycle"] li i { display: inline-block; width: 8px; height: 8px; margin-right: 3px; border-radius: 50%; }
 [data-fx="hemicycle"] small { opacity: .65; }
+
+/* poll-margin : un sondage et sa marge */
+[data-fx="poll-margin"] { width: min(100%, var(--fx-w, 230px)); font-size: 11px; }
+[data-fx="poll-margin"] ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+[data-fx="poll-margin"] li { display: grid; grid-template-columns: 58px 1fr 36px; gap: 5px; align-items: center; }
+[data-fx="poll-margin"] li div { position: relative; height: 12px; background: color-mix(in srgb, currentColor 10%, transparent); }
+[data-fx="poll-margin"] li i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--fx-accent); transition: width .7s var(--fx-ease-out) calc(var(--fx-i) * 100ms); }
+.fx-in[data-fx="poll-margin"] li i { width: calc(var(--fx-v) * 100%); }
+[data-fx="poll-margin"] li em { position: absolute; top: -2px; bottom: -2px; left: calc((var(--fx-v) - var(--fx-m)) * 100%); width: calc(var(--fx-m) * 200%); background: repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 4px); opacity: 0; transition: opacity .4s .8s; }
+.fx-in[data-fx="poll-margin"] li em { opacity: .55; }
+[data-fx="poll-margin"] b { text-align: right; }
+[data-fx="poll-margin"] p { margin: 6px 0 2px; font-weight: 700; }
+[data-fx="poll-margin"] small { opacity: .65; font-size: 9px; }

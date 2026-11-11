@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="hemicycle" data-fx-items="Groupe A:18:#d0261c|Groupe B:24:#e8930c"></div>',
     '<div data-fx="hemicycle" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Résultats écrits dans une liste ; le dessin est décoratif.' }),
+  E('poll-margin', 'Présentation',
+    'Un sondage montre chaque résultat avec sa marge d\'erreur, et dit si l\'écart est significatif.',
+    'Lire un sondage sans se faire avoir.',
+    '- `data-fx-items` : « réponse:% » séparés par `|`\n- `data-fx-margin` (3.1)',
+    'Médias, études, enquêtes internes.',
+    'De publier un sondage sans sa méthode et son échantillon.',
+    '<div data-fx="poll-margin" data-fx-margin="3.1"></div>',
+    '<div data-fx="poll-margin" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Résultats, marge et conclusion écrits.' }),
 ];
