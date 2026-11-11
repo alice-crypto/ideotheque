@@ -444,4 +444,21 @@
     },
     tick: function (el, dt) { if (el._fxTick) el._fxTick(dt); }
   });
+
+  // Un vumètre à aiguille, avec son inertie de vrai cadran
+  FX.register('vu-meter', {
+    setup: function (el) {
+      el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<div class="fx-vu"><span>VU</span><i></i><u></u></div>';
+      el._fxL = 0; el._fxV = 0;
+    },
+    tick: function (el, dt, t) {
+      if (U.reduced) { el.style.setProperty('--fx-a', '-10deg'); return; }
+      var target = .45 + .3 * Math.sin(t * 3.1) * Math.sin(t * 1.3) + (Math.sin(t * 7) > .9 ? .3 : 0);
+      el._fxV += (target - el._fxL) * dt * 40 - el._fxV * dt * 9;
+      el._fxL = U.clamp(el._fxL + el._fxV * dt, 0, 1.05);
+      el.style.setProperty('--fx-a', (-50 + el._fxL * 100).toFixed(1) + 'deg');
+      el.classList.toggle('fx-peak', el._fxL > .85);
+    }
+  });
 })(window.FX);

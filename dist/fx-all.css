@@ -10188,6 +10188,14 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-nowplay-spin { to { transform: rotate(360deg); } }
 @keyframes fx-nowplay-marquee { 0%, 20% { transform: none; } 80%, 100% { transform: translateX(var(--fx-over)); } }
 
+/* vu-meter : un vumètre à aiguille */
+[data-fx="vu-meter"] { display: inline-block; padding: 8px; border-radius: 6px; background: #2b2b2e; }
+[data-fx="vu-meter"] .fx-vu { position: relative; width: 150px; height: 84px; overflow: hidden; border-radius: 4px; background: radial-gradient(circle at 50% 120%, transparent 52%, #c8202a 52% 54%, transparent 54%) no-repeat right top / 50% 100%, linear-gradient(#f3e8c8, #e2d3a8); box-shadow: inset 0 0 10px #0004; }
+[data-fx="vu-meter"] span { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; color: #2b2b2e; font: 800 12px Georgia, serif; }
+[data-fx="vu-meter"] i { position: absolute; left: 50%; bottom: -14px; width: 2px; height: 90px; margin-left: -1px; background: #1d1d1d; transform-origin: bottom; transform: rotate(var(--fx-a, -50deg)); }
+[data-fx="vu-meter"] u { position: absolute; right: 8px; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: #5a1a1a; }
+[data-fx="vu-meter"].fx-peak u { background: #ff3a3a; box-shadow: 0 0 6px #ff3a3a; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

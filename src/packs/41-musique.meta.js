@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="now-playing" data-fx-title="Rives" data-fx-duration="247"></div>',
     '<div data-fx="now-playing" style="color:var(--ink)"></div>',
     { a11y: 'Bouton nommé, titre et temps en texte réel.' }),
+  E('vu-meter', 'Ambiance',
+    'Un vumètre à aiguille suit un niveau qui varie, avec une diode qui s\'allume dans les crêtes.',
+    'Le studio analogique, la chaleur du son.',
+    'Aucun réglage. Le niveau est simulé.',
+    'Studios, labels, radios, sites rétro.',
+    'De le présenter comme une mesure réelle : le niveau est généré.',
+    '<div data-fx="vu-meter"></div>',
+    '<div data-fx="vu-meter"></div>',
+    { a11y: 'Décoratif, masqué. Fixe en mouvement réduit.' }),
 ];
