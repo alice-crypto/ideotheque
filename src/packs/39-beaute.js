@@ -166,4 +166,13 @@
       go();
     }
   });
+
+  // La pyramide d'un parfum : tête, cœur et fond
+  FX.register('perfume-pyramid', {
+    entrance: true,
+    setup: function (el) {
+      var L = [['Tête', el.dataset.fxTop || 'Bergamote, poivre rose', '15 min'], ['Cœur', el.dataset.fxHeart || 'Iris, fleur d\'oranger', '3 h'], ['Fond', el.dataset.fxBase || 'Santal, vanille, musc', '8 h et plus']];
+      el.innerHTML = '<ol>' + L.map(function (l, i) { return '<li style="--fx-i:' + i + '"><b>' + l[0] + '</b><span>' + l[1] + '</span><small>' + l[2] + '</small></li>'; }).join('') + '</ol>';
+    }
+  });
 })(window.FX);
