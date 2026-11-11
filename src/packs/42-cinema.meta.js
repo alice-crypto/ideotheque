@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="box-office-bars" data-fx-items="Nuit blanche:412:390"></div>',
     '<div data-fx="box-office-bars" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Liste ordonnée, chiffres et évolutions écrits.' }),
+  E('storyboard-panels', 'Présentation',
+    'Une planche de storyboard apparaît case par case, chaque plan avec sa légende.',
+    'Le film avant le film, crayonné.',
+    '- `data-fx-items` : légendes séparées par `|`',
+    'Studios, écoles de cinéma, publicité.',
+    'De remplacer les vrais dessins : ces croquis sont schématiques.',
+    '<div data-fx="storyboard-panels" data-fx-items="Plan large|Gros plan"></div>',
+    '<div data-fx="storyboard-panels" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Liste ordonnée de légendes, croquis décoratifs.' }),
 ];
