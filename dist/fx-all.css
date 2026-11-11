@@ -9373,6 +9373,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="tshirt-fold"] .fx-tf2-t { opacity: 0; transition: opacity .4s 1.35s; font-weight: 800; }
 .fx-in[data-fx="tshirt-fold"] .fx-tf2-t { opacity: 1; }
 
+/* discount-tiers : des remises par quantité */
+[data-fx="discount-tiers"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="discount-tiers"] .fx-dt { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+[data-fx="discount-tiers"] button { width: 26px; height: 26px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; font-size: 15px; cursor: pointer; }
+[data-fx="discount-tiers"] ol { display: flex; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="discount-tiers"] li { flex: 1; padding: 4px 2px; border: 1px solid currentColor; border-radius: 5px; text-align: center; font-size: 9px; opacity: .55; transition: background .2s, color .2s, transform .25s var(--fx-ease-spring), opacity .2s; }
+[data-fx="discount-tiers"] .fx-on { opacity: 1; background: color-mix(in srgb, var(--fx-accent) 30%, transparent); }
+[data-fx="discount-tiers"] .fx-cur { background: var(--fx-accent); color: #fff; border-color: transparent; transform: scale(1.06); }
+[data-fx="discount-tiers"] output b { font-size: 17px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

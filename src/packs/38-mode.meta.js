@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="tshirt-fold">Commande préparée</div>',
     '<div data-fx="tshirt-fold" style="color:var(--ink)">Commande préparée</div>',
     { trigger: 'Rejouer', a11y: 'Le texte reste lisible, le pliage est décoratif.' }),
+  E('discount-tiers', 'Micro-interaction',
+    'La quantité choisie allume les paliers de remise, et dit ce qui reste pour le suivant.',
+    'Un avantage clair, sans calcul.',
+    '- `data-fx-items` : « quantité:% » séparés par `|`\n- `data-fx-price` (30)',
+    'Boutiques, fournitures, cadeaux en nombre.',
+    'D\'inciter à acheter plus que nécessaire avec des paliers artificiels.',
+    '<div data-fx="discount-tiers" data-fx-items="2:10|3:15"></div>',
+    '<div data-fx="discount-tiers" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons nommés, total annoncé, paliers en liste.' }),
 ];

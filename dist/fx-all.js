@@ -15971,6 +15971,27 @@
       el.innerHTML = '<div class="fx-tf2" aria-hidden="true"><i class="c"></i><i class="l"></i><i class="r"></i><i class="b"></i></div><div class="fx-tf2-t">' + t + '</div>';
     }
   });
+
+  // Plus on en prend, plus la remise monte : les paliers s'allument
+  FX.register('discount-tiers', {
+    setup: function (el) {
+      var T = (el.dataset.fxItems || '2:10|3:15|5:25').split('|').map(function (r) { return r.split(':').map(Number); }), P = U.num(el, 'fxPrice', 30), n = 1;
+      el.innerHTML = '<div class="fx-dt"><button type="button" aria-label="Moins">−</button><b></b><button type="button" aria-label="Plus">+</button></div><ol></ol><output aria-live="polite"></output>';
+      var ol = el.querySelector('ol'), o = el.querySelector('output'), B = el.querySelectorAll('button');
+      T.forEach(function (t) { U.make('li', '', ol).textContent = t[0] + ' et + : −' + t[1] + ' %'; });
+      var go = function () {
+        var k = -1;
+        T.forEach(function (t, i) { if (n >= t[0]) k = i; });
+        Array.prototype.forEach.call(ol.children, function (li, i) { li.classList.toggle('fx-on', i <= k); li.classList.toggle('fx-cur', i === k); });
+        var pc = k >= 0 ? T[k][1] : 0, tot = n * P * (1 - pc / 100), next = T[k + 1];
+        el.querySelector('.fx-dt b').textContent = n + ' article' + (n > 1 ? 's' : '');
+        o.innerHTML = '<b>' + tot.toFixed(2).replace('.', ',') + ' €</b>' + (next ? ' · encore ' + (next[0] - n) + ' pour −' + next[1] + ' %' : '');
+      };
+      B[0].addEventListener('click', function () { n = Math.max(1, n - 1); go(); });
+      B[1].addEventListener('click', function () { n = Math.min(20, n + 1); go(); });
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
