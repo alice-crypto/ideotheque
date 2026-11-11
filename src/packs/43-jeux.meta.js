@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="coin-collect"></div>',
     '<div data-fx="coin-collect"></div>',
     { a11y: 'Pièces en boutons nommés, compteur annoncé.' }),
+  E('dialog-box', 'Texte',
+    'Une boîte de dialogue écrit chaque réplique lettre par lettre, et passe à la suivante d\'un appui.',
+    'Les longues soirées de jeux de rôle.',
+    '- `data-fx-items` : « personnage:réplique » séparés par `|`',
+    'Jeux, tutoriels narratifs, mascottes.',
+    'Un long texte important : l\'écriture lettre à lettre ralentit la lecture.',
+    '<div data-fx="dialog-box" data-fx-items="Gardienne:Tu es enfin venu."></div>',
+    '<div data-fx="dialog-box"></div>',
+    { a11y: 'Rôle `log` annoncé, bouton pour compléter ou passer.' }),
 ];
