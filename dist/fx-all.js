@@ -15746,6 +15746,25 @@
       draw('Toile');
     }
   });
+
+  // Composer une tenue : on fait défiler le haut et le bas
+  FX.register('outfit-mix', {
+    setup: function (el) {
+      var H = (el.dataset.fxTops || 'Chemise:#e9e4d6:49|Pull:#b4472c:69|Veste:#1d2b4f:119').split('|').map(function (r) { return r.split(':'); }), B = (el.dataset.fxBottoms || 'Jean:#3c5a86:79|Pantalon:#3a3a3a:89|Jupe:#8aa58a:59').split('|').map(function (r) { return r.split(':'); }), h = 0, b = 0;
+      el.innerHTML = '<div class="fx-om"><button type="button" aria-label="Haut précédent">‹</button><i class="t"></i><button type="button" aria-label="Haut suivant">›</button><button type="button" aria-label="Bas précédent">‹</button><i class="b"></i><button type="button" aria-label="Bas suivant">›</button></div><output aria-live="polite"></output>';
+      var t = el.querySelector('.t'), d = el.querySelector('.b'), o = el.querySelector('output'), Bt = el.querySelectorAll('button');
+      var show = function (w) {
+        t.style.background = H[h][1]; d.style.background = B[b][1];
+        [t, d][w === 'b' ? 1 : 0].classList.remove('fx-go'); void t.offsetWidth; [t, d][w === 'b' ? 1 : 0].classList.add('fx-go');
+        o.innerHTML = H[h][0] + ' et ' + B[b][0].toLowerCase() + ' · <b>' + (+H[h][2] + +B[b][2]) + ' €</b>';
+      };
+      Bt[0].addEventListener('click', function () { h = (h + H.length - 1) % H.length; show('h'); });
+      Bt[1].addEventListener('click', function () { h = (h + 1) % H.length; show('h'); });
+      Bt[2].addEventListener('click', function () { b = (b + B.length - 1) % B.length; show('b'); });
+      Bt[3].addEventListener('click', function () { b = (b + 1) % B.length; show('b'); });
+      show();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

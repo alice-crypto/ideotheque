@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="fabric-weave" data-fx-warp="#2a3a5c"></div>',
     '<div data-fx="fabric-weave" style="color:var(--ink)"></div>',
     { a11y: 'Image nommée par son armure, boutons `aria-pressed`.' }),
+  E('outfit-mix', 'Micro-interaction',
+    'Le haut et le bas défilent séparément, et la tenue affiche son prix total.',
+    'La cabine d\'essayage, sans attendre son tour.',
+    '- `data-fx-tops`, `data-fx-bottoms` : « nom:couleur:prix » séparés par `|`',
+    'Prêt-à-porter, uniformes, jeux d\'habillage.',
+    'De vendre une tenue complète si les pièces ne s\'achètent pas ensemble.',
+    '<div data-fx="outfit-mix"></div>',
+    '<div data-fx="outfit-mix" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons nommés, tenue et prix annoncés.' }),
 ];
