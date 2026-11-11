@@ -142,4 +142,21 @@
       el.addEventListener('keydown', function (e) { Object.keys(M).forEach(function (k) { if (e.key.toLowerCase() === M[k][1]) hit(k); }); });
     }
   });
+
+  // Dessiner son avatar en pixels
+  FX.register('pixel-avatar', {
+    setup: function (el) {
+      var N = U.num(el, 'fxSize', 10), P = ['#1b1b1b', '#f2c79c', '#d63a2f', '#2f74d6', '#f6f3ec'], c = 0, down = false;
+      var g = U.make('div', 'fx-pa2', el), p = U.make('div', 'fx-pa2-p', el);
+      g.style.setProperty('--fx-n', N);
+      g.setAttribute('role', 'img'); g.setAttribute('aria-label', 'Grille de dessin ' + N + ' par ' + N);
+      for (var i = 0; i < N * N; i++) U.make('i', '', g);
+      P.forEach(function (col, i) { var b = U.make('button', '', p); b.type = 'button'; b.style.background = col; b.setAttribute('aria-label', 'Couleur ' + (i + 1)); b.setAttribute('aria-pressed', !i); b.addEventListener('click', function () { c = i; p.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }); });
+      var e = U.make('button', '', p); e.type = 'button'; e.textContent = 'Effacer'; e.addEventListener('click', function () { g.querySelectorAll('i').forEach(function (x) { x.style.background = ''; }); });
+      var paint = function (t) { if (t && t.parentNode === g) t.style.background = P[c]; };
+      g.addEventListener('pointerdown', function (ev) { down = true; paint(ev.target); });
+      g.addEventListener('pointerover', function (ev) { if (down) paint(ev.target); });
+      window.addEventListener('pointerup', function () { down = false; });
+    }
+  });
 })(window.FX);

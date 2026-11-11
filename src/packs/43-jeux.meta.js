@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="gamepad-buttons"></div>',
     '<div data-fx="gamepad-buttons" style="color:var(--ink)"></div>',
     { a11y: 'Zone focalisable, boutons nommés par leur action, action annoncée.' }),
+  E('pixel-avatar', 'Micro-interaction',
+    'Une petite grille permet de dessiner son avatar pixel par pixel, avec une palette.',
+    'Créer son personnage, comme dans les jeux d\'enfance.',
+    '- `data-fx-size` (10)',
+    'Jeux, profils ludiques, ateliers créatifs.',
+    'De l\'imposer comme seule façon de créer un avatar : prévoyez une autre option au clavier.',
+    '<div data-fx="pixel-avatar" data-fx-size="10"></div>',
+    '<div data-fx="pixel-avatar" style="color:var(--ink)"></div>',
+    { a11y: 'Palette en boutons nommés ; le dessin demande un pointeur.' }),
 ];
