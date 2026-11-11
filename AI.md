@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1035<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1036<!-- /total --> effets.
 
 ## Règles
 
@@ -1055,6 +1055,7 @@ La bibliothèque contient <!-- total -->1035<!-- /total --> effets.
 | `achievement-toast` | État | Une carte de succès glisse, son étoile tourne, puis elle repart ; les suivants attendent leur tour |
 | `respawn-overlay` | État | Un écran de fin de manche compte quelques secondes avant de rendre la main |
 | `breaking-banner` | État | Un bandeau fait défiler les titres urgents avec leur heure, et s'arrête au survol |
+| `live-blog` | État | Un direct ajoute ses entrées horodatées en haut, avec une pastille « nouveau » |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)

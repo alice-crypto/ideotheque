@@ -16,4 +16,25 @@
     },
     trigger: function (el) { el._fxNext(); }
   });
+
+  // Un direct : les nouvelles entrées arrivent en haut, marquées
+  FX.register('live-blog', {
+    setup: function (el) {
+      var Q = (el.dataset.fxItems || 'Les premiers résultats arrivent.|La participation atteint 41 % à midi.|Les bureaux fermeront à 19 h.|Un recomptage est demandé dans le canton nord.').split('|'), k = 0;
+      el.innerHTML = '<p class="fx-lv"><i aria-hidden="true"></i>En direct</p><ol aria-live="polite"></ol>';
+      var ol = el.querySelector('ol');
+      el._fxAdd = function () {
+        if (k >= Q.length) k = 0;
+        var d = new Date(), li = document.createElement('li');
+        li.className = 'fx-new';
+        li.innerHTML = '<time>' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '</time><span>' + Q[k++] + '</span>';
+        ol.insertBefore(li, ol.firstChild);
+        while (ol.children.length > 4) ol.lastChild.remove();
+        setTimeout(function () { li.classList.remove('fx-new'); }, 3000);
+      };
+      el._fxAdd(); el._fxAdd();
+      if (!U.reduced) setInterval(el._fxAdd, U.num(el, 'fxEvery', 6000));
+    },
+    trigger: function (el) { el._fxAdd(); }
+  });
 })(window.FX);

@@ -10706,6 +10706,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-breaking-in { from { transform: translateY(100%); opacity: 0; } }
 @keyframes fx-breaking-pulse { 50% { background: #9e0c24; } }
 
+/* live-blog : un direct */
+[data-fx="live-blog"] { width: min(100%, var(--fx-w, 235px)); font-size: 11px; }
+[data-fx="live-blog"] .fx-lv { display: flex; gap: 6px; align-items: center; margin: 0 0 6px; font-weight: 800; text-transform: uppercase; color: #c8102e; }
+[data-fx="live-blog"] .fx-lv i { width: 8px; height: 8px; border-radius: 50%; background: #c8102e; animation: fx-live-dot 1.4s infinite; }
+[data-fx="live-blog"] ol { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; border-left: 2px solid color-mix(in srgb, currentColor 25%, transparent); }
+[data-fx="live-blog"] li { display: grid; gap: 1px; padding-left: 9px; position: relative; animation: fx-live-in .45s var(--fx-ease-out); }
+[data-fx="live-blog"] li::before { content: ''; position: absolute; left: -5px; top: 3px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+[data-fx="live-blog"] time { font-weight: 800; }
+[data-fx="live-blog"] .fx-new time::after { content: 'Nouveau'; margin-left: 6px; padding: 0 5px; border-radius: 99px; background: #c8102e; color: #fff; font-size: 8px; vertical-align: 1px; }
+@keyframes fx-live-dot { 50% { box-shadow: 0 0 0 5px #c8102e44; } }
+@keyframes fx-live-in { from { opacity: 0; transform: translateY(-10px); max-height: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
