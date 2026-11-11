@@ -222,4 +222,17 @@
       U.make('p', '', el).textContent = 'Entrées fictives, en milliers';
     }
   });
+
+  // Une planche de storyboard qui se dessine case par case
+  FX.register('storyboard-panels', {
+    entrance: true,
+    setup: function (el) {
+      var P = (el.dataset.fxItems || 'Plan large : le port|Gros plan : une main sur la rambarde|Contrechamp : le phare|Travelling : elle part').split('|'), box = U.make('ol', 'fx-sbp', el);
+      P.forEach(function (p, i) {
+        var li = U.make('li', '', box);
+        li.style.setProperty('--fx-i', i);
+        li.innerHTML = '<i aria-hidden="true"><u class="s' + (i % 4) + '"></u></i><span>' + (i + 1) + '. ' + p + '</span>';
+      });
+    }
+  });
 })(window.FX);
