@@ -100,4 +100,23 @@
       });
     }
   });
+
+  // Les symboles d'entretien d'un vêtement, enfin traduits
+  FX.register('care-labels', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'wash30|noBleach|iron1|noDry|dryClean').split('|'), D = { wash30: ['Lavage à 30 °C', '<path d="M4 8h24l-3 16H7Z"/><text x="16" y="21">30</text>'], noBleach: ['Pas d\'eau de Javel', '<path d="M16 5 29 27H3Z"/><path d="M6 6 26 28M26 6 6 28"/>'], iron1: ['Repassage doux', '<path d="M4 24h24c0-8-4-12-12-12H9L4 24Z"/><circle cx="16" cy="19" r="1.5"/>'], noDry: ['Pas de sèche-linge', '<rect x="5" y="5" width="22" height="22"/><circle cx="16" cy="16" r="8"/><path d="M5 5 27 27M27 5 5 27"/>'], dryClean: ['Nettoyage à sec', '<circle cx="16" cy="16" r="11"/><text x="16" y="21">P</text>'] };
+      var ul = U.make('ul', '', el), o = U.make('output', '', el);
+      o.setAttribute('aria-live', 'polite');
+      o.textContent = 'Touchez un symbole';
+      S.forEach(function (k) {
+        var d = D[k];
+        if (!d) return;
+        var b = U.make('button', '', U.make('li', '', ul));
+        b.type = 'button'; b.setAttribute('aria-label', d[0]);
+        b.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true">' + d[1] + '</svg>';
+        var say = function () { o.textContent = d[0]; };
+        b.addEventListener('mouseenter', say); b.addEventListener('focus', say); b.addEventListener('click', say);
+      });
+    }
+  });
 })(window.FX);
