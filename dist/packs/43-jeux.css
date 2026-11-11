@@ -124,3 +124,15 @@
 [data-fx="prize-wheel"] button { padding: 5px 16px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
 [data-fx="prize-wheel"] button:disabled { opacity: .5; }
 [data-fx="prize-wheel"] output { min-height: 1.3em; }
+
+/* board-move : un plateau de parcours */
+[data-fx="board-move"] { display: grid; gap: 6px; justify-items: center; width: min(100%, var(--fx-w, 210px)); font-size: 10px; }
+[data-fx="board-move"] .fx-bm3 { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 30px); gap: 2px; width: 100%; }
+[data-fx="board-move"] .fx-bm3 i { display: grid; place-items: center; border-radius: 4px; background: color-mix(in srgb, currentColor 12%, transparent); font-style: normal; opacity: .8; }
+[data-fx="board-move"] .fx-up2 { background: color-mix(in srgb, var(--fx-up, #2eaf63) 45%, transparent); }
+[data-fx="board-move"] .fx-dn2 { background: color-mix(in srgb, var(--fx-down, #e10600) 45%, transparent); }
+[data-fx="board-move"] u { align-self: center; justify-self: center; width: 16px; height: 16px; border-radius: 50%; background: var(--fx-accent); box-shadow: 0 2px 0 #0006, inset 0 -3px 0 #0003; z-index: 1; animation: fx-board-hop .22s; }
+[data-fx="board-move"] button { padding: 4px 12px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+[data-fx="board-move"] button:disabled { opacity: .5; }
+[data-fx="board-move"] output { font-size: 11px; font-weight: 700; }
+@keyframes fx-board-hop { 50% { transform: translateY(-6px); } }

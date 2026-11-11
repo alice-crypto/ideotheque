@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="prize-wheel" data-fx-items="Thé offert:3|Rejouer:2"></div>',
     '<div data-fx="prize-wheel" style="color:var(--ink)"></div>',
     { a11y: 'Vrai bouton, désactivé pendant la rotation, résultat annoncé.' }),
+  E('board-move', 'Micro-interaction',
+    'Un pion avance au dé sur un plateau en serpent, avec des cases qui font avancer ou reculer.',
+    'Le jeu de société du dimanche, en trois minutes.',
+    'Aucun réglage dans l\'attribut.',
+    'Jeux éducatifs, parcours de formation, attente.',
+    'De lier l\'arrivée à une vraie récompense sans règlement.',
+    '<div data-fx="board-move"></div>',
+    '<div data-fx="board-move" style="color:var(--ink)"></div>',
+    { a11y: 'Vrai bouton, position annoncée après chaque lancer.' }),
 ];
