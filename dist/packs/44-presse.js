@@ -187,4 +187,27 @@
       el.tabIndex = 0;
     }
   });
+
+  // Mettre un article de côté pour le lire plus tard
+  FX.register('read-later', {
+    setup: function (el) {
+      var key = el.dataset.fxKey || 'fx-read-later', id = el.dataset.fxId || 'article-demo', L = [];
+      try { L = JSON.parse(localStorage.getItem(key)) || []; } catch (err) {}
+      el.innerHTML = '<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span></span></button><small aria-live="polite"></small>';
+      var b = el.querySelector('button'), s = el.querySelector('span'), c = el.querySelector('small');
+      var show = function (anim) {
+        var on = L.indexOf(id) >= 0;
+        b.setAttribute('aria-pressed', on); s.textContent = on ? 'Mis de côté' : 'Lire plus tard';
+        c.textContent = L.length + ' article' + (L.length > 1 ? 's' : '') + ' à lire';
+        if (anim) { b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); }
+      };
+      b.addEventListener('click', function () {
+        var k = L.indexOf(id);
+        if (k >= 0) L.splice(k, 1); else L.push(id);
+        try { localStorage.setItem(key, JSON.stringify(L)); } catch (err) {}
+        show(true);
+      });
+      show();
+    }
+  });
 })(window.FX);

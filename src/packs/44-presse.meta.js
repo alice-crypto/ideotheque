@@ -120,4 +120,13 @@ module.exports = [
     '<figure data-fx="photo-credit" data-fx-credit="Photo : Nom"><img src="…" alt="…"></figure>',
     '<figure data-fx="photo-credit"><img src="assets/wave.svg" alt="Des vagues au lever du jour"></figure>',
     { a11y: 'Vraie `figcaption`, image avec son texte alternatif, focus clavier.' }),
+  E('read-later', 'Micro-interaction',
+    'Un marque-page met l\'article de côté sur l\'appareil, et compte la liste.',
+    'Garder ce qu\'on n\'a pas le temps de lire maintenant.',
+    '- `data-fx-key`, `data-fx-id`',
+    'Médias, blogs, documentation.',
+    'De promettre une synchronisation entre appareils : la liste reste locale.',
+    '<div data-fx="read-later" data-fx-id="article-42"></div>',
+    '<div data-fx="read-later" data-fx-key="fx-demo-later" style="color:var(--ink)"></div>',
+    { a11y: 'Bouton `aria-pressed`, compte annoncé.' }),
 ];
