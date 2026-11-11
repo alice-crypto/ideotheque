@@ -15911,6 +15911,26 @@
       });
     }
   });
+
+  // Choisir un imprimé et ses couleurs, sur un tissu qui se met à jour
+  FX.register('pattern-mixer', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-pmx" role="img" aria-label="Aperçu de l\'imprimé"></div><div class="fx-pmx-b"></div><label>Couleurs <input type="color" value="#1d2b4f" aria-label="Couleur du motif"><input type="color" value="#efe6d2" aria-label="Couleur du fond"></label>';
+      var v = el.querySelector('.fx-pmx'), f = el.querySelector('.fx-pmx-b'), I = el.querySelectorAll('input'), k = 'Rayures';
+      var draw = function () {
+        var a = I[0].value, b = I[1].value, P = { Rayures: 'repeating-linear-gradient(90deg,' + a + ' 0 6px,' + b + ' 6px 14px)', Carreaux: 'repeating-linear-gradient(0deg,' + a + '99 0 8px,transparent 8px 16px),repeating-linear-gradient(90deg,' + a + '99 0 8px,' + b + ' 8px 16px)', Pois: 'radial-gradient(circle 3px,' + a + ' 98%,transparent) 0 0/14px 14px,' + b };
+        v.style.background = P[k];
+        v.setAttribute('aria-label', 'Imprimé ' + k.toLowerCase());
+      };
+      ['Rayures', 'Carreaux', 'Pois'].forEach(function (n, i) {
+        var b = U.make('button', '', f);
+        b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', !i);
+        b.addEventListener('click', function () { k = n; f.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); draw(); });
+      });
+      el.addEventListener('input', draw);
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

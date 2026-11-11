@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="color-season"></div>',
     '<div data-fx="color-season" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, palette annoncée.' }),
+  E('pattern-mixer', 'Micro-interaction',
+    'On choisit un imprimé et ses deux couleurs, et la chemise se met à jour.',
+    'Créer sa pièce unique, en quelques clics.',
+    'Aucun réglage dans l\'attribut.',
+    'Personnalisation, tissus, papeterie.',
+    'De garantir le rendu réel : l\'écran ne reproduit pas l\'impression.',
+    '<div data-fx="pattern-mixer"></div>',
+    '<div data-fx="pattern-mixer" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons `aria-pressed`, sélecteurs de couleur nommés, aperçu nommé.' }),
 ];
