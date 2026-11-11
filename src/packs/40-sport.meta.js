@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="recovery-score"></div>',
     '<div data-fx="recovery-score" style="color:var(--ink);--fx-bg:var(--surface,#16151a)"></div>',
     { a11y: 'Curseurs étiquetés, conseil annoncé.' }),
+  E('tournament-bracket', 'Micro-interaction',
+    'Un tableau à élimination directe fait avancer chaque vainqueur choisi jusqu\'à la finale.',
+    'Les pronostics entre amis, en direct.',
+    '- `data-fx-items` : quatre participants séparés par `|`',
+    'Tournois, concours, jeux, votes.',
+    'Plus de huit participants dans un petit format.',
+    '<div data-fx="tournament-bracket" data-fx-items="Aigles|Loups|Ours|Lynx"></div>',
+    '<div data-fx="tournament-bracket" style="color:var(--ink)"></div>',
+    { a11y: 'Vrais boutons, vainqueur annoncé.' }),
 ];

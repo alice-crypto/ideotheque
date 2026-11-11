@@ -9927,6 +9927,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="recovery-score"] input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--fx-accent); }
 [data-fx="recovery-score"] output { grid-column: 1 / -1; font-size: 12px; font-weight: 700; }
 
+/* tournament-bracket : un tableau de tournoi */
+[data-fx="tournament-bracket"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="tournament-bracket"] .fx-tb3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: center; }
+[data-fx="tournament-bracket"] .fx-tb3 > div { display: grid; gap: 6px; }
+[data-fx="tournament-bracket"] .fx-tb3 > div:nth-child(2) { gap: 30px; }
+[data-fx="tournament-bracket"] button { padding: 5px 4px; border: 1px solid currentColor; border-radius: 5px; background: none; color: inherit; font: inherit; cursor: pointer; animation: fx-bracket-in .3s var(--fx-ease-out); }
+[data-fx="tournament-bracket"] button:hover:not(:disabled) { background: color-mix(in srgb, var(--fx-accent) 25%, transparent); }
+[data-fx="tournament-bracket"] button:disabled { cursor: default; }
+[data-fx="tournament-bracket"] .fx-tbd { opacity: .35; border-style: dashed; }
+[data-fx="tournament-bracket"] .fx-tb3 > div:last-child button:not(.fx-tbd) { background: #d4af37; color: #241c00; border-color: transparent; font-weight: 800; }
+[data-fx="tournament-bracket"] output b { font-size: 14px; }
+@keyframes fx-bracket-in { from { opacity: 0; transform: translateX(-6px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

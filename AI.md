@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->959<!-- /total --> effets.
+La bibliothèque contient <!-- total -->960<!-- /total --> effets.
 
 ## Règles
 
@@ -601,6 +601,7 @@ La bibliothèque contient <!-- total -->959<!-- /total --> effets.
 | `goal-shot` | Micro-interaction | On tire à gauche, au centre ou à droite, le gardien plonge au hasard et le score s'écrit |
 | `activity-calories` | Micro-interaction | Une activité, une durée et un poids donnent une estimation des calories dépensées |
 | `recovery-score` | Micro-interaction | Sommeil, fatigue et courbatures donnent un score de récupération et le conseil du jour |
+| `tournament-bracket` | Micro-interaction | Un tableau à élimination directe fait avancer chaque vainqueur choisi jusqu'à la finale |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |

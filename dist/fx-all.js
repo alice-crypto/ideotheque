@@ -16883,6 +16883,33 @@
       go();
     }
   });
+
+  // Un tableau de tournoi : on choisit les vainqueurs, ils avancent
+  FX.register('tournament-bracket', {
+    setup: function (el) {
+      var P = (el.dataset.fxItems || 'Aigles|Loups|Ours|Lynx').split('|'), R = [P.slice(), [null, null], [null]];
+      var box = U.make('div', 'fx-tb3', el), o = U.make('output', '', el);
+      o.setAttribute('aria-live', 'polite');
+      var draw = function () {
+        box.innerHTML = '';
+        R.forEach(function (r, ri) {
+          var c = U.make('div', '', box);
+          r.forEach(function (t, k) {
+            var b = U.make('button', t ? '' : 'fx-tbd', c);
+            b.type = 'button'; b.textContent = t || '…'; b.disabled = !t || ri === R.length - 1;
+            b.addEventListener('click', function () {
+              var nx = R[ri + 1], slot = Math.floor(k / 2);
+              nx[slot] = t;
+              for (var z = ri + 2; z < R.length; z++) R[z] = R[z].map(function () { return null; });
+              draw();
+              if (ri + 1 === R.length - 1) o.innerHTML = 'Vainqueur : <b>' + t + '</b>';
+            });
+          });
+        });
+      };
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
