@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="serum-drop"></div>',
     '<div data-fx="serum-drop"></div>',
     { trigger: 'Rejouer', a11y: 'Décoratif, ou nommé avec `data-fx-label`.' }),
+  E('sample-box', 'Micro-interaction',
+    'On choisit un nombre limité d\'échantillons, qui tombent dans les cases d\'un coffret.',
+    'Le plaisir de composer son petit cadeau.',
+    '- `data-fx-items` : « nom:couleur » séparés par `|`\n- `data-fx-max` (3)',
+    'Coffrets, box d\'abonnement, dégustations.',
+    'De masquer la limite : elle doit être claire avant le choix.',
+    '<div data-fx="sample-box" data-fx-max="3"></div>',
+    '<div data-fx="sample-box" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons `aria-pressed`, désactivés à la limite, reste annoncé.' }),
 ];
