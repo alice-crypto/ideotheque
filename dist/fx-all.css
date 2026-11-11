@@ -10735,6 +10735,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="paywall-fade"] .fx-pw4 .fx-pw4-l { padding: 0; background: none; color: inherit; font-weight: 400; text-decoration: underline; font-size: 11px; }
 @keyframes fx-paywall-up { from { opacity: 0; transform: translateY(10px); } }
 
+/* byline-card : la fiche d'un auteur */
+[data-fx="byline-card"] { position: relative; display: inline-block; font-size: 12px; }
+[data-fx="byline-card"] > button { padding: 0; border: 0; border-bottom: 1px solid currentColor; background: none; color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+[data-fx="byline-card"] .fx-blc { position: absolute; left: 0; top: calc(100% + 8px); z-index: 5; display: grid; gap: 3px; width: 200px; padding: 10px; border-radius: 8px; background: #fff; color: #1b1b1b; box-shadow: 0 6px 18px #0004; animation: fx-byline-in .25s var(--fx-ease-out); }
+[data-fx="byline-card"] .fx-blc[hidden] { display: none; }
+[data-fx="byline-card"] .fx-blc::before { content: ''; position: absolute; left: 14px; top: -5px; width: 10px; height: 10px; background: #fff; transform: rotate(45deg); }
+[data-fx="byline-card"] .fx-blc small { opacity: .65; }
+[data-fx="byline-card"] .fx-blc p { margin: 3px 0; font-size: 11px; }
+[data-fx="byline-card"] .fx-blc ul { margin: 0; padding-left: 14px; font-size: 11px; }
+[data-fx="byline-card"] .fx-blc a { color: inherit; }
+@keyframes fx-byline-in { from { opacity: 0; transform: translateY(-4px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

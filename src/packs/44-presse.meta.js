@@ -39,4 +39,13 @@ module.exports = [
     '<article data-fx="paywall-fade"><p class="fx-pw-t">Texte…</p></article>',
     '<div data-fx="paywall-fade" style="color:var(--ink)"><p class="fx-pw-t">Ce matin, sur le port, les pêcheurs racontaient la nuit de tempête. Les bateaux ont tenu, mais les filets n\'ont pas résisté au vent qui soufflait depuis le large depuis deux jours entiers.</p></div>',
     { a11y: 'Le texte masqué reste dans la page ; les liens sont de vrais liens nommés.' }),
+  E('byline-card', 'Micro-interaction',
+    'La signature d\'un article ouvre la fiche de l\'auteur, avec sa bio et ses derniers articles.',
+    'Savoir qui écrit, c\'est déjà faire confiance.',
+    '- `data-fx-name`, `data-fx-role`, `data-fx-bio`, `data-fx-items`',
+    'Médias, blogs, revues.',
+    'D\'inventer une signature : elle doit renvoyer à une vraie personne, avec son accord.',
+    '<p data-fx="byline-card" data-fx-name="Inès Faure"></p>',
+    '<p data-fx="byline-card" style="margin:0 0 110px;color:var(--ink)"></p>',
+    { a11y: 'Bouton `aria-expanded`, fermeture par Échap, liens réels.' }),
 ];
