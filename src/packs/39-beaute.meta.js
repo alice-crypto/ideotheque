@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="hair-length" data-fx-cm="25"></div>',
     '<div data-fx="hair-length" style="color:var(--ink)"></div>',
     { a11y: 'Curseur étiqueté, coupe annoncée.' }),
+  E('perfume-pyramid', 'Présentation',
+    'Les notes d\'un parfum se posent en pyramide, de la base au sommet, avec leur durée.',
+    'On sent presque le parfum évoluer sur la peau.',
+    '- `data-fx-top`, `data-fx-heart`, `data-fx-base`',
+    'Parfumerie, bougies, vins, cafés.',
+    'Des durées précises : elles varient selon la peau.',
+    '<div data-fx="perfume-pyramid" data-fx-top="Bergamote"></div>',
+    '<div data-fx="perfume-pyramid"></div>',
+    { trigger: 'Rejouer', a11y: 'Liste ordonnée, notes et durées écrites.' }),
 ];

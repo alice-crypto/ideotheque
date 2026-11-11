@@ -9537,6 +9537,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="hair-length"] input { grid-column: 1 / -1; width: 100%; accent-color: var(--fx-accent); }
 [data-fx="hair-length"] output { font-size: 15px; font-weight: 800; }
 
+/* perfume-pyramid : la pyramide d'un parfum */
+[data-fx="perfume-pyramid"] { width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="perfume-pyramid"] ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+[data-fx="perfume-pyramid"] li { display: grid; justify-items: center; padding: 6px 4px; color: #2a1f16; text-align: center; clip-path: polygon(calc(18% - var(--fx-i) * 9%) 0, calc(82% + var(--fx-i) * 9%) 0, calc(91% + var(--fx-i) * 9%) 100%, calc(9% - var(--fx-i) * 9%) 100%); opacity: 0; transform: translateY(-10px); transition: opacity .4s, transform .4s var(--fx-ease-out); transition-delay: calc((2 - var(--fx-i)) * 220ms); }
+[data-fx="perfume-pyramid"] li:nth-child(1) { background: #f7e7c4; margin: 0 20%; clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
+[data-fx="perfume-pyramid"] li:nth-child(2) { background: #e9b9a0; margin: 0 10%; clip-path: none; }
+[data-fx="perfume-pyramid"] li:nth-child(3) { background: #b98a6a; clip-path: none; }
+.fx-in[data-fx="perfume-pyramid"] li { opacity: 1; transform: none; }
+[data-fx="perfume-pyramid"] b { font-size: 12px; }
+[data-fx="perfume-pyramid"] small { opacity: .75; font-size: 9px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
