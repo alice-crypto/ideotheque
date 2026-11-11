@@ -192,4 +192,13 @@ module.exports = [
     '<h2 data-fx="beat-letters" data-fx-bpm="118">Ce soir</h2>',
     '<h2 class="demo-title" data-fx="beat-letters">Ce soir</h2>',
     { a11y: 'Texte complet dans `aria-label`. La bibliothèque coupe le saut en mouvement réduit.' }),
+  E('crossfader', 'Micro-interaction',
+    'Un crossfader mixe deux platines avec une courbe qui évite les trous de son.',
+    'Le geste du DJ, la transition parfaite.',
+    '- `data-fx-value` (30)',
+    'DJ, radios, pédagogie du mixage.',
+    'De faire croire qu\'un son est mixé : branchez les valeurs à votre lecteur.',
+    '<div data-fx="crossfader" data-fx-value="30"></div>',
+    '<div data-fx="crossfader" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur nommé, volumes écrits et annoncés.' }),
 ];

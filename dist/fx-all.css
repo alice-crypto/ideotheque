@@ -10163,6 +10163,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="beat-letters"] .fx-char { display: inline-block; animation: fx-beat-letter calc(var(--fx-beat, .5s) * 4) cubic-bezier(.3, 0, .3, 1) calc(var(--fx-i) * var(--fx-beat, .5s)) infinite; }
 @keyframes fx-beat-letter { 0%, 22%, 100% { transform: none; color: inherit; } 8% { transform: translateY(-.18em) scale(1.08); color: var(--fx-accent); } }
 
+/* crossfader : passer d'une platine à l'autre */
+[data-fx="crossfader"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 210px)); font-size: 11px; }
+[data-fx="crossfader"] .fx-cf2 { display: flex; justify-content: space-around; height: 90px; }
+[data-fx="crossfader"] .fx-cf2 > div { display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 3px; }
+[data-fx="crossfader"] .fx-cf2 > div i { width: 18px; align-self: end; background: repeating-linear-gradient(0deg, var(--fx-up, #2eaf63) 0 4px, transparent 4px 6px); transition: height .1s; }
+[data-fx="crossfader"] .a { height: calc(var(--fx-a) * 74px); }
+[data-fx="crossfader"] .b { height: calc(var(--fx-b) * 74px); }
+[data-fx="crossfader"] input { width: 100%; accent-color: var(--fx-accent); }
+[data-fx="crossfader"] output { text-align: center; font-variant-numeric: tabular-nums; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

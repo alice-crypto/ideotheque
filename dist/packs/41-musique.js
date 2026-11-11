@@ -413,4 +413,20 @@
       el.style.setProperty('--fx-beat', (60 / U.num(el, 'fxBpm', 118)) + 's');
     }
   });
+
+  // Un crossfader : passer d'une platine à l'autre sans trou de son
+  FX.register('crossfader', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-cf2" aria-hidden="true"><div><b>A</b><i class="a"></i></div><div><b>B</b><i class="b"></i></div></div><input type="range" min="0" max="100" aria-label="Mixage entre A et B"><output aria-live="polite"></output>';
+      var r = el.querySelector('input'), o = el.querySelector('output');
+      r.value = U.num(el, 'fxValue', 30);
+      var go = function () {
+        var q = r.value / 100, a = Math.cos(q * Math.PI / 2), b = Math.sin(q * Math.PI / 2);
+        el.style.setProperty('--fx-a', a.toFixed(3)); el.style.setProperty('--fx-b', b.toFixed(3));
+        o.textContent = 'A ' + Math.round(a * 100) + ' % · B ' + Math.round(b * 100) + ' %';
+      };
+      r.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
