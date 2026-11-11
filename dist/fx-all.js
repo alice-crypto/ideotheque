@@ -16352,6 +16352,25 @@
       el.innerHTML = '<div class="fx-cr3"><svg viewBox="0 0 100 100"><path d="' + p + '"/></svg></div>';
     }
   });
+
+  // Recharger plutôt que racheter : ce qu'on évite sur l'année
+  FX.register('refill-saving', {
+    setup: function (el) {
+      var N = U.num(el, 'fxNew', 32), R = U.num(el, 'fxRefill', 24), G = U.num(el, 'fxGrams', 45);
+      el.innerHTML = '<label>Flacons par an <b></b><input type="range" min="1" max="12"></label><div class="fx-rf" aria-hidden="true"></div><output aria-live="polite"></output>';
+      var r = el.querySelector('input'), box = el.querySelector('.fx-rf'), o = el.querySelector('output');
+      r.value = U.num(el, 'fxPerYear', 4);
+      var go = function () {
+        var n = +r.value;
+        el.querySelector('label b').textContent = n;
+        box.innerHTML = '';
+        for (var i = 0; i < n; i++) U.make('i', i ? 'fx-r' : '', box).style.setProperty('--fx-i', i);
+        o.innerHTML = '<b>' + (n - 1) * (N - R) + ' €</b> et <b>' + (n - 1) * G + ' g</b> de plastique évités (exemple)';
+      };
+      r.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="cream-swirl"></div>',
     '<div data-fx="cream-swirl"></div>',
     { a11y: 'Décoratif, masqué. La bibliothèque coupe la rotation en mouvement réduit.' }),
+  E('refill-saving', 'Micro-interaction',
+    'Un curseur montre ce qu\'on évite en rechargeant un flacon au lieu de le racheter.',
+    'Un geste simple, et des chiffres qui encouragent.',
+    '- `data-fx-new` (32), `data-fx-refill` (24), `data-fx-grams` (45), `data-fx-per-year` (4)',
+    'Cosmétiques, droguerie, épiceries vrac.',
+    'D\'afficher un gain écologique sans source réelle.',
+    '<div data-fx="refill-saving" data-fx-new="32" data-fx-refill="24"></div>',
+    '<div data-fx="refill-saving" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur étiqueté, économie annoncée.' }),
 ];

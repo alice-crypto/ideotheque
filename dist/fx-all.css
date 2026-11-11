@@ -9602,6 +9602,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="cream-swirl"] path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; filter: drop-shadow(1px 2px 1px #0002); }
 @keyframes fx-cream-turn { to { transform: rotate(360deg); } }
 
+/* refill-saving : recharger plutôt que racheter */
+[data-fx="refill-saving"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="refill-saving"] label { display: grid; grid-template-columns: 1fr auto; }
+[data-fx="refill-saving"] input { grid-column: 1 / -1; width: 100%; accent-color: var(--fx-accent); }
+[data-fx="refill-saving"] .fx-rf { display: flex; gap: 4px; align-items: flex-end; min-height: 52px; flex-wrap: wrap; }
+[data-fx="refill-saving"] .fx-rf i { width: 22px; height: 46px; border-radius: 4px 4px 6px 6px; background: linear-gradient(#c9a24b 0 18%, #f0dccf 18%); box-shadow: inset 0 0 0 1px #0003; animation: fx-refill-in .3s var(--fx-ease-spring) calc(var(--fx-i) * 40ms) backwards; }
+[data-fx="refill-saving"] .fx-rf .fx-r { width: 16px; height: 30px; border-radius: 3px; background: #b7d3b0; }
+[data-fx="refill-saving"] output b { font-size: 15px; color: var(--fx-up, #2eaf63); }
+@keyframes fx-refill-in { from { transform: translateY(-10px); opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
