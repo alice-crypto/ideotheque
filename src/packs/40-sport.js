@@ -79,4 +79,27 @@
       });
     }
   });
+
+  // Une semaine d'entraînement : les séances faites remplissent la charge
+  FX.register('week-load', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Lun:Footing:40|Mar:Repos:0|Mer:Fractionné:60|Jeu:Renfo:30|Ven:Repos:0|Sam:Sortie longue:90|Dim:Vélo:45').split('|').map(function (r) { var p = r.split(':'); return [p[0], p[1], +p[2]]; }), tot = S.reduce(function (a, b) { return a + b[2]; }, 0), box = U.make('div', 'fx-wl2', el), o = U.make('output', '', el);
+      o.setAttribute('aria-live', 'polite');
+      S.forEach(function (s) {
+        var b = U.make('button', s[2] ? '' : 'fx-rest', box);
+        b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+        b.innerHTML = '<small>' + s[0] + '</small><b>' + (s[2] ? s[2] + '′' : '—') + '</b><span>' + s[1] + '</span>';
+        b.style.setProperty('--fx-h', s[2] / 90);
+        if (!s[2]) b.disabled = true;
+        b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); go(); });
+      });
+      var go = function () {
+        var d = 0;
+        box.querySelectorAll('button').forEach(function (b, i) { if (b.getAttribute('aria-pressed') === 'true') d += S[i][2]; });
+        el.style.setProperty('--fx-q', d / tot);
+        o.textContent = d + ' min sur ' + tot + ' prévues';
+      };
+      go();
+    }
+  });
 })(window.FX);
