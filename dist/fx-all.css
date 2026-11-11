@@ -10473,6 +10473,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="xp-level"] output { font-weight: 700; }
 @keyframes fx-xp-burst { 30% { transform: scale(1.4) rotate(-6deg); background: #ffd24c; box-shadow: 0 0 16px #ffd24c; } }
 
+/* achievement-toast : un succès débloqué */
+[data-fx="achievement-toast"] { display: grid; gap: 8px; justify-items: center; width: min(100%, var(--fx-w, 230px)); font-size: 11px; }
+[data-fx="achievement-toast"] .fx-at2 { width: 100%; min-height: 58px; }
+[data-fx="achievement-toast"] .fx-at2-t { display: flex; gap: 9px; align-items: center; padding: 8px 10px; border-radius: 10px; background: #1b1c22; color: #fff; box-shadow: 0 4px 14px #0007; animation: fx-ach-in .45s var(--fx-ease-spring); transition: opacity .35s, transform .35s; }
+[data-fx="achievement-toast"] .fx-out2 { opacity: 0; transform: translateY(14px); }
+[data-fx="achievement-toast"] .fx-at2-t i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(#ffe27a, #e8a917); color: #6b4700; font-style: normal; font-size: 18px; animation: fx-ach-star .8s var(--fx-ease-out) .2s; }
+[data-fx="achievement-toast"] .fx-at2-t div { display: grid; }
+[data-fx="achievement-toast"] small { font-size: 9px; opacity: .7; text-transform: uppercase; letter-spacing: .08em; }
+[data-fx="achievement-toast"] b { font-size: 13px; }
+[data-fx="achievement-toast"] button { padding: 4px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+@keyframes fx-ach-in { from { opacity: 0; transform: translateY(24px) scale(.95); } }
+@keyframes fx-ach-star { from { transform: rotate(-360deg) scale(.4); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

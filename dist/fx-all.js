@@ -17836,6 +17836,26 @@
       show();
     }
   });
+
+  // Un succès débloqué qui glisse en bas de l'écran
+  FX.register('achievement-toast', {
+    setup: function (el) {
+      var A = (el.dataset.fxItems || 'Premiers pas:Terminer le tutoriel|Explorateur:Visiter 10 lieux|Collectionneur:Trouver 50 objets').split('|').map(function (r) { return r.split(':'); }), k = 0, q = [], busy = false;
+      el.innerHTML = '<div class="fx-at2" role="status" aria-live="polite"></div><button type="button">Débloquer un succès</button>';
+      var box = el.firstChild;
+      var next = function () {
+        if (busy || !q.length) return;
+        busy = true;
+        var a = q.shift();
+        box.innerHTML = '<div class="fx-at2-t"><i aria-hidden="true">★</i><div><small>Succès débloqué</small><b>' + a[0] + '</b><span>' + a[1] + '</span></div></div>';
+        setTimeout(function () { box.firstChild.classList.add('fx-out2'); }, U.reduced ? 1600 : 2200);
+        setTimeout(function () { box.innerHTML = ''; busy = false; next(); }, U.reduced ? 1700 : 2600);
+      };
+      el._fxShow = function () { q.push(A[k % A.length]); k++; next(); };
+      el.querySelector('button').addEventListener('click', el._fxShow);
+    },
+    trigger: function (el) { el._fxShow(); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

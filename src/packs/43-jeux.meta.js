@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="xp-level" data-fx-level="3"></div>',
     '<div data-fx="xp-level" style="color:var(--ink)"></div>',
     { a11y: 'Bouton réel, progression et niveau annoncés.' }),
+  E('achievement-toast', 'État',
+    'Une carte de succès glisse, son étoile tourne, puis elle repart ; les suivants attendent leur tour.',
+    'Le petit son « succès débloqué », sans le son.',
+    '- `data-fx-items` : « titre:description » séparés par `|`',
+    'Jeux, formations, applications de progression.',
+    'D\'en abuser : un succès trop fréquent perd sa valeur.',
+    '<div data-fx="achievement-toast"></div>',
+    '<div data-fx="achievement-toast" style="color:var(--ink)"></div>',
+    { trigger: 'Débloquer', a11y: 'Rôle `status`, file sans chevauchement.' }),
 ];
