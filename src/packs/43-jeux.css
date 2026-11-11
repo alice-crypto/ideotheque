@@ -96,3 +96,13 @@
 [data-fx="pixel-avatar"] .fx-pa2-p button { width: 22px; height: 22px; padding: 0; border: 2px solid transparent; border-radius: 4px; cursor: pointer; }
 [data-fx="pixel-avatar"] .fx-pa2-p [aria-pressed="true"] { border-color: var(--fx-accent); }
 [data-fx="pixel-avatar"] .fx-pa2-p button:last-child { width: auto; padding: 2px 4px; border: 1px solid currentColor; background: none; color: inherit; font: inherit; }
+
+/* combo-counter : un compteur de combo */
+[data-fx="combo-counter"] { display: grid; gap: 6px; justify-items: center; font-size: 12px; }
+[data-fx="combo-counter"] .fx-cbc { display: grid; justify-items: center; width: 110px; }
+[data-fx="combo-counter"] b { font: 900 italic 40px/1 system-ui, sans-serif; color: var(--fx-accent); transform: scale(var(--fx-s, 1)); text-shadow: 2px 2px 0 #0006; }
+[data-fx="combo-counter"] b.fx-go { animation: fx-combo-hit .2s; }
+[data-fx="combo-counter"] small { text-transform: uppercase; font-weight: 800; letter-spacing: .12em; }
+[data-fx="combo-counter"] .fx-cbc i { height: 4px; width: 0; margin-top: 4px; background: var(--fx-accent); align-self: start; }
+[data-fx="combo-counter"] button { padding: 6px 18px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+@keyframes fx-combo-hit { 0% { transform: scale(calc(var(--fx-s, 1) * 1.4)) rotate(-8deg); } }
