@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="stamina-ring"></div>',
     '<div data-fx="stamina-ring" style="color:var(--ink)"></div>',
     { a11y: 'Bouton nommé, maintenable au clavier.' }),
+  E('quest-log', 'Micro-interaction',
+    'Les objectifs d\'une quête se cochent, et un sceau tombe avec la récompense à la fin.',
+    'Le plaisir de rayer une tâche, version aventure.',
+    '- `data-fx-title`, `data-fx-items`, `data-fx-reward`',
+    'Jeux, onboarding ludique, défis d\'équipe.',
+    'D\'habiller en quête un parcours administratif sérieux.',
+    '<div data-fx="quest-log" data-fx-title="Le phare oublié"></div>',
+    '<div data-fx="quest-log"></div>',
+    { a11y: 'Vraies cases, avancement et récompense annoncés.' }),
 ];

@@ -18058,6 +18058,23 @@
       el.classList.toggle('fx-empty', el._fxS < .2);
     }
   });
+
+  // Un journal de quête : les objectifs cochés mènent à la récompense
+  FX.register('quest-log', {
+    setup: function (el) {
+      var T = el.dataset.fxTitle || 'Le phare oublié', G = (el.dataset.fxItems || 'Parler au gardien|Trouver la clé rouillée|Allumer la lanterne').split('|'), R = el.dataset.fxReward || '150 pièces';
+      el.innerHTML = '<h4>' + T + '</h4><ul></ul><output aria-live="polite"></output>';
+      var ul = el.querySelector('ul'), o = el.querySelector('output');
+      G.forEach(function (g) { var l = U.make('label', '', U.make('li', '', ul)); l.innerHTML = '<input type="checkbox"><span>' + g + '</span>'; });
+      var go = function () {
+        var n = ul.querySelectorAll(':checked').length, done = n === G.length;
+        el.classList.toggle('fx-done', done);
+        o.innerHTML = done ? 'Quête accomplie : <b>+' + R + '</b>' : n + ' / ' + G.length + ' · récompense : ' + R;
+      };
+      ul.addEventListener('change', go);
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
