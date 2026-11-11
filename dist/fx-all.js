@@ -16837,6 +16837,16 @@
       }
     }
   });
+
+  // Un podium qui monte et reçoit ses médailles
+  FX.register('medal-podium', {
+    entrance: true,
+    setup: function (el) {
+      var N = (el.dataset.fxItems || 'Alex|Sam|Noa').split('|'), O = [1, 0, 2], H = [70, 100, 52], C = ['#d4af37', '#c0c4ca', '#c98b45'];
+      el.innerHTML = '<ol class="fx-mp2">' + O.map(function (k, i) { return '<li style="--fx-h:' + H[i] + 'px;--fx-i:' + [1, 2, 0][i] + ';--fx-m:' + C[k] + '"><span>' + N[k] + '</span><i aria-hidden="true"></i><b>' + (k + 1) + '</b></li>'; }).join('') + '</ol>';
+      el.setAttribute('aria-label', 'Podium : 1er ' + N[0] + ', 2e ' + N[1] + ', 3e ' + N[2]);
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

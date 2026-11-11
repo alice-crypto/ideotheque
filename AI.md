@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->956<!-- /total --> effets.
+La bibliothèque contient <!-- total -->957<!-- /total --> effets.
 
 ## Règles
 
@@ -97,6 +97,7 @@ La bibliothèque contient <!-- total -->956<!-- /total --> effets.
 | `knit-rows` | Entrée | Un tricot se monte rang par rang, avec un petit motif jacquard |
 | `serum-drop` | Entrée | Une goutte de sérum s'étire, tombe de la pipette et fait deux ondes |
 | `compact-open` | Entrée | Un poudrier s'ouvre et montre son message dans le miroir du couvercle |
+| `medal-podium` | Entrée | Les marches d'un podium montent, puis les médailles tombent sur les gagnants |
 | `dive-intro` | Entrée | Une ouverture plein écran : on descend en comptant, des anneaux s'ouvrent, puis la page apparaît dans un éclat |
 | `node-bloom` | Entrée | Une petite constellation se forme : un noyau, des liens qui se tracent, des points qui éclosent, puis une orbite très lente |
 | `text-split` | Texte | Donner du poids à un titre en le faisant apparaître lettre par lettre |

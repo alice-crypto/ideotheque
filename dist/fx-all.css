@@ -9900,6 +9900,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="stadium-wave"] i { height: 10px; border-radius: 5px 5px 2px 2px; animation: fx-stadium-ola 2.4s ease-in-out var(--fx-d) infinite; }
 @keyframes fx-stadium-ola { 0%, 18%, 100% { transform: none; } 9% { transform: translateY(-7px) scaleY(1.3); } }
 
+/* medal-podium : un podium */
+[data-fx="medal-podium"] { display: block; width: min(100%, var(--fx-w, 210px)); font-size: 11px; }
+[data-fx="medal-podium"] ol { display: flex; align-items: flex-end; height: 150px; margin: 0; padding: 0; list-style: none; }
+[data-fx="medal-podium"] li { position: relative; flex: 1; display: grid; justify-items: center; align-content: start; }
+[data-fx="medal-podium"] li b { display: grid; place-items: start center; width: 100%; height: 0; padding-top: 4px; background: color-mix(in srgb, currentColor 22%, transparent); font-size: 18px; overflow: hidden; transition: height .5s var(--fx-ease-out) calc(var(--fx-i) * 250ms); }
+.fx-in[data-fx="medal-podium"] li b { height: var(--fx-h); }
+[data-fx="medal-podium"] li i { width: 20px; height: 20px; margin: 2px 0; border-radius: 50%; background: var(--fx-m); box-shadow: inset 0 0 0 3px #0002; opacity: 0; transform: translateY(-30px); transition: opacity .2s calc(var(--fx-i) * 250ms + 700ms), transform .45s var(--fx-ease-spring) calc(var(--fx-i) * 250ms + 700ms); }
+.fx-in[data-fx="medal-podium"] li i { opacity: 1; transform: none; }
+[data-fx="medal-podium"] li span { font-weight: 700; opacity: 0; transition: opacity .3s calc(var(--fx-i) * 250ms + 600ms); }
+.fx-in[data-fx="medal-podium"] li span { opacity: 1; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

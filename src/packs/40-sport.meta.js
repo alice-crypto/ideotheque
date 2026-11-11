@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="stadium-wave"></div>',
     '<div data-fx="stadium-wave" style="width:215px"></div>',
     { a11y: 'Décoratif, masqué. La bibliothèque coupe l\'onde en mouvement réduit.' }),
+  E('medal-podium', 'Entrée',
+    'Les marches d\'un podium montent, puis les médailles tombent sur les gagnants.',
+    'La cérémonie, en petit.',
+    '- `data-fx-items` : trois noms, du premier au troisième, séparés par `|`',
+    'Compétitions, concours, classements internes.',
+    'Un classement contestable : un podium donne du poids au résultat.',
+    '<div data-fx="medal-podium" data-fx-items="Alex|Sam|Noa"></div>',
+    '<div data-fx="medal-podium" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Le classement complet est dans `aria-label` et la liste est ordonnée.' }),
 ];
