@@ -42,4 +42,26 @@
       set(hp);
     }
   });
+
+  // Une barre d'expérience : quand elle déborde, on passe un niveau
+  FX.register('xp-level', {
+    setup: function (el) {
+      var lv = U.num(el, 'fxLevel', 3), xp = U.num(el, 'fxXp', 40), need = function (l) { return 50 + l * 25; };
+      el.innerHTML = '<div class="fx-xp"><b></b><div class="fx-xp-b"><i></i></div></div><button type="button">+30 XP</button><output aria-live="polite"></output>';
+      var bar = el.querySelector('.fx-xp-b i'), lb = el.querySelector('b'), o = el.querySelector('output');
+      var show = function (up) {
+        lb.textContent = 'Niv. ' + lv;
+        bar.style.width = xp / need(lv) * 100 + '%';
+        o.textContent = up ? 'Niveau ' + lv + ' atteint !' : xp + ' / ' + need(lv) + ' XP';
+        if (up) { el.classList.remove('fx-up'); void el.offsetWidth; el.classList.add('fx-up'); }
+      };
+      el.querySelector('button').addEventListener('click', function () {
+        xp += 30;
+        var up = false;
+        while (xp >= need(lv)) { xp -= need(lv); lv++; up = true; }
+        show(up);
+      });
+      show();
+    }
+  });
 })(window.FX);

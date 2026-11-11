@@ -24,3 +24,14 @@
 [data-fx="health-bar"] .fx-hb-b button { flex: 1; padding: 4px; border: 1px solid currentColor; border-radius: 5px; background: none; color: inherit; font: inherit; cursor: pointer; }
 @keyframes fx-health-hit { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 @keyframes fx-health-low { to { filter: brightness(1.4); } }
+
+/* xp-level : une barre d'expérience */
+[data-fx="xp-level"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="xp-level"] .fx-xp { display: flex; gap: 6px; align-items: center; }
+[data-fx="xp-level"] .fx-xp b { padding: 3px 7px; border-radius: 6px; background: var(--fx-accent-2); color: #111; font-weight: 800; white-space: nowrap; }
+[data-fx="xp-level"] .fx-xp-b { flex: 1; height: 10px; border-radius: 5px; background: color-mix(in srgb, currentColor 18%, transparent); overflow: hidden; }
+[data-fx="xp-level"] .fx-xp-b i { display: block; height: 100%; background: linear-gradient(90deg, #7a5cff, #46c8ff); transition: width .4s var(--fx-ease-out); }
+[data-fx="xp-level"].fx-up .fx-xp b { animation: fx-xp-burst .7s var(--fx-ease-spring); }
+[data-fx="xp-level"] button { justify-self: start; padding: 3px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="xp-level"] output { font-weight: 700; }
+@keyframes fx-xp-burst { 30% { transform: scale(1.4) rotate(-6deg); background: #ffd24c; box-shadow: 0 0 16px #ffd24c; } }
