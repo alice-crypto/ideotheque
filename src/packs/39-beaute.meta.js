@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="holo-swatch"></div>',
     '<div data-fx="holo-swatch"></div>',
     { a11y: 'Rôle `img` nommé. Fixe en mouvement réduit.' }),
+  E('face-zones', 'Micro-interaction',
+    'Les zones d\'un visage stylisé donnent chacune un conseil de soin.',
+    'Le conseil d\'une esthéticienne, zone par zone.',
+    'Aucun réglage dans l\'attribut.',
+    'Soins du visage, instituts, maquillage.',
+    'D\'y voir un diagnostic : ce sont des généralités.',
+    '<div data-fx="face-zones"></div>',
+    '<div data-fx="face-zones" style="color:var(--ink)"></div>',
+    { a11y: 'Zones focalisables et nommées, conseil annoncé.' }),
 ];

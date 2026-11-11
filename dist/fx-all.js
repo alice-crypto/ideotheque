@@ -16406,6 +16406,21 @@
     },
     tick: function (el, dt, t) { if (U.reduced || el.matches(':hover')) return; el.style.setProperty('--fx-x', (.5 + Math.sin(t * .6) * .4).toFixed(3)); }
   });
+
+  // Un visage par zones : chacune son conseil
+  FX.register('face-zones', {
+    setup: function (el) {
+      var Z = [['Front', 'M30 12h40v18H30Z', 'Souvent plus brillant : un gel léger'], ['Contour des yeux', 'M24 36h52v10H24Z', 'Peau fine : une texture très douce'], ['Joues', 'M18 48h18v20H18ZM64 48h18v20H64Z', 'Plus sèches : une crème nourrissante'], ['Nez', 'M44 46h12v22H44Z', 'Zone T : nettoyer en douceur'], ['Menton', 'M38 74h24v12H38Z', 'Zone T : éviter les produits riches']];
+      var s = '<svg viewBox="0 0 100 100" role="group" aria-label="Zones du visage"><ellipse class="f" cx="50" cy="50" rx="36" ry="46"/>';
+      Z.forEach(function (z, i) { s += '<path tabindex="0" role="button" data-i="' + i + '" aria-label="' + z[0] + '" d="' + z[1] + '"/>'; });
+      el.innerHTML = s + '</svg><output aria-live="polite">Touchez une zone</output>';
+      var o = el.querySelector('output');
+      var pick = function (p) { el.querySelectorAll('path').forEach(function (x) { x.classList.toggle('fx-on', x === p); }); var z = Z[p.dataset.i]; o.innerHTML = '<b>' + z[0] + '</b><br>' + z[2]; };
+      el.addEventListener('click', function (e) { if (e.target.dataset.i) pick(e.target); });
+      el.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.i) { e.preventDefault(); pick(e.target); } });
+      el.addEventListener('mouseover', function (e) { if (e.target.dataset.i) pick(e.target); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

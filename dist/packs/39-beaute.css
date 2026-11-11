@@ -180,3 +180,12 @@
 
 /* holo-swatch : un échantillon holographique */
 [data-fx="holo-swatch"] { display: block; width: var(--fx-w, 160px); height: var(--fx-h, 110px); border-radius: 50% 40% 55% 45% / 45% 55% 40% 50%; background: linear-gradient(calc(var(--fx-x, .5) * 180deg + 90deg), #ffb3d9, #b3c7ff 25%, #b3ffe5 50%, #fff4b3 75%, #ffb3d9) calc(var(--fx-x, .5) * 100%) calc(var(--fx-y, .5) * 100%) / 220% 220%; box-shadow: inset 0 0 22px #fff8, 0 4px 10px #0004; filter: saturate(1.3); }
+
+/* face-zones : un visage par zones */
+[data-fx="face-zones"] { display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: center; width: min(100%, var(--fx-w, 230px)); font-size: 11px; }
+[data-fx="face-zones"] svg { width: 100%; }
+[data-fx="face-zones"] .f { fill: #e8c2a3; }
+[data-fx="face-zones"] path { fill: transparent; stroke: #0003; stroke-dasharray: 2 2; cursor: pointer; outline: none; transition: fill .2s; }
+[data-fx="face-zones"] path:focus-visible { stroke: var(--fx-accent); stroke-dasharray: none; }
+[data-fx="face-zones"] path.fx-on { fill: color-mix(in srgb, var(--fx-accent) 50%, transparent); }
+[data-fx="face-zones"] b { font-size: 13px; }
