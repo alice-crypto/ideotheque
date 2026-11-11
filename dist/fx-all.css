@@ -10196,6 +10196,13 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="vu-meter"] u { position: absolute; right: 8px; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: #5a1a1a; }
 [data-fx="vu-meter"].fx-peak u { background: #ff3a3a; box-shadow: 0 0 6px #ff3a3a; }
 
+/* fifths-circle : le cercle des quintes */
+[data-fx="fifths-circle"] { display: grid; gap: 6px; justify-items: center; width: min(100%, var(--fx-w, 200px)); font-size: 11px; text-align: center; }
+[data-fx="fifths-circle"] .fx-fc3 { position: relative; width: 150px; height: 150px; border-radius: 50%; border: 1px dashed color-mix(in srgb, currentColor 35%, transparent); }
+[data-fx="fifths-circle"] button { position: absolute; width: 30px; height: 30px; margin: -15px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: var(--fx-bg, transparent); color: inherit; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; transition: background .2s, transform .25s var(--fx-ease-spring); }
+[data-fx="fifths-circle"] .fx-near { background: color-mix(in srgb, var(--fx-accent) 30%, transparent); }
+[data-fx="fifths-circle"] [aria-checked="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; transform: scale(1.18); }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -17390,6 +17390,26 @@
       el.classList.toggle('fx-peak', el._fxL > .85);
     }
   });
+
+  // Le cercle des quintes : une tonalité, ses voisines et sa relative mineure
+  FX.register('fifths-circle', {
+    setup: function (el) {
+      var M = ['Do', 'Sol', 'Ré', 'La', 'Mi', 'Si', 'Fa♯', 'Ré♭', 'La♭', 'Mi♭', 'Si♭', 'Fa'], m = ['la', 'mi', 'si', 'fa♯', 'do♯', 'sol♯', 'ré♯', 'si♭', 'fa', 'do', 'sol', 'ré'], A = ['0', '1♯', '2♯', '3♯', '4♯', '5♯', '6♯', '5♭', '4♭', '3♭', '2♭', '1♭'];
+      var box = U.make('div', 'fx-fc3', el), o = U.make('output', '', el);
+      box.setAttribute('role', 'radiogroup'); box.setAttribute('aria-label', 'Tonalités');
+      o.setAttribute('aria-live', 'polite');
+      M.forEach(function (k, i) {
+        var a = i / 12 * 6.283 - 1.571, b = U.make('button', '', box);
+        b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = k;
+        b.style.left = 50 + Math.cos(a) * 40 + '%'; b.style.top = 50 + Math.sin(a) * 40 + '%';
+        b.addEventListener('click', function () {
+          box.querySelectorAll('button').forEach(function (x, j) { var d = (j - i + 12) % 12; x.setAttribute('aria-checked', j === i); x.classList.toggle('fx-near', d === 1 || d === 11); });
+          o.innerHTML = '<b>' + k + ' majeur</b> · ' + A[i] + ' · relative ' + m[i] + ' mineur';
+        });
+        if (!i) b.click();
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

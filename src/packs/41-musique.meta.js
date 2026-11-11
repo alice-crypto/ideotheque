@@ -219,4 +219,13 @@ module.exports = [
     '<div data-fx="vu-meter"></div>',
     '<div data-fx="vu-meter"></div>',
     { a11y: 'Décoratif, masqué. Fixe en mouvement réduit.' }),
+  E('fifths-circle', 'Micro-interaction',
+    'Le cercle des quintes montre une tonalité, ses voisines et sa relative mineure.',
+    'La théorie qui s\'éclaire, sur une seule image.',
+    'Aucun réglage dans l\'attribut.',
+    'Écoles de musique, composition, improvisation.',
+    'De mélanger les noms de notes : les enharmonies sont simplifiées.',
+    '<div data-fx="fifths-circle"></div>',
+    '<div data-fx="fifths-circle" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, tonalité et relative annoncées.' }),
 ];
