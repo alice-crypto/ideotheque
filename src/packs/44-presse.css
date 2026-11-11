@@ -134,3 +134,12 @@
 [data-fx="photo-credit"]:hover figcaption, [data-fx="photo-credit"]:focus-visible figcaption { transform: none; }
 [data-fx="photo-credit"] small { order: -1; font-size: 9px; opacity: .8; text-transform: uppercase; letter-spacing: .06em; }
 [data-fx="photo-credit"]:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 2px; }
+
+/* read-later : lire plus tard */
+[data-fx="read-later"] { display: inline-grid; gap: 3px; justify-items: start; font-size: 12px; }
+[data-fx="read-later"] button { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="read-later"] svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+[data-fx="read-later"] [aria-pressed="true"] svg { fill: var(--fx-accent); stroke: var(--fx-accent); }
+[data-fx="read-later"] .fx-go svg { animation: fx-later-drop .4s var(--fx-ease-spring); }
+[data-fx="read-later"] small { opacity: .7; font-size: 10px; }
+@keyframes fx-later-drop { from { transform: translateY(-8px) scaleY(1.4); } }
