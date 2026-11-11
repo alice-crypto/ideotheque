@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="metronome-pendulum" data-fx-bpm="96"></div>',
     '<div data-fx="metronome-pendulum" style="color:var(--ink)"></div>',
     { a11y: 'Curseur étiqueté, tempo annoncé. La bibliothèque coupe le balancier en mouvement réduit.' }),
+  E('venue-zones', 'Micro-interaction',
+    'Un plan de salle découpé en zones donne le prix et les places de chacune.',
+    'On choisit sa place en regardant la scène.',
+    'Aucun réglage dans l\'attribut : adaptez les zones à votre salle.',
+    'Billetteries, théâtres, festivals.',
+    'Des places restantes inventées : elles doivent venir de la billetterie.',
+    '<div data-fx="venue-zones"></div>',
+    '<div data-fx="venue-zones" style="color:var(--ink)"></div>',
+    { a11y: 'Zones en vrais boutons, prix annoncé.' }),
 ];

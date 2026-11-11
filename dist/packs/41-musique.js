@@ -188,4 +188,19 @@
       go();
     }
   });
+
+  // Un plan de salle par zones, avec le prix de chacune
+  FX.register('venue-zones', {
+    setup: function (el) {
+      var Z = [['Fosse', '0 60 100 18', 39, 'Debout'], ['Orchestre', '6 34 88 22', 59, '120 places'], ['Balcon', '14 8 72 20', 45, '64 places']];
+      el.innerHTML = '<div class="fx-vz"><span class="s">Scène</span></div><output aria-live="polite">Choisissez une zone</output>';
+      var box = el.firstChild, o = el.lastChild;
+      Z.forEach(function (z) {
+        var p = z[1].split(' '), b = U.make('button', '', box);
+        b.type = 'button'; b.textContent = z[0];
+        b.style.cssText = 'left:' + p[0] + '%;top:' + p[1] + '%;width:' + p[2] + '%;height:' + p[3] + '%';
+        b.addEventListener('click', function () { box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); o.innerHTML = '<b>' + z[0] + '</b> · ' + z[2] + ' € · ' + z[3]; });
+      });
+    }
+  });
 })(window.FX);
