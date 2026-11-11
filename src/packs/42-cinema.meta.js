@@ -12,4 +12,13 @@ module.exports = [
     '<div data-fx="showtimes" data-fx-items="20:45:VF|22:30:VOST"></div>',
     '<div data-fx="showtimes" style="color:var(--ink)"></div>',
     { a11y: 'Filtres `aria-pressed`, séances passées désactivées, prochaine annoncée.' }),
+  E('clapperboard', 'Micro-interaction',
+    'Un clap claque à chaque prise, et le plan s\'incrémente à la demande.',
+    '« Moteur… action ! »',
+    '- `data-fx-title`, `data-fx-scene` (12)',
+    'Production audiovisuelle, écoles de cinéma, festivals.',
+    'De l\'utiliser comme bouton principal : le geste reste un clin d\'œil.',
+    '<div data-fx="clapperboard" data-fx-title="Les Rives"></div>',
+    '<div data-fx="clapperboard" style="color:var(--ink)"></div>',
+    { trigger: 'Clap', a11y: 'Boutons réels, plan et prise annoncés.' }),
 ];

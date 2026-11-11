@@ -14,3 +14,14 @@
 [data-fx="showtimes"] output { font-weight: 700; }
 @keyframes fx-show-in { from { opacity: 0; transform: translateY(4px); } }
 @keyframes fx-show-next { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--fx-accent) 30%, transparent); } }
+
+/* clapperboard : un clap de tournage */
+[data-fx="clapperboard"] { display: grid; gap: 5px; justify-items: center; font-size: 11px; }
+[data-fx="clapperboard"] .fx-cb5 { position: relative; width: 150px; padding: 26px 0 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
+[data-fx="clapperboard"] .t { position: absolute; left: 0; right: 0; top: 4px; height: 18px; background: repeating-linear-gradient(-45deg, #111 0 10px, #f4f4f4 10px 20px); transform-origin: 0 100%; transform: rotate(-14deg); }
+[data-fx="clapperboard"] .fx-go .t { animation: fx-clap-shut .35s ease-in; }
+[data-fx="clapperboard"] .fx-cb5 > span { display: grid; gap: 4px; padding: 8px; background: #1b1b1d; border-top: 18px solid; border-image: repeating-linear-gradient(-45deg, #111 0 10px, #f4f4f4 10px 20px) 18; text-align: left; font-family: ui-monospace, monospace; }
+[data-fx="clapperboard"] em { font-style: normal; display: flex; justify-content: space-between; border-top: 1px solid #fff4; padding-top: 3px; }
+[data-fx="clapperboard"] u { text-decoration: none; font-weight: 800; }
+[data-fx="clapperboard"] .fx-cb5-n { padding: 3px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+@keyframes fx-clap-shut { 60% { transform: rotate(0); } 100% { transform: rotate(-14deg); } }

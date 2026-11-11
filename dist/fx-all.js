@@ -17437,6 +17437,20 @@
       draw();
     }
   });
+
+  // Un clap de tournage : chaque clap compte une prise
+  FX.register('clapperboard', {
+    setup: function (el) {
+      var sc = U.num(el, 'fxScene', 12), tk = 0;
+      el.innerHTML = '<button type="button" class="fx-cb5" aria-label="Clap"><i class="t"></i><span><b>' + (el.dataset.fxTitle || 'Les Rives') + '</b><em>Plan <u class="s">' + sc + '</u></em><em>Prise <u class="k">0</u></em></span></button><button type="button" class="fx-cb5-n">Plan suivant</button><output aria-live="polite"></output>';
+      var b = el.querySelector('.fx-cb5'), o = el.querySelector('output');
+      var clap = function () { tk++; el.querySelector('.k').textContent = tk; b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); o.textContent = 'Plan ' + sc + ', prise ' + tk; };
+      b.addEventListener('click', clap);
+      el.querySelector('.fx-cb5-n').addEventListener('click', function () { sc++; tk = 0; el.querySelector('.s').textContent = sc; el.querySelector('.k').textContent = 0; o.textContent = 'Plan ' + sc; });
+      el._fxClap = clap;
+    },
+    trigger: function (el) { el._fxClap(); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
