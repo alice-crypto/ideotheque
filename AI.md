@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->997<!-- /total --> effets.
+La bibliothèque contient <!-- total -->998<!-- /total --> effets.
 
 ## Règles
 
@@ -347,6 +347,7 @@ La bibliothèque contient <!-- total -->997<!-- /total --> effets.
 | `festival-lineup` | Présentation | On choisit ses concerts sur la grille, et les chevauchements sont signalés |
 | `showtimes` | Présentation | Les séances du jour s'affichent, les passées s'éteignent et la prochaine ressort |
 | `age-rating` | Présentation | Une pastille donne la limite d'âge, avec les avertissements de contenu |
+| `scene-timeline` | Présentation | Un film se découpe en séquences proportionnelles à leur durée, chacune décrite au survol |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |

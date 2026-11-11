@@ -17577,6 +17577,23 @@
       });
     }
   });
+
+  // Un film découpé en séquences, à parcourir
+  FX.register('scene-timeline', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Ouverture:6:Le port au matin|Rencontre:18:Deux inconnus sur le quai|Tempête:24:La nuit où tout bascule|Retour:31:La ville a changé|Final:9:Le phare s\'allume').split('|').map(function (r) { return r.split(':'); }), tot = S.reduce(function (a, b) { return a + +b[1]; }, 0), bar = U.make('div', 'fx-stl', el), o = U.make('output', '', el);
+      o.setAttribute('aria-live', 'polite');
+      var t = 0;
+      S.forEach(function (s, i) {
+        var b = U.make('button', '', bar), at = t;
+        t += +s[1];
+        b.type = 'button'; b.style.flex = s[1] + ' 1 0'; b.style.setProperty('--fx-h', i * 47 % 360); b.setAttribute('aria-label', s[0] + ', ' + s[1] + ' minutes');
+        var say = function () { bar.querySelectorAll('button').forEach(function (x) { x.classList.toggle('fx-on', x === b); }); o.innerHTML = '<b>' + s[0] + '</b> · ' + at + '′ à ' + (at + +s[1]) + '′<br>' + s[2]; };
+        b.addEventListener('mouseenter', say); b.addEventListener('focus', say); b.addEventListener('click', say);
+      });
+      o.textContent = S.length + ' séquences, ' + tot + ' minutes';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

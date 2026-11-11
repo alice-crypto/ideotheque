@@ -10317,6 +10317,14 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="aspect-ratio-switch"] [aria-checked="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
 [data-fx="aspect-ratio-switch"] output { font-weight: 700; }
 
+/* scene-timeline : un film en séquences */
+[data-fx="scene-timeline"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 235px)); font-size: 11px; }
+[data-fx="scene-timeline"] .fx-stl { display: flex; gap: 2px; height: 34px; }
+[data-fx="scene-timeline"] button { min-width: 0; padding: 0; border: 0; border-radius: 3px; background: hsl(var(--fx-h) 45% 40%); cursor: pointer; transition: transform .2s var(--fx-ease-spring), filter .2s; }
+[data-fx="scene-timeline"] button:hover, [data-fx="scene-timeline"] .fx-on { transform: translateY(-4px); filter: brightness(1.3); }
+[data-fx="scene-timeline"] output { min-height: 3em; }
+[data-fx="scene-timeline"] b { font-size: 13px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

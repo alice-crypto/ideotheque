@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="aspect-ratio-switch"></div>',
     '<div data-fx="aspect-ratio-switch" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, format annoncé.' }),
+  E('scene-timeline', 'Présentation',
+    'Un film se découpe en séquences proportionnelles à leur durée, chacune décrite au survol.',
+    'La structure d\'un récit, d\'un seul regard.',
+    '- `data-fx-items` : « séquence:minutes:description » séparés par `|`',
+    'Dossiers de presse, cours de cinéma, podcasts.',
+    'De dévoiler l\'intrigue sans prévenir.',
+    '<div data-fx="scene-timeline" data-fx-items="Ouverture:6:Le port"></div>',
+    '<div data-fx="scene-timeline" style="color:var(--ink)"></div>',
+    { a11y: 'Séquences en boutons nommés, description annoncée.' }),
 ];
