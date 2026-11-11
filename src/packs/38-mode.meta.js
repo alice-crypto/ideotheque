@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="lookbook-split" data-fx-items="a.jpg:b.jpg:Été"></div>',
     '<div data-fx="lookbook-split" style="color:var(--ink)"></div>',
     { a11y: 'Images décrites par la légende, boutons nommés, page annoncée.' }),
+  E('runway-walk', 'Ambiance',
+    'Des silhouettes avancent sur un podium, sous les flashs des photographes.',
+    'La tension d\'un défilé, au premier rang.',
+    '- `data-fx-items` : couleurs séparées par `|`',
+    'Maisons de mode, écoles de stylisme, événements.',
+    'Les flashs en grand format : ils peuvent gêner, réservez cet effet à une petite zone.',
+    '<div data-fx="runway-walk"></div>',
+    '<div data-fx="runway-walk"></div>',
+    { a11y: 'Décoratif, masqué. La bibliothèque coupe l\'animation en mouvement réduit.' }),
 ];

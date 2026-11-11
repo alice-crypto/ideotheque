@@ -16042,6 +16042,15 @@
       show();
     }
   });
+
+  // Des silhouettes qui défilent sur un podium
+  FX.register('runway-walk', {
+    setup: function (el) {
+      var C = (el.dataset.fxItems || '#1d2b4f|#b4472c|#e9e4d6|#8aa58a').split('|'), box = U.make('div', 'fx-rw2', el);
+      box.setAttribute('aria-hidden', 'true');
+      C.forEach(function (c, i) { var s = U.make('i', '', box); s.style.setProperty('--fx-c', c); s.style.setProperty('--fx-d', -i * (8 / C.length) + 's'); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

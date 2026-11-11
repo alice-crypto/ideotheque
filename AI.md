@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->908<!-- /total --> effets.
+La bibliothèque contient <!-- total -->909<!-- /total --> effets.
 
 ## Règles
 
@@ -839,6 +839,7 @@ La bibliothèque contient <!-- total -->908<!-- /total --> effets.
 | `plane-window` | Ambiance | Un hublot montre des nuages qui passent, avec un ciel réglé sur l'heure réelle |
 | `lighthouse-beam` | Ambiance | Un faisceau balaie la nuit, et le texte s'éclaire à son passage |
 | `train-window` | Ambiance | Une fenêtre de train montre le paysage qui file sur trois vitesses |
+| `runway-walk` | Ambiance | Des silhouettes avancent sur un podium, sous les flashs des photographes |
 | `pearl-orb` | Ambiance | Une perle irisée calculée en temps réel : ses reflets suivent le curseur et, au clic, elle se dissout en poussière de lumière, puis se reforme |
 | `depth-journey` | Ambiance | Toute la page change de lumière en continu pendant le défilement : chaque repère donne une couleur de fond et une couleur de texte, le reste est interpolé |
 | `shimmer` | État | Indiquer un chargement par un reflet qui balaie la forme du futur contenu |
