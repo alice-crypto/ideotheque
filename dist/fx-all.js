@@ -15819,6 +15819,17 @@
       el._fxH.forEach(function (h) { h.v += (-h.a * 40 - h.v * 3) * dt; h.a = U.clamp(h.a + h.v * dt * 10, -25, 25); h.e.style.transform = 'rotate(' + h.a.toFixed(2) + 'deg)'; });
     }
   });
+
+  // Une étiquette de prix qui se balance, avec l'ancien prix barré
+  FX.register('price-tag-swing', {
+    entrance: true,
+    setup: function (el) {
+      var a = U.num(el, 'fxWas', 89), b = U.num(el, 'fxNow', 59), pc = Math.round((1 - b / a) * 100);
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', 'Prix ' + b + ' euros au lieu de ' + a + ', moins ' + pc + ' pour cent');
+      el.innerHTML = '<i class="fx-pt2-s" aria-hidden="true"></i><div class="fx-pt2" aria-hidden="true"><s>' + a + ' €</s><b>' + b + ' €</b><small>−' + pc + ' %</small></div>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

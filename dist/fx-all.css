@@ -9265,6 +9265,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="hanger-swing"] i::before { content: ''; position: absolute; left: 50%; top: -6px; width: 10px; height: 14px; margin-left: -5px; border: 2px solid currentColor; border-bottom: 0; border-radius: 6px 6px 0 0; box-sizing: border-box; }
 [data-fx="hanger-swing"] i::after { content: ''; position: absolute; left: 0; right: 0; top: 8px; bottom: 0; background: var(--fx-c); clip-path: polygon(30% 0, 70% 0, 100% 16%, 90% 30%, 82% 26%, 82% 100%, 18% 100%, 18% 26%, 10% 30%, 0 16%); }
 
+/* price-tag-swing : une étiquette qui se balance */
+[data-fx="price-tag-swing"] { display: inline-grid; justify-items: center; }
+[data-fx="price-tag-swing"] .fx-pt2-s { width: 2px; height: 30px; background: currentColor; }
+[data-fx="price-tag-swing"] .fx-pt2 { display: grid; justify-items: center; gap: 1px; padding: 16px 16px 10px; background: var(--fx-tag, #f2e7cf); color: #2a2216; clip-path: polygon(50% 0, 100% 18%, 100% 100%, 0 100%, 0 18%); transform-origin: 50% -30px; transform: translateY(-60px) rotate(30deg); opacity: 0; }
+.fx-in[data-fx="price-tag-swing"] .fx-pt2 { animation: fx-pricetag-swing 1.6s ease-out forwards; }
+[data-fx="price-tag-swing"] s { font-size: 12px; opacity: .65; }
+[data-fx="price-tag-swing"] b { font-size: 26px; }
+[data-fx="price-tag-swing"] small { padding: 1px 6px; background: var(--fx-down, #e10600); color: #fff; font-weight: 800; }
+@keyframes fx-pricetag-swing { 0% { opacity: 1; transform: translateY(-60px) rotate(30deg); } 30% { transform: rotate(-16deg); opacity: 1; } 55% { transform: rotate(9deg); } 75% { transform: rotate(-4deg); } 100% { transform: none; opacity: 1; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="hanger-swing"></div>',
     '<div data-fx="hanger-swing" style="color:var(--ink)"></div>',
     { a11y: 'Décoratif, masqué. Immobile en mouvement réduit.' }),
+  E('price-tag-swing', 'Entrée',
+    'Une étiquette de prix tombe et se balance, avec l\'ancien prix barré et la réduction.',
+    'Les soldes, avec l\'élégance d\'une vraie étiquette.',
+    '- `data-fx-was` (89), `data-fx-now` (59), `--fx-tag`',
+    'Soldes, vitrines, offres.',
+    'Un faux prix barré : il doit être le vrai prix pratiqué avant.',
+    '<div data-fx="price-tag-swing" data-fx-was="89" data-fx-now="59"></div>',
+    '<div data-fx="price-tag-swing" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Rôle `img`, prix et réduction dans `aria-label`.' }),
 ];

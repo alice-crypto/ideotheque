@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->893<!-- /total --> effets.
+La bibliothèque contient <!-- total -->894<!-- /total --> effets.
 
 ## Règles
 
@@ -92,6 +92,7 @@ La bibliothèque contient <!-- total -->893<!-- /total --> effets.
 | `rivet-frame` | Entrée | Les rivets se posent un à un autour d'une plaque d'acier brossé |
 | `orchard-grow` | Entrée | Des rangées d'arbres sortent de terre en vague, avec leur total écrit |
 | `passport-stamps` | Entrée | Une page de passeport reçoit ses tampons un à un, légèrement de travers |
+| `price-tag-swing` | Entrée | Une étiquette de prix tombe et se balance, avec l'ancien prix barré et la réduction |
 | `dive-intro` | Entrée | Une ouverture plein écran : on descend en comptant, des anneaux s'ouvrent, puis la page apparaît dans un éclat |
 | `node-bloom` | Entrée | Une petite constellation se forme : un noyau, des liens qui se tracent, des points qui éclosent, puis une orbite très lente |
 | `text-split` | Texte | Donner du poids à un titre en le faisant apparaître lettre par lettre |
