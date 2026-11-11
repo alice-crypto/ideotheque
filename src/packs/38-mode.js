@@ -329,4 +329,19 @@
       go();
     }
   });
+
+  // Un tricot qui se monte rang par rang, avec un petit motif
+  FX.register('knit-rows', {
+    entrance: true,
+    setup: function (el) {
+      var R = U.num(el, 'fxRows', 8), C = U.num(el, 'fxCols', 14), box = U.make('div', 'fx-kn', el);
+      box.setAttribute('aria-hidden', 'true');
+      box.style.setProperty('--fx-c', C);
+      for (var y = 0; y < R; y++) for (var x = 0; x < C; x++) {
+        var m = U.make('i', ((y === 3 || y === 4) && (x + y) % 4 < 2) || y === 1 || y === R - 2 ? 'fx-k' : '', box);
+        m.style.setProperty('--fx-i', (R - 1 - y) * C + (y % 2 ? C - x : x));
+      }
+      if (el.dataset.fxText) U.make('p', '', el).textContent = el.dataset.fxText;
+    }
+  });
 })(window.FX);
