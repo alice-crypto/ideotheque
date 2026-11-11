@@ -16552,6 +16552,31 @@
       show();
     }
   });
+
+  // Un chronomètre à tours qui repère le meilleur
+  FX.register('lap-timer', {
+    setup: function (el) {
+      el.innerHTML = '<b role="timer">0:00,0</b><div class="fx-lt2"><button type="button" class="s">Départ</button><button type="button" class="l" disabled>Tour</button></div><ol></ol>';
+      var t = el.querySelector('b'), S = el.querySelector('.s'), L = el.querySelector('.l'), ol = el.querySelector('ol'), start = 0, acc = 0, run = false, last = 0, laps = [], iv;
+      var now = function () { return acc + (run ? Date.now() - start : 0); };
+      var f = function (ms) { var s = ms / 1000; return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') + ',' + Math.floor(ms / 100) % 10; };
+      var draw = function () { t.textContent = f(now()); };
+      S.addEventListener('click', function () {
+        if (run) { acc = now(); run = false; clearInterval(iv); S.textContent = 'Reprendre'; L.textContent = 'Effacer'; }
+        else { start = Date.now(); run = true; iv = setInterval(draw, 100); S.textContent = 'Pause'; L.textContent = 'Tour'; }
+        L.disabled = false;
+      });
+      L.addEventListener('click', function () {
+        if (!run) { acc = 0; last = 0; laps = []; ol.innerHTML = ''; draw(); L.disabled = true; S.textContent = 'Départ'; return; }
+        var n = now(), d = n - last;
+        last = n; laps.push(d);
+        var best = Math.min.apply(null, laps), li = document.createElement('li');
+        li.textContent = 'Tour ' + laps.length + ' · ' + f(d);
+        ol.insertBefore(li, ol.firstChild);
+        ol.querySelectorAll('li').forEach(function (x, i) { x.classList.toggle('fx-best', laps[laps.length - 1 - i] === best && laps.length > 1); });
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

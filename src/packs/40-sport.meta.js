@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="scoreboard-flip" data-fx-teams="Lyon|Lens"></div>',
     '<div data-fx="scoreboard-flip" style="color:var(--ink)"></div>',
     { a11y: 'Boutons nommés par équipe, score annoncé.' }),
+  E('lap-timer', 'Micro-interaction',
+    'Un chronomètre enregistre des tours et met en valeur le meilleur.',
+    'Battre son record, tour après tour.',
+    'Aucun réglage.',
+    'Sport, natation, cuisine, ateliers chronométrés.',
+    'Un chronométrage officiel : le navigateur n\'est pas un instrument de mesure.',
+    '<div data-fx="lap-timer"></div>',
+    '<div data-fx="lap-timer" style="color:var(--ink)"></div>',
+    { a11y: 'Rôle `timer`, vrais boutons, liste ordonnée des tours.' }),
 ];

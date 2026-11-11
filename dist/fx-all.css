@@ -9719,6 +9719,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="scoreboard-flip"] button { width: 24px; height: 22px; padding: 0; border: 1px solid #fff6; border-radius: 4px; background: none; color: #fff; cursor: pointer; }
 @keyframes fx-score-flip { 0% { transform: rotateX(-90deg); } 100% { transform: none; } }
 
+/* lap-timer : un chronomètre à tours */
+[data-fx="lap-timer"] { display: grid; gap: 6px; justify-items: center; width: min(100%, var(--fx-w, 210px)); font-size: 12px; }
+[data-fx="lap-timer"] > b { font: 800 34px/1 ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+[data-fx="lap-timer"] .fx-lt2 { display: flex; gap: 6px; }
+[data-fx="lap-timer"] button { padding: 5px 14px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="lap-timer"] .s { background: var(--fx-accent); color: #fff; border-color: transparent; }
+[data-fx="lap-timer"] button:disabled { opacity: .35; }
+[data-fx="lap-timer"] ol { display: grid; gap: 1px; width: 100%; max-height: 64px; overflow: auto; margin: 0; padding: 0; list-style: none; font-family: ui-monospace, monospace; }
+[data-fx="lap-timer"] li { text-align: center; animation: fx-lap-in .25s var(--fx-ease-out); }
+[data-fx="lap-timer"] .fx-best { color: var(--fx-up, #2eaf63); font-weight: 800; }
+@keyframes fx-lap-in { from { opacity: 0; transform: translateY(-6px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
