@@ -15992,6 +15992,23 @@
       go();
     }
   });
+
+  // Régler la longueur d'un pantalon avant l'ourlet
+  FX.register('hem-length', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-hl2" aria-hidden="true"><i></i><u></u></div><label>Entrejambe <b></b><input type="range" min="68" max="90"></label><output aria-live="polite"></output>';
+      var r = el.querySelector('input'), o = el.querySelector('output'), base = U.num(el, 'fxRaw', 92);
+      r.value = U.num(el, 'fxCm', 80);
+      var go = function () {
+        var v = +r.value, cut = base - v;
+        el.querySelector('label b').textContent = v + ' cm';
+        el.style.setProperty('--fx-q', (v - 60) / 40);
+        o.textContent = 'On raccourcit de ' + cut + ' cm · ourlet à ' + (cut > 10 ? 18 : 12) + ' € (exemple)';
+      };
+      r.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

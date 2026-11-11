@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="discount-tiers" data-fx-items="2:10|3:15"></div>',
     '<div data-fx="discount-tiers" style="color:var(--ink)"></div>',
     { a11y: 'Boutons nommés, total annoncé, paliers en liste.' }),
+  E('hem-length', 'Micro-interaction',
+    'Un curseur raccourcit le pantalon, marque l\'ourlet et donne le prix de la retouche.',
+    'L\'essayage chez la couturière, depuis son salon.',
+    '- `data-fx-cm` (80), `data-fx-raw` (92)',
+    'Retouches, sur-mesure, uniformes.',
+    'Des tarifs d\'exemple : adaptez-les à votre atelier.',
+    '<div data-fx="hem-length" data-fx-cm="80"></div>',
+    '<div data-fx="hem-length" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur étiqueté, résultat annoncé.' }),
 ];

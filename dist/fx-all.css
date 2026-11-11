@@ -9383,6 +9383,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="discount-tiers"] .fx-cur { background: var(--fx-accent); color: #fff; border-color: transparent; transform: scale(1.06); }
 [data-fx="discount-tiers"] output b { font-size: 17px; }
 
+/* hem-length : une longueur à l'ourlet */
+[data-fx="hem-length"] { display: grid; grid-template-columns: 64px 1fr; gap: 4px 10px; align-items: center; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="hem-length"] .fx-hl2 { position: relative; grid-row: span 2; height: 120px; }
+[data-fx="hem-length"] .fx-hl2 i { position: absolute; left: 10px; top: 0; width: 44px; height: calc(var(--fx-q) * 100%); background: #3c5a86; clip-path: polygon(0 0, 100% 0, 100% 100%, 56% 100%, 50% 18%, 44% 100%, 0 100%); transition: height .15s; }
+[data-fx="hem-length"] .fx-hl2 u { position: absolute; left: 4px; right: 4px; top: calc(var(--fx-q) * 100%); border-top: 2px dashed var(--fx-accent); transition: top .15s; }
+[data-fx="hem-length"] label { display: grid; grid-template-columns: 1fr auto; align-self: end; }
+[data-fx="hem-length"] input { grid-column: 1 / -1; width: 100%; accent-color: var(--fx-accent); }
+[data-fx="hem-length"] output { align-self: start; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
