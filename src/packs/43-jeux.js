@@ -265,4 +265,25 @@
       });
     }
   });
+
+  // Une jauge d'endurance : maintenir pour courir, relâcher pour récupérer
+  FX.register('stamina-ring', {
+    setup: function (el) {
+      el._fxS = 1; el._fxRun = false; el._fxRest = 0;
+      el.innerHTML = '<button type="button" class="fx-sr5" aria-label="Maintenir pour courir"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25"/><circle class="v" cx="30" cy="30" r="25" pathLength="1"/></svg><span>Courir</span></button>';
+      var b = el.querySelector('button');
+      var on = function () { el._fxRun = true; }, off = function () { el._fxRun = false; el._fxRest = .6; };
+      b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off);
+      b.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); on(); } });
+      b.addEventListener('keyup', off);
+    },
+    tick: function (el, dt) {
+      if (el._fxRun && el._fxS > 0) el._fxS = Math.max(0, el._fxS - dt * .35);
+      else if (el._fxRest > 0) el._fxRest -= dt;
+      else el._fxS = Math.min(1, el._fxS + dt * .25);
+      if (!el._fxS) el._fxRun = false;
+      el.style.setProperty('--fx-q', el._fxS.toFixed(3));
+      el.classList.toggle('fx-empty', el._fxS < .2);
+    }
+  });
 })(window.FX);
