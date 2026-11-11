@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1023<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1024<!-- /total --> effets.
 
 ## Règles
 
@@ -653,6 +653,7 @@ La bibliothèque contient <!-- total -->1023<!-- /total --> effets.
 | `prize-wheel` | Micro-interaction | Une roue tourne et ralentit jusqu'à un secteur tiré selon des poids |
 | `board-move` | Micro-interaction | Un pion avance au dé sur un plateau en serpent, avec des cases qui font avancer ou reculer |
 | `cooldown-icons` | Micro-interaction | Des compétences se rechargent après usage, avec un voile qui balaie leur icône |
+| `stamina-ring` | Micro-interaction | Une jauge d'endurance se vide quand on maintient le bouton, et se recharge au repos |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |

@@ -146,3 +146,12 @@
 [data-fx="cooldown-icons"] button:disabled { cursor: not-allowed; }
 [data-fx="cooldown-icons"] .fx-ready { animation: fx-cooldown-ready .5s; }
 @keyframes fx-cooldown-ready { 30% { box-shadow: 0 0 14px #ffd24c; border-color: #ffd24c; } }
+
+/* stamina-ring : une jauge d'endurance */
+[data-fx="stamina-ring"] .fx-sr5 { position: relative; width: 96px; height: 96px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; font-weight: 800; cursor: pointer; touch-action: none; user-select: none; }
+[data-fx="stamina-ring"] svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+[data-fx="stamina-ring"] circle { fill: none; stroke: color-mix(in srgb, currentColor 15%, transparent); stroke-width: 6; }
+[data-fx="stamina-ring"] .v { stroke: #5be37a; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--fx-q, 1)); }
+[data-fx="stamina-ring"].fx-empty .v { stroke: #ff5147; animation: fx-stamina-blink .3s infinite alternate; }
+[data-fx="stamina-ring"] span { position: relative; font-size: 12px; }
+@keyframes fx-stamina-blink { to { opacity: .4; } }

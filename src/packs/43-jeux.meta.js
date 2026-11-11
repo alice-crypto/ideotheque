@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="cooldown-icons" data-fx-items="Bouclier:🛡:3"></div>',
     '<div data-fx="cooldown-icons"></div>',
     { a11y: 'Boutons nommés, désactivés pendant la recharge, état annoncé.' }),
+  E('stamina-ring', 'Micro-interaction',
+    'Une jauge d\'endurance se vide quand on maintient le bouton, et se recharge au repos.',
+    'Ne pas épuiser son personnage au mauvais moment.',
+    'Aucun réglage dans l\'attribut.',
+    'Jeux, tutoriels de gameplay, mécaniques d\'effort.',
+    'Les interactions de maintien pour des personnes à mobilité réduite sans alternative.',
+    '<div data-fx="stamina-ring"></div>',
+    '<div data-fx="stamina-ring" style="color:var(--ink)"></div>',
+    { a11y: 'Bouton nommé, maintenable au clavier.' }),
 ];
