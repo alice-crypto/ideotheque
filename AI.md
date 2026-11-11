@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1037<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1038<!-- /total --> effets.
 
 ## Règles
 
@@ -354,6 +354,7 @@ La bibliothèque contient <!-- total -->1037<!-- /total --> effets.
 | `storyboard-panels` | Présentation | Une planche de storyboard apparaît case par case, chaque plan avec sa légende |
 | `screenplay-format` | Présentation | Un texte simple se met en forme de scénario, avec les marges et la police du métier |
 | `cast-cards` | Présentation | Des cartes de distribution se retournent pour montrer le rôle de chacun |
+| `paywall-fade` | Présentation | Un article réservé s'efface en fondu, au-dessus d'une offre aux conditions claires |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |

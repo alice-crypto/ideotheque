@@ -30,4 +30,13 @@ module.exports = [
     '<article data-fx="quote-share"><p>…</p></article>',
     '<div data-fx="quote-share" style="width:215px;color:var(--ink);font-size:13px;line-height:1.5;padding-top:30px"><p style="margin:0">Sélectionnez une phrase de ce paragraphe pour faire apparaître le bouton de partage juste au-dessus.</p></div>',
     { a11y: 'Vrai bouton, résultat annoncé. Le partage reste aussi possible par les menus du navigateur.' }),
+  E('paywall-fade', 'Présentation',
+    'Un article réservé s\'efface en fondu, au-dessus d\'une offre aux conditions claires.',
+    'Une limite assumée, sans piège ni surprise.',
+    '- `data-fx-title`, `data-fx-price`, `data-fx-href`, `data-fx-login`, `--fx-h`',
+    'Médias, newsletters payantes, contenus premium.',
+    'De cacher le prix réel ou l\'engagement : tout doit être écrit avant le clic.',
+    '<article data-fx="paywall-fade"><p class="fx-pw-t">Texte…</p></article>',
+    '<div data-fx="paywall-fade" style="color:var(--ink)"><p class="fx-pw-t">Ce matin, sur le port, les pêcheurs racontaient la nuit de tempête. Les bateaux ont tenu, mais les filets n\'ont pas résisté au vent qui soufflait depuis le large depuis deux jours entiers.</p></div>',
+    { a11y: 'Le texte masqué reste dans la page ; les liens sont de vrais liens nommés.' }),
 ];

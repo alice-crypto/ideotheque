@@ -63,4 +63,15 @@
       });
     }
   });
+
+  // Un article réservé : un fondu, et une offre claire en dessous
+  FX.register('paywall-fade', {
+    setup: function (el) {
+      var txt = el.querySelector('.fx-pw-t') || el.firstElementChild, price = el.dataset.fxPrice || '1 € le premier mois, puis 9,99 €', box = document.createElement('div');
+      txt.classList.add('fx-pw4-t');
+      box.className = 'fx-pw4';
+      box.innerHTML = '<b>' + (el.dataset.fxTitle || 'La suite est réservée aux abonnés') + '</b><span>' + price + ', sans engagement</span><a href="' + (el.dataset.fxHref || '#') + '">S\'abonner</a><a class="fx-pw4-l" href="' + (el.dataset.fxLogin || '#') + '">Déjà abonné ? Se connecter</a>';
+      el.appendChild(box);
+    }
+  });
 })(window.FX);

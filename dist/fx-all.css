@@ -10725,6 +10725,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="quote-share"] .fx-qs::after { content: ''; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: #111; }
 [data-fx="quote-share"] output { display: block; font-size: 11px; opacity: .7; min-height: 1.3em; }
 
+/* paywall-fade : un article réservé */
+[data-fx="paywall-fade"] { width: min(100%, var(--fx-w, 230px)); font-size: 12px; }
+[data-fx="paywall-fade"] .fx-pw4-t { max-height: var(--fx-h, 50px); overflow: hidden; margin: 0; mask: linear-gradient(#000 40%, transparent); }
+[data-fx="paywall-fade"] .fx-pw4 { display: grid; gap: 4px; justify-items: center; margin-top: -6px; padding: 10px; border-top: 3px solid var(--fx-accent); background: color-mix(in srgb, currentColor 6%, transparent); text-align: center; animation: fx-paywall-up .5s var(--fx-ease-out); }
+[data-fx="paywall-fade"] .fx-pw4 b { font-size: 13px; }
+[data-fx="paywall-fade"] .fx-pw4 span { font-size: 11px; opacity: .8; }
+[data-fx="paywall-fade"] .fx-pw4 a { padding: 5px 16px; border-radius: 99px; background: var(--fx-accent); color: #fff; font-weight: 800; text-decoration: none; }
+[data-fx="paywall-fade"] .fx-pw4 .fx-pw4-l { padding: 0; background: none; color: inherit; font-weight: 400; text-decoration: underline; font-size: 11px; }
+@keyframes fx-paywall-up { from { opacity: 0; transform: translateY(10px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
