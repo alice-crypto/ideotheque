@@ -9313,6 +9313,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-spool-turn { to { background-position-y: 4px; } }
 @keyframes fx-spool-thread { 0% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
 
+/* fiber-composition : la composition d'un tissu */
+[data-fx="fiber-composition"] { width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="fiber-composition"] .fx-fc2 { display: flex; height: 18px; gap: 1px; }
+[data-fx="fiber-composition"] .fx-fc2 i { transform: scaleX(0); transform-origin: left; transition: transform .5s var(--fx-ease-out) calc(var(--fx-i) * 200ms); background-image: repeating-linear-gradient(45deg, #0001 0 2px, transparent 2px 4px) !important; }
+.fx-in[data-fx="fiber-composition"] .fx-fc2 i { transform: none; }
+[data-fx="fiber-composition"] ul { display: grid; gap: 2px; margin: 7px 0 0; padding: 0; list-style: none; }
+[data-fx="fiber-composition"] li { display: flex; gap: 6px; align-items: center; }
+[data-fx="fiber-composition"] li i { width: 10px; height: 10px; }
+[data-fx="fiber-composition"] p { margin: 5px 0 0; font-weight: 700; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

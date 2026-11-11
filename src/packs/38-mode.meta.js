@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="thread-spool"></div>',
     '<div data-fx="thread-spool"></div>',
     { a11y: 'Rôle `status` nommé. La bibliothèque coupe l\'animation en mouvement réduit.' }),
+  E('fiber-composition', 'Présentation',
+    'Une bande se tisse selon la composition du tissu, avec la part de fibres naturelles.',
+    'Transparence sur la matière, sans petite étiquette illisible.',
+    '- `data-fx-items` : « fibre:%:n ou s » séparés par `|`',
+    'Mode, linge de maison, ameublement.',
+    'De confondre naturel et durable : ces notions sont différentes.',
+    '<div data-fx="fiber-composition" data-fx-items="Coton:72:n|Élasthanne:8:s"></div>',
+    '<div data-fx="fiber-composition" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Composition écrite dans une liste.' }),
 ];
