@@ -111,4 +111,22 @@
     },
     tick: function (el, dt) { if (el._fxFog && !U.reduced) el._fxFog(dt * .04); }
   });
+
+  // Des bulles de savon qui montent et éclatent au toucher
+  FX.register('foam-bubbles', {
+    setup: function (el) {
+      var n = U.num(el, 'fxCount', 14), box = U.make('div', 'fx-fb2', el);
+      box.setAttribute('aria-hidden', 'true');
+      U.ensurePositioned(el);
+      var spawn = function (b) {
+        b.style.left = U.rand(4, 92) + '%';
+        b.style.setProperty('--fx-s', U.rand(10, 30).toFixed(0) + 'px');
+        b.style.setProperty('--fx-t', U.rand(5, 10).toFixed(1) + 's');
+        b.style.setProperty('--fx-d', -U.rand(0, 10).toFixed(1) + 's');
+        b.className = '';
+      };
+      for (var i = 0; i < n; i++) { var b = U.make('i', '', box); spawn(b); }
+      box.addEventListener('pointerdown', function (e) { if (e.target.tagName === 'I') { var t = e.target; t.className = 'fx-pop'; setTimeout(function () { spawn(t); }, 300); } });
+    }
+  });
 })(window.FX);
