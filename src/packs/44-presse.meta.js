@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="region-tiles" data-fx-items="NO:1:1:42|NE:3:1:58"></div>',
     '<div data-fx="region-tiles" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Chaque tuile est un bouton nommé avec sa valeur.' }),
+  E('edition-preview', 'Micro-interaction',
+    'On choisit une newsletter, on voit son aperçu, et on s\'inscrit avec une confirmation par mail.',
+    'S\'abonner en sachant ce qu\'on va recevoir.',
+    '- `data-fx-data` : JSON nom vers fréquence et description\n- événement `fx:subscribe`',
+    'Médias, associations, marques, collectivités.',
+    'D\'inscrire sans double confirmation : c\'est exigé dans de nombreux pays.',
+    '<div data-fx="edition-preview"></div>',
+    '<div data-fx="edition-preview" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, champ e-mail nommé et validé, confirmation annoncée.' }),
 ];

@@ -18410,6 +18410,22 @@
       U.make('small', '', el).textContent = 'Valeurs fictives. Plus foncé = plus élevé.';
     }
   });
+
+  // Choisir une newsletter, voir à quoi elle ressemble, s'inscrire
+  FX.register('edition-preview', {
+    setup: function (el) {
+      var N = JSON.parse(el.dataset.fxData || '{"Le matin":["7 h, chaque jour","Les cinq infos à connaître avant le café."],"Le week-end":["Samedi","Une enquête longue et nos coups de cœur."],"Planète":["Jeudi","Climat, biodiversité, solutions locales."]}');
+      el.innerHTML = '<div class="fx-ep2" role="radiogroup" aria-label="Newsletter"></div><div class="fx-ep2-p" aria-live="polite"></div><form><input type="email" required placeholder="votre@adresse.fr" aria-label="Adresse e-mail"><button>S\'inscrire</button></form><output aria-live="polite"></output>';
+      var g = el.querySelector('.fx-ep2'), p = el.querySelector('.fx-ep2-p'), o = el.querySelector('output'), cur = '';
+      Object.keys(N).forEach(function (k, i) {
+        var b = U.make('button', '', g);
+        b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = k;
+        b.addEventListener('click', function () { cur = k; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); p.innerHTML = '<small>' + N[k][0] + '</small><b>' + k + '</b><span>' + N[k][1] + '</span>'; p.classList.remove('fx-go'); void p.offsetWidth; p.classList.add('fx-go'); });
+        if (!i) b.click();
+      });
+      el.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); o.textContent = 'Inscription à « ' + cur + ' » : vérifiez votre boîte mail pour confirmer.'; el.dispatchEvent(new CustomEvent('fx:subscribe', { bubbles: true, detail: { edition: cur, email: e.target.querySelector('input').value } })); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
