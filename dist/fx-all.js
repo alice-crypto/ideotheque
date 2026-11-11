@@ -18358,6 +18358,15 @@
       b.addEventListener('click', function () { var o = ol.hidden; ol.hidden = !o; b.setAttribute('aria-expanded', o); });
     }
   });
+
+  // Ce qui a changé dans un article mis à jour
+  FX.register('update-diff', {
+    entrance: true,
+    setup: function (el) {
+      var a = el.dataset.fxBefore || 'Le pont restera fermé jusqu\'à lundi.', b = el.dataset.fxAfter || 'Le pont rouvre ce soir à 20 h.', t = el.dataset.fxTime || '14 h 05';
+      el.innerHTML = '<p class="fx-ud-h">Mis à jour à ' + t + '</p><p><del>' + a + '</del></p><p><ins>' + b + '</ins></p>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

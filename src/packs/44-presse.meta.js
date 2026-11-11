@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="source-trail" data-fx-items="Rapport:Observatoire:2026"></div>',
     '<div data-fx="source-trail" style="color:var(--ink)"></div>',
     { a11y: 'Bouton `aria-expanded` et `aria-controls`, liste ordonnée.' }),
+  E('update-diff', 'Présentation',
+    'Une mise à jour montre l\'ancien passage barré et le nouveau surligné, avec l\'heure.',
+    'Une rédaction qui assume ses corrections.',
+    '- `data-fx-before`, `data-fx-after`, `data-fx-time`',
+    'Médias, documentation, conditions générales, changelogs.',
+    'De corriger en silence : cet effet sert justement à le dire.',
+    '<div data-fx="update-diff" data-fx-before="…" data-fx-after="…" data-fx-time="14 h 05"></div>',
+    '<div data-fx="update-diff" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Balises `del` et `ins` réelles, lues par les lecteurs d\'écran.' }),
 ];

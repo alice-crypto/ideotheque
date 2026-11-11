@@ -10769,6 +10769,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="source-trail"] em { padding: 0 5px; border-radius: 3px; background: color-mix(in srgb, var(--fx-accent) 25%, transparent); font-style: normal; font-size: 9px; font-weight: 700; text-transform: uppercase; }
 @keyframes fx-source-in { from { opacity: 0; transform: translateX(-5px); } }
 
+/* update-diff : ce qui a changé */
+[data-fx="update-diff"] { width: min(100%, var(--fx-w, 225px)); padding: 8px 10px; border-left: 3px solid var(--fx-accent); background: color-mix(in srgb, currentColor 6%, transparent); font-size: 12px; box-sizing: border-box; }
+[data-fx="update-diff"] p { margin: 0 0 4px; }
+[data-fx="update-diff"] .fx-ud-h { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--fx-accent); }
+[data-fx="update-diff"] del { text-decoration: none; opacity: .65; background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px; transition: background-size .6s .2s; }
+.fx-in[data-fx="update-diff"] del { background-size: 100% 1.5px; }
+[data-fx="update-diff"] ins { text-decoration: none; background: linear-gradient(color-mix(in srgb, var(--fx-up, #2eaf63) 35%, transparent), color-mix(in srgb, var(--fx-up, #2eaf63) 35%, transparent)) no-repeat 0 0 / 0 100%; transition: background-size .6s .8s; }
+.fx-in[data-fx="update-diff"] ins { background-size: 100% 100%; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
