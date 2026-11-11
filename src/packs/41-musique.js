@@ -84,4 +84,24 @@
       go();
     }
   });
+
+  // Un accordeur : la note la plus proche et l'écart, en cents
+  FX.register('tuner-needle', {
+    setup: function (el) {
+      var N = ['Do', 'Do♯', 'Ré', 'Ré♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'];
+      el.innerHTML = '<div class="fx-tn" aria-hidden="true"><i></i><b></b></div><label>Fréquence <em></em><input type="range" min="70" max="500" step=".5"></label><output aria-live="polite"></output>';
+      var r = el.querySelector('input'), o = el.querySelector('output'), big = el.querySelector('.fx-tn b');
+      r.value = U.num(el, 'fxHz', 108);
+      var go = function () {
+        var f = +r.value, m = 69 + 12 * Math.log2(f / 440), n = Math.round(m), c = Math.round((m - n) * 100), name = N[(n % 12 + 12) % 12], oct = Math.floor(n / 12) - 1;
+        el.querySelector('label em').textContent = f + ' Hz';
+        el.style.setProperty('--fx-a', U.clamp(c, -50, 50) * 1.4 + 'deg');
+        el.classList.toggle('fx-ok', Math.abs(c) <= 5);
+        big.textContent = name;
+        o.textContent = name + oct + ' · ' + (Math.abs(c) <= 5 ? 'juste' : (c > 0 ? '+' : '') + c + ' cents, ' + (c > 0 ? 'trop haut' : 'trop bas'));
+      };
+      r.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
