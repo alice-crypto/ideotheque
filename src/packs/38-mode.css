@@ -100,3 +100,13 @@
 [data-fx="cost-per-wear"] li b { font-size: 14px; }
 [data-fx="cost-per-wear"] output { font-size: 12px; }
 [data-fx="cost-per-wear"] small { font-size: 9px; opacity: .65; }
+
+/* thread-spool : une bobine qui se déroule */
+[data-fx="thread-spool"] { display: inline-block; width: var(--fx-w, 150px); }
+[data-fx="thread-spool"] .fx-sp3 { display: grid; grid-template-columns: 34px 1fr; align-items: center; }
+[data-fx="thread-spool"] .b { position: relative; width: 34px; height: 42px; background: linear-gradient(#c49a63 0 14%, var(--fx-thread, #d23a52) 14% 86%, #c49a63 86%); border-radius: 3px; overflow: hidden; }
+[data-fx="thread-spool"] .b u { position: absolute; inset: 14% 0; background: repeating-linear-gradient(0deg, #0002 0 2px, transparent 2px 4px); animation: fx-spool-turn .5s linear infinite; }
+[data-fx="thread-spool"] svg { width: 100%; overflow: visible; }
+[data-fx="thread-spool"] path { fill: none; stroke: var(--fx-thread, #d23a52); stroke-width: 2; stroke-dasharray: 1; animation: fx-spool-thread 1.8s ease-in-out infinite; }
+@keyframes fx-spool-turn { to { background-position-y: 4px; } }
+@keyframes fx-spool-thread { 0% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
