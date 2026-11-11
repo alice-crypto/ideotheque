@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="timecode" data-fx-fps="25"></div>',
     '<div data-fx="timecode"></div>',
     { a11y: 'Rôle `timer` nommé, bouton réel.' }),
+  E('screenplay-format', 'Présentation',
+    'Un texte simple se met en forme de scénario, avec les marges et la police du métier.',
+    'Le format qu\'on reconnaît entre mille.',
+    '- `data-fx-text` : lignes séparées par `|`',
+    'Écoles de cinéma, concours d\'écriture, dossiers de production.',
+    'De remplacer un logiciel d\'écriture : la détection reste simple.',
+    '<div data-fx="screenplay-format" data-fx-text="EXT. PORT - NUIT|NOA|Tu entends ?"></div>',
+    '<div data-fx="screenplay-format"></div>',
+    { trigger: 'Rejouer', a11y: 'Paragraphes réels, lus dans l\'ordre.' }),
 ];
