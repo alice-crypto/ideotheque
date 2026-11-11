@@ -202,4 +202,16 @@
       }
     }
   });
+
+  // Un niveau d'hydratation de la peau, avec un conseil
+  FX.register('hydration-meter', {
+    entrance: true,
+    setup: function (el) {
+      var v = U.num(el, 'fxValue', 42), k = v < 35 ? ['Déshydratée', 'Boire et nourrir la peau'] : v < 60 ? ['Correcte', 'Garder sa routine'] : ['Bien hydratée', 'Tout va bien'];
+      el.style.setProperty('--fx-q', v / 100);
+      el.setAttribute('role', 'meter'); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', 100); el.setAttribute('aria-valuenow', v);
+      el.setAttribute('aria-label', 'Hydratation ' + v + ' %, ' + k[0]);
+      el.innerHTML = '<div class="fx-hm" aria-hidden="true"><i></i></div><b>' + v + ' %</b><span>' + k[0] + '</span><small>' + k[1] + ' (valeur fictive)</small>';
+    }
+  });
 })(window.FX);
