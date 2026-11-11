@@ -307,4 +307,22 @@
     },
     trigger: function (el) { el._fxReset(); }
   });
+
+  // Un tir au but : choisir son côté, et espérer que le gardien se trompe
+  FX.register('goal-shot', {
+    setup: function (el) {
+      var g = 0, t = 0;
+      el.innerHTML = '<div class="fx-gs3" aria-hidden="true"><i class="k"></i><i class="b"></i></div><div class="fx-gs3-b"><button type="button" data-s="0">Gauche</button><button type="button" data-s="1">Centre</button><button type="button" data-s="2">Droite</button></div><output aria-live="polite">Tirez !</output>';
+      var box = el.querySelector('.fx-gs3'), o = el.querySelector('output');
+      el.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        var s = +b.dataset.s, k = Math.floor(Math.random() * 3), goal = s !== k;
+        t++; if (goal) g++;
+        box.style.setProperty('--fx-s', s); box.style.setProperty('--fx-k', k);
+        box.classList.remove('fx-go'); void box.offsetWidth; box.classList.add('fx-go');
+        setTimeout(function () { o.textContent = (goal ? 'But !' : 'Arrêté !') + ' ' + g + ' sur ' + t; }, U.reduced ? 0 : 450);
+      });
+    }
+  });
 })(window.FX);

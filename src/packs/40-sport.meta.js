@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="swim-lanes" data-fx-lanes="5"></div>',
     '<div data-fx="swim-lanes" style="color:var(--ink)"></div>',
     { trigger: 'Nouvelle course', a11y: 'Le bassin est masqué, l\'arrivée est écrite. Immobile en mouvement réduit.' }),
+  E('goal-shot', 'Micro-interaction',
+    'On tire à gauche, au centre ou à droite, le gardien plonge au hasard et le score s\'écrit.',
+    'Un petit jeu pour patienter avant le match.',
+    'Aucun réglage.',
+    'Clubs, médias sportifs, animations de jeu.',
+    'De lier un vrai lot à ce hasard sans règlement.',
+    '<div data-fx="goal-shot"></div>',
+    '<div data-fx="goal-shot" style="color:var(--ink)"></div>',
+    { a11y: 'Vrais boutons nommés, résultat annoncé.' }),
 ];
