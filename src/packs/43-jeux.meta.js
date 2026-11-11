@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="pixel-avatar" data-fx-size="10"></div>',
     '<div data-fx="pixel-avatar" style="color:var(--ink)"></div>',
     { a11y: 'Palette en boutons nommés ; le dessin demande un pointeur.' }),
+  E('combo-counter', 'Micro-interaction',
+    'Un compteur de combo grandit à chaque coup enchaîné, avant que la jauge ne s\'épuise.',
+    'Garder le rythme, encore un coup.',
+    '- `data-fx-window` (900) : délai en millisecondes',
+    'Jeux, gamification, défis de rapidité.',
+    'Les défis de vitesse pour un public qui ne peut pas cliquer vite.',
+    '<div data-fx="combo-counter" data-fx-window="900"></div>',
+    '<div data-fx="combo-counter" style="color:var(--ink)"></div>',
+    { trigger: 'Frapper', a11y: 'Vrai bouton, record annoncé ; le délai est un paramètre réglable.' }),
 ];

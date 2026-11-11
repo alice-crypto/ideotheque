@@ -17931,6 +17931,27 @@
       window.addEventListener('pointerup', function () { down = false; });
     }
   });
+
+  // Un compteur de combo : enchaîner avant que la jauge ne s'épuise
+  FX.register('combo-counter', {
+    setup: function (el) {
+      var n = 0, best = 0, end = 0, win = U.num(el, 'fxWindow', 900);
+      el.innerHTML = '<div class="fx-cbc"><b>0</b><small>combo</small><i></i></div><button type="button">Frapper</button><output aria-live="polite">Record : 0</output>';
+      var b = el.querySelector('b'), bar = el.querySelector('.fx-cbc i'), o = el.querySelector('output');
+      el._fxHit = function () {
+        n = Date.now() < end ? n + 1 : 1;
+        end = Date.now() + win;
+        b.textContent = n;
+        el.style.setProperty('--fx-s', 1 + Math.min(n, 20) * .03);
+        b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go');
+        if (n > best) { best = n; o.textContent = 'Record : ' + best; }
+      };
+      el._fxTick = function () { var l = Math.max(0, end - Date.now()); bar.style.width = l / win * 100 + '%'; if (!l && n) { n = 0; b.textContent = 0; } };
+      el.querySelector('button').addEventListener('click', el._fxHit);
+    },
+    tick: function (el) { if (el._fxTick) el._fxTick(); },
+    trigger: function (el) { el._fxHit(); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
