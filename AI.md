@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->964<!-- /total --> effets.
+La bibliothèque contient <!-- total -->965<!-- /total --> effets.
 
 ## Règles
 
@@ -606,6 +606,7 @@ La bibliothèque contient <!-- total -->964<!-- /total --> effets.
 | `vinyl-spin` | Micro-interaction | Un vinyle démarre et ralentit comme une vraie platine, et le bras se pose sur le disque |
 | `piano-keys` | Micro-interaction | Un clavier joue de vraies notes, synthétisées dans le navigateur au toucher |
 | `drum-pad` | Micro-interaction | Quatre pads de batterie jouent des sons synthétisés, au toucher ou au clavier |
+| `eq-sliders` | Micro-interaction | Cinq curseurs verticaux règlent un égaliseur, et une courbe lissée les relie |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |

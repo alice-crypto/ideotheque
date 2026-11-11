@@ -16993,6 +16993,26 @@
       el.addEventListener('keydown', function (e) { var k = P.map(function (p) { return p[1]; }).indexOf(e.key.toLowerCase()); if (k >= 0 && e.target === el) hit(k); });
     }
   });
+
+  // Un égaliseur à cinq bandes, avec sa courbe
+  FX.register('eq-sliders', {
+    setup: function (el) {
+      var B = ['60', '250', '1k', '4k', '12k'];
+      el.innerHTML = '<svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="25" x2="100" y2="25"/><path/></svg><div class="fx-eq">' + B.map(function (b) { return '<label><input type="range" min="-12" max="12" value="0" orient="vertical" aria-label="' + b + ' Hz"><span>' + b + '</span></label>'; }).join('') + '</div><output aria-live="polite"></output>';
+      var I = el.querySelectorAll('input'), p = el.querySelector('path'), o = el.querySelector('output');
+      [4, 2, 0, 1, 3].forEach(function (v, i) { I[i].value = v; });
+      var go = function () {
+        var V = Array.prototype.map.call(I, function (i) { return +i.value; }), X = function (i) { return 10 + i * 20; }, Y = function (v) { return 25 - v * 1.8; }, d = 'M0 ' + Y(V[0]);
+        V.forEach(function (v, i) { var x = X(i), px = i ? X(i - 1) : 0; d += 'C' + (px + 10) + ' ' + Y(i ? V[i - 1] : v) + ' ' + (x - 10) + ' ' + Y(v) + ' ' + x + ' ' + Y(v); });
+        d += 'L100 ' + Y(V[4]);
+        p.setAttribute('d', d);
+        var bass = V[0] + V[1], tre = V[3] + V[4];
+        o.textContent = bass > tre + 4 ? 'Profil chaud, basses en avant' : tre > bass + 4 ? 'Profil brillant, aigus en avant' : 'Profil équilibré';
+      };
+      el.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

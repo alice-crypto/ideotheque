@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="drum-pad"></div>',
     '<div data-fx="drum-pad"></div>',
     { a11y: 'Pads en vrais boutons nommés, jouables à Entrée.' }),
+  E('eq-sliders', 'Micro-interaction',
+    'Cinq curseurs verticaux règlent un égaliseur, et une courbe lissée les relie.',
+    'La table de mixage, version de poche.',
+    'Aucun réglage dans l\'attribut.',
+    'Applications audio, casques, pédagogie du son.',
+    'De laisser croire que le son est modifié : branchez les valeurs à votre lecteur.',
+    '<div data-fx="eq-sliders"></div>',
+    '<div data-fx="eq-sliders" style="color:var(--ink)"></div>',
+    { a11y: 'Curseurs nommés par fréquence, profil annoncé.' }),
 ];
