@@ -16661,6 +16661,18 @@
       set(el.dataset.fxFormation || '4-4-2');
     }
   });
+
+  // Un match en ligne de temps, avec ses buts et ses cartons
+  FX.register('match-timeline', {
+    entrance: true,
+    setup: function (el) {
+      var E = (el.dataset.fxItems || '12:but:h:Martin|34:jaune:a:Silva|58:but:a:Diallo|77:but:h:Roux|88:rouge:a:Kane').split('|').map(function (r) { return r.split(':'); }), I = { but: '⚽', jaune: '▮', rouge: '▮' };
+      var h = '<div class="fx-mt" aria-hidden="true"><em></em>';
+      E.forEach(function (e, i) { h += '<i class="fx-' + e[1] + ' fx-' + e[2] + '" style="left:' + e[0] / 90 * 100 + '%;--fx-i:' + i + '"><span>' + I[e[1]] + '</span></i>'; });
+      h += '</div><ol>' + E.map(function (e) { return '<li>' + e[0] + '′ ' + (e[1] === 'but' ? 'But' : 'Carton ' + e[1]) + ', ' + e[3] + '</li>'; }).join('') + '</ol>';
+      el.innerHTML = h;
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

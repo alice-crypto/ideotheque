@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->945<!-- /total --> effets.
+La bibliothèque contient <!-- total -->946<!-- /total --> effets.
 
 ## Règles
 
@@ -336,6 +336,7 @@ La bibliothèque contient <!-- total -->945<!-- /total --> effets.
 | `hydration-meter` | Présentation | Une goutte se remplit jusqu'au niveau d'hydratation, avec un conseil simple |
 | `heart-zones` | Présentation | L'âge donne les cinq zones cardiaques, et un repère situe la fréquence du moment |
 | `race-splits` | Présentation | Chaque kilomètre se compare à l'allure visée, plus rapide en vert, plus lent en rouge |
+| `match-timeline` | Présentation | Un match se déroule sur une ligne de 90 minutes, avec buts et cartons à leur minute |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |

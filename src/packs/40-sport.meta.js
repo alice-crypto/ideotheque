@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="formation-switch" data-fx-formation="4-3-3"></div>',
     '<div data-fx="formation-switch" style="color:var(--ink)"></div>',
     { a11y: 'Boutons `aria-pressed` nommés par schéma ; le terrain est décoratif.' }),
+  E('match-timeline', 'Présentation',
+    'Un match se déroule sur une ligne de 90 minutes, avec buts et cartons à leur minute.',
+    'Revivre le match en dix secondes.',
+    '- `data-fx-items` : « minute:type:h ou a:nom » séparés par `|` (but, jaune, rouge)',
+    'Clubs, médias, ligues amateurs.',
+    'De mélanger des événements fictifs avec de vrais joueurs.',
+    '<div data-fx="match-timeline" data-fx-items="12:but:h:Martin"></div>',
+    '<div data-fx="match-timeline" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Tous les événements sont écrits dans une liste ordonnée.' }),
 ];
