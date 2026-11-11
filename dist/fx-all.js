@@ -16438,6 +16438,16 @@
     },
     trigger: function (el) { el._fxGo(); }
   });
+
+  // Une goutte de sérum tombe de la pipette et fait une onde
+  FX.register('serum-drop', {
+    entrance: true,
+    setup: function (el) {
+      el.setAttribute('aria-hidden', el.dataset.fxLabel ? 'false' : 'true');
+      if (el.dataset.fxLabel) { el.setAttribute('role', 'img'); el.setAttribute('aria-label', el.dataset.fxLabel); }
+      el.innerHTML = '<i class="fx-sd3-p"></i><i class="fx-sd3-d"></i><i class="fx-sd3-w"></i><i class="fx-sd3-w"></i>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

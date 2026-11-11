@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="nail-dry-timer"></div>',
     '<div data-fx="nail-dry-timer" style="color:var(--ink)"></div>',
     { trigger: 'Lancer', a11y: 'Rôle `timer`, liste et bouton réels.' }),
+  E('serum-drop', 'Entrée',
+    'Une goutte de sérum s\'étire, tombe de la pipette et fait deux ondes.',
+    'Précieux et concentré, chaque goutte compte.',
+    '- `--fx-serum`, `--fx-w`, `data-fx-label`',
+    'Soins, huiles, parfums, cuisine.',
+    'De le répéter : l\'image perd sa préciosité.',
+    '<div data-fx="serum-drop"></div>',
+    '<div data-fx="serum-drop"></div>',
+    { trigger: 'Rejouer', a11y: 'Décoratif, ou nommé avec `data-fx-label`.' }),
 ];
