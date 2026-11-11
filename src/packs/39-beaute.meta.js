@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="pao-check" data-fx-months="12"></div>',
     '<div data-fx="pao-check" style="color:var(--ink)"></div>',
     { a11y: 'Champ date étiqueté, résultat annoncé.' }),
+  E('holo-swatch', 'Micro-interaction',
+    'Un échantillon holographique change de reflet selon l\'angle du pointeur.',
+    'Le chatoiement qu\'on cherche sous la lumière.',
+    '- `--fx-w`, `--fx-h`, `data-fx-label`',
+    'Maquillage, vernis, cartes spéciales.',
+    'Un fond chargé : le reflet perdrait sa lisibilité.',
+    '<div data-fx="holo-swatch"></div>',
+    '<div data-fx="holo-swatch"></div>',
+    { a11y: 'Rôle `img` nommé. Fixe en mouvement réduit.' }),
 ];

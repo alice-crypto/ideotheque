@@ -177,3 +177,6 @@
 [data-fx="pao-check"] label { display: grid; gap: 2px; }
 [data-fx="pao-check"] input { padding: 3px; font: inherit; }
 [data-fx="pao-check"] output b { font-size: 13px; }
+
+/* holo-swatch : un échantillon holographique */
+[data-fx="holo-swatch"] { display: block; width: var(--fx-w, 160px); height: var(--fx-h, 110px); border-radius: 50% 40% 55% 45% / 45% 55% 40% 50%; background: linear-gradient(calc(var(--fx-x, .5) * 180deg + 90deg), #ffb3d9, #b3c7ff 25%, #b3ffe5 50%, #fff4b3 75%, #ffb3d9) calc(var(--fx-x, .5) * 100%) calc(var(--fx-y, .5) * 100%) / 220% 220%; box-shadow: inset 0 0 22px #fff8, 0 4px 10px #0004; filter: saturate(1.3); }

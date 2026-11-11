@@ -309,4 +309,17 @@
       go();
     }
   });
+
+  // Un échantillon holographique dont le reflet change avec l'angle
+  FX.register('holo-swatch', {
+    setup: function (el) {
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', el.dataset.fxLabel || 'Échantillon de fini holographique');
+      var set = function (x, y) { el.style.setProperty('--fx-x', x); el.style.setProperty('--fx-y', y); };
+      el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); set(((e.clientX - r.left) / r.width).toFixed(3), ((e.clientY - r.top) / r.height).toFixed(3)); });
+      el.addEventListener('pointerleave', function () { set(.5, .5); });
+      set(.5, .5);
+    },
+    tick: function (el, dt, t) { if (U.reduced || el.matches(':hover')) return; el.style.setProperty('--fx-x', (.5 + Math.sin(t * .6) * .4).toFixed(3)); }
+  });
 })(window.FX);
