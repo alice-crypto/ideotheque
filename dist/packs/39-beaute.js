@@ -175,4 +175,31 @@
       el.innerHTML = '<ol>' + L.map(function (l, i) { return '<li style="--fx-i:' + i + '"><b>' + l[0] + '</b><span>' + l[1] + '</span><small>' + l[2] + '</small></li>'; }).join('') + '</ol>';
     }
   });
+
+  // Un vaporisateur : chaque pression projette un nuage
+  FX.register('spritz-mist', {
+    setup: function (el) {
+      el.innerHTML = '<button type="button" aria-label="Vaporiser"><span class="fx-sm2-b"></span><span class="fx-sm2-c"></span></button><canvas aria-hidden="true"></canvas>';
+      var c = el.querySelector('canvas'), x = c.getContext('2d'), P = [];
+      c.width = 160; c.height = 90;
+      el._fxP = P; el._fxX = x;
+      el.querySelector('button').addEventListener('click', function () { FX.trigger(el); });
+    },
+    trigger: function (el) {
+      el.classList.remove('fx-go'); void el.offsetWidth; el.classList.add('fx-go');
+      for (var i = 0; i < 70; i++) el._fxP.push({ x: 4, y: 40, vx: U.rand(60, 220), vy: U.rand(-60, 60), l: U.rand(.4, 1.1), r: U.rand(.6, 2) });
+    },
+    tick: function (el, dt) {
+      var x = el._fxX, P = el._fxP;
+      if (!x) return;
+      x.clearRect(0, 0, 160, 90);
+      for (var i = P.length - 1; i >= 0; i--) {
+        var p = P[i];
+        p.l -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .96; p.vy *= .96;
+        if (p.l <= 0) { P.splice(i, 1); continue; }
+        x.fillStyle = 'rgba(205,225,255,' + Math.min(.8, p.l) + ')';
+        x.beginPath(); x.arc(p.x, p.y, p.r + (1 - p.l) * 3, 0, 6.3); x.fill();
+      }
+    }
+  });
 })(window.FX);

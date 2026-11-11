@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="perfume-pyramid" data-fx-top="Bergamote"></div>',
     '<div data-fx="perfume-pyramid"></div>',
     { trigger: 'Rejouer', a11y: 'Liste ordonnée, notes et durées écrites.' }),
+  E('spritz-mist', 'Micro-interaction',
+    'Une pression sur le flacon projette un nuage de gouttelettes qui se disperse.',
+    'Le geste du parfum, sa fraîcheur.',
+    'Aucun réglage dans l\'attribut.',
+    'Parfumerie, brumes, sprays.',
+    'De lier une vraie action au poussoir : c\'est un geste d\'illustration.',
+    '<div data-fx="spritz-mist"></div>',
+    '<div data-fx="spritz-mist"></div>',
+    { trigger: 'Vaporiser', a11y: 'Bouton nommé. Le nuage est décoratif.' }),
 ];

@@ -9548,6 +9548,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="perfume-pyramid"] b { font-size: 12px; }
 [data-fx="perfume-pyramid"] small { opacity: .75; font-size: 9px; }
 
+/* spritz-mist : un vaporisateur */
+[data-fx="spritz-mist"] { display: inline-flex; align-items: center; }
+[data-fx="spritz-mist"] button { position: relative; width: 50px; height: 96px; padding: 0; border: 0; background: none; cursor: pointer; }
+[data-fx="spritz-mist"] .fx-sm2-b { position: absolute; left: 4px; right: 4px; bottom: 0; height: 64px; border-radius: 10px; background: linear-gradient(90deg, #f6d6c8, #fbe9e0 45%, #e9bfae); box-shadow: inset 0 -20px 0 #e7a99366; }
+[data-fx="spritz-mist"] .fx-sm2-c { position: absolute; left: 14px; right: 14px; top: 12px; height: 18px; border-radius: 4px 4px 2px 2px; background: #c9a24b; transition: transform .1s; }
+[data-fx="spritz-mist"].fx-go .fx-sm2-c { animation: fx-spritz-press .25s; }
+[data-fx="spritz-mist"] canvas { width: 160px; height: 90px; margin-left: -10px; }
+@keyframes fx-spritz-press { 40% { transform: translateY(5px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
