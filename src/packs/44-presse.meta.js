@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="mini-crossword" data-fx-grid="PORT#|AIRE#" data-fx-clues="Lieu des bateaux|Surface"></div>',
     '<div data-fx="mini-crossword" style="color:var(--ink)"></div>',
     { a11y: 'Chaque case est un champ nommé par sa position, définitions en liste, résultat annoncé.' }),
+  E('embargo-countdown', 'État',
+    'Un communiqué reste masqué jusqu\'à l\'heure de levée de l\'embargo, puis apparaît.',
+    'La rigueur d\'une salle de presse.',
+    '- `data-fx-date` ou `data-fx-seconds` (8)',
+    'Communiqués de presse, résultats, annonces.',
+    'D\'y mettre un vrai contenu confidentiel : il est déjà dans la page, juste masqué.',
+    '<div data-fx="embargo-countdown" data-fx-date="2027-03-01T09:00">…</div>',
+    '<div data-fx="embargo-countdown" style="color:var(--ink)"><p style="margin:0">Le festival annonce sa programmation complète : quarante concerts sur trois jours.</p></div>',
+    { a11y: 'Rôle `timer`, contenu `hidden` jusqu\'à la levée.' }),
 ];

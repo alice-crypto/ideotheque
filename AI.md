@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1055<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1056<!-- /total --> effets.
 
 ## Règles
 
@@ -1075,6 +1075,7 @@ La bibliothèque contient <!-- total -->1055<!-- /total --> effets.
 | `breaking-banner` | État | Un bandeau fait défiler les titres urgents avec leur heure, et s'arrête au survol |
 | `live-blog` | État | Un direct ajoute ses entrées horodatées en haut, avec une pastille « nouveau » |
 | `correction-notice` | État | Un rectificatif daté s'affiche en tête d'article, avec le détail dépliable |
+| `embargo-countdown` | État | Un communiqué reste masqué jusqu'à l'heure de levée de l'embargo, puis apparaît |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)

@@ -10910,6 +10910,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="mini-crossword"] output { grid-column: 2; align-self: center; font-weight: 700; }
 @keyframes fx-cross-shake { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
 
+/* embargo-countdown : un communiqué sous embargo */
+[data-fx="embargo-countdown"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 12px; }
+[data-fx="embargo-countdown"] .fx-em { display: grid; gap: 2px; padding: 9px; border-radius: 6px; background: repeating-linear-gradient(-45deg, #1b1b1b 0 10px, #2a2a2a 10px 20px); color: #ffd24c; text-align: center; transition: background .4s; }
+[data-fx="embargo-countdown"] .fx-em b { text-transform: uppercase; letter-spacing: .1em; }
+[data-fx="embargo-countdown"] .fx-em span { color: #fff; font-variant-numeric: tabular-nums; }
+[data-fx="embargo-countdown"].fx-free .fx-em { background: color-mix(in srgb, var(--fx-up, #2eaf63) 30%, transparent); color: inherit; }
+[data-fx="embargo-countdown"].fx-free .fx-em span { color: inherit; }
+[data-fx="embargo-countdown"] .fx-em-c { animation: fx-embargo-out .5s var(--fx-ease-out); }
+[data-fx="embargo-countdown"] .fx-em-c[hidden] { display: none; }
+@keyframes fx-embargo-out { from { opacity: 0; transform: translateY(-6px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
