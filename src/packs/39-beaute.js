@@ -228,4 +228,14 @@
       });
     }
   });
+
+  // Un coup de pinceau à blush qui colore le titre
+  FX.register('blush-stroke', {
+    entrance: true,
+    setup: function (el) {
+      var b = U.make('i', 'fx-bls', el);
+      b.setAttribute('aria-hidden', 'true');
+      U.ensurePositioned(el);
+    }
+  });
 })(window.FX);
