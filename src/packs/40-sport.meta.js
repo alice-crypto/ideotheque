@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="race-splits" data-fx-target="315"></div>',
     '<div data-fx="race-splits" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Le bilan est écrit, les barres sont décoratives.' }),
+  E('jersey-builder', 'Micro-interaction',
+    'Un maillot affiche le nom et le numéro saisis, en direct.',
+    'Porter les couleurs, avec son nom dans le dos.',
+    '- `data-fx-name`, `data-fx-number`, `--fx-shirt`',
+    'Clubs, boutiques de sport, cadeaux.',
+    'De reprendre le design d\'un vrai club sans droit.',
+    '<div data-fx="jersey-builder" data-fx-name="MARTIN" data-fx-number="10"></div>',
+    '<div data-fx="jersey-builder" style="color:var(--ink)"></div>',
+    { a11y: 'Champs étiquetés ; le maillot reprend leur contenu.' }),
 ];

@@ -131,4 +131,19 @@
       el.innerHTML = h + '</div><p>Total ' + f(sum) + ' · ' + (sum <= T * D.length ? 'objectif tenu de ' + f(T * D.length - sum) : 'au-dessus de ' + f(sum - T * D.length)) + '</p>';
     }
   });
+
+  // Un maillot à son nom et à son numéro
+  FX.register('jersey-builder', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-jb" aria-hidden="true"><b></b><strong></strong></div><label>Nom <input maxlength="10" value="' + (el.dataset.fxName || 'MARTIN') + '"></label><label>Numéro <input class="n" type="number" min="1" max="99" value="' + U.num(el, 'fxNumber', 10) + '"></label>';
+      var I = el.querySelectorAll('input'), b = el.querySelector('.fx-jb b'), s = el.querySelector('.fx-jb strong');
+      var go = function () {
+        b.textContent = I[0].value.toUpperCase().replace(/[^A-ZÀ-Ü' -]/g, '').slice(0, 10) || ' ';
+        s.textContent = U.clamp(+I[1].value || 0, 0, 99);
+        s.classList.remove('fx-go'); void s.offsetWidth; s.classList.add('fx-go');
+      };
+      el.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);

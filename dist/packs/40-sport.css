@@ -72,3 +72,13 @@
 .fx-in[data-fx="race-splits"] .fx-ko::before { height: calc(var(--fx-g) * 50%); }
 .fx-in[data-fx="race-splits"] .fx-ok::before { height: calc(var(--fx-g) * -50%); }
 [data-fx="race-splits"] p { margin: 6px 0 0; }
+
+/* jersey-builder : un maillot à son nom */
+[data-fx="jersey-builder"] { display: grid; grid-template-columns: 110px 1fr; gap: 5px 10px; align-items: center; width: min(100%, var(--fx-w, 235px)); font-size: 11px; }
+[data-fx="jersey-builder"] .fx-jb { grid-row: span 2; display: grid; justify-items: center; align-content: start; gap: 0; height: 120px; padding-top: 22px; box-sizing: border-box; background: var(--fx-shirt, #b4472c); color: #fff; clip-path: polygon(30% 0, 70% 0, 100% 18%, 88% 34%, 80% 30%, 80% 100%, 20% 100%, 20% 30%, 12% 34%, 0 18%); }
+[data-fx="jersey-builder"] .fx-jb b { font-size: 11px; letter-spacing: .08em; }
+[data-fx="jersey-builder"] .fx-jb strong { font: 900 46px/1 system-ui, sans-serif; }
+[data-fx="jersey-builder"] .fx-go { animation: fx-jersey-num .3s var(--fx-ease-spring); }
+[data-fx="jersey-builder"] label { display: grid; gap: 2px; }
+[data-fx="jersey-builder"] input { width: 100%; box-sizing: border-box; padding: 4px; font: inherit; }
+@keyframes fx-jersey-num { from { transform: scale(.7); } }
