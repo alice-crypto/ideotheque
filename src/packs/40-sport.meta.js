@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="goal-shot"></div>',
     '<div data-fx="goal-shot" style="color:var(--ink)"></div>',
     { a11y: 'Vrais boutons nommés, résultat annoncé.' }),
+  E('stadium-wave', 'Ambiance',
+    'Une ola fait le tour des tribunes, spectateur après spectateur.',
+    'L\'énergie du stade, quand tout le monde s\'y met.',
+    '- `data-fx-cols` (26), `data-fx-items` : couleurs séparées par `|`',
+    'Clubs, événements, bandeaux de supporters.',
+    'Derrière du texte : le mouvement continu gênerait la lecture.',
+    '<div data-fx="stadium-wave"></div>',
+    '<div data-fx="stadium-wave" style="width:215px"></div>',
+    { a11y: 'Décoratif, masqué. La bibliothèque coupe l\'onde en mouvement réduit.' }),
 ];

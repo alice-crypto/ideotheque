@@ -9894,6 +9894,12 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="goal-shot"] button { flex: 1; padding: 4px 0; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
 [data-fx="goal-shot"] output { font-weight: 800; font-size: 14px; }
 
+/* stadium-wave : la ola */
+[data-fx="stadium-wave"] { display: block; width: 100%; }
+[data-fx="stadium-wave"] .fx-sw3 { display: grid; grid-template-columns: repeat(var(--fx-c), 1fr); gap: 3px 2px; padding: 8px 4px; background: #23262c; }
+[data-fx="stadium-wave"] i { height: 10px; border-radius: 5px 5px 2px 2px; animation: fx-stadium-ola 2.4s ease-in-out var(--fx-d) infinite; }
+@keyframes fx-stadium-ola { 0%, 18%, 100% { transform: none; } 9% { transform: translateY(-7px) scaleY(1.3); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
