@@ -290,4 +290,17 @@
     },
     tick: function (el, dt) { if (!el._fxOn) return; el._fxA += dt * U.num(el, 'fxFps', 24); var n = Math.floor(el._fxA); if (n) { el._fxF += n; el._fxA -= n; el._fxDraw(); } }
   });
+
+  // Un texte brut mis en forme de scénario
+  FX.register('screenplay-format', {
+    entrance: true,
+    setup: function (el) {
+      var L = (el.dataset.fxText || 'EXT. PORT - NUIT|La pluie tombe sur les quais.|NOA|(bas)|Tu entends ? Le phare.|CAMILLE|Il ne s\'allume plus depuis des années.').split('|'), h = '';
+      L.forEach(function (l, i) {
+        var c = /^(INT|EXT)\./.test(l) ? 'sh' : /^[A-ZÀ-Ü ]+$/.test(l) && l.length < 24 ? 'ch' : /^\(.*\)$/.test(l) ? 'pa' : i && /^[A-ZÀ-Ü ]+$/.test(L[i - 1]) || (i > 1 && /^\(/.test(L[i - 1])) ? 'di' : 'ac';
+        h += '<p class="' + c + '" style="--fx-i:' + i + '">' + l + '</p>';
+      });
+      el.innerHTML = h;
+    }
+  });
 })(window.FX);
