@@ -114,4 +114,27 @@
       el._fxIv = setInterval(function () { n--; if (!n) { clearInterval(el._fxIv); el.classList.add('fx-done'); return; } b.textContent = n; s.classList.remove('fx-go'); void s.offsetWidth; s.classList.add('fx-go'); }, 520);
     }
   });
+
+  // Un cornet de pop-corn qui se remplit à chaque clic
+  FX.register('popcorn-pop', {
+    setup: function (el) {
+      var n = 0;
+      el.innerHTML = '<div class="fx-pc4" aria-hidden="true"><div class="fx-pc4-in"></div><i class="cup"></i></div><button type="button">Faire éclater</button><output aria-live="polite">0 grain</output>';
+      var box = el.querySelector('.fx-pc4-in'), o = el.querySelector('output');
+      el._fxPop = function () {
+        for (var i = 0; i < 4; i++) {
+          var g = U.make('i', '', box);
+          g.style.setProperty('--fx-x', U.rand(-40, 40).toFixed(0) + 'px');
+          g.style.setProperty('--fx-y', U.rand(-70, -40).toFixed(0) + 'px');
+          g.style.setProperty('--fx-e', U.rand(-22, 22).toFixed(0) + 'px');
+          g.style.setProperty('--fx-f', Math.max(-30, -n * .5 - U.rand(0, 8)).toFixed(0) + 'px');
+          n++;
+        }
+        while (box.children.length > 60) box.firstChild.remove();
+        o.textContent = n + ' grains';
+      };
+      el.querySelector('button').addEventListener('click', el._fxPop);
+    },
+    trigger: function (el) { el._fxPop(); }
+  });
 })(window.FX);
