@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="mood-plot"></div>',
     '<div data-fx="mood-plot" style="color:var(--ink)"></div>',
     { a11y: 'Plan focalisable, flèches du clavier, proposition annoncée.' }),
+  E('festival-lineup', 'Présentation',
+    'On choisit ses concerts sur la grille, et les chevauchements sont signalés.',
+    'Composer sa journée de festival sans rien manquer.',
+    '- `data-fx-items` : « scène:artiste:début:fin » séparés par `|`, heures décimales',
+    'Festivals, conférences, salons.',
+    'Une grille trop dense sur mobile : les noms deviennent illisibles.',
+    '<div data-fx="festival-lineup" data-fx-items="Grande scène:Lumen:18:19.5"></div>',
+    '<div data-fx="festival-lineup" style="color:var(--ink)"></div>',
+    { a11y: 'Concerts en boutons nommés avec horaires, conflits annoncés.' }),
 ];

@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->979<!-- /total --> effets.
+La bibliothèque contient <!-- total -->980<!-- /total --> effets.
 
 ## Règles
 
@@ -341,6 +341,7 @@ La bibliothèque contient <!-- total -->979<!-- /total --> effets.
 | `match-timeline` | Présentation | Un match se déroule sur une ligne de 90 minutes, avec buts et cartons à leur minute |
 | `standings-table` | Présentation | Un classement se trie par points et différence, avec la tendance de chaque équipe |
 | `chord-diagram` | Présentation | Un accord choisi affiche sa grille, avec les doigts qui se posent sur les cases |
+| `festival-lineup` | Présentation | On choisit ses concerts sur la grille, et les chevauchements sont signalés |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |

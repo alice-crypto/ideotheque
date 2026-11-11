@@ -358,4 +358,20 @@
       pick(.5, .5);
     }
   });
+
+  // Une programmation de festival : on choisit ses concerts, les conflits sautent aux yeux
+  FX.register('festival-lineup', {
+    setup: function (el) {
+      var C = (el.dataset.fxItems || 'Grande scène:Lumen:18:19.5|Grande scène:Tamaris:20:21.5|Chapiteau:Ondes:19:20|Chapiteau:Nadir:21:22.5|Clairière:Folk Rive:18.5:19.5').split('|').map(function (r) { var p = r.split(':'); return { s: p[0], n: p[1], a: +p[2], b: +p[3] }; }), st = Array.from(new Set(C.map(function (c) { return c.s; }))), A = 18, B = 23;
+      el.innerHTML = '<div class="fx-fl"></div><output aria-live="polite">Touchez vos concerts</output>';
+      var box = el.firstChild, o = el.lastChild;
+      st.forEach(function (s) { var r = U.make('div', '', box); U.make('span', '', r).textContent = s; var t = U.make('div', '', r); C.filter(function (c) { return c.s === s; }).forEach(function (c) { var b = U.make('button', '', t); b.type = 'button'; b.textContent = c.n; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', c.n + ', ' + c.s + ', de ' + c.a + ' h à ' + c.b + ' h'); b.style.left = (c.a - A) / (B - A) * 100 + '%'; b.style.width = (c.b - c.a) / (B - A) * 100 + '%'; c.btn = b; b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); go(); }); }); });
+      var go = function () {
+        var on = C.filter(function (c) { return c.btn.getAttribute('aria-pressed') === 'true'; }), clash = [];
+        C.forEach(function (c) { c.btn.classList.remove('fx-clash'); });
+        on.forEach(function (x, i) { on.slice(i + 1).forEach(function (y) { if (x.a < y.b && y.a < x.b) { x.btn.classList.add('fx-clash'); y.btn.classList.add('fx-clash'); clash.push(x.n + ' et ' + y.n); } }); });
+        o.textContent = !on.length ? 'Touchez vos concerts' : clash.length ? 'Conflit : ' + clash.join(', ') : on.length + ' concerts, aucun conflit';
+      };
+    }
+  });
 })(window.FX);
