@@ -341,4 +341,26 @@
       el.innerHTML = '<div class="fx-nu"><div class="fx-nu-b">' + c + '</div><div class="fx-nu-t" aria-hidden="true"></div></div>';
     }
   });
+
+  // Écouter un article, à la vitesse de son choix
+  FX.register('listen-article', {
+    setup: function (el) {
+      var txt = (el.querySelector('.fx-la-t') || el).textContent.trim(), bar = document.createElement('div'), ok = !!window.speechSynthesis;
+      bar.className = 'fx-la';
+      bar.innerHTML = '<button type="button" aria-pressed="false">▶ Écouter</button><select aria-label="Vitesse"><option value=".8">0,8×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select><i aria-hidden="true"></i>';
+      el.insertBefore(bar, el.firstChild);
+      var b = bar.querySelector('button'), s = bar.querySelector('select'), prog = bar.querySelector('i');
+      if (!ok) { b.disabled = true; b.textContent = 'Lecture audio indisponible'; return; }
+      var stop = function () { speechSynthesis.cancel(); b.setAttribute('aria-pressed', 'false'); b.textContent = '▶ Écouter'; };
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-pressed') === 'true') return stop();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'fr-FR'; u.rate = +s.value;
+        u.onboundary = function (e) { prog.style.width = e.charIndex / txt.length * 100 + '%'; };
+        u.onend = stop;
+        speechSynthesis.cancel(); speechSynthesis.speak(u);
+        b.setAttribute('aria-pressed', 'true'); b.textContent = '❚❚ Arrêter';
+      });
+    }
+  });
 })(window.FX);
