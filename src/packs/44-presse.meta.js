@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="newspaper-unfold"><h2>…</h2><p>…</p></div>',
     '<div data-fx="newspaper-unfold"><b style="font:900 18px Georgia,serif">Le Quotidien du Port</b><p style="margin:6px 0 0;font-size:12px">Marée record attendue ce week-end sur toute la côte.</p></div>',
     { trigger: 'Rejouer', a11y: 'Le contenu reste lisible, le pli est décoratif.' }),
+  E('listen-article', 'Micro-interaction',
+    'Un article se lit à voix haute par le navigateur, à la vitesse choisie.',
+    'Écouter l\'actualité en faisant la vaisselle.',
+    'Aucun réglage. Le texte lu est `.fx-la-t` ou tout l\'élément.',
+    'Médias, blogs, documentation, accessibilité.',
+    'De remplacer une vraie version audio enregistrée : la voix dépend de l\'appareil.',
+    '<article data-fx="listen-article"><div class="fx-la-t">…</div></article>',
+    '<div data-fx="listen-article" style="color:var(--ink)"><p class="fx-la-t">Marée record attendue ce week-end. Les autorités conseillent d\'éviter les digues.</p></div>',
+    { a11y: 'Vrais contrôles, lecture désactivée si la synthèse vocale manque.' }),
 ];
