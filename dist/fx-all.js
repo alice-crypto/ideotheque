@@ -18137,6 +18137,24 @@
       draw();
     }
   });
+
+  // Un écran de fin de manche, avec retour au jeu dans quelques secondes
+  FX.register('respawn-overlay', {
+    setup: function (el) {
+      var s = U.num(el, 'fxSeconds', 5), iv;
+      el.innerHTML = '<div class="fx-ro"><b>' + (el.dataset.fxTitle || 'Manche perdue') + '</b><span role="timer"></span><button type="button">Reprendre</button></div>';
+      var t = el.querySelector('span'), b = el.querySelector('button');
+      el._fxStart = function () {
+        var end = Date.now() + s * 1000;
+        el.classList.remove('fx-back');
+        clearInterval(iv);
+        iv = setInterval(function () { var l = Math.ceil((end - Date.now()) / 1000); t.textContent = l > 0 ? 'Retour dans ' + l : 'C\'est reparti'; if (l <= 0) { clearInterval(iv); el.classList.add('fx-back'); } }, 200);
+      };
+      b.addEventListener('click', function () { clearInterval(iv); t.textContent = 'C\'est reparti'; el.classList.add('fx-back'); });
+      el._fxStart();
+    },
+    trigger: function (el) { el._fxStart(); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

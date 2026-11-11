@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="stat-radar" data-fx-pool="18"></div>',
     '<div data-fx="stat-radar" style="color:var(--ink)"></div>',
     { a11y: 'Boutons nommés par attribut, budget restant annoncé.' }),
+  E('respawn-overlay', 'État',
+    'Un écran de fin de manche compte quelques secondes avant de rendre la main.',
+    'La défaite, digérée en cinq secondes.',
+    '- `data-fx-seconds` (5), `data-fx-title`',
+    'Jeux, quiz, défis chronométrés.',
+    'Un ton punitif hors du jeu : sur une vraie erreur, restez neutre.',
+    '<div data-fx="respawn-overlay" data-fx-seconds="5"></div>',
+    '<div data-fx="respawn-overlay"></div>',
+    { trigger: 'Recommencer', a11y: 'Rôle `timer`, bouton pour reprendre sans attendre.' }),
 ];
