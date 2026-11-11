@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="tennis-score" data-fx-players="Léa|Max"></div>',
     '<div data-fx="tennis-score" style="color:var(--ink)"></div>',
     { a11y: 'Boutons réels, score annoncé à chaque point.' }),
+  E('warmup-sequence', 'État',
+    'Un échauffement enchaîne ses exercices, chacun avec son minuteur.',
+    'On suit sans réfléchir, comme en cours collectif.',
+    '- `data-fx-items` : « exercice:secondes » séparés par `|`\n- `data-fx-scale` (1)',
+    'Sport, kiné, cours en ligne.',
+    'De proposer des exercices sans précaution pour des personnes blessées.',
+    '<div data-fx="warmup-sequence"></div>',
+    '<div data-fx="warmup-sequence" data-fx-scale=".1" style="color:var(--ink)"></div>',
+    { a11y: 'Rôle `timer`, exercice annoncé, vrai bouton.' }),
 ];

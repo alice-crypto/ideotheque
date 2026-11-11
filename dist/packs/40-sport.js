@@ -245,4 +245,26 @@
       show();
     }
   });
+
+  // Un échauffement guidé, exercice après exercice
+  FX.register('warmup-sequence', {
+    setup: function (el) {
+      var E = (el.dataset.fxItems || 'Rotation des épaules:20|Montées de genoux:30|Fentes:30|Talons-fesses:20').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1]]; }), k = -1, end = 0, iv;
+      el.innerHTML = '<p aria-live="polite">Prêt ?</p><div class="fx-wu" aria-hidden="true"><i></i></div><b role="timer"></b><button type="button">Commencer</button>';
+      var p = el.querySelector('p'), t = el.querySelector('b'), bar = el.querySelector('i'), btn = el.querySelector('button');
+      var next = function () {
+        k++;
+        if (k >= E.length) { clearInterval(iv); p.textContent = 'Échauffement terminé'; t.textContent = ''; btn.disabled = false; btn.textContent = 'Recommencer'; k = -1; return; }
+        end = Date.now() + E[k][1] * 1000 * U.num(el, 'fxScale', 1);
+        p.innerHTML = '<b>' + E[k][0] + '</b> · ' + (k + 1) + '/' + E.length;
+      };
+      var tick = function () {
+        var l = end - Date.now();
+        if (l <= 0) return next();
+        t.textContent = Math.ceil(l / 1000) + ' s';
+        bar.style.width = (1 - l / (E[k][1] * 1000 * U.num(el, 'fxScale', 1))) * 100 + '%';
+      };
+      btn.addEventListener('click', function () { btn.disabled = true; k = -1; next(); clearInterval(iv); iv = setInterval(tick, 200); });
+    }
+  });
 })(window.FX);
