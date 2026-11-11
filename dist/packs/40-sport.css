@@ -9,3 +9,14 @@
 [data-fx="pace-calculator"] .fx-pcx-r { position: relative; height: 12px; border-radius: 6px; background: repeating-linear-gradient(90deg, #c2513a 0 30px, #b4472c 30px 60px); overflow: hidden; }
 [data-fx="pace-calculator"] .fx-pcx-r i { position: absolute; top: 2px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: fx-pace-run calc(var(--fx-sp, 1s) * 8) linear infinite; }
 @keyframes fx-pace-run { to { left: 100%; } }
+
+/* heart-zones : les zones cardiaques */
+[data-fx="heart-zones"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 11px; }
+[data-fx="heart-zones"] label { display: flex; gap: 6px; align-items: center; }
+[data-fx="heart-zones"] input[type=number] { width: 54px; padding: 2px; font: inherit; }
+[data-fx="heart-zones"] input[type=range] { flex: 1; min-width: 0; accent-color: var(--fx-accent); }
+[data-fx="heart-zones"] .fx-hz { position: relative; display: flex; gap: 2px; height: 16px; margin-top: 4px; }
+[data-fx="heart-zones"] .fx-hz i { flex: 1; opacity: .5; transition: opacity .2s, transform .2s; }
+[data-fx="heart-zones"] .fx-hz .fx-on { opacity: 1; transform: scaleY(1.4); }
+[data-fx="heart-zones"] .fx-hz u { position: absolute; top: -6px; width: 0; height: 0; margin-left: -5px; border: 5px solid transparent; border-top: 7px solid currentColor; transition: left .2s; }
+[data-fx="heart-zones"] output b { font-size: 14px; }

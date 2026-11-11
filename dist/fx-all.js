@@ -16517,6 +16517,26 @@
       go();
     }
   });
+
+  // Les zones cardiaques selon l'âge, et où se situe l'effort du moment
+  FX.register('heart-zones', {
+    setup: function (el) {
+      var Z = [['Récupération', .5, '#8aa5c4'], ['Endurance', .6, '#4fb07a'], ['Tempo', .7, '#e8c232'], ['Seuil', .8, '#f28c28'], ['Maximum', .9, '#e1352c']];
+      el.innerHTML = '<label>Âge <input data-k="a" type="number" min="12" max="90" value="' + U.num(el, 'fxAge', 35) + '"></label><label>Pouls <input data-k="b" type="range" min="60" max="200" value="' + U.num(el, 'fxBpm', 148) + '"></label><div class="fx-hz" aria-hidden="true"></div><output aria-live="polite"></output>';
+      var box = el.querySelector('.fx-hz'), o = el.querySelector('output');
+      Z.forEach(function (z) { U.make('i', '', box).style.background = z[2]; });
+      var m = U.make('u', '', box);
+      var go = function () {
+        var a = +el.querySelector('[data-k=a]').value, b = +el.querySelector('[data-k=b]').value, max = 220 - a, q = b / max, k = -1;
+        Z.forEach(function (z, i) { if (q >= z[1]) k = i; });
+        m.style.left = U.clamp((q - .5) / .5, 0, 1) * 100 + '%';
+        Array.prototype.forEach.call(box.querySelectorAll('i'), function (x, i) { x.classList.toggle('fx-on', i === k); });
+        o.innerHTML = b + ' bpm, ' + Math.round(q * 100) + ' % de ' + max + ' : <b>' + (k < 0 ? 'Repos' : Z[k][0]) + '</b>';
+      };
+      el.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
