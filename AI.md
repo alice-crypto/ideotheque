@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1053<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1054<!-- /total --> effets.
 
 ## Règles
 
@@ -101,6 +101,7 @@ La bibliothèque contient <!-- total -->1053<!-- /total --> effets.
 | `letterbox-reveal` | Entrée | Deux bandes noires s'écartent sur l'image, jusqu'au format large |
 | `film-leader` | Entrée | Une amorce de pellicule compte de 5 à 1, puis s'efface sur le contenu |
 | `key-figures` | Entrée | Trois chiffres clés se comptent jusqu'à leur valeur, avec leur contexte et leur source |
+| `front-page-grid` | Entrée | Une une de journal se compose, le grand sujet d'abord puis les brèves |
 | `dive-intro` | Entrée | Une ouverture plein écran : on descend en comptant, des anneaux s'ouvrent, puis la page apparaît dans un éclat |
 | `node-bloom` | Entrée | Une petite constellation se forme : un noyau, des liens qui se tracent, des points qui éclosent, puis une orbite très lente |
 | `text-split` | Texte | Donner du poids à un titre en le faisant apparaître lettre par lettre |

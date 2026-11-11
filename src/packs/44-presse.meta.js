@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="trending-tags" data-fx-items="Élections:92|Tempête:78"></div>',
     '<div data-fx="trending-tags" style="color:var(--ink)"></div>',
     { a11y: 'Liens réels, nommés avec leur rang.' }),
+  E('front-page-grid', 'Entrée',
+    'Une une de journal se compose, le grand sujet d\'abord puis les brèves.',
+    'Le kiosque du matin, version écran.',
+    '- `data-fx-title`, `data-fx-items` : titres séparés par `|`, le premier en grand',
+    'Médias locaux, revues, newsletters, intranets.',
+    'D\'imiter la une d\'un vrai journal : la maquette reste générique.',
+    '<div data-fx="front-page-grid" data-fx-title="Le Quotidien du Port"></div>',
+    '<div data-fx="front-page-grid"></div>',
+    { trigger: 'Rejouer', a11y: 'Vrais liens, ordre de lecture respecté.' }),
 ];
