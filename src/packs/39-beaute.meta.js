@@ -12,4 +12,13 @@ module.exports = [
     '<div data-fx="shade-match"></div>',
     '<div data-fx="shade-match" style="color:var(--ink)"></div>',
     { a11y: 'Curseur étiqueté, groupe radio nommé, teinte annoncée.' }),
+  E('lip-swatch', 'Micro-interaction',
+    'Une teinte choisie colore les lèvres dessinées, en mat ou en brillant.',
+    'Essayer cinq teintes sans se démaquiller.',
+    '- `data-fx-items` : « nom:couleur » séparés par `|`',
+    'Cosmétiques, maquillage, coloration.',
+    'De promettre le rendu exact : l\'écran trompe toujours un peu.',
+    '<div data-fx="lip-swatch"></div>',
+    '<div data-fx="lip-swatch" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, case réelle, teinte annoncée.' }),
 ];

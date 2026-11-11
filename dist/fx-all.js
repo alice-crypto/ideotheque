@@ -16106,6 +16106,22 @@
       go();
     }
   });
+
+  // Essayer une teinte de rouge à lèvres, mate ou brillante
+  FX.register('lip-swatch', {
+    setup: function (el) {
+      var C = (el.dataset.fxItems || 'Coquelicot:#c8202a|Framboise:#a8204f|Nude:#c08a74|Prune:#5e2140|Corail:#e6604a').split('|').map(function (r) { return r.split(':'); });
+      el.innerHTML = '<svg viewBox="0 0 120 54" aria-hidden="true"><path d="M8 26C26 8 44 6 60 16 76 6 94 8 112 26 92 46 76 50 60 50 44 50 28 46 8 26Z"/><path class="fx-ls-l" d="M8 26C30 30 46 32 60 30 74 32 90 30 112 26"/><ellipse class="fx-ls-g" cx="78" cy="38" rx="12" ry="3"/></svg><div class="fx-ls" role="radiogroup" aria-label="Teinte"></div><label><input type="checkbox"> Fini brillant</label><output aria-live="polite"></output>';
+      var g = el.querySelector('.fx-ls'), o = el.querySelector('output'), gloss = el.querySelector('input');
+      C.forEach(function (c, i) {
+        var b = U.make('button', '', g);
+        b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', c[0]); b.style.background = c[1];
+        b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); el.style.setProperty('--fx-c', c[1]); o.textContent = c[0] + (gloss.checked ? ', brillant' : ', mat'); });
+        if (!i) b.click();
+      });
+      gloss.addEventListener('change', function () { el.classList.toggle('fx-gloss', gloss.checked); g.querySelector('[aria-checked=true]').click(); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

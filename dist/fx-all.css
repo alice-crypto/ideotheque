@@ -9458,6 +9458,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="shade-match"] output::before { content: ''; width: 22px; height: 26px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--fx-c); transition: background .3s; }
 [data-fx="shade-match"] output b { font-size: 16px; }
 
+/* lip-swatch : essayer une teinte */
+[data-fx="lip-swatch"] { display: grid; gap: 6px; justify-items: center; width: min(100%, var(--fx-w, 210px)); font-size: 11px; }
+[data-fx="lip-swatch"] svg { width: 140px; }
+[data-fx="lip-swatch"] svg path:first-child { fill: var(--fx-c, #c8202a); transition: fill .4s; }
+[data-fx="lip-swatch"] .fx-ls-l { fill: none; stroke: #0005; stroke-width: 1.5; }
+[data-fx="lip-swatch"] .fx-ls-g { fill: #fff; opacity: 0; transition: opacity .3s; }
+[data-fx="lip-swatch"].fx-gloss .fx-ls-g { opacity: .55; }
+[data-fx="lip-swatch"] .fx-ls { display: flex; gap: 5px; }
+[data-fx="lip-swatch"] .fx-ls button { width: 18px; height: 28px; padding: 0; border: 0; border-radius: 6px 6px 3px 3px; box-shadow: 0 0 0 1px #0007; cursor: pointer; transition: transform .2s var(--fx-ease-spring); }
+[data-fx="lip-swatch"] .fx-ls [aria-checked="true"] { transform: translateY(-5px); box-shadow: 0 0 0 2px currentColor; }
+[data-fx="lip-swatch"] label { display: flex; gap: 5px; align-items: center; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
