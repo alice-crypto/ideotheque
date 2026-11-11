@@ -10056,6 +10056,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="venue-zones"] .fx-vz > * { transform: scaleY(-1); }
 [data-fx="venue-zones"] output b { font-size: 14px; }
 
+/* karaoke-lines : des paroles synchronisées */
+[data-fx="karaoke-lines"] { width: min(100%, var(--fx-w, 225px)); font-size: 14px; font-weight: 700; }
+[data-fx="karaoke-lines"] p { margin: 0 0 5px; opacity: .35; transition: opacity .3s, transform .3s; }
+[data-fx="karaoke-lines"] .fx-cur { opacity: 1; transform: scale(1.04); transform-origin: left; }
+[data-fx="karaoke-lines"] span { transition: color .15s; }
+[data-fx="karaoke-lines"] .fx-sung { color: var(--fx-accent); }
+[data-fx="karaoke-lines"] .fx-now { color: var(--fx-accent); display: inline-block; animation: fx-karaoke-word .3s var(--fx-ease-spring); }
+@keyframes fx-karaoke-word { 40% { transform: scale(1.2); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

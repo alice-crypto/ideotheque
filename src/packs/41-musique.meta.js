@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="venue-zones"></div>',
     '<div data-fx="venue-zones" style="color:var(--ink)"></div>',
     { a11y: 'Zones en vrais boutons, prix annoncé.' }),
+  E('karaoke-lines', 'Texte',
+    'Des paroles se colorent mot après mot, au tempo, et la ligne active se met en avant.',
+    'Chanter sans perdre le fil.',
+    '- `data-fx-items` : lignes séparées par `|`\n- `data-fx-bpm` (110)',
+    'Karaoké, chorales, apprentissage des langues.',
+    'Des paroles protégées sans droits : l\'exemple est original.',
+    '<div data-fx="karaoke-lines" data-fx-items="Première ligne|Deuxième ligne"></div>',
+    '<div data-fx="karaoke-lines" style="color:var(--ink)"></div>',
+    { a11y: 'Les paroles complètes sont dans `aria-label`. Tout est coloré en mouvement réduit.' }),
 ];

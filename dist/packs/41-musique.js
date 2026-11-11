@@ -203,4 +203,28 @@
       });
     }
   });
+
+  // Des paroles qui se colorent au rythme du chant
+  FX.register('karaoke-lines', {
+    setup: function (el) {
+      var L = (el.dataset.fxItems || 'La nuit tombe sur le port|Les lampes s\'allument une à une|On chante encore un peu').split('|'), box = U.make('div', 'fx-kl', el), W = [];
+      el.setAttribute('aria-label', L.join('. '));
+      box.setAttribute('aria-hidden', 'true');
+      L.forEach(function (l) { var p = U.make('p', '', box); l.split(' ').forEach(function (w) { W.push(U.make('span', '', p)); W[W.length - 1].textContent = w; p.appendChild(document.createTextNode(' ')); }); });
+      el._fxW = W; el._fxK = 0; el._fxT = 0;
+    },
+    tick: function (el, dt) {
+      if (U.reduced) { el._fxW.forEach(function (w) { w.classList.add('fx-sung'); }); return; }
+      el._fxT += dt;
+      if (el._fxT < 60 / U.num(el, 'fxBpm', 110)) return;
+      el._fxT = 0;
+      var W = el._fxW, k = el._fxK;
+      if (k >= W.length) { W.forEach(function (w) { w.classList.remove('fx-sung', 'fx-now'); }); el._fxK = 0; return; }
+      if (k) W[k - 1].classList.replace('fx-now', 'fx-sung');
+      W[k].classList.add('fx-now');
+      var p = W[k].parentNode;
+      p.parentNode.querySelectorAll('p').forEach(function (x) { x.classList.toggle('fx-cur', x === p); });
+      el._fxK++;
+    }
+  });
 })(window.FX);
