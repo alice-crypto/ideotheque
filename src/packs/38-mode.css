@@ -198,3 +198,14 @@
 [data-fx="knit-rows"] .fx-k { background: var(--fx-accent); }
 .fx-in[data-fx="knit-rows"] i { opacity: 1; }
 [data-fx="knit-rows"] p { margin: 0; }
+
+/* lookbook-split : un lookbook à double page */
+[data-fx="lookbook-split"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="lookbook-split"] .fx-lk { display: flex; gap: 2px; perspective: 600px; box-shadow: 0 4px 10px #0005; }
+[data-fx="lookbook-split"] img { flex: 1 1 0; width: 0; min-width: 0; height: 130px; object-fit: cover; }
+[data-fx="lookbook-split"] .fx-go img:first-child { animation: fx-lookbook-l .5s var(--fx-ease-out); transform-origin: right; }
+[data-fx="lookbook-split"] .fx-go img:last-child { animation: fx-lookbook-r .5s var(--fx-ease-out); transform-origin: left; }
+[data-fx="lookbook-split"] .fx-lk-b { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+[data-fx="lookbook-split"] button { width: 24px; height: 24px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+@keyframes fx-lookbook-l { from { transform: rotateY(60deg); opacity: .3; } }
+@keyframes fx-lookbook-r { from { transform: rotateY(-60deg); opacity: .3; } }
