@@ -110,4 +110,22 @@
       o.textContent = 'Retrouvez les ' + S.length + ' paires';
     }
   });
+
+  // Un coffre qui s'ouvre sur une récompense, avec ses probabilités affichées
+  FX.register('loot-chest', {
+    setup: function (el) {
+      var R = (el.dataset.fxItems || 'Commun:60:#9aa3ad|Rare:30:#3d8ce8|Épique:9:#a24be8|Légendaire:1:#f2b21f').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], p[2]]; });
+      el.innerHTML = '<button type="button" class="fx-lc2" aria-label="Ouvrir le coffre"><i class="lid"></i><i class="box"></i><i class="glow"></i></button><output aria-live="polite"></output><small>' + R.map(function (r) { return r[0] + ' ' + r[1] + ' %'; }).join(' · ') + '</small>';
+      var b = el.querySelector('button'), o = el.querySelector('output');
+      el._fxOpen = function () {
+        var x = Math.random() * 100, a = 0, w = R[0];
+        R.some(function (r) { a += r[1]; if (x < a) { w = r; return true; } return false; });
+        el.style.setProperty('--fx-c', w[2]);
+        b.classList.remove('fx-open'); void b.offsetWidth; b.classList.add('fx-open');
+        setTimeout(function () { o.innerHTML = 'Objet <b style="color:' + w[2] + '">' + w[0].toLowerCase() + '</b>'; }, U.reduced ? 0 : 500);
+      };
+      b.addEventListener('click', el._fxOpen);
+    },
+    trigger: function (el) { el._fxOpen(); }
+  });
 })(window.FX);

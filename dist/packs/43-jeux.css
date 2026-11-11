@@ -58,3 +58,18 @@
 [data-fx="memory-pairs"] .fx-open span { opacity: 1; }
 [data-fx="memory-pairs"] button:disabled { background: #c9ecd3; cursor: default; }
 [data-fx="memory-pairs"] output { font-weight: 700; }
+
+/* loot-chest : un coffre à récompense */
+[data-fx="loot-chest"] { display: grid; gap: 5px; justify-items: center; width: min(100%, var(--fx-w, 220px)); font-size: 12px; text-align: center; }
+[data-fx="loot-chest"] .fx-lc2 { position: relative; width: 90px; height: 76px; padding: 0; border: 0; background: none; cursor: pointer; }
+[data-fx="loot-chest"] .box { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; border-radius: 0 0 6px 6px; background: linear-gradient(90deg, transparent 44%, #d6a23a 44% 56%, transparent 56%), #7a4a22; box-shadow: inset 0 0 0 3px #4f2e12; }
+[data-fx="loot-chest"] .lid { position: absolute; left: 0; right: 0; bottom: 42px; height: 28px; border-radius: 40px 40px 0 0; background: linear-gradient(90deg, transparent 44%, #d6a23a 44% 56%, transparent 56%), #8c5528; box-shadow: inset 0 0 0 3px #4f2e12; transform-origin: 50% 100%; z-index: 1; }
+[data-fx="loot-chest"] .glow { position: absolute; left: 50%; bottom: 40px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--fx-c, #fff); opacity: 0; }
+[data-fx="loot-chest"] .fx-open { animation: fx-chest-shake .4s; }
+[data-fx="loot-chest"] .fx-open .lid { animation: fx-chest-lid .5s .35s forwards; }
+[data-fx="loot-chest"] .fx-open .glow { animation: fx-chest-glow .9s .5s forwards; }
+[data-fx="loot-chest"] output { min-height: 1.3em; font-size: 14px; }
+[data-fx="loot-chest"] small { font-size: 9px; opacity: .7; }
+@keyframes fx-chest-shake { 20%, 60% { transform: rotate(-4deg); } 40%, 80% { transform: rotate(4deg); } }
+@keyframes fx-chest-lid { to { transform: rotateX(70deg) translateY(-8px); } }
+@keyframes fx-chest-glow { to { opacity: .9; transform: scale(9); box-shadow: 0 0 20px var(--fx-c); opacity: 0; } }

@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="memory-pairs" data-fx-items="☀|☂|★|♣"></div>',
     '<div data-fx="memory-pairs" style="color:var(--ink)"></div>',
     { a11y: 'Cartes en boutons nommés par leur position, symbole annoncé une fois ouvertes.' }),
+  E('loot-chest', 'Micro-interaction',
+    'Un coffre tremble, s\'ouvre et révèle une récompense, avec ses probabilités affichées.',
+    'La surprise d\'ouvrir, en toute transparence.',
+    '- `data-fx-items` : « rareté:%:couleur » séparés par `|`',
+    'Jeux, fidélité, calendriers de l\'avent.',
+    'Tout lien avec de l\'argent réel : ce serait un jeu d\'argent, soumis à la loi.',
+    '<div data-fx="loot-chest"></div>',
+    '<div data-fx="loot-chest" style="color:var(--ink)"></div>',
+    { trigger: 'Ouvrir', a11y: 'Bouton nommé, résultat annoncé, probabilités écrites.' }),
 ];
