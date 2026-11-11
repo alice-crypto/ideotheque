@@ -10625,6 +10625,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="chess-clock"] .fx-low.fx-on { color: var(--fx-down, #e10600) !important; animation: fx-chessclock-low .5s infinite alternate; }
 @keyframes fx-chessclock-low { to { opacity: .6; } }
 
+/* stat-radar : répartir ses attributs */
+[data-fx="stat-radar"] { display: grid; grid-template-columns: 100px 1fr; gap: 4px 8px; align-items: center; width: min(100%, var(--fx-w, 240px)); font-size: 9px; }
+[data-fx="stat-radar"] svg { width: 100%; overflow: visible; padding: 0 8px; box-sizing: border-box; }
+[data-fx="stat-radar"] .grid polygon { fill: none; stroke: color-mix(in srgb, currentColor 20%, transparent); }
+[data-fx="stat-radar"] text { fill: currentColor; font-size: 6px; text-anchor: middle; dominant-baseline: middle; }
+[data-fx="stat-radar"] .v { fill: color-mix(in srgb, var(--fx-accent) 45%, transparent); stroke: var(--fx-accent); stroke-width: 1.5; transition: all .25s; }
+[data-fx="stat-radar"] .fx-srd { display: grid; gap: 2px; }
+[data-fx="stat-radar"] .fx-srd div { display: grid; grid-template-columns: 1fr 18px 14px 18px; gap: 2px; align-items: center; text-align: center; }
+[data-fx="stat-radar"] .fx-srd span { text-align: left; }
+[data-fx="stat-radar"] button { height: 18px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+[data-fx="stat-radar"] button:disabled { opacity: .25; }
+[data-fx="stat-radar"] output { grid-column: 1 / -1; font-size: 11px; font-weight: 700; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

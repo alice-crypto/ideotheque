@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="chess-clock" data-fx-minutes="3"></div>',
     '<div data-fx="chess-clock" style="color:var(--ink)"></div>',
     { a11y: 'Cadrans en boutons nommés avec le temps, tour annoncé.' }),
+  E('stat-radar', 'Micro-interaction',
+    'On répartit un budget de points entre cinq attributs, et la toile se redessine.',
+    'Créer son personnage, avec de vrais choix.',
+    '- `data-fx-pool` (18)',
+    'Jeux de rôle, profils de compétences, ateliers.',
+    'De l\'utiliser pour évaluer de vraies personnes : la toile simplifie trop.',
+    '<div data-fx="stat-radar" data-fx-pool="18"></div>',
+    '<div data-fx="stat-radar" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons nommés par attribut, budget restant annoncé.' }),
 ];

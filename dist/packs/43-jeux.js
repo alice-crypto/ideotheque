@@ -339,4 +339,30 @@
       draw();
     }
   });
+
+  // Répartir ses points entre les attributs, la toile se dessine
+  FX.register('stat-radar', {
+    setup: function (el) {
+      var A = ['Force', 'Agilité', 'Esprit', 'Charme', 'Endurance'], V = [3, 3, 3, 3, 3], max = 6, pool = U.num(el, 'fxPool', 18);
+      el.innerHTML = '<svg viewBox="-60 -60 120 120" aria-hidden="true"><g class="grid"></g><polygon class="v"/></svg><div class="fx-srd"></div><output aria-live="polite"></output>';
+      var g = el.querySelector('.grid'), poly = el.querySelector('.v'), box = el.querySelector('.fx-srd'), o = el.querySelector('output'), n = A.length;
+      var pt = function (i, r) { var a = i / n * 6.283 - 1.571; return (Math.cos(a) * r).toFixed(1) + ',' + (Math.sin(a) * r).toFixed(1); };
+      for (var k = 1; k <= max; k++) g.innerHTML += '<polygon points="' + A.map(function (_, i) { return pt(i, k / max * 46); }).join(' ') + '"/>';
+      A.forEach(function (a, i) { g.innerHTML += '<text x="' + pt(i, 52).split(',')[0] + '" y="' + pt(i, 52).split(',')[1] + '">' + a + '</text>'; });
+      var draw = function () {
+        var used = V.reduce(function (a, b) { return a + b; }, 0);
+        poly.setAttribute('points', V.map(function (v, i) { return pt(i, v / max * 46); }).join(' '));
+        box.querySelectorAll('div').forEach(function (d, i) { d.querySelector('b').textContent = V[i]; d.querySelectorAll('button')[0].disabled = V[i] <= 1; d.querySelectorAll('button')[1].disabled = V[i] >= max || used >= pool; });
+        o.textContent = (pool - used) + ' points à répartir';
+      };
+      A.forEach(function (a, i) {
+        var d = U.make('div', '', box);
+        d.innerHTML = '<span>' + a + '</span><button type="button" aria-label="Retirer en ' + a + '">−</button><b></b><button type="button" aria-label="Ajouter en ' + a + '">+</button>';
+        var B = d.querySelectorAll('button');
+        B[0].addEventListener('click', function () { V[i]--; draw(); });
+        B[1].addEventListener('click', function () { V[i]++; draw(); });
+      });
+      draw();
+    }
+  });
 })(window.FX);
