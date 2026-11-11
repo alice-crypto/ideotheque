@@ -176,4 +176,22 @@
       go();
     }
   });
+
+  // Le vrai prix d'un vêtement : divisé par le nombre de fois où on le porte
+  FX.register('cost-per-wear', {
+    setup: function (el) {
+      var A = [U.num(el, 'fxPriceA', 25), 'Pièce bon marché', 10], B = [U.num(el, 'fxPriceB', 140), 'Pièce durable', 0];
+      el.innerHTML = '<label>Portée par mois <b></b><input type="range" min="1" max="12"></label><ul><li><span>' + A[1] + ' (' + A[0] + ' €)</span><b data-a></b></li><li><span>' + B[1] + ' (' + B[0] + ' €)</span><b data-b></b></li></ul><output aria-live="polite"></output><small>Hypothèse fictive : 10 mois pour l\'une, 5 ans pour l\'autre.</small>';
+      var r = el.querySelector('input'), o = el.querySelector('output');
+      r.value = U.num(el, 'fxPerMonth', 4);
+      var go = function () {
+        var m = +r.value, a = A[0] / (m * 10), b = B[0] / (m * 60), f = function (v) { return v.toFixed(2).replace('.', ',') + ' €'; };
+        el.querySelector('label b').textContent = m + ' fois';
+        el.querySelector('[data-a]').textContent = f(a); el.querySelector('[data-b]').textContent = f(b);
+        o.innerHTML = b < a ? '<b>La pièce durable</b> revient moins cher par port' : '<b>La pièce bon marché</b> reste moins chère ici';
+      };
+      r.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
