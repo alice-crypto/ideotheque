@@ -9392,6 +9392,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="hem-length"] input { grid-column: 1 / -1; width: 100%; accent-color: var(--fx-accent); }
 [data-fx="hem-length"] output { align-self: start; }
 
+/* knit-rows : un tricot rang par rang */
+[data-fx="knit-rows"] { display: inline-grid; gap: 6px; justify-items: center; font-size: 13px; font-weight: 700; }
+[data-fx="knit-rows"] .fx-kn { display: grid; grid-template-columns: repeat(var(--fx-c), 13px); gap: 0 1px; }
+[data-fx="knit-rows"] i { height: 12px; background: var(--fx-yarn, #c6c0b3); clip-path: polygon(0 0, 45% 40%, 50% 100%, 55% 40%, 100% 0, 100% 30%, 52% 100%, 48% 100%, 0 30%); opacity: 0; transition: opacity .1s calc(var(--fx-i) * 9ms); }
+[data-fx="knit-rows"] i { clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 45%, 50% 100%, 0 45%); }
+[data-fx="knit-rows"] .fx-k { background: var(--fx-accent); }
+.fx-in[data-fx="knit-rows"] i { opacity: 1; }
+[data-fx="knit-rows"] p { margin: 0; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

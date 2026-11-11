@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="hem-length" data-fx-cm="80"></div>',
     '<div data-fx="hem-length" style="color:var(--ink)"></div>',
     { a11y: 'Curseur étiqueté, résultat annoncé.' }),
+  E('knit-rows', 'Entrée',
+    'Un tricot se monte rang par rang, avec un petit motif jacquard.',
+    'La chaleur d\'une laine tricotée à la main.',
+    '- `data-fx-rows` (8), `data-fx-cols` (14), `data-fx-text`, `--fx-yarn`',
+    'Laines, artisanes, hiver, cadeaux.',
+    'Une grande surface : les mailles nombreuses alourdissent la page.',
+    '<div data-fx="knit-rows" data-fx-text="Fait main"></div>',
+    '<div data-fx="knit-rows" data-fx-text="Fait main" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Le texte porte le message, le tricot est décoratif.' }),
 ];

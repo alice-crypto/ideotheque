@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->906<!-- /total --> effets.
+La bibliothèque contient <!-- total -->907<!-- /total --> effets.
 
 ## Règles
 
@@ -94,6 +94,7 @@ La bibliothèque contient <!-- total -->906<!-- /total --> effets.
 | `passport-stamps` | Entrée | Une page de passeport reçoit ses tampons un à un, légèrement de travers |
 | `price-tag-swing` | Entrée | Une étiquette de prix tombe et se balance, avec l'ancien prix barré et la réduction |
 | `tshirt-fold` | Entrée | Un t-shirt se plie en trois gestes, puis le message apparaît |
+| `knit-rows` | Entrée | Un tricot se monte rang par rang, avec un petit motif jacquard |
 | `dive-intro` | Entrée | Une ouverture plein écran : on descend en comptant, des anneaux s'ouvrent, puis la page apparaît dans un éclat |
 | `node-bloom` | Entrée | Une petite constellation se forme : un noyau, des liens qui se tracent, des points qui éclosent, puis une orbite très lente |
 | `text-split` | Texte | Donner du poids à un titre en le faisant apparaître lettre par lettre |
