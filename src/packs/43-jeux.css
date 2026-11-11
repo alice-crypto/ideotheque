@@ -87,3 +87,12 @@
 [data-fx="gamepad-buttons"] [data-k=Y] { left: 19px; top: 0; background: #e8b11f; }
 [data-fx="gamepad-buttons"] .fx-down { animation: fx-pad-press .25s; }
 @keyframes fx-pad-press { 40% { transform: translateY(2px); box-shadow: 0 0 12px #fff; filter: brightness(1.4); } }
+
+/* pixel-avatar : un avatar en pixels */
+[data-fx="pixel-avatar"] { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: start; font-size: 10px; }
+[data-fx="pixel-avatar"] .fx-pa2 { display: grid; grid-template-columns: repeat(var(--fx-n), 11px); gap: 1px; padding: 1px; background: color-mix(in srgb, currentColor 22%, transparent); cursor: crosshair; touch-action: none; }
+[data-fx="pixel-avatar"] .fx-pa2 i { height: 11px; background: color-mix(in srgb, currentColor 6%, #fff1); }
+[data-fx="pixel-avatar"] .fx-pa2-p { display: grid; gap: 3px; }
+[data-fx="pixel-avatar"] .fx-pa2-p button { width: 22px; height: 22px; padding: 0; border: 2px solid transparent; border-radius: 4px; cursor: pointer; }
+[data-fx="pixel-avatar"] .fx-pa2-p [aria-pressed="true"] { border-color: var(--fx-accent); }
+[data-fx="pixel-avatar"] .fx-pa2-p button:last-child { width: auto; padding: 2px 4px; border: 1px solid currentColor; background: none; color: inherit; font: inherit; }
