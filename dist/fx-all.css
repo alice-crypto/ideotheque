@@ -9960,6 +9960,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="vinyl-spin"].fx-on .a { transform: rotate(26deg); }
 [data-fx="vinyl-spin"] button { padding: 4px 14px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 
+/* piano-keys : un petit clavier */
+[data-fx="piano-keys"] { display: grid; gap: 6px; justify-items: center; width: min(100%, var(--fx-w, 230px)); font-size: 13px; font-weight: 700; }
+[data-fx="piano-keys"] .fx-pk3 { position: relative; display: flex; width: 100%; height: 110px; }
+[data-fx="piano-keys"] .w { flex: 1; margin: 0 1px; padding: 0; border: 1px solid #0004; border-radius: 0 0 5px 5px; background: linear-gradient(#fff, #e9e9e6); cursor: pointer; }
+[data-fx="piano-keys"] .k { position: absolute; top: 0; width: 8%; height: 62%; margin-left: -4%; padding: 0; border: 0; border-radius: 0 0 4px 4px; background: linear-gradient(#333, #111); cursor: pointer; z-index: 1; }
+[data-fx="piano-keys"] .fx-down { animation: fx-piano-press .35s ease-out; }
+[data-fx="piano-keys"] .w.fx-down { background: linear-gradient(#ffe5d6, var(--fx-accent)); }
+[data-fx="piano-keys"] .k.fx-down { background: linear-gradient(#555, var(--fx-accent)); }
+[data-fx="piano-keys"] output { min-height: 1.3em; }
+@keyframes fx-piano-press { 30% { transform: translateY(3px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
