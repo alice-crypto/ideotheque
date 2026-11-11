@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="edition-preview"></div>',
     '<div data-fx="edition-preview" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, champ e-mail nommé et validé, confirmation annoncée.' }),
+  E('photo-credit', 'Image',
+    'Une photo garde son crédit visible, et sa légende monte au survol ou au focus.',
+    'Le respect du photographe, sans encombrer l\'image.',
+    '- `data-fx-caption`, `data-fx-credit`, `--fx-h`',
+    'Médias, portfolios, agences photo.',
+    'De cacher le crédit : c\'est une obligation morale et souvent légale.',
+    '<figure data-fx="photo-credit" data-fx-credit="Photo : Nom"><img src="…" alt="…"></figure>',
+    '<figure data-fx="photo-credit"><img src="assets/wave.svg" alt="Des vagues au lever du jour"></figure>',
+    { a11y: 'Vraie `figcaption`, image avec son texte alternatif, focus clavier.' }),
 ];

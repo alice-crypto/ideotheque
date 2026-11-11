@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1046<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1047<!-- /total --> effets.
 
 ## Règles
 
@@ -835,6 +835,7 @@ La bibliothèque contient <!-- total -->1046<!-- /total --> effets.
 | `album-fan` | Image | Des pochettes d'albums en éventail se redressent au premier plan quand on les désigne |
 | `focus-pull` | Image | La mise au point passe du premier plan à l'arrière-plan, au survol ou d'un bouton |
 | `color-grade` | Image | Des préréglages étalonnent l'image, et un appui long montre l'original |
+| `photo-credit` | Image | Une photo garde son crédit visible, et sa légende monte au survol ou au focus |
 | `burger-morph` | Navigation | Les trois barres du bouton de menu se transforment en croix quand le menu est ouvert |
 | `menu-reveal` | Navigation | Un menu plein écran s'ouvre en cercle depuis le bouton, puis ses liens arrivent en cascade |
 | `smart-header` | Navigation | L'en-tête se cache quand on descend dans la page et réapparaît dès qu'on remonte |

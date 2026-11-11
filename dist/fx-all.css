@@ -10823,6 +10823,14 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="edition-preview"] form button { padding: 5px 9px; border: 0; border-radius: 5px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 @keyframes fx-edition-flip { from { transform: rotateX(-30deg); opacity: .3; } }
 
+/* photo-credit : une photo et son crédit */
+[data-fx="photo-credit"] { position: relative; display: block; width: min(100%, var(--fx-w, 225px)); margin: 0; overflow: hidden; outline: none; }
+[data-fx="photo-credit"] img { display: block; width: 100%; height: var(--fx-h, 140px); object-fit: cover; }
+[data-fx="photo-credit"] figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 2px; padding: 22px 8px 6px; background: linear-gradient(transparent, #000c); color: #fff; font-size: 11px; transform: translateY(calc(100% - 22px)); transition: transform .35s var(--fx-ease-out); }
+[data-fx="photo-credit"]:hover figcaption, [data-fx="photo-credit"]:focus-visible figcaption { transform: none; }
+[data-fx="photo-credit"] small { order: -1; font-size: 9px; opacity: .8; text-transform: uppercase; letter-spacing: .06em; }
+[data-fx="photo-credit"]:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 2px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

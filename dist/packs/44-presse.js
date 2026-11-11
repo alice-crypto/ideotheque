@@ -176,4 +176,15 @@
       el.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); o.textContent = 'Inscription à « ' + cur + ' » : vérifiez votre boîte mail pour confirmer.'; el.dispatchEvent(new CustomEvent('fx:subscribe', { bubbles: true, detail: { edition: cur, email: e.target.querySelector('input').value } })); });
     }
   });
+
+  // Une photo de presse avec sa légende et son crédit
+  FX.register('photo-credit', {
+    setup: function (el) {
+      var cap = el.dataset.fxCaption || 'Les quais au petit matin, après la tempête.', cr = el.dataset.fxCredit || 'Photo : Atelier fictif';
+      var fc = document.createElement('figcaption');
+      fc.innerHTML = '<span>' + cap + '</span><small>' + cr + '</small>';
+      el.appendChild(fc);
+      el.tabIndex = 0;
+    }
+  });
 })(window.FX);
