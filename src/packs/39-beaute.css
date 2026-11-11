@@ -1,1 +1,15 @@
 /* Pack 39 — Beauté */
+
+/* shade-match : trouver sa teinte */
+[data-fx="shade-match"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="shade-match"] label { display: grid; grid-template-columns: auto 1fr; gap: 6px; }
+[data-fx="shade-match"] input { min-width: 0; accent-color: var(--fx-accent); }
+[data-fx="shade-match"] .fx-shm { display: flex; gap: 3px; }
+[data-fx="shade-match"] .fx-shm button { flex: 1; padding: 3px 0; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="shade-match"] .fx-shm [aria-checked="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
+[data-fx="shade-match"] .fx-shm-r { display: flex; gap: 2px; }
+[data-fx="shade-match"] .fx-shm-r i { flex: 1; height: 26px; border-radius: 4px; transition: transform .25s var(--fx-ease-spring); }
+[data-fx="shade-match"] .fx-shm-r .fx-on { transform: translateY(-5px) scale(1.15); box-shadow: 0 0 0 2px currentColor; }
+[data-fx="shade-match"] output { display: flex; gap: 8px; align-items: center; }
+[data-fx="shade-match"] output::before { content: ''; width: 22px; height: 26px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--fx-c); transition: background .3s; }
+[data-fx="shade-match"] output b { font-size: 16px; }
