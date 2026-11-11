@@ -74,4 +74,18 @@
       el.appendChild(box);
     }
   });
+
+  // Une signature d'article qui ouvre la fiche de son auteur
+  FX.register('byline-card', {
+    setup: function (el) {
+      var n = el.dataset.fxName || 'Inès Faure', r = el.dataset.fxRole || 'Journaliste, environnement', bio = el.dataset.fxBio || 'Suit les questions de littoral et de climat depuis dix ans.', A = (el.dataset.fxItems || 'La digue qui ne tient plus|Les dunes reculent').split('|'), id = 'fxbl' + Math.floor(U.rand(1e5, 1e6));
+      el.innerHTML = '<span>Par</span> <button type="button" aria-expanded="false" aria-controls="' + id + '">' + n + '</button><div class="fx-blc" id="' + id + '" hidden><b>' + n + '</b><small>' + r + '</small><p>' + bio + '</p><ul>' + A.map(function (a) { return '<li><a href="#">' + a + '</a></li>'; }).join('') + '</ul></div>';
+      var b = el.querySelector('button'), c = el.querySelector('.fx-blc');
+      var set = function (o) { c.hidden = !o; b.setAttribute('aria-expanded', o); };
+      b.addEventListener('click', function () { set(c.hidden); });
+      el.addEventListener('mouseenter', function () { set(true); });
+      el.addEventListener('mouseleave', function () { set(false); });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
+    }
+  });
 })(window.FX);
