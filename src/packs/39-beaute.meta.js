@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="eyeshadow-palette"></div>',
     '<div data-fx="eyeshadow-palette" style="color:var(--ink)"></div>',
     { a11y: 'Godets en groupe radio nommés avec leur fini, choix annoncé.' }),
+  E('blush-stroke', 'Texte',
+    'Un pinceau à blush balaie le titre et laisse une trace poudrée dessous.',
+    'Doux et lumineux, une touche de couleur.',
+    '- `--fx-blush`',
+    'Maquillage, beauté, mode.',
+    'Un titre sur plusieurs lignes : la trace n\'en suit qu\'une.',
+    '<h2 data-fx="blush-stroke">Éclat</h2>',
+    '<h2 class="demo-title" data-fx="blush-stroke">Éclat</h2>',
+    { trigger: 'Rejouer', a11y: 'Texte intact, pinceau masqué.' }),
 ];
