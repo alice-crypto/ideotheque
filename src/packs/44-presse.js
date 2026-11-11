@@ -288,4 +288,13 @@
       });
     }
   });
+
+  // Une une de journal qui se compose bloc par bloc
+  FX.register('front-page-grid', {
+    entrance: true,
+    setup: function (el) {
+      var A = (el.dataset.fxItems || 'La digue tiendra-t-elle l\'hiver ?|Budget : les écoles d\'abord|Le festival double sa jauge|Pont : réouverture ce soir').split('|');
+      el.innerHTML = '<header>' + (el.dataset.fxTitle || 'Le Quotidien du Port') + '<small>' + new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + '</small></header><div class="fx-fpg">' + A.map(function (a, i) { return '<a href="#" class="' + (i ? '' : 'fx-lead') + '" style="--fx-i:' + i + '"><i aria-hidden="true"></i>' + a + '</a>'; }).join('') + '</div>';
+    }
+  });
 })(window.FX);
