@@ -82,4 +82,19 @@
       U.ensurePositioned(el);
     }
   });
+
+  // Le faisceau d'un projecteur, avec sa poussière qui danse
+  FX.register('projector-beam', {
+    setup: function (el) {
+      var box = U.make('div', 'fx-pb2', el);
+      box.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 26; i++) {
+        var d = U.make('i', '', box);
+        d.style.left = U.rand(10, 95) + '%'; d.style.top = U.rand(20, 80) + '%';
+        d.style.setProperty('--fx-t', U.rand(6, 14).toFixed(1) + 's');
+        d.style.setProperty('--fx-d', -U.rand(0, 14).toFixed(1) + 's');
+        d.style.setProperty('--fx-x', U.rand(-20, 20).toFixed(0) + 'px');
+      }
+    }
+  });
 })(window.FX);
