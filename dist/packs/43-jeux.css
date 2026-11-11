@@ -247,3 +247,12 @@
 [data-fx="difficulty-select"][data-fx-level="2"] [aria-checked="true"] i { animation: fx-diff-shiver .15s linear infinite alternate; }
 [data-fx="difficulty-select"] output { font-weight: 700; text-align: center; }
 @keyframes fx-diff-shiver { to { transform: translateX(1px); } }
+
+/* press-start : un écran titre */
+[data-fx="press-start"] { display: grid; gap: 12px; justify-items: center; padding: 18px; background: #0b0d22; color: #fff; text-align: center; }
+[data-fx="press-start"] b { font: 900 34px/1 ui-monospace, monospace; letter-spacing: .1em; color: #ffd24c; text-shadow: 3px 3px 0 #d63a2f, 6px 6px 0 #2f74d6; }
+[data-fx="press-start"] button { padding: 2px 8px; border: 0; background: none; color: #fff; font: 700 12px ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; animation: fx-start-blink 1s steps(2) infinite; }
+[data-fx="press-start"].fx-go button { animation: fx-start-blink .12s steps(2) 6; color: #5be37a; }
+[data-fx="press-start"].fx-go b { animation: fx-start-zoom .6s ease-in .4s forwards; }
+@keyframes fx-start-blink { 50% { opacity: 0; } }
+@keyframes fx-start-zoom { to { transform: scale(1.4); opacity: 0; } }

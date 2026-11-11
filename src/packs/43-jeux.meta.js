@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="difficulty-select"></div>',
     '<div data-fx="difficulty-select" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, niveau annoncé.' }),
+  E('press-start', 'Texte',
+    'Un écran titre fait clignoter son invitation, et part au premier appui.',
+    'La borne d\'arcade de la salle de jeux.',
+    '- `data-fx-title`, `data-fx-label` ; événement `fx:start`',
+    'Jeux, quiz, pages d\'accueil rétro.',
+    'Un clignotement en grande taille : gardez-le court et petit.',
+    '<div data-fx="press-start" data-fx-title="PHARE"></div>',
+    '<div data-fx="press-start" style="width:200px"></div>',
+    { a11y: 'Vrai bouton, activable à Entrée, texte réel. La bibliothèque coupe le clignotement en mouvement réduit.' }),
 ];

@@ -463,4 +463,15 @@
       });
     }
   });
+
+  // Un écran titre qui attend qu'on appuie pour commencer
+  FX.register('press-start', {
+    setup: function (el) {
+      var t = el.dataset.fxTitle || 'PHARE', s = el.dataset.fxLabel || 'Appuyez sur Entrée';
+      el.innerHTML = '<b>' + t + '</b><button type="button">' + s + '</button>';
+      var b = el.querySelector('button');
+      var go = function () { el.classList.add('fx-go'); b.textContent = 'C\'est parti'; el.dispatchEvent(new CustomEvent('fx:start', { bubbles: true })); };
+      b.addEventListener('click', go);
+    }
+  });
 })(window.FX);
