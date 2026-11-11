@@ -364,4 +364,25 @@
       el.innerHTML = '<i class="fx-sd3-p"></i><i class="fx-sd3-d"></i><i class="fx-sd3-w"></i><i class="fx-sd3-w"></i>';
     }
   });
+
+  // Composer son coffret : trois échantillons, pas un de plus
+  FX.register('sample-box', {
+    setup: function (el) {
+      var P = (el.dataset.fxItems || 'Sérum:#e8b24e|Crème:#f3e8de|Huile:#c98b45|Brume:#b8d6f0|Baume:#d48c96|Masque:#8aa58a').split('|').map(function (r) { return r.split(':'); }), max = U.num(el, 'fxMax', 3), pick = [];
+      el.innerHTML = '<div class="fx-sbx" aria-hidden="true"></div><div class="fx-sbx-l"></div><output aria-live="polite"></output>';
+      var box = el.querySelector('.fx-sbx'), l = el.querySelector('.fx-sbx-l'), o = el.querySelector('output');
+      for (var i = 0; i < max; i++) U.make('i', '', box);
+      var show = function () {
+        Array.prototype.forEach.call(box.children, function (s, i) { var p = P[pick[i]]; s.style.background = p ? p[1] : ''; s.classList.toggle('fx-on', !!p); });
+        l.querySelectorAll('button').forEach(function (b, i) { var on = pick.indexOf(i) >= 0; b.setAttribute('aria-pressed', on); b.disabled = !on && pick.length >= max; });
+        o.textContent = pick.length === max ? 'Coffret complet' : (max - pick.length) + ' à choisir';
+      };
+      P.forEach(function (p, i) {
+        var b = U.make('button', '', l);
+        b.type = 'button'; b.textContent = p[0];
+        b.addEventListener('click', function () { var k = pick.indexOf(i); if (k >= 0) pick.splice(k, 1); else pick.push(i); show(); });
+      });
+      show();
+    }
+  });
 })(window.FX);
