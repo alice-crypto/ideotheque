@@ -325,4 +325,18 @@
       });
     }
   });
+
+  // La ola qui fait le tour des tribunes
+  FX.register('stadium-wave', {
+    setup: function (el) {
+      var C = U.num(el, 'fxCols', 26), R = 4, box = U.make('div', 'fx-sw3', el), col = (el.dataset.fxItems || '#e1352c|#f2f2f2|#2d6fd2').split('|');
+      box.setAttribute('aria-hidden', 'true');
+      box.style.setProperty('--fx-c', C);
+      for (var y = 0; y < R; y++) for (var x = 0; x < C; x++) {
+        var p = U.make('i', '', box);
+        p.style.setProperty('--fx-d', (x * .06 + y * .02).toFixed(2) + 's');
+        p.style.background = col[(x * 7 + y * 3) % col.length];
+      }
+    }
+  });
 })(window.FX);
