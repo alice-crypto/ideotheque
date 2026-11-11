@@ -1,0 +1,12 @@
+/* Pack 43 — Jeux */
+
+/* dice-roll : lancer des dés */
+[data-fx="dice-roll"] { display: grid; gap: 7px; justify-items: center; font-size: 13px; }
+[data-fx="dice-roll"] .fx-dr4 { display: flex; gap: 14px; }
+[data-fx="dice-roll"] .fx-dr4 > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: 54px; height: 54px; padding: 7px; box-sizing: border-box; border-radius: 10px; background: #f6f3ec; box-shadow: inset 0 -4px 0 #d8d2c4, 0 4px 8px #0006; }
+[data-fx="dice-roll"] .fx-dr4 i { border-radius: 50%; }
+[data-fx="dice-roll"] .fx-dr4 .fx-on { background: #1b1b1b; }
+[data-fx="dice-roll"] .fx-go { animation: fx-dice-tumble .5s cubic-bezier(.3, .6, .4, 1); }
+[data-fx="dice-roll"] button { padding: 5px 16px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="dice-roll"] output { font-weight: 800; font-size: 16px; min-height: 1.3em; }
+@keyframes fx-dice-tumble { 0% { transform: translateY(-30px) rotate(-180deg); } 60% { transform: translateY(4px) rotate(20deg); } 100% { transform: none; } }
