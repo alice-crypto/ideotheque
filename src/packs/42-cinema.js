@@ -97,4 +97,21 @@
       }
     }
   });
+
+  // L'amorce d'un film : 5, 4, 3, 2, 1, puis le contenu
+  FX.register('film-leader', {
+    entrance: true,
+    setup: function (el) {
+      var t = el.innerHTML;
+      el.innerHTML = '<div class="fx-fl2" aria-hidden="true"><i></i><b>5</b></div><div class="fx-fl2-c">' + t + '</div>';
+    },
+    enter: function (el) {
+      var b = el.querySelector('b'), n = 5, s = el.querySelector('.fx-fl2');
+      el.classList.remove('fx-done');
+      if (U.reduced) { el.classList.add('fx-done'); return; }
+      b.textContent = n; s.classList.remove('fx-go'); void s.offsetWidth; s.classList.add('fx-go');
+      clearInterval(el._fxIv);
+      el._fxIv = setInterval(function () { n--; if (!n) { clearInterval(el._fxIv); el.classList.add('fx-done'); return; } b.textContent = n; s.classList.remove('fx-go'); void s.offsetWidth; s.classList.add('fx-go'); }, 520);
+    }
+  });
 })(window.FX);
