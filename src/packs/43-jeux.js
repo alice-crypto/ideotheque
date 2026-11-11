@@ -84,4 +84,30 @@
     },
     trigger: function (el) { el._fxShow(); }
   });
+
+  // Un jeu de paires : retrouver les cartes identiques
+  FX.register('memory-pairs', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || '☀|☂|★|♣').split('|'), D = S.concat(S), open = [], moves = 0, found = 0;
+      for (var i = D.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = D[i]; D[i] = D[j]; D[j] = t; }
+      var box = U.make('div', 'fx-mem', el), o = U.make('output', '', el);
+      o.setAttribute('aria-live', 'polite');
+      D.forEach(function (s, k) {
+        var b = U.make('button', '', box);
+        b.type = 'button'; b.dataset.s = s; b.setAttribute('aria-label', 'Carte ' + (k + 1)); b.innerHTML = '<span>' + s + '</span>';
+        b.addEventListener('click', function () {
+          if (open.length === 2 || b.classList.contains('fx-open')) return;
+          b.classList.add('fx-open'); b.setAttribute('aria-label', 'Carte ' + (k + 1) + ', ' + s);
+          open.push(b);
+          if (open.length === 2) {
+            moves++;
+            var a = open[0], c = open[1];
+            if (a.dataset.s === c.dataset.s) { a.disabled = c.disabled = true; open = []; found++; o.textContent = found === S.length ? 'Gagné en ' + moves + ' coups !' : 'Paire trouvée'; }
+            else setTimeout(function () { a.classList.remove('fx-open'); c.classList.remove('fx-open'); a.setAttribute('aria-label', a.getAttribute('aria-label').split(',')[0]); c.setAttribute('aria-label', c.getAttribute('aria-label').split(',')[0]); open = []; o.textContent = moves + ' coups'; }, 750);
+          }
+        });
+      });
+      o.textContent = 'Retrouvez les ' + S.length + ' paires';
+    }
+  });
 })(window.FX);
