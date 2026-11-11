@@ -315,4 +315,21 @@
       b.addEventListener('click', function () { var ok = 0; I.forEach(function (i) { var g = i.value === i.dataset.a; i.classList.toggle('fx-ok', g); i.classList.toggle('fx-ko', !!i.value && !g); if (g) ok++; }); o.textContent = ok === I.length ? 'Grille complète !' : ok + ' lettres justes sur ' + I.length; });
     }
   });
+
+  // Un communiqué sous embargo, révélé à l'heure dite
+  FX.register('embargo-countdown', {
+    setup: function (el) {
+      var at = el.dataset.fxDate ? new Date(el.dataset.fxDate) : new Date(Date.now() + U.num(el, 'fxSeconds', 8) * 1000), c = el.innerHTML;
+      el.innerHTML = '<div class="fx-em" role="timer"><b>Sous embargo</b><span></span></div><div class="fx-em-c" hidden>' + c + '</div>';
+      var s = el.querySelector('.fx-em span'), box = el.querySelector('.fx-em-c');
+      var go = function () {
+        var l = at - Date.now();
+        if (l <= 0) { clearInterval(iv); el.classList.add('fx-free'); box.hidden = false; s.textContent = 'Embargo levé à ' + at.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); return; }
+        var t = Math.ceil(l / 1000);
+        s.textContent = 'Levée dans ' + (t >= 3600 ? Math.floor(t / 3600) + ' h ' : '') + Math.floor(t / 60) % 60 + ' min ' + String(t % 60).padStart(2, '0') + ' s';
+      };
+      var iv = setInterval(go, 1000);
+      go();
+    }
+  });
 })(window.FX);
