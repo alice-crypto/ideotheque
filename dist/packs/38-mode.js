@@ -160,4 +160,20 @@
       U.ensurePositioned(el);
     }
   });
+
+  // Une sortie de collection : le compte à rebours, puis le bouton
+  FX.register('drop-countdown', {
+    setup: function (el) {
+      var at = el.dataset.fxDate ? new Date(el.dataset.fxDate) : new Date(Date.now() + 86400000 * 2.4), U2 = ['j', 'h', 'min', 's'];
+      el.innerHTML = '<div class="fx-dc2" role="timer">' + U2.map(function (u) { return '<span><b>00</b><small>' + u + '</small></span>'; }).join('') + '</div><a class="fx-dc2-a" href="' + (el.dataset.fxHref || '#') + '" hidden>' + (el.dataset.fxLabel || 'Découvrir la collection') + '</a>';
+      var B = el.querySelectorAll('.fx-dc2 b'), a = el.querySelector('a');
+      var go = function () {
+        var s = Math.max(0, Math.floor((at - Date.now()) / 1000)), V = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+        B.forEach(function (b, i) { var t = String(V[i]).padStart(2, '0'); if (b.textContent !== t) { b.textContent = t; b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); } });
+        if (!s) { el.classList.add('fx-live'); a.hidden = false; clearInterval(iv); }
+      };
+      var iv = setInterval(go, 1000);
+      go();
+    }
+  });
 })(window.FX);

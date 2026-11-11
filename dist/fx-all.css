@@ -9282,6 +9282,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 .fx-in[data-fx="stitch-underline"] .fx-su-n { animation: fx-stitch-needle 1.4s steps(18) forwards; }
 @keyframes fx-stitch-needle { 0% { left: 0; opacity: 1; } 99% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
 
+/* drop-countdown : une sortie de collection */
+[data-fx="drop-countdown"] { display: grid; gap: 8px; justify-items: center; font-size: 11px; }
+[data-fx="drop-countdown"] .fx-dc2 { display: flex; gap: 6px; }
+[data-fx="drop-countdown"] span { display: grid; justify-items: center; min-width: 40px; padding: 5px 0; border: 1px solid currentColor; }
+[data-fx="drop-countdown"] b { font: 800 22px/1 ui-monospace, monospace; }
+[data-fx="drop-countdown"] b.fx-go { animation: fx-drop-digit .3s var(--fx-ease-out); }
+[data-fx="drop-countdown"] small { font-size: 9px; opacity: .7; }
+[data-fx="drop-countdown"] a { padding: 7px 14px; background: currentColor; text-decoration: none; font-weight: 800; }
+[data-fx="drop-countdown"] a { color: inherit; background: var(--fx-accent); }
+@keyframes fx-drop-digit { from { transform: translateY(-8px); opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

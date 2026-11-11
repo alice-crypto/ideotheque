@@ -84,4 +84,13 @@ module.exports = [
     '<h2 data-fx="stitch-underline">Fait main</h2>',
     '<h2 class="demo-title" data-fx="stitch-underline">Fait main</h2>',
     { trigger: 'Rejouer', a11y: 'Le texte reste intact, l\'aiguille est masquée.' }),
+  E('drop-countdown', 'État',
+    'Un compte à rebours mène à une sortie, puis cède la place au lien.',
+    'L\'attente d\'une nouveauté, avec une vraie date.',
+    '- `data-fx-date`, `data-fx-href`, `data-fx-label`',
+    'Collections, lancements, billetteries.',
+    'Un faux compte à rebours qui repart à zéro : ce serait trompeur.',
+    '<div data-fx="drop-countdown" data-fx-date="2027-03-01T10:00"></div>',
+    '<div data-fx="drop-countdown" style="color:var(--ink)"></div>',
+    { a11y: 'Rôle `timer`, lien réel qui apparaît à la sortie.' }),
 ];

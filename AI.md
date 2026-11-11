@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->895<!-- /total --> effets.
+La bibliothèque contient <!-- total -->896<!-- /total --> effets.
 
 ## Règles
 
@@ -915,6 +915,7 @@ La bibliothèque contient <!-- total -->895<!-- /total --> effets.
 | `rooms-left` | État | Une façade montre les chambres encore libres, avec la date de la donnée et sans fausse urgence |
 | `gate-countdown` | État | Un compte à rebours d'embarquement change d'état, jusqu'à la fermeture de la porte |
 | `world-clock` | État | Plusieurs villes affichent leur heure réelle, sur une bande de jour et de nuit |
+| `drop-countdown` | État | Un compte à rebours mène à une sortie, puis cède la place au lien |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)
