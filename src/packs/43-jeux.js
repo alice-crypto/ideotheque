@@ -447,4 +447,20 @@
       draw();
     }
   });
+
+  // Choisir la difficulté : chaque niveau dit ce qui vous attend
+  FX.register('difficulty-select', {
+    setup: function (el) {
+      var D = [['Balade', 'Pour découvrir l\'histoire', 1], ['Aventure', 'Un vrai défi, juste ce qu\'il faut', 2], ['Épreuve', 'Pour les joueurs aguerris', 3]];
+      el.innerHTML = '<div class="fx-ds3" role="radiogroup" aria-label="Difficulté"></div><output aria-live="polite"></output>';
+      var g = el.firstChild, o = el.lastChild;
+      D.forEach(function (d, i) {
+        var b = U.make('button', '', g);
+        b.type = 'button'; b.setAttribute('role', 'radio');
+        b.innerHTML = '<i aria-hidden="true">' + '☠'.repeat(d[2]) + '</i><b>' + d[0] + '</b>';
+        b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); el.dataset.fxLevel = i; o.textContent = d[0] + ' : ' + d[1]; });
+        if (i === 1) b.click();
+      });
+    }
+  });
 })(window.FX);
