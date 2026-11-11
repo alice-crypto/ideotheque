@@ -10486,6 +10486,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-ach-in { from { opacity: 0; transform: translateY(24px) scale(.95); } }
 @keyframes fx-ach-star { from { transform: rotate(-360deg) scale(.4); } }
 
+/* memory-pairs : un jeu de paires */
+[data-fx="memory-pairs"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 210px)); font-size: 12px; }
+[data-fx="memory-pairs"] .fx-mem { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+[data-fx="memory-pairs"] button { position: relative; aspect-ratio: .8; padding: 0; border: 0; border-radius: 6px; background: var(--fx-accent); color: #111; font-size: 22px; cursor: pointer; transform: rotateY(180deg); transition: transform .35s var(--fx-ease-out), background .35s; }
+[data-fx="memory-pairs"] button span { opacity: 0; transition: opacity .1s .15s; }
+[data-fx="memory-pairs"] .fx-open { transform: none; background: #f6f3ec; }
+[data-fx="memory-pairs"] .fx-open span { opacity: 1; }
+[data-fx="memory-pairs"] button:disabled { background: #c9ecd3; cursor: default; }
+[data-fx="memory-pairs"] output { font-weight: 700; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
