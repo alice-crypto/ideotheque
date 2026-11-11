@@ -216,4 +216,31 @@
       });
     }
   });
+
+  // Un plateau de parcours : le pion avance au dé, case par case
+  FX.register('board-move', {
+    setup: function (el) {
+      var N = 20, pos = 0, special = { 5: 3, 11: -4, 16: 2 };
+      var box = U.make('div', 'fx-bm3', el), b = U.make('button', '', el), o = U.make('output', '', el);
+      o.setAttribute('aria-live', 'polite');
+      for (var i = 0; i < N; i++) { var c = U.make('i', special[i] ? (special[i] > 0 ? 'fx-up2' : 'fx-dn2') : '', box); c.textContent = i + 1; var r = Math.floor(i / 5), x = r % 2 ? 4 - i % 5 : i % 5; c.style.gridRow = 4 - r; c.style.gridColumn = x + 1; }
+      var pawn = U.make('u', '', box);
+      var place = function () { var c = box.children[pos]; pawn.style.gridRow = c.style.gridRow; pawn.style.gridColumn = c.style.gridColumn; };
+      b.type = 'button'; b.textContent = 'Lancer le dé';
+      b.addEventListener('click', function () {
+        var d = 1 + Math.floor(Math.random() * 6), k = 0;
+        b.disabled = true;
+        var step = function () {
+          if (k < d && pos < N - 1) { pos++; k++; place(); setTimeout(step, U.reduced ? 0 : 220); return; }
+          var msg = 'Dé : ' + d + ', case ' + (pos + 1);
+          if (special[pos]) { pos = U.clamp(pos + special[pos], 0, N - 1); msg += special[pos] ? '' : ''; msg += ' · ' + (pos > 0 ? 'case spéciale, case ' + (pos + 1) : ''); place(); }
+          if (pos === N - 1) msg = 'Arrivée !';
+          o.textContent = msg;
+          b.disabled = pos === N - 1;
+        };
+        step();
+      });
+      place();
+    }
+  });
 })(window.FX);
