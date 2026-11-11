@@ -9795,6 +9795,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="match-timeline"] .fx-rouge span { color: #e1352c; }
 [data-fx="match-timeline"] ol { display: grid; gap: 1px; margin: 6px 0 0; padding: 0; list-style: none; }
 
+/* standings-table : un classement */
+[data-fx="standings-table"] { width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="standings-table"] table { width: 100%; border-collapse: collapse; }
+[data-fx="standings-table"] th { font-size: 9px; font-weight: 400; opacity: .65; text-align: left; }
+[data-fx="standings-table"] td, [data-fx="standings-table"] th { padding: 3px 4px; }
+[data-fx="standings-table"] tbody tr { animation: fx-standings-in .35s var(--fx-ease-out) calc(var(--fx-i) * 70ms) backwards; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+[data-fx="standings-table"] tbody tr:first-child { background: color-mix(in srgb, var(--fx-accent) 20%, transparent); }
+[data-fx="standings-table"] i { font-style: normal; font-size: 8px; }
+[data-fx="standings-table"] .fx-up { color: var(--fx-up, #2eaf63); }
+[data-fx="standings-table"] .fx-dn { color: var(--fx-down, #e10600); }
+[data-fx="standings-table"] small { opacity: .6; font-size: 9px; }
+@keyframes fx-standings-in { from { opacity: 0; transform: translateX(-8px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -16673,6 +16673,20 @@
       el.innerHTML = h;
     }
   });
+
+  // Un classement trié par points, avec la tendance de chaque équipe
+  FX.register('standings-table', {
+    setup: function (el) {
+      var R = (el.dataset.fxItems || 'Rives:24:+11:2|Vallons:24:+8:1|Monts:21:+4:4|Plaines:19:-1:3|Côtes:16:-6:5').split('|').map(function (r) { var p = r.split(':'); return { n: p[0], p: +p[1], d: +p[2], prev: +p[3] }; });
+      R.sort(function (a, b) { return b.p - a.p || b.d - a.d; });
+      var h = '<table><thead><tr><th>#</th><th>Équipe</th><th>Pts</th><th>Diff.</th></tr></thead><tbody>';
+      R.forEach(function (r, i) {
+        var m = r.prev - (i + 1), t = m > 0 ? '<i class="fx-up" aria-label="monte">▲</i>' : m < 0 ? '<i class="fx-dn" aria-label="descend">▼</i>' : '<i aria-label="stable">–</i>';
+        h += '<tr style="--fx-i:' + i + '"><td>' + (i + 1) + '</td><td>' + t + ' ' + r.n + '</td><td><b>' + r.p + '</b></td><td>' + (r.d > 0 ? '+' : '') + r.d + '</td></tr>';
+      });
+      el.innerHTML = h + '</tbody></table><small>Classement fictif</small>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

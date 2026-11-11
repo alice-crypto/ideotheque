@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="match-timeline" data-fx-items="12:but:h:Martin"></div>',
     '<div data-fx="match-timeline" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Tous les événements sont écrits dans une liste ordonnée.' }),
+  E('standings-table', 'Présentation',
+    'Un classement se trie par points et différence, avec la tendance de chaque équipe.',
+    'Le dimanche soir, devant les résultats.',
+    '- `data-fx-items` : « équipe:points:diff:rang précédent » séparés par `|`',
+    'Ligues, tournois, classements internes.',
+    'Un classement non actualisé présenté comme officiel.',
+    '<div data-fx="standings-table" data-fx-items="Rives:24:+11:2"></div>',
+    '<div data-fx="standings-table" style="color:var(--ink)"></div>',
+    { a11y: 'Vrai tableau, tendances nommées.' }),
 ];
