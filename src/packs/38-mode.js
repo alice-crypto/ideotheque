@@ -371,4 +371,13 @@
       C.forEach(function (c, i) { var s = U.make('i', '', box); s.style.setProperty('--fx-c', c); s.style.setProperty('--fx-d', -i * (8 / C.length) + 's'); });
     }
   });
+
+  // Un bouton qui se coud quand on le presse
+  FX.register('button-sew', {
+    setup: function (el) {
+      var l = el.textContent.trim() || 'Valider';
+      el.innerHTML = '<span class="fx-bs2" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle class="h" cx="14" cy="14" r="2.5"/><circle class="h" cx="26" cy="14" r="2.5"/><circle class="h" cx="14" cy="26" r="2.5"/><circle class="h" cx="26" cy="26" r="2.5"/><path pathLength="1" d="M14 14 26 26M26 14 14 26"/></svg></span><span>' + l + '</span>';
+      el.addEventListener('click', function () { el.classList.remove('fx-sewn'); void el.offsetWidth; el.classList.add('fx-sewn'); });
+    }
+  });
 })(window.FX);
