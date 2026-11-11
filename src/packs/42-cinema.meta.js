@@ -120,4 +120,13 @@ module.exports = [
     '<p data-fx="spoiler-reveal">Le phare était allumé depuis le début.</p>',
     '<p data-fx="spoiler-reveal" style="margin:0;width:215px;color:var(--ink);font-size:13px">Le gardien du phare était le narrateur depuis la première scène.</p>',
     { a11y: 'Le texte est masqué aux lecteurs d\'écran jusqu\'à l\'affichage, et reçoit le focus ensuite.' }),
+  E('genre-blend', 'Micro-interaction',
+    'Trois curseurs mélangent des genres, et le film le plus proche est proposé.',
+    'Fini les vingt minutes à hésiter devant le catalogue.',
+    'Aucun réglage dans l\'attribut : les films d\'exemple sont fictifs.',
+    'Plateformes, ciné-clubs, librairies.',
+    'De recommander de vrais films sans données réelles.',
+    '<div data-fx="genre-blend"></div>',
+    '<div data-fx="genre-blend" style="color:var(--ink)"></div>',
+    { a11y: 'Curseurs étiquetés, proposition annoncée.' }),
 ];

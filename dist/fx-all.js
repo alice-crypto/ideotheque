@@ -17604,6 +17604,24 @@
       b.addEventListener('click', function () { el.classList.add('fx-shown'); s.removeAttribute('aria-hidden'); b.remove(); s.tabIndex = -1; s.focus(); });
     }
   });
+
+  // Mélanger les genres pour trouver son film du soir
+  FX.register('genre-blend', {
+    setup: function (el) {
+      var G = [['Comédie', '#f2c81f'], ['Suspense', '#2d4f8b'], ['Romance', '#e15d7a']], F = [['Le Quai des rires', [.7, .1, .2]], ['Nuit blanche', [.1, .8, .1]], ['Deux saisons', [.2, .1, .7]], ['Fausse piste', [.45, .45, .1]], ['Le Bal des voisins', [.45, .1, .45]]];
+      el.innerHTML = G.map(function (g, i) { return '<label>' + g[0] + '<input type="range" min="0" max="10" value="' + [6, 3, 4][i] + '"></label>'; }).join('') + '<div class="fx-gb" aria-hidden="true"></div><output aria-live="polite"></output>';
+      var I = el.querySelectorAll('input'), bar = el.querySelector('.fx-gb'), o = el.querySelector('output');
+      G.forEach(function (g) { U.make('i', '', bar).style.background = g[1]; });
+      var go = function () {
+        var v = Array.prototype.map.call(I, function (i) { return +i.value; }), t = v.reduce(function (a, b) { return a + b; }, 0) || 1, q = v.map(function (x) { return x / t; }), best = F[0], bd = 9;
+        Array.prototype.forEach.call(bar.children, function (b, i) { b.style.flexGrow = q[i] + .001; });
+        F.forEach(function (f) { var d = f[1].reduce(function (a, x, i) { return a + Math.abs(x - q[i]); }, 0); if (d < bd) { bd = d; best = f; } });
+        o.innerHTML = 'Ce soir : <b>' + best[0] + '</b> (film fictif)';
+      };
+      el.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
