@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="standings-table" data-fx-items="Rives:24:+11:2"></div>',
     '<div data-fx="standings-table" style="color:var(--ink)"></div>',
     { a11y: 'Vrai tableau, tendances nommées.' }),
+  E('grade-convert', 'Micro-interaction',
+    'Une cotation française se convertit en cotations américaine et britannique, avec une paroi qui s\'allume.',
+    'Comprendre une voie, où qu\'on grimpe.',
+    '- `data-fx-index` (4)',
+    'Escalade, salles de bloc, guides de voies.',
+    'De prendre ces équivalences pour exactes : elles se discutent toujours.',
+    '<div data-fx="grade-convert" data-fx-index="4"></div>',
+    '<div data-fx="grade-convert" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur avec `aria-valuetext`, équivalences écrites.' }),
 ];
