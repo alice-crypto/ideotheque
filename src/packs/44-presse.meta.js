@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="live-blog" data-fx-items="Les bureaux ouvrent."></div>',
     '<div data-fx="live-blog" style="color:var(--ink)"></div>',
     { trigger: 'Nouvelle entrée', a11y: 'Liste ordonnée annoncée, heure écrite.' }),
+  E('quote-share', 'Micro-interaction',
+    'Sélectionner une phrase d\'un article fait apparaître un bouton pour la partager.',
+    'Citer un article, sans copier-coller maladroit.',
+    'Aucun réglage. Utilise le partage natif s\'il existe, sinon le presse-papiers.',
+    'Médias, blogs, essais, rapports.',
+    'De gêner la sélection pour copier : le bouton disparaît dès qu\'on désélectionne.',
+    '<article data-fx="quote-share"><p>…</p></article>',
+    '<div data-fx="quote-share" style="width:215px;color:var(--ink);font-size:13px;line-height:1.5;padding-top:30px"><p style="margin:0">Sélectionnez une phrase de ce paragraphe pour faire apparaître le bouton de partage juste au-dessus.</p></div>',
+    { a11y: 'Vrai bouton, résultat annoncé. Le partage reste aussi possible par les menus du navigateur.' }),
 ];

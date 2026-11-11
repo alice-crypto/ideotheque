@@ -37,4 +37,30 @@
     },
     trigger: function (el) { el._fxAdd(); }
   });
+
+  // Sélectionner une phrase dans un article fait apparaître un bouton de partage
+  FX.register('quote-share', {
+    setup: function (el) {
+      var bar = U.make('div', 'fx-qs', el), b = U.make('button', '', bar), o = U.make('output', '', el);
+      b.type = 'button'; b.textContent = 'Partager la citation';
+      o.setAttribute('aria-live', 'polite');
+      U.ensurePositioned(el);
+      var cur = '';
+      document.addEventListener('selectionchange', function () {
+        var s = window.getSelection(), t = s.toString().trim();
+        if (!t || !s.rangeCount || !el.contains(s.anchorNode) || t.length < 8) { bar.classList.remove('fx-on'); return; }
+        var r = s.getRangeAt(0).getBoundingClientRect(), R = el.getBoundingClientRect();
+        bar.style.left = (r.left + r.width / 2 - R.left) + 'px'; bar.style.top = (r.top - R.top) + 'px';
+        bar.classList.add('fx-on'); cur = t;
+      });
+      b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      b.addEventListener('click', function () {
+        var text = '« ' + cur + ' »';
+        if (navigator.share) navigator.share({ text: text, url: location.href }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + location.href).catch(function () {});
+        o.textContent = 'Citation prête à partager';
+        bar.classList.remove('fx-on');
+      });
+    }
+  });
 })(window.FX);
