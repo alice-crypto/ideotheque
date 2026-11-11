@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="swatch-stock"></div>',
     '<div data-fx="swatch-stock" style="color:var(--ink)"></div>',
     { a11y: 'Coloris en groupe radio nommé, tailles épuisées désactivées.' }),
+  E('fabric-weave', 'Image',
+    'Un rond de tissu montre l\'armure choisie, dessinée fil par fil.',
+    'Le regard du drapier, qui comprend le tissu.',
+    '- `data-fx-warp`, `data-fx-weft` : couleurs des fils\n- `--fx-s` (120px)',
+    'Mode, tissus, ameublement.',
+    'De remplacer une vraie photo du tissu : c\'est un schéma.',
+    '<div data-fx="fabric-weave" data-fx-warp="#2a3a5c"></div>',
+    '<div data-fx="fabric-weave" style="color:var(--ink)"></div>',
+    { a11y: 'Image nommée par son armure, boutons `aria-pressed`.' }),
 ];
