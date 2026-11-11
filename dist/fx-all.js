@@ -17970,6 +17970,24 @@
       el._fxP.forEach(function (p) { var d = (ang - p.a + 360) % 360; p.e.style.opacity = Math.max(.15, 1 - d / 300).toFixed(2); });
     }
   });
+
+  // Une roue qui tourne et s'arrête sur un secteur tiré au sort
+  FX.register('prize-wheel', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Thé offert:3|Café offert:3|−10 %:2|Rejouer:2|Cookie:2').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1]]; }), n = S.length, rot = 0, C = ['#e8752c', '#2f74d6', '#2fb35a', '#a24be8', '#e8b11f', '#d63a2f'];
+      var g = 'conic-gradient(' + S.map(function (s, i) { return C[i % C.length] + ' ' + (i / n * 360) + 'deg ' + ((i + 1) / n * 360) + 'deg'; }).join(',') + ')';
+      el.innerHTML = '<div class="fx-pw3"><div class="w" style="background:' + g + '">' + S.map(function (s, i) { return '<span style="--fx-r:' + ((i + .5) / n * 360) + 'deg">' + s[0] + '</span>'; }).join('') + '</div><i aria-hidden="true"></i></div><button type="button">Tourner</button><output aria-live="polite"></output>';
+      var w = el.querySelector('.w'), b = el.querySelector('button'), o = el.querySelector('output'), tot = S.reduce(function (a, s) { return a + s[1]; }, 0);
+      b.addEventListener('click', function () {
+        var x = Math.random() * tot, k = 0;
+        S.some(function (s, i) { x -= s[1]; if (x < 0) { k = i; return true; } return false; });
+        rot += 360 * 5 + (360 - ((k + .5) / n * 360) - rot % 360);
+        w.style.transform = 'rotate(' + rot + 'deg)';
+        b.disabled = true;
+        setTimeout(function () { o.innerHTML = 'Résultat : <b>' + S[k][0] + '</b>'; b.disabled = false; }, U.reduced ? 0 : 3200);
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

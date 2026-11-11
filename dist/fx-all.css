@@ -10552,6 +10552,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="minimap-radar"] .fx-ally { background: #46c8ff; box-shadow: 0 0 6px #46c8ff; }
 [data-fx="minimap-radar"] b { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -6px -5px; border: 5px solid transparent; border-bottom: 10px solid #fff; }
 
+/* prize-wheel : une roue à tirage */
+[data-fx="prize-wheel"] { display: grid; gap: 6px; justify-items: center; font-size: 12px; }
+[data-fx="prize-wheel"] .fx-pw3 { position: relative; width: 150px; height: 150px; }
+[data-fx="prize-wheel"] .w { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 4px #fff, 0 4px 12px #0006; transition: transform 3.1s cubic-bezier(.15, .8, .15, 1); }
+[data-fx="prize-wheel"] .w span { position: absolute; left: 50%; top: 50%; width: 64px; margin-left: 0; transform: rotate(calc(var(--fx-r) - 90deg)); transform-origin: 0 0; color: #fff; font-size: 9px; font-weight: 800; text-align: right; padding-right: 6px; box-sizing: border-box; text-shadow: 0 1px 2px #0008; }
+[data-fx="prize-wheel"] .fx-pw3 > i { position: absolute; left: 50%; top: -6px; width: 0; height: 0; margin-left: -8px; border: 8px solid transparent; border-top: 16px solid #fff; filter: drop-shadow(0 2px 2px #0006); z-index: 1; }
+[data-fx="prize-wheel"] button { padding: 5px 16px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+[data-fx="prize-wheel"] button:disabled { opacity: .5; }
+[data-fx="prize-wheel"] output { min-height: 1.3em; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

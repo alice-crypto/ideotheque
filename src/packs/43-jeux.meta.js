@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="minimap-radar"></div>',
     '<div data-fx="minimap-radar"></div>',
     { a11y: 'Décoratif, masqué. Fixe en mouvement réduit.' }),
+  E('prize-wheel', 'Micro-interaction',
+    'Une roue tourne et ralentit jusqu\'à un secteur tiré selon des poids.',
+    'La petite excitation de la roue qui ralentit.',
+    '- `data-fx-items` : « gain:poids » séparés par `|`',
+    'Animations en magasin, jeux, événements.',
+    'Tout tirage engageant de l\'argent sans règlement : c\'est encadré par la loi.',
+    '<div data-fx="prize-wheel" data-fx-items="Thé offert:3|Rejouer:2"></div>',
+    '<div data-fx="prize-wheel" style="color:var(--ink)"></div>',
+    { a11y: 'Vrai bouton, désactivé pendant la rotation, résultat annoncé.' }),
 ];
