@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="cost-per-wear" data-fx-price-a="25" data-fx-price-b="140"></div>',
     '<div data-fx="cost-per-wear" style="color:var(--ink)"></div>',
     { a11y: 'Curseur étiqueté, conclusion annoncée.' }),
+  E('thread-spool', 'État',
+    'Une bobine tourne et déroule un fil ondulé pendant l\'attente.',
+    'Doux et artisanal, même pendant un chargement.',
+    '- `--fx-thread`, `--fx-w`, `data-fx-label`',
+    'Couture, merceries, mode.',
+    'Une attente sans fin : ajoutez un message passé quelques secondes.',
+    '<div data-fx="thread-spool"></div>',
+    '<div data-fx="thread-spool"></div>',
+    { a11y: 'Rôle `status` nommé. La bibliothèque coupe l\'animation en mouvement réduit.' }),
 ];

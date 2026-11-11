@@ -15874,6 +15874,15 @@
       go();
     }
   });
+
+  // Une bobine qui se déroule en attendant
+  FX.register('thread-spool', {
+    setup: function (el) {
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-label', el.dataset.fxLabel || 'Chargement');
+      el.innerHTML = '<div class="fx-sp3" aria-hidden="true"><i class="b"><u></u></i><svg viewBox="0 0 100 40"><path pathLength="1" d="M8 20C22 4 34 36 50 20S78 4 96 20"/></svg></div>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
