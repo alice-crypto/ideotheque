@@ -71,3 +71,15 @@
 [data-fx="foam-bubbles"] .fx-fb2 i.fx-pop { animation: fx-foam-pop .3s ease-out forwards; }
 @keyframes fx-foam-rise { 0% { transform: translate(0, 0); } 50% { transform: translate(10px, -120px); } 100% { transform: translate(-6px, -260px); } }
 @keyframes fx-foam-pop { to { transform: scale(1.8); opacity: 0; } }
+
+/* nail-polish : poser un vernis */
+[data-fx="nail-polish"] { display: grid; gap: 6px; justify-items: center; width: min(100%, var(--fx-w, 210px)); font-size: 12px; }
+[data-fx="nail-polish"] .fx-np2 { display: flex; gap: 6px; align-items: flex-end; }
+[data-fx="nail-polish"] .fx-np2 i { width: 24px; height: 34px; border-radius: 12px 12px 5px 5px; background: linear-gradient(to top, var(--fx-c, #ddd) var(--fx-p, 100%), #efd9cc var(--fx-p, 100%)); box-shadow: inset 4px 3px 0 -1px #ffffff55; }
+[data-fx="nail-polish"] .fx-np2 i:nth-child(1) { height: 26px; }
+[data-fx="nail-polish"] .fx-np2 i:nth-child(5) { height: 22px; width: 18px; }
+[data-fx="nail-polish"] .fx-np2 i.fx-go { animation: fx-nail-paint .35s ease-out; }
+[data-fx="nail-polish"] .fx-np2-c { display: flex; gap: 5px; }
+[data-fx="nail-polish"] .fx-np2-c button { width: 20px; height: 30px; padding: 0; border: 0; border-radius: 4px 4px 2px 2px; background: linear-gradient(#2b2b2b 0 32%, var(--fx-c) 32%); cursor: pointer; transition: transform .2s var(--fx-ease-spring); }
+[data-fx="nail-polish"] .fx-np2-c [aria-checked="true"] { transform: translateY(-5px); box-shadow: 0 0 0 2px currentColor; }
+@keyframes fx-nail-paint { from { --fx-p: 0%; background-position: 0 34px; } }
