@@ -16060,6 +16060,26 @@
       el.addEventListener('click', function () { el.classList.remove('fx-sewn'); void el.offsetWidth; el.classList.add('fx-sewn'); });
     }
   });
+
+  // Un mannequin qui montre où prendre ses mesures
+  FX.register('mannequin-measure', {
+    setup: function (el) {
+      var M = (el.dataset.fxItems || 'Poitrine:50:32:Sous les bras, au plus fort|Taille:50:52:Au plus étroit, au-dessus du nombril|Hanches:50:68:Au plus large du bassin|Entrejambe:44:86:De l\'entrejambe au sol').split('|').map(function (r) { return r.split(':'); });
+      el.innerHTML = '<div class="fx-mm" aria-hidden="true"><i></i></div><div class="fx-mm-l"></div><output aria-live="polite">Choisissez une mesure</output>';
+      var v = el.querySelector('.fx-mm'), l = el.querySelector('.fx-mm-l'), o = el.querySelector('output');
+      M.forEach(function (m) {
+        var u = U.make('u', '', v);
+        u.style.top = m[2] + '%';
+        var b = U.make('button', '', l);
+        b.type = 'button'; b.textContent = m[0];
+        b.addEventListener('click', function () {
+          l.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+          v.querySelectorAll('u').forEach(function (x) { x.classList.toggle('fx-on', x === u); });
+          o.innerHTML = '<b>' + m[0] + '</b> : ' + m[3];
+        });
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->910<!-- /total --> effets.
+La bibliothèque contient <!-- total -->911<!-- /total --> effets.
 
 ## Règles
 
@@ -328,6 +328,7 @@ La bibliothèque contient <!-- total -->910<!-- /total --> effets.
 | `compass-bearing` | Présentation | Une boussole cherche puis trouve le vrai cap vers une autre ville |
 | `care-labels` | Présentation | Les symboles d'entretien d'un vêtement s'expliquent au survol, au focus ou au toucher |
 | `fiber-composition` | Présentation | Une bande se tisse selon la composition du tissu, avec la part de fibres naturelles |
+| `mannequin-measure` | Présentation | Un mannequin montre, ruban à l'appui, où prendre chaque mesure |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |

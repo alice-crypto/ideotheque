@@ -219,4 +219,13 @@ module.exports = [
     '<button data-fx="button-sew">Ajouter au panier</button>',
     '<button data-fx="button-sew" style="color:var(--ink)">Ajouter au panier</button>',
     { trigger: 'Coudre', a11y: 'Vrai bouton, son texte reste son nom.' }),
+  E('mannequin-measure', 'Présentation',
+    'Un mannequin montre, ruban à l\'appui, où prendre chaque mesure.',
+    'Le geste du tailleur, expliqué simplement.',
+    '- `data-fx-items` : « mesure:x:y en %:explication » séparés par `|`',
+    'Sur-mesure, guides de taille, couture.',
+    'Une seule morphologie pour tous : c\'est un schéma.',
+    '<div data-fx="mannequin-measure"></div>',
+    '<div data-fx="mannequin-measure" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons `aria-pressed`, explication annoncée.' }),
 ];

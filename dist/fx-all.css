@@ -9432,6 +9432,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="button-sew"].fx-sewn path { animation: fx-button-sew .8s steps(6) forwards; }
 @keyframes fx-button-sew { to { stroke-dashoffset: 0; } }
 
+/* mannequin-measure : où prendre ses mesures */
+[data-fx="mannequin-measure"] { display: grid; grid-template-columns: 70px 1fr; gap: 6px 10px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; align-items: start; }
+[data-fx="mannequin-measure"] .fx-mm { position: relative; height: 140px; grid-row: span 2; }
+[data-fx="mannequin-measure"] .fx-mm i { position: absolute; left: 50%; top: 0; bottom: 0; width: 44px; margin-left: -22px; background: color-mix(in srgb, currentColor 22%, transparent); clip-path: polygon(38% 0, 62% 0, 62% 10%, 100% 18%, 88% 40%, 80% 50%, 92% 70%, 70% 100%, 54% 100%, 50% 72%, 46% 100%, 30% 100%, 8% 70%, 20% 50%, 12% 40%, 0 18%, 38% 10%); }
+[data-fx="mannequin-measure"] u { position: absolute; left: 8px; right: 8px; height: 4px; margin-top: -2px; border-radius: 2px; background: transparent; transform: scaleX(0); transition: transform .4s var(--fx-ease-spring), background .2s; }
+[data-fx="mannequin-measure"] u.fx-on { background: repeating-linear-gradient(90deg, #ffd400 0 4px, #111 4px 5px); transform: none; }
+[data-fx="mannequin-measure"] .fx-mm-l { display: flex; flex-wrap: wrap; gap: 3px; }
+[data-fx="mannequin-measure"] button { padding: 2px 7px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="mannequin-measure"] [aria-pressed="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
