@@ -131,4 +131,15 @@
       el.innerHTML = s + '<text y="-4">' + tot + '</text></svg><ul>' + G.map(function (g) { return '<li><i style="background:' + g[2] + '"></i>' + g[0] + ' ' + g[1] + '</li>'; }).join('') + '</ul><small>Majorité : ' + (Math.floor(tot / 2) + 1) + ' sièges. Résultats fictifs.</small>';
     }
   });
+
+  // Un sondage avec sa marge d'erreur : l'écart est-il réel ?
+  FX.register('poll-margin', {
+    entrance: true,
+    setup: function (el) {
+      var R = (el.dataset.fxItems || 'Option A:46|Option B:43|Sans avis:11').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1]]; }), m = U.num(el, 'fxMargin', 3.1), h = '';
+      R.forEach(function (r, i) { h += '<li style="--fx-v:' + r[1] / 100 + ';--fx-m:' + m / 100 + ';--fx-i:' + i + '"><span>' + r[0] + '</span><div><i></i><em></em></div><b>' + r[1] + ' %</b></li>'; });
+      var close = Math.abs(R[0][1] - R[1][1]) < 2 * m;
+      el.innerHTML = '<ul>' + h + '</ul><p>' + (close ? 'Écart dans la marge d\'erreur : impossible de départager.' : 'Écart supérieur à la marge d\'erreur.') + '</p><small>Marge ± ' + String(m).replace('.', ',') + ' points. Sondage fictif.</small>';
+    }
+  });
 })(window.FX);
