@@ -16478,6 +16478,22 @@
       el.innerHTML = '<div class="fx-co2"><i class="fx-co2-l"><span>' + t + '</span></i><i class="fx-co2-b"></i></div>';
     }
   });
+
+  // Une roue des familles de parfums : choisir celle qu'on aime
+  FX.register('scent-wheel', {
+    setup: function (el) {
+      var F = (el.dataset.fxItems || 'Hespéridé:#f2d23c:Citron, bergamote|Floral:#e88aa0:Rose, jasmin|Boisé:#8c6239:Cèdre, santal|Oriental:#b4472c:Ambre, vanille|Aromatique:#8aa58a:Lavande, romarin|Fruité:#e6604a:Pêche, cassis').split('|').map(function (r) { return r.split(':'); }), n = F.length, s = '<svg viewBox="-50 -50 100 100" role="radiogroup" aria-label="Familles olfactives">';
+      F.forEach(function (f, i) {
+        var a = i / n * 6.283 - 1.571, b = (i + 1) / n * 6.283 - 1.571;
+        s += '<path tabindex="0" role="radio" aria-checked="false" aria-label="' + f[0] + '" data-i="' + i + '" fill="' + f[1] + '" d="M0 0L' + (46 * Math.cos(a)).toFixed(1) + ' ' + (46 * Math.sin(a)).toFixed(1) + 'A46 46 0 0 1 ' + (46 * Math.cos(b)).toFixed(1) + ' ' + (46 * Math.sin(b)).toFixed(1) + 'Z" style="--fx-a:' + ((i + .5) / n * 360 - 90) + 'deg"/>';
+      });
+      el.innerHTML = s + '<circle r="14"/></svg><output aria-live="polite">Choisissez une famille</output>';
+      var o = el.querySelector('output');
+      var pick = function (p) { el.querySelectorAll('path').forEach(function (x) { x.setAttribute('aria-checked', x === p); }); var f = F[p.dataset.i]; o.innerHTML = '<b>' + f[0] + '</b> : ' + f[2]; };
+      el.addEventListener('click', function (e) { if (e.target.dataset.i) pick(e.target); });
+      el.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.i) { e.preventDefault(); pick(e.target); } });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

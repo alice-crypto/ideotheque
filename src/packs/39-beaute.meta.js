@@ -219,4 +219,13 @@ module.exports = [
     '<div data-fx="compact-open">Votre teinte</div>',
     '<div data-fx="compact-open" style="margin-top:110px">Votre teinte</div>',
     { trigger: 'Rejouer', a11y: 'Le texte reste lu ; le poudrier est décoratif.' }),
+  E('scent-wheel', 'Micro-interaction',
+    'Une roue des familles de parfums fait sortir la famille choisie, avec ses notes typiques.',
+    'Mettre des mots sur ce qu\'on aime sentir.',
+    '- `data-fx-items` : « famille:couleur:notes » séparés par `|`\n- `--fx-bg`',
+    'Parfumerie, bougies, thés, vins.',
+    'De présenter cette roue comme une classification officielle.',
+    '<div data-fx="scent-wheel"></div>',
+    '<div data-fx="scent-wheel" style="color:var(--ink);--fx-bg:var(--surface,#16151a)"></div>',
+    { a11y: 'Parts focalisables en groupe radio nommé, choix annoncé.' }),
 ];

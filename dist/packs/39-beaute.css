@@ -232,3 +232,12 @@
 [data-fx="compact-open"] .fx-co2-l span { opacity: 0; transition: opacity .4s 1s; padding: 10px; }
 .fx-in[data-fx="compact-open"] .fx-co2-l { transform: translateY(-110px) rotateX(10deg); }
 .fx-in[data-fx="compact-open"] .fx-co2-l span { opacity: 1; }
+
+/* scent-wheel : une roue des parfums */
+[data-fx="scent-wheel"] { display: grid; gap: 6px; justify-items: center; width: min(100%, var(--fx-w, 200px)); font-size: 12px; text-align: center; }
+[data-fx="scent-wheel"] svg { width: 140px; overflow: visible; }
+[data-fx="scent-wheel"] path { stroke: var(--fx-bg, #fff); stroke-width: 1; cursor: pointer; outline: none; transition: transform .3s var(--fx-ease-spring), opacity .2s; }
+[data-fx="scent-wheel"] path:focus-visible { stroke: currentColor; stroke-width: 2; }
+[data-fx="scent-wheel"] path[aria-checked="true"] { transform: rotate(var(--fx-a)) translateX(6px) rotate(calc(var(--fx-a) * -1)); }
+[data-fx="scent-wheel"] circle { fill: var(--fx-bg, #fff); }
+[data-fx="scent-wheel"] b { font-size: 14px; }
