@@ -200,3 +200,16 @@
 [data-fx="front-page-grid"] .fx-lead { grid-column: 1 / -1; font: 800 14px/1.15 Georgia, serif; }
 [data-fx="front-page-grid"] .fx-lead i { height: 34px; }
 [data-fx="front-page-grid"] a:hover { text-decoration: underline; }
+
+/* mini-crossword : une mini grille */
+[data-fx="mini-crossword"] { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: start; width: min(100%, var(--fx-w, 240px)); font-size: 10px; }
+[data-fx="mini-crossword"] .fx-mc2 { display: grid; grid-template-columns: repeat(var(--fx-w2), 26px); gap: 1px; padding: 1px; background: #1b1b1b; }
+[data-fx="mini-crossword"] .fx-mc2 i { background: #1b1b1b; }
+[data-fx="mini-crossword"] input { width: 26px; height: 26px; padding: 0; border: 0; background: #fff; color: #111; font: 800 14px system-ui, sans-serif; text-align: center; text-transform: uppercase; box-sizing: border-box; }
+[data-fx="mini-crossword"] input:focus { outline: 2px solid var(--fx-accent); outline-offset: -2px; }
+[data-fx="mini-crossword"] .fx-ok { background: #c9ecd3; }
+[data-fx="mini-crossword"] .fx-ko { background: #f6c7c3; animation: fx-cross-shake .25s; }
+[data-fx="mini-crossword"] ol { margin: 0; padding-left: 14px; line-height: 1.5; }
+[data-fx="mini-crossword"] button { grid-column: 1; justify-self: start; padding: 3px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="mini-crossword"] output { grid-column: 2; align-self: center; font-weight: 700; }
+@keyframes fx-cross-shake { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }

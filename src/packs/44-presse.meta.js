@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="front-page-grid" data-fx-title="Le Quotidien du Port"></div>',
     '<div data-fx="front-page-grid"></div>',
     { trigger: 'Rejouer', a11y: 'Vrais liens, ordre de lecture respecté.' }),
+  E('mini-crossword', 'Micro-interaction',
+    'Une mini grille de mots croisés se remplit au clavier, et se vérifie à la demande.',
+    'La pause café du journal, en trois minutes.',
+    '- `data-fx-grid` : lignes séparées par `|`, `#` pour une case noire\n- `data-fx-clues` : définitions horizontales',
+    'Médias, newsletters, sites éducatifs.',
+    'Une grande grille : ce composant ne gère que les définitions horizontales.',
+    '<div data-fx="mini-crossword" data-fx-grid="PORT#|AIRE#" data-fx-clues="Lieu des bateaux|Surface"></div>',
+    '<div data-fx="mini-crossword" style="color:var(--ink)"></div>',
+    { a11y: 'Chaque case est un champ nommé par sa position, définitions en liste, résultat annoncé.' }),
 ];

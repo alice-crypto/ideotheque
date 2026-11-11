@@ -18547,6 +18547,24 @@
       el.innerHTML = '<header>' + (el.dataset.fxTitle || 'Le Quotidien du Port') + '<small>' + new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + '</small></header><div class="fx-fpg">' + A.map(function (a, i) { return '<a href="#" class="' + (i ? '' : 'fx-lead') + '" style="--fx-i:' + i + '"><i aria-hidden="true"></i>' + a + '</a>'; }).join('') + '</div>';
     }
   });
+
+  // Une mini grille de mots croisés, avec vérification
+  FX.register('mini-crossword', {
+    setup: function (el) {
+      var G = (el.dataset.fxGrid || 'PORT#|AIRE#|NEON#|ENTE#').split('|'), D = (el.dataset.fxClues || 'Lieu des bateaux|Surface|Gaz lumineux|Greffe de fruitier').split('|'), H = G.length, W = G[0].length, box = U.make('div', 'fx-mc2', el), cl = U.make('ol', '', el), b = U.make('button', '', el), o = U.make('output', '', el);
+      box.style.setProperty('--fx-w2', W);
+      o.setAttribute('aria-live', 'polite');
+      G.forEach(function (row, y) { row.split('').forEach(function (c, x) { if (c === '#') { U.make('i', '', box); return; } var inp = U.make('input', '', box); inp.maxLength = 1; inp.dataset.a = c; inp.setAttribute('aria-label', 'Ligne ' + (y + 1) + ', case ' + (x + 1)); }); });
+      D.forEach(function (d) { U.make('li', '', cl).textContent = d; });
+      var I = box.querySelectorAll('input');
+      I.forEach(function (inp, k) {
+        inp.addEventListener('input', function () { inp.value = inp.value.toUpperCase(); inp.classList.remove('fx-ok', 'fx-ko'); if (inp.value && I[k + 1]) I[k + 1].focus(); });
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Backspace' && !inp.value && I[k - 1]) I[k - 1].focus(); });
+      });
+      b.type = 'button'; b.textContent = 'Vérifier';
+      b.addEventListener('click', function () { var ok = 0; I.forEach(function (i) { var g = i.value === i.dataset.a; i.classList.toggle('fx-ok', g); i.classList.toggle('fx-ko', !!i.value && !g); if (g) ok++; }); o.textContent = ok === I.length ? 'Grille complète !' : ok + ' lettres justes sur ' + I.length; });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
