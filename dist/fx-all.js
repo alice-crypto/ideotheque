@@ -16213,6 +16213,25 @@
       box.addEventListener('pointerdown', function (e) { if (e.target.tagName === 'I') { var t = e.target; t.className = 'fx-pop'; setTimeout(function () { spawn(t); }, 300); } });
     }
   });
+
+  // Poser un vernis ongle après ongle
+  FX.register('nail-polish', {
+    setup: function (el) {
+      var C = (el.dataset.fxItems || 'Rouge cerise:#b5162a|Rose poudré:#e3a3a8|Bleu nuit:#1d2b5c|Vert sauge:#8aa58a|Doré:#c9a24b').split('|').map(function (r) { return r.split(':'); });
+      el.innerHTML = '<div class="fx-np2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="fx-np2-c" role="radiogroup" aria-label="Couleur de vernis"></div><output aria-live="polite"></output>';
+      var N = el.querySelectorAll('.fx-np2 i'), g = el.querySelector('.fx-np2-c'), o = el.querySelector('output');
+      C.forEach(function (c, i) {
+        var b = U.make('button', '', g);
+        b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', c[0]); b.style.setProperty('--fx-c', c[1]);
+        b.addEventListener('click', function () {
+          g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); });
+          N.forEach(function (n, k) { setTimeout(function () { n.style.setProperty('--fx-c', c[1]); n.classList.remove('fx-go'); void n.offsetWidth; n.classList.add('fx-go'); }, U.reduced ? 0 : k * 130); });
+          o.textContent = c[0];
+        });
+        if (!i) b.click();
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

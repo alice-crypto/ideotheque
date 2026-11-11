@@ -66,4 +66,13 @@ module.exports = [
     '<section data-fx="foam-bubbles">…</section>',
     '<div data-fx="foam-bubbles" style="width:215px;height:150px;background:linear-gradient(#a8d8f0,#e9f6fc);display:grid;place-items:center;font-weight:800;color:#1d4a63">Bain moussant</div>',
     { a11y: 'Décoratif, masqué. La bibliothèque coupe l\'animation en mouvement réduit.' }),
+  E('nail-polish', 'Micro-interaction',
+    'Une couleur choisie se pose ongle après ongle, avec un reflet de vernis.',
+    'Le plaisir d\'une manucure, sans attendre que ça sèche.',
+    '- `data-fx-items` : « nom:couleur » séparés par `|`',
+    'Onglerie, cosmétiques, instituts.',
+    'De promettre le rendu exact de la couleur.',
+    '<div data-fx="nail-polish"></div>',
+    '<div data-fx="nail-polish" style="color:var(--ink)"></div>',
+    { a11y: 'Flacons en groupe radio nommé, couleur annoncée.' }),
 ];
