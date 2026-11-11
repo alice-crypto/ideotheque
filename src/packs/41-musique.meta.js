@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="waveform-scrub" data-fx-duration="214"></div>',
     '<div data-fx="waveform-scrub" style="color:var(--ink)"></div>',
     { a11y: 'Rôle `slider`, flèches du clavier, position écrite.' }),
+  E('metronome-pendulum', 'Micro-interaction',
+    'Un balancier bat au tempo choisi, avec le nom italien du tempo.',
+    'Le tic-tac du professeur de piano.',
+    '- `data-fx-bpm` (96)',
+    'Écoles de musique, chorales, danse.',
+    'De vous fier au rendu pour une précision métronomique stricte.',
+    '<div data-fx="metronome-pendulum" data-fx-bpm="96"></div>',
+    '<div data-fx="metronome-pendulum" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur étiqueté, tempo annoncé. La bibliothèque coupe le balancier en mouvement réduit.' }),
 ];

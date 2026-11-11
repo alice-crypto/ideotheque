@@ -17099,6 +17099,24 @@
       set(q);
     }
   });
+
+  // Un métronome à balancier qui bat le tempo
+  FX.register('metronome-pendulum', {
+    setup: function (el) {
+      var T = [[60, 'Largo'], [76, 'Adagio'], [108, 'Andante'], [120, 'Moderato'], [156, 'Allegro'], [200, 'Presto']];
+      el.innerHTML = '<div class="fx-mtp" aria-hidden="true"><i></i></div><label>Tempo <b></b><input type="range" min="40" max="208"></label><output aria-live="polite"></output>';
+      var r = el.querySelector('input'), o = el.querySelector('output');
+      r.value = U.num(el, 'fxBpm', 96);
+      var go = function () {
+        var b = +r.value, n = (T.filter(function (t) { return b <= t[0]; })[0] || T[T.length - 1])[1];
+        el.style.setProperty('--fx-beat', (60 / b) + 's');
+        el.querySelector('label b').textContent = b + ' bpm';
+        o.textContent = n;
+      };
+      r.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
