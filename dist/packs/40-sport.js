@@ -39,4 +39,19 @@
       go();
     }
   });
+
+  // Un tableau de score dont les chiffres basculent
+  FX.register('scoreboard-flip', {
+    setup: function (el) {
+      var T = (el.dataset.fxTeams || 'Domicile|Visiteurs').split('|'), S = [U.num(el, 'fxHome', 2), U.num(el, 'fxAway', 1)];
+      el.innerHTML = '<div class="fx-sbf">' + T.map(function (t, i) { return '<div><small>' + t + '</small><b data-i="' + i + '"></b><span><button type="button" data-i="' + i + '" data-d="-1" aria-label="Retirer un point à ' + t + '">−</button><button type="button" data-i="' + i + '" data-d="1" aria-label="Ajouter un point à ' + t + '">+</button></span></div>'; }).join('') + '</div><output aria-live="polite"></output>';
+      var o = el.querySelector('output');
+      var show = function (k) {
+        el.querySelectorAll('b').forEach(function (b, i) { b.textContent = S[i]; if (i === k) { b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); } });
+        o.textContent = T[0] + ' ' + S[0] + ', ' + T[1] + ' ' + S[1];
+      };
+      el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var i = +b.dataset.i; S[i] = Math.max(0, S[i] + +b.dataset.d); show(i); });
+      show();
+    }
+  });
 })(window.FX);

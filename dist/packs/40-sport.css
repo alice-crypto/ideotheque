@@ -20,3 +20,13 @@
 [data-fx="heart-zones"] .fx-hz .fx-on { opacity: 1; transform: scaleY(1.4); }
 [data-fx="heart-zones"] .fx-hz u { position: absolute; top: -6px; width: 0; height: 0; margin-left: -5px; border: 5px solid transparent; border-top: 7px solid currentColor; transition: left .2s; }
 [data-fx="heart-zones"] output b { font-size: 14px; }
+
+/* scoreboard-flip : un tableau de score */
+[data-fx="scoreboard-flip"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="scoreboard-flip"] .fx-sbf { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 8px; border-radius: 8px; background: #121418; color: #fff; perspective: 400px; }
+[data-fx="scoreboard-flip"] .fx-sbf > div { display: grid; justify-items: center; gap: 4px; }
+[data-fx="scoreboard-flip"] b { width: 56px; padding: 4px 0; border-radius: 4px; background: linear-gradient(#2c2f36 50%, #22252b 50%); color: #ffd85c; font: 800 36px/1 ui-monospace, monospace; text-align: center; transform-origin: 50% 50%; }
+[data-fx="scoreboard-flip"] b.fx-go { animation: fx-score-flip .4s ease-out; }
+[data-fx="scoreboard-flip"] span { display: flex; gap: 3px; }
+[data-fx="scoreboard-flip"] button { width: 24px; height: 22px; padding: 0; border: 1px solid #fff6; border-radius: 4px; background: none; color: #fff; cursor: pointer; }
+@keyframes fx-score-flip { 0% { transform: rotateX(-90deg); } 100% { transform: none; } }

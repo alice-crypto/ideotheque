@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="heart-zones" data-fx-age="35"></div>',
     '<div data-fx="heart-zones" style="color:var(--ink)"></div>',
     { a11y: 'Champs étiquetés, zone annoncée en mots.' }),
+  E('scoreboard-flip', 'Micro-interaction',
+    'Un tableau de score fait basculer chaque chiffre qui change.',
+    'L\'ambiance du stade, le compteur qui tourne.',
+    '- `data-fx-teams`, `data-fx-home` (2), `data-fx-away` (1)',
+    'Clubs, tournois, jeux de société en ligne.',
+    'De donner un score en direct sans source fiable.',
+    '<div data-fx="scoreboard-flip" data-fx-teams="Lyon|Lens"></div>',
+    '<div data-fx="scoreboard-flip" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons nommés par équipe, score annoncé.' }),
 ];
