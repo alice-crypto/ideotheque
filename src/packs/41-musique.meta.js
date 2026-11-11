@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="album-fan" data-fx-items="Rives:rives.jpg:2023"></div>',
     '<div data-fx="album-fan" style="color:var(--ink)"></div>',
     { a11y: 'Chaque pochette est un bouton nommé, titre et année annoncés.' }),
+  E('cassette-reels', 'Micro-interaction',
+    'Une cassette fait passer sa bande d\'une bobine à l\'autre, en lecture ou en rembobinage.',
+    'Le crayon dans la cassette, la nostalgie des mixtapes.',
+    '- `data-fx-title` (Face A)',
+    'Labels, radios, sites rétro, playlists.',
+    'De suggérer une vraie lecture : aucun son n\'est joué.',
+    '<div data-fx="cassette-reels" data-fx-title="Face A"></div>',
+    '<div data-fx="cassette-reels" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons nommés avec `aria-pressed`, cassette décorative.' }),
 ];

@@ -17173,6 +17173,22 @@
       });
     }
   });
+
+  // Une cassette dont la bande passe d'une bobine à l'autre
+  FX.register('cassette-reels', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-cs5" aria-hidden="true"><i class="l"></i><i class="r"></i><b>' + (el.dataset.fxTitle || 'Face A') + '</b></div><div class="fx-cs5-b"><button type="button" data-v="-3" aria-label="Rembobiner">◀◀</button><button type="button" data-v="1" aria-label="Lecture">▶</button><button type="button" data-v="0" aria-label="Stop">■</button></div>';
+      el._fxQ = .3; el._fxV = 0; el._fxA = 0;
+      el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { el._fxV = +b.dataset.v; el.querySelectorAll('.fx-cs5-b button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); } });
+    },
+    tick: function (el, dt) {
+      el._fxQ = U.clamp(el._fxQ + el._fxV * dt * .02, 0, 1);
+      if (el._fxQ === 0 || el._fxQ === 1) el._fxV = 0;
+      el._fxA += el._fxV * dt * 260;
+      el.style.setProperty('--fx-q', el._fxQ);
+      el.style.setProperty('--fx-a', el._fxA + 'deg');
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
