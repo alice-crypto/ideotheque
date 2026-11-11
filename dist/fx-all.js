@@ -15765,6 +15765,21 @@
       show();
     }
   });
+
+  // La même pièce en trois coupes : ajustée, droite, ample
+  FX.register('fit-silhouette', {
+    setup: function (el) {
+      var F = [['Ajustée', .82, 'Près du corps'], ['Droite', 1, 'Tombe tout droit'], ['Ample', 1.22, 'Laisse de l\'aisance']];
+      el.innerHTML = '<div class="fx-fs2" aria-hidden="true"><u></u><i></i></div><div class="fx-fs2-b" role="radiogroup" aria-label="Coupe"></div><output aria-live="polite"></output>';
+      var g = el.querySelector('.fx-fs2-b'), o = el.querySelector('output');
+      F.forEach(function (f, i) {
+        var b = U.make('button', '', g);
+        b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = f[0];
+        b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); el.style.setProperty('--fx-q', f[1]); o.textContent = f[2]; });
+        if (i === 1) b.click();
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

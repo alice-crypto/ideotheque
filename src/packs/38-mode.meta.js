@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="outfit-mix"></div>',
     '<div data-fx="outfit-mix" style="color:var(--ink)"></div>',
     { a11y: 'Boutons nommés, tenue et prix annoncés.' }),
+  E('fit-silhouette', 'Micro-interaction',
+    'Trois coupes montrent la même pièce plus ou moins ample, sur une silhouette fixe.',
+    'On comprend la coupe avant de commander.',
+    'Aucun réglage dans l\'attribut.',
+    'Mode, guides de taille, fiches produit.',
+    'Une seule silhouette pour tous : variez si possible les morphologies présentées.',
+    '<div data-fx="fit-silhouette"></div>',
+    '<div data-fx="fit-silhouette" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, tombé annoncé.' }),
 ];
