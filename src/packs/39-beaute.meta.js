@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="spf-reapply" data-fx-hours="2"></div>',
     '<div data-fx="spf-reapply" style="color:var(--ink)"></div>',
     { a11y: 'Rôle `timer`, alerte écrite, vrai bouton.' }),
+  E('mirror-fog', 'Image',
+    'Un miroir embué se nettoie au passage du doigt, puis s\'embue à nouveau lentement.',
+    'La sortie de la douche, le geste machinal sur le miroir.',
+    '- `--fx-w`, `--fx-h`\n- le contenu de l\'élément est sous la buée',
+    'Salles de bain, soins, cosmétiques.',
+    'De cacher une information importante sous la buée.',
+    '<div data-fx="mirror-fog"><img src="visage.jpg" alt="Une peau éclatante"></div>',
+    '<div data-fx="mirror-fog"><img src="assets/bloom.svg" alt="Une fleur"></div>',
+    { a11y: 'Le contenu reste lu tel quel ; la buée est décorative.' }),
 ];

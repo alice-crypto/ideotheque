@@ -9504,6 +9504,11 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="spf-reapply"] button { padding: 5px 12px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 @keyframes fx-spf-alert { 50% { transform: scale(.9); } }
 
+/* mirror-fog : un miroir embué */
+[data-fx="mirror-fog"] { display: block; width: min(100%, var(--fx-w, 200px)); border-radius: 50% 50% 8px 8px / 30% 30% 8px 8px; overflow: hidden; box-shadow: 0 0 0 6px #c9ced6; }
+[data-fx="mirror-fog"] > :not(canvas) { display: block; width: 100%; height: var(--fx-h, 160px); object-fit: cover; }
+[data-fx="mirror-fog"] canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; filter: blur(.5px); }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
