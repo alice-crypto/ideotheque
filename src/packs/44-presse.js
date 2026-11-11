@@ -222,4 +222,22 @@
       el.querySelectorAll('b').forEach(function (b) { var v = +b.dataset.v; U.tween(b, 1200, function (p) { b.textContent = Math.round(v * U.easeOut(p)).toLocaleString('fr-FR'); }); });
     }
   });
+
+  // Un sondage de lecteurs : on vote, puis on voit ce que pensent les autres
+  FX.register('reader-poll', {
+    setup: function (el) {
+      var Q = el.dataset.fxQuestion || 'Faut-il piétonniser le centre-ville ?', R = (el.dataset.fxItems || 'Oui:412|Non:287|Le week-end seulement:198').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1]]; });
+      el.innerHTML = '<p>' + Q + '</p><div class="fx-rp"></div><small></small>';
+      var box = el.querySelector('.fx-rp'), sm = el.querySelector('small');
+      var results = function (k) {
+        R[k][1]++;
+        var t = R.reduce(function (a, r) { return a + r[1]; }, 0);
+        box.innerHTML = R.map(function (r, i) { var q = r[1] / t; return '<div class="' + (i === k ? 'fx-me' : '') + '" style="--fx-q:' + q + '"><span>' + r[0] + '</span><b>' + Math.round(q * 100) + ' %</b></div>'; }).join('');
+        box.setAttribute('role', 'status');
+        sm.textContent = t + ' votes, sans valeur statistique';
+      };
+      R.forEach(function (r, i) { var b = U.make('button', '', box); b.type = 'button'; b.textContent = r[0]; b.addEventListener('click', function () { results(i); }); });
+      sm.textContent = 'Votez pour voir les résultats';
+    }
+  });
 })(window.FX);
