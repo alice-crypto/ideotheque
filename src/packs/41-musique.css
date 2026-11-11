@@ -1,1 +1,11 @@
 /* Pack 41 — Musique */
+
+/* vinyl-spin : un vinyle qui tourne */
+[data-fx="vinyl-spin"] { display: grid; gap: 6px; justify-items: center; font-size: 12px; }
+[data-fx="vinyl-spin"] .fx-vs { position: relative; width: 150px; height: 120px; padding: 6px; border-radius: 8px; background: #2c2622; box-sizing: border-box; }
+[data-fx="vinyl-spin"] .d { position: absolute; left: 8px; top: 8px; width: 104px; height: 104px; border-radius: 50%; background: repeating-radial-gradient(#111 0 2px, #1d1d1d 2px 3px); transform: rotate(var(--fx-a, 0deg)); }
+[data-fx="vinyl-spin"] .d u { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px; border-radius: 50%; background: conic-gradient(var(--fx-accent) 0 50%, var(--fx-accent-2) 0); box-shadow: 0 0 0 2px #0006; }
+[data-fx="vinyl-spin"] .d u::after { content: ''; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #ddd; }
+[data-fx="vinyl-spin"] .a { position: absolute; right: 12px; top: 10px; width: 5px; height: 76px; border-radius: 3px; background: #c9ced6; transform-origin: 50% 4px; transform: rotate(8deg); transition: transform .8s var(--fx-ease-out); }
+[data-fx="vinyl-spin"].fx-on .a { transform: rotate(26deg); }
+[data-fx="vinyl-spin"] button { padding: 4px 14px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
