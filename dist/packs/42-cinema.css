@@ -1,0 +1,16 @@
+/* Pack 42 — Cinéma */
+
+/* showtimes : les séances du jour */
+[data-fx="showtimes"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 12px; }
+[data-fx="showtimes"] .fx-st3-f { display: flex; gap: 3px; }
+[data-fx="showtimes"] .fx-st3-f button { padding: 2px 8px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 10px; cursor: pointer; }
+[data-fx="showtimes"] .fx-st3-f [aria-pressed="true"] { background: currentColor; }
+[data-fx="showtimes"] .fx-st3-f [aria-pressed="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
+[data-fx="showtimes"] .fx-st3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+[data-fx="showtimes"] .fx-st3 button { display: grid; padding: 5px 0; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; font-weight: 800; cursor: pointer; animation: fx-show-in .3s var(--fx-ease-out) backwards; }
+[data-fx="showtimes"] small { font-size: 9px; font-weight: 400; opacity: .7; }
+[data-fx="showtimes"] .fx-past { opacity: .3; text-decoration: line-through; cursor: default; }
+[data-fx="showtimes"] .fx-next { background: var(--fx-accent) !important; color: #fff !important; border-color: transparent !important; animation: fx-show-next 1.6s infinite; }
+[data-fx="showtimes"] output { font-weight: 700; }
+@keyframes fx-show-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes fx-show-next { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--fx-accent) 30%, transparent); } }
