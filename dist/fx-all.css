@@ -9940,6 +9940,14 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="tournament-bracket"] output b { font-size: 14px; }
 @keyframes fx-bracket-in { from { opacity: 0; transform: translateX(-6px); } }
 
+/* plank-timer : un défi de gainage */
+[data-fx="plank-timer"] { display: grid; gap: 6px; justify-items: center; font-size: 12px; }
+[data-fx="plank-timer"] .fx-pk2 { display: grid; place-content: center; width: 110px; height: 110px; border: 0; border-radius: 50%; background: radial-gradient(circle, #1d1f25 62%, transparent 63%), conic-gradient(var(--fx-accent) calc(var(--fx-q, 0) * 360deg), color-mix(in srgb, currentColor 16%, transparent) 0); color: #fff; font: inherit; cursor: pointer; touch-action: none; user-select: none; }
+[data-fx="plank-timer"] b { font-size: 22px; font-variant-numeric: tabular-nums; }
+[data-fx="plank-timer"].fx-hold .fx-pk2 { animation: fx-plank-shake .12s linear infinite; }
+[data-fx="plank-timer"] p { margin: 0; font-weight: 700; }
+@keyframes fx-plank-shake { 50% { transform: translateX(1px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

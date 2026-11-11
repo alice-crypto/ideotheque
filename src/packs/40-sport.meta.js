@@ -219,4 +219,13 @@ module.exports = [
     '<div data-fx="tournament-bracket" data-fx-items="Aigles|Loups|Ours|Lynx"></div>',
     '<div data-fx="tournament-bracket" style="color:var(--ink)"></div>',
     { a11y: 'Vrais boutons, vainqueur annoncé.' }),
+  E('plank-timer', 'Micro-interaction',
+    'On maintient le bouton aussi longtemps qu\'on tient la planche, et le record est gardé.',
+    'Un défi qu\'on se lance à soi-même.',
+    'Aucun réglage.',
+    'Sport, défis d\'équipe, jeux.',
+    'De pousser à dépasser ses limites : rappelez de s\'arrêter en cas de douleur.',
+    '<div data-fx="plank-timer"></div>',
+    '<div data-fx="plank-timer" style="color:var(--ink)"></div>',
+    { a11y: 'Bouton à maintenir, au clavier aussi, record annoncé.' }),
 ];
