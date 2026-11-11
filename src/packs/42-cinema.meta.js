@@ -57,4 +57,13 @@ module.exports = [
     '<figure data-fx="letterbox-reveal"><img src="plan.jpg" alt="Une plage au crépuscule"></figure>',
     '<figure data-fx="letterbox-reveal" style="margin:0;width:215px"><img src="assets/dune.svg" alt="Des dunes au coucher du soleil"></figure>',
     { trigger: 'Rejouer', a11y: 'L\'image garde son texte alternatif, les bandes sont masquées.' }),
+  E('projector-beam', 'Ambiance',
+    'Un faisceau de projecteur traverse le noir, avec sa poussière qui danse.',
+    'L\'odeur de la salle, avant le film.',
+    '- `--fx-h`',
+    'Cinémas, festivals, ciné-clubs.',
+    'De poser un long texte dans le faisceau : il vacille légèrement.',
+    '<div data-fx="projector-beam"></div>',
+    '<div data-fx="projector-beam" style="width:215px"></div>',
+    { a11y: 'Décoratif, masqué. La bibliothèque coupe l\'animation en mouvement réduit.' }),
 ];

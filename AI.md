@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->992<!-- /total --> effets.
+La bibliothèque contient <!-- total -->993<!-- /total --> effets.
 
 ## Règles
 
@@ -917,6 +917,7 @@ La bibliothèque contient <!-- total -->992<!-- /total --> effets.
 | `stadium-wave` | Ambiance | Une ola fait le tour des tribunes, spectateur après spectateur |
 | `radial-spectrum` | Ambiance | Des barres rayonnent autour d'un disque qui bat au tempo, sans écouter de micro |
 | `vu-meter` | Ambiance | Un vumètre à aiguille suit un niveau qui varie, avec une diode qui s'allume dans les crêtes |
+| `projector-beam` | Ambiance | Un faisceau de projecteur traverse le noir, avec sa poussière qui danse |
 | `pearl-orb` | Ambiance | Une perle irisée calculée en temps réel : ses reflets suivent le curseur et, au clic, elle se dissout en poussière de lumière, puis se reforme |
 | `depth-journey` | Ambiance | Toute la page change de lumière en continu pendant le défilement : chaque repère donne une couleur de fond et une couleur de texte, le reste est interpolé |
 | `shimmer` | État | Indiquer un chargement par un reflet qui balaie la forme du futur contenu |

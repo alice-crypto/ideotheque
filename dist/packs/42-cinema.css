@@ -62,3 +62,11 @@
 [data-fx="letterbox-reveal"] .t { top: 0; }
 [data-fx="letterbox-reveal"] .b { bottom: 0; }
 .fx-in[data-fx="letterbox-reveal"] .fx-lb2 { height: var(--fx-bar, 12%); }
+
+/* projector-beam : le faisceau d'un projecteur */
+[data-fx="projector-beam"] { display: block; width: 100%; height: var(--fx-h, 150px); background: #08080a; overflow: hidden; }
+[data-fx="projector-beam"] .fx-pb2 { position: relative; height: 100%; }
+[data-fx="projector-beam"] .fx-pb2::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, #fff8dc55, transparent 80%); clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%); animation: fx-projector-flicker 3s steps(8) infinite; }
+[data-fx="projector-beam"] i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .6; animation: fx-projector-dust var(--fx-t) ease-in-out var(--fx-d) infinite alternate; clip-path: none; }
+@keyframes fx-projector-flicker { 50% { opacity: .85; } 60% { opacity: 1; } }
+@keyframes fx-projector-dust { to { transform: translate(var(--fx-x), -18px); opacity: .2; } }
