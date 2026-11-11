@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="projector-beam"></div>',
     '<div data-fx="projector-beam" style="width:215px"></div>',
     { a11y: 'Décoratif, masqué. La bibliothèque coupe l\'animation en mouvement réduit.' }),
+  E('film-leader', 'Entrée',
+    'Une amorce de pellicule compte de 5 à 1, puis s\'efface sur le contenu.',
+    'Le film qui démarre dans une vieille salle.',
+    '- `--fx-w`\n- le contenu de l\'élément apparaît à la fin',
+    'Cinéma, rétrospectives, lancements.',
+    'De retarder un contenu utile : le compte dure près de trois secondes.',
+    '<div data-fx="film-leader">Ouverture</div>',
+    '<div data-fx="film-leader" style="color:var(--ink)">Ouverture</div>',
+    { trigger: 'Rejouer', a11y: 'Le contenu reste dans la page. En mouvement réduit, il s\'affiche directement.' }),
 ];
