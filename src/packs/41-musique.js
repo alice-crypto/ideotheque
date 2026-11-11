@@ -227,4 +227,21 @@
       el._fxK++;
     }
   });
+
+  // Des pochettes en éventail : celle qu'on désigne passe devant
+  FX.register('album-fan', {
+    setup: function (el) {
+      var A = (el.dataset.fxItems || 'Premier jour:assets/dune.svg:2021|Rives:assets/wave.svg:2023|Nuit claire:assets/city.svg:2025').split('|').map(function (r) { return r.split(':'); }), box = U.make('div', 'fx-af2', el), o = U.make('output', '', el), n = A.length;
+      o.setAttribute('aria-live', 'polite');
+      A.forEach(function (a, i) {
+        var b = U.make('button', '', box);
+        b.type = 'button'; b.setAttribute('aria-label', a[0] + ', ' + a[2]);
+        b.style.setProperty('--fx-r', (i - (n - 1) / 2) * 14 + 'deg');
+        b.style.setProperty('--fx-x', (i - (n - 1) / 2) * 40 + 'px');
+        b.innerHTML = '<img alt="" src="' + a[1] + '">';
+        var say = function () { box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('fx-on', x === b); }); o.innerHTML = '<b>' + a[0] + '</b> · ' + a[2]; };
+        b.addEventListener('mouseenter', say); b.addEventListener('focus', say); b.addEventListener('click', say);
+      });
+    }
+  });
 })(window.FX);
