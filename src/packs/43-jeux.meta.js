@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="tic-tac-toe"></div>',
     '<div data-fx="tic-tac-toe" style="color:var(--ink)"></div>',
     { a11y: 'Cases en boutons nommés, résultat annoncé.' }),
+  E('chess-clock', 'Micro-interaction',
+    'Une pendule d\'échecs décompte le temps de chaque joueur, qui appuie pour passer la main.',
+    'La tension d\'une partie en blitz.',
+    '- `data-fx-minutes` (3)',
+    'Échecs, jeux de société chronométrés, débats.',
+    'Un usage en compétition officielle : la précision du navigateur n\'est pas garantie.',
+    '<div data-fx="chess-clock" data-fx-minutes="3"></div>',
+    '<div data-fx="chess-clock" style="color:var(--ink)"></div>',
+    { a11y: 'Cadrans en boutons nommés avec le temps, tour annoncé.' }),
 ];

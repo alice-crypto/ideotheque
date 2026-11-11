@@ -18097,6 +18097,20 @@
       draw();
     }
   });
+
+  // Une pendule d'échecs : chaque joueur appuie pour passer la main
+  FX.register('chess-clock', {
+    setup: function (el) {
+      var T = [U.num(el, 'fxMinutes', 3) * 60000, U.num(el, 'fxMinutes', 3) * 60000], turn = -1, last = 0, iv;
+      el.innerHTML = '<div class="fx-cc4"><button type="button" data-p="0"></button><button type="button" data-p="1"></button></div><output aria-live="polite">Blancs : appuyez pour lancer les Noirs</output>';
+      var B = el.querySelectorAll('button'), o = el.querySelector('output'), N = ['Blancs', 'Noirs'];
+      var f = function (ms) { var s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+      var draw = function () { B.forEach(function (b, i) { b.textContent = f(T[i]); b.classList.toggle('fx-on', turn === i); b.classList.toggle('fx-low', T[i] < 20000); b.setAttribute('aria-label', N[i] + ', ' + f(T[i])); }); };
+      var tick = function () { var n = Date.now(); T[turn] = Math.max(0, T[turn] - (n - last)); last = n; draw(); if (!T[turn]) { clearInterval(iv); o.textContent = N[turn] + ' : temps écoulé'; B.forEach(function (b) { b.disabled = true; }); } };
+      B.forEach(function (b, i) { b.addEventListener('click', function () { if (turn !== -1 && turn !== i) return; turn = 1 - i; last = Date.now(); clearInterval(iv); iv = setInterval(tick, 100); o.textContent = 'Aux ' + N[turn]; draw(); }); });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
