@@ -197,3 +197,13 @@
 [data-fx="festival-lineup"] .fx-clash { background: repeating-linear-gradient(45deg, var(--fx-down, #e10600) 0 4px, #8d0c09 4px 8px) !important; animation: fx-lineup-clash .4s; }
 [data-fx="festival-lineup"] output { font-size: 11px; font-weight: 700; }
 @keyframes fx-lineup-clash { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+
+/* step-sequencer : une boîte à rythmes */
+[data-fx="step-sequencer"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 235px)); font-size: 9px; }
+[data-fx="step-sequencer"] .fx-sq { display: grid; grid-template-columns: 34px repeat(8, 1fr); gap: 3px; align-items: center; }
+[data-fx="step-sequencer"] .fx-sq button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 3px; background: color-mix(in srgb, currentColor 15%, transparent); cursor: pointer; }
+[data-fx="step-sequencer"] .fx-sq button:nth-of-type(4n + 1) { background: color-mix(in srgb, currentColor 24%, transparent); }
+[data-fx="step-sequencer"] .fx-sq button[aria-pressed="true"] { background: var(--fx-accent); }
+[data-fx="step-sequencer"] .fx-sq .fx-now { outline: 2px solid currentColor; outline-offset: -1px; }
+[data-fx="step-sequencer"] .fx-sq button.fx-now[aria-pressed="true"] { background: #fff; }
+[data-fx="step-sequencer"] .fx-sq-p { justify-self: start; padding: 4px 14px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }

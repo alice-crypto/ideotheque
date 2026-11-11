@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="festival-lineup" data-fx-items="Grande scène:Lumen:18:19.5"></div>',
     '<div data-fx="festival-lineup" style="color:var(--ink)"></div>',
     { a11y: 'Concerts en boutons nommés avec horaires, conflits annoncés.' }),
+  E('step-sequencer', 'Micro-interaction',
+    'Une grille de pas joue une boucle de batterie, qu\'on compose en allumant des cases.',
+    'Construire un rythme, case après case.',
+    '- `data-fx-bpm` (110). Le son ne démarre qu\'après un geste.',
+    'Production, pédagogie, jeux musicaux.',
+    'Une page où le son surprendrait : prévenez-en le visiteur.',
+    '<div data-fx="step-sequencer" data-fx-bpm="110"></div>',
+    '<div data-fx="step-sequencer" style="color:var(--ink)"></div>',
+    { a11y: 'Pas nommés avec `aria-pressed`, bouton de lecture réel.' }),
 ];

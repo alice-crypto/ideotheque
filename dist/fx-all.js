@@ -17303,6 +17303,35 @@
       };
     }
   });
+
+  // Une boîte à rythmes : on allume des pas, la boucle les joue
+  FX.register('step-sequencer', {
+    setup: function (el) {
+      var R = [['Kick', 60], ['Snare', 0], ['Hat', 1]], n = 8, ctx = null, k = 0, iv = null;
+      var g = U.make('div', 'fx-sq', el), b = U.make('button', 'fx-sq-p', el);
+      R.forEach(function (r, y) { U.make('span', '', g).textContent = r[0]; for (var x = 0; x < n; x++) { var c = U.make('button', '', g); c.type = 'button'; c.setAttribute('aria-pressed', (y === 0 && x % 4 === 0) || (y === 1 && x % 4 === 2) || (y === 2 && x % 2 === 1)); c.setAttribute('aria-label', r[0] + ', pas ' + (x + 1)); c.dataset.r = y; c.dataset.x = x; c.addEventListener('click', function () { this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true'); }); } });
+      var hit = function (y) {
+        var t = ctx.currentTime;
+        if (y === 0) { var o = ctx.createOscillator(), a = ctx.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(40, t + .2); a.gain.setValueAtTime(.7, t); a.gain.exponentialRampToValueAtTime(.001, t + .25); o.connect(a); a.connect(ctx.destination); o.start(t); o.stop(t + .3); return; }
+        var d = y === 1 ? .15 : .04, nn = ctx.sampleRate * d, buf = ctx.createBuffer(1, nn, ctx.sampleRate), ch = buf.getChannelData(0);
+        for (var i = 0; i < nn; i++) ch[i] = Math.random() * 2 - 1;
+        var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), gg = ctx.createGain();
+        s.buffer = buf; f.type = 'highpass'; f.frequency.value = y === 1 ? 1200 : 7000; gg.gain.setValueAtTime(.35, t); gg.gain.exponentialRampToValueAtTime(.001, t + d);
+        s.connect(f); f.connect(gg); gg.connect(ctx.destination); s.start(t);
+      };
+      var step = function () {
+        g.querySelectorAll('button').forEach(function (c) { c.classList.toggle('fx-now', +c.dataset.x === k); if (+c.dataset.x === k && c.getAttribute('aria-pressed') === 'true') { try { hit(+c.dataset.r); } catch (err) {} } });
+        k = (k + 1) % n;
+      };
+      b.type = 'button'; b.textContent = 'Lecture'; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        var on = !iv;
+        if (on) { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); iv = setInterval(step, 60000 / U.num(el, 'fxBpm', 110) / 2); }
+        else { clearInterval(iv); iv = null; g.querySelectorAll('.fx-now').forEach(function (c) { c.classList.remove('fx-now'); }); }
+        b.setAttribute('aria-pressed', on); b.textContent = on ? 'Stop' : 'Lecture';
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
