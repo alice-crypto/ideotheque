@@ -17209,6 +17209,26 @@
       el.style.setProperty('--fx-beat', beat.toFixed(3));
     }
   });
+
+  // Une portée en clé de sol : cliquer pour poser une note et l'entendre
+  FX.register('staff-notes', {
+    setup: function (el) {
+      var N = ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si', 'Do', 'Ré', 'Mi', 'Fa', 'Sol'], F = [261.6, 293.7, 329.6, 349.2, 392, 440, 493.9, 523.3, 587.3, 659.3, 698.5, 784], ctx = null, x = 26;
+      el.innerHTML = '<svg viewBox="0 0 200 90" role="img" aria-label="Portée en clé de sol"><g class="l"><line x1="4" x2="196" y1="22" y2="22"/><line x1="4" x2="196" y1="32" y2="32"/><line x1="4" x2="196" y1="42" y2="42"/><line x1="4" x2="196" y1="52" y2="52"/><line x1="4" x2="196" y1="62" y2="62"/></g><text x="6" y="60">𝄞</text><g class="n"></g></svg><output aria-live="polite">Cliquez sur la portée</output><button type="button">Effacer</button>';
+      var s = el.querySelector('svg'), g = el.querySelector('.n'), o = el.querySelector('output');
+      s.addEventListener('pointerdown', function (e) {
+        var r = s.getBoundingClientRect(), y = (e.clientY - r.top) / r.height * 90, k = U.clamp(Math.round((72 - y) / 5), 0, N.length - 1), cy = 72 - k * 5;
+        if (x > 190) { g.innerHTML = ''; x = 26; }
+        var h = '<ellipse cx="' + x + '" cy="' + cy + '" rx="5" ry="3.8"/><line x1="' + (x + 4.5) + '" x2="' + (x + 4.5) + '" y1="' + cy + '" y2="' + (cy - 26) + '"/>';
+        if (k === 0) h += '<line class="ad" x1="' + (x - 8) + '" x2="' + (x + 8) + '" y1="72" y2="72"/>';
+        g.insertAdjacentHTML('beforeend', h);
+        x += 18;
+        o.textContent = N[k];
+        try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); var os = ctx.createOscillator(), gn = ctx.createGain(), t = ctx.currentTime; os.type = 'sine'; os.frequency.value = F[k]; gn.gain.setValueAtTime(.2, t); gn.gain.exponentialRampToValueAtTime(.001, t + .8); os.connect(gn); gn.connect(ctx.destination); os.start(t); os.stop(t + .9); } catch (err) {}
+      });
+      el.querySelector('button').addEventListener('click', function () { g.innerHTML = ''; x = 26; o.textContent = 'Portée effacée'; });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

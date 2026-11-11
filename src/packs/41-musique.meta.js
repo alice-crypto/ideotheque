@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="radial-spectrum" data-fx-bpm="120"></div>',
     '<div data-fx="radial-spectrum"></div>',
     { a11y: 'Décoratif, masqué. Immobile en mouvement réduit.' }),
+  E('staff-notes', 'Micro-interaction',
+    'On clique sur une portée pour poser des notes, qui s\'entendent et se nomment.',
+    'Composer sa première mélodie, sans partition.',
+    'Aucun réglage. Le son ne démarre qu\'après un geste.',
+    'Solfège, écoles de musique, jeux éducatifs.',
+    'De gérer altérations et rythmes : seules les noires naturelles sont posées.',
+    '<div data-fx="staff-notes"></div>',
+    '<div data-fx="staff-notes" style="color:var(--ink)"></div>',
+    { a11y: 'Note annoncée, bouton réel. Le pointeur est nécessaire pour poser une note.' }),
 ];
