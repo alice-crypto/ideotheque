@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->915<!-- /total --> effets.
+La bibliothèque contient <!-- total -->916<!-- /total --> effets.
 
 ## Règles
 
@@ -935,6 +935,7 @@ La bibliothèque contient <!-- total -->915<!-- /total --> effets.
 | `drop-countdown` | État | Un compte à rebours mène à une sortie, puis cède la place au lien |
 | `thread-spool` | État | Une bobine tourne et déroule un fil ondulé pendant l'attente |
 | `stitch-progress` | État | Une barre de progression se coud en points de croix jusqu'à la valeur |
+| `spf-reapply` | État | Un minuteur compte le temps depuis la dernière application de crème solaire |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)

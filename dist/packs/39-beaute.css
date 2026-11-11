@@ -49,3 +49,13 @@
 [data-fx="skin-type-quiz"] button:nth-of-type(3) { animation-delay: 120ms; }
 [data-fx="skin-type-quiz"] small { font-size: 10px; opacity: .7; }
 @keyframes fx-skinquiz-in { from { opacity: 0; transform: scale(.9); } }
+
+/* spf-reapply : remettre de la crème */
+[data-fx="spf-reapply"] { display: grid; gap: 6px; justify-items: center; width: min(100%, var(--fx-w, 210px)); font-size: 12px; text-align: center; }
+[data-fx="spf-reapply"] .fx-spf { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: conic-gradient(#ffb300 calc(var(--fx-q, 0) * 360deg), color-mix(in srgb, currentColor 14%, transparent) 0); }
+[data-fx="spf-reapply"] .fx-spf i { width: 48px; height: 48px; border-radius: 50%; background: #ffd24c; box-shadow: 0 0 calc(var(--fx-q, 0) * 18px) #ffd24c; }
+[data-fx="spf-reapply"] b { font-size: 20px; }
+[data-fx="spf-reapply"].fx-late b { color: var(--fx-down, #e10600); }
+[data-fx="spf-reapply"].fx-late .fx-spf i { animation: fx-spf-alert 1s infinite; }
+[data-fx="spf-reapply"] button { padding: 5px 12px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+@keyframes fx-spf-alert { 50% { transform: scale(.9); } }

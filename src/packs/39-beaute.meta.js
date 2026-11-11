@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="skin-type-quiz"></div>',
     '<div data-fx="skin-type-quiz" style="color:var(--ink)"></div>',
     { a11y: 'Vrais boutons, résultat annoncé.' }),
+  E('spf-reapply', 'État',
+    'Un minuteur compte le temps depuis la dernière application de crème solaire.',
+    'Une journée de plage sans coup de soleil.',
+    '- `data-fx-hours` (2)',
+    'Solaires, plage, sport en plein air.',
+    'De remplacer les consignes du produit : le délai dépend aussi de la baignade.',
+    '<div data-fx="spf-reapply" data-fx-hours="2"></div>',
+    '<div data-fx="spf-reapply" style="color:var(--ink)"></div>',
+    { a11y: 'Rôle `timer`, alerte écrite, vrai bouton.' }),
 ];

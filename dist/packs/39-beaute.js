@@ -74,4 +74,24 @@
       show();
     }
   });
+
+  // La crème solaire : le temps depuis la dernière application
+  FX.register('spf-reapply', {
+    setup: function (el) {
+      var H = U.num(el, 'fxHours', 2), last = 0;
+      el.innerHTML = '<div class="fx-spf" aria-hidden="true"><i></i></div><b role="timer">—</b><button type="button">Je viens d\'en remettre</button><output aria-live="polite"></output>';
+      var t = el.querySelector('b'), o = el.querySelector('output');
+      var go = function () {
+        if (!last) { o.textContent = 'Appuyez après avoir appliqué la crème'; return; }
+        var left = last + H * 3600000 - Date.now(), q = U.clamp(left / (H * 3600000), 0, 1), m = Math.max(0, Math.ceil(left / 60000));
+        el.style.setProperty('--fx-q', q);
+        el.classList.toggle('fx-late', left <= 0);
+        t.textContent = left <= 0 ? 'À remettre' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0');
+        o.textContent = left <= 0 ? 'Il est temps de remettre de la crème' : '';
+      };
+      el.querySelector('button').addEventListener('click', function () { last = Date.now(); go(); });
+      setInterval(go, 30000);
+      go();
+    }
+  });
 })(window.FX);
