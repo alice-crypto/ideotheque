@@ -19,3 +19,10 @@
 [data-fx="swatch-stock"] .fx-ss3-s button { min-width: 30px; padding: 4px 2px; border: 1px solid currentColor; border-radius: 5px; background: none; color: inherit; font: inherit; cursor: pointer; }
 [data-fx="swatch-stock"] .fx-ss3-s button:disabled { opacity: .35; cursor: not-allowed; background: linear-gradient(to top right, transparent 47%, currentColor 47% 53%, transparent 53%); }
 [data-fx="swatch-stock"] .fx-ss3-s [aria-pressed="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
+
+/* fabric-weave : un tissage dessiné */
+[data-fx="fabric-weave"] { display: grid; gap: 6px; justify-items: center; font-size: 11px; }
+[data-fx="fabric-weave"] canvas { width: var(--fx-s, 120px); height: var(--fx-s, 120px); border-radius: 50%; box-shadow: 0 0 0 4px #b9a98a, 0 4px 10px #0006; image-rendering: pixelated; }
+[data-fx="fabric-weave"] .fx-fw2 { display: flex; gap: 3px; }
+[data-fx="fabric-weave"] button { padding: 2px 8px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="fabric-weave"] [aria-pressed="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
