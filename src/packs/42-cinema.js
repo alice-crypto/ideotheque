@@ -208,4 +208,18 @@
       go();
     }
   });
+
+  // Les entrées de la semaine, avec l'évolution de chaque film
+  FX.register('box-office-bars', {
+    entrance: true,
+    setup: function (el) {
+      var F = (el.dataset.fxItems || 'Nuit blanche:412:390|Le Quai des rires:305:420|Deux saisons:188:160|Fausse piste:142:0|Le Bal des voisins:96:130').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], +p[2]]; }).sort(function (a, b) { return b[1] - a[1]; }), max = F[0][1], ol = U.make('ol', '', el);
+      F.forEach(function (f, i) {
+        var li = U.make('li', '', ol), ev = f[2] ? Math.round((f[1] / f[2] - 1) * 100) : null;
+        li.style.setProperty('--fx-q', f[1] / max); li.style.setProperty('--fx-i', i);
+        li.innerHTML = '<span>' + f[0] + '</span><i></i><b>' + f[1] + ' k</b><small class="' + (ev === null ? 'n' : ev >= 0 ? 'u' : 'd') + '">' + (ev === null ? 'nouveau' : (ev > 0 ? '+' : '') + ev + ' %') + '</small>';
+      });
+      U.make('p', '', el).textContent = 'Entrées fictives, en milliers';
+    }
+  });
 })(window.FX);
