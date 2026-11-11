@@ -260,4 +260,24 @@
       el.style.setProperty('--fx-a', el._fxA + 'deg');
     }
   });
+
+  // Un spectre circulaire qui pulse au tempo
+  FX.register('radial-spectrum', {
+    setup: function (el) {
+      var n = U.num(el, 'fxBars', 48), box = U.make('div', 'fx-rs3', el);
+      box.setAttribute('aria-hidden', 'true');
+      el._fxB = [];
+      for (var i = 0; i < n; i++) { var b = U.make('i', '', box); b.style.transform = 'rotate(' + (i / n * 360) + 'deg)'; el._fxB.push(b); }
+      U.make('u', '', box);
+    },
+    tick: function (el, dt, t) {
+      if (U.reduced) return;
+      var bpm = U.num(el, 'fxBpm', 120), beat = Math.pow(Math.max(0, Math.cos(t * bpm / 60 * Math.PI)), 6);
+      el._fxB.forEach(function (b, i) {
+        var v = .25 + .35 * Math.abs(Math.sin(i * .9 + t * 2.1)) * (1 - i / el._fxB.length * .5) + beat * .4;
+        b.style.setProperty('--fx-v', v.toFixed(3));
+      });
+      el.style.setProperty('--fx-beat', beat.toFixed(3));
+    }
+  });
 })(window.FX);
