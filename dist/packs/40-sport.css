@@ -149,3 +149,12 @@
 [data-fx="piste-status"] small { opacity: .7; font-size: 9px; }
 [data-fx="piste-status"] p { margin: 6px 0 0; font-weight: 700; }
 @keyframes fx-piste-in { from { opacity: 0; transform: translateY(5px); } }
+
+/* tennis-score : un compteur de tennis */
+[data-fx="tennis-score"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="tennis-score"] .fx-ts3 { display: grid; gap: 3px; padding: 7px; border-radius: 8px; background: #1e5e3b; color: #fff; }
+[data-fx="tennis-score"] .fx-ts3 > div { display: grid; grid-template-columns: 1fr 22px 44px auto; gap: 5px; align-items: center; }
+[data-fx="tennis-score"] em { font-style: normal; text-align: center; opacity: .8; }
+[data-fx="tennis-score"] b { padding: 2px 0; border-radius: 4px; background: #ffffff1c; color: #e9ff6b; font: 800 18px/1 ui-monospace, monospace; text-align: center; }
+[data-fx="tennis-score"] button { padding: 3px 7px; border: 1px solid #fff8; border-radius: 99px; background: none; color: #fff; font: inherit; cursor: pointer; }
+[data-fx="tennis-score"] output { font-weight: 700; font-size: 13px; }

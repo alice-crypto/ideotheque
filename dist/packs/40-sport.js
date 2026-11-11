@@ -222,4 +222,27 @@
       U.make('p', '', el).textContent = open + ' pistes ouvertes sur ' + P.length + ' (exemple)';
     }
   });
+
+  // Un compteur de tennis : 15, 30, 40, égalité, avantage
+  FX.register('tennis-score', {
+    setup: function (el) {
+      var N = (el.dataset.fxPlayers || 'Joueur A|Joueur B').split('|'), p = [0, 0], g = [0, 0], L = ['0', '15', '30', '40'];
+      el.innerHTML = '<div class="fx-ts3">' + N.map(function (n, i) { return '<div><span>' + n + '</span><em data-g="' + i + '">0</em><b data-p="' + i + '">0</b><button type="button" data-i="' + i + '">Point</button></div>'; }).join('') + '</div><output aria-live="polite"></output>';
+      var o = el.querySelector('output');
+      var label = function (i) { var a = p[i], b = p[1 - i]; if (a >= 3 && b >= 3) return a === b ? '40' : a > b ? 'Av.' : '40'; return L[Math.min(a, 3)]; };
+      var show = function (msg) {
+        [0, 1].forEach(function (i) { el.querySelector('[data-p="' + i + '"]').textContent = label(i); el.querySelector('[data-g="' + i + '"]').textContent = g[i]; });
+        o.textContent = msg || (p[0] >= 3 && p[0] === p[1] ? 'Égalité' : p[0] >= 3 && p[1] >= 3 ? 'Avantage ' + N[p[0] > p[1] ? 0 : 1] : label(0) + ' – ' + label(1));
+      };
+      el.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        var i = +b.dataset.i;
+        p[i]++;
+        if (p[i] >= 4 && p[i] - p[1 - i] >= 2) { g[i]++; p = [0, 0]; show('Jeu ' + N[i]); return; }
+        show();
+      });
+      show();
+    }
+  });
 })(window.FX);

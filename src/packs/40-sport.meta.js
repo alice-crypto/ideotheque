@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="piste-status" data-fx-items="La Combe:b:1"></div>',
     '<div data-fx="piste-status" style="color:var(--ink)"></div>',
     { a11y: 'Couleur et état écrits en mots dans chaque ligne.' }),
+  E('tennis-score', 'Micro-interaction',
+    'Un compteur applique les règles du tennis jusqu\'à l\'avantage et au jeu.',
+    'Plus de dispute sur le score, même en double.',
+    '- `data-fx-players`',
+    'Clubs, tournois amateurs, applications de sport.',
+    'De gérer les sets et le jeu décisif : seuls les jeux sont comptés ici.',
+    '<div data-fx="tennis-score" data-fx-players="Léa|Max"></div>',
+    '<div data-fx="tennis-score" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons réels, score annoncé à chaque point.' }),
 ];
