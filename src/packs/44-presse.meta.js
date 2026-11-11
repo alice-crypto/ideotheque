@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="fact-check" data-fx-verdict="trompeur" data-fx-claim="…" data-fx-why="…"></div>',
     '<div data-fx="fact-check" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Verdict écrit en mot, pas seulement en couleur.' }),
+  E('source-trail', 'Navigation',
+    'Les sources d\'un article se déplient, chacune avec son type et sa date.',
+    'La transparence qui inspire confiance.',
+    '- `data-fx-items` : « type:source:année » séparés par `|`',
+    'Médias, rapports, Wikipédia-like, études.',
+    'De replier des sources essentielles à la compréhension.',
+    '<div data-fx="source-trail" data-fx-items="Rapport:Observatoire:2026"></div>',
+    '<div data-fx="source-trail" style="color:var(--ink)"></div>',
+    { a11y: 'Bouton `aria-expanded` et `aria-controls`, liste ordonnée.' }),
 ];

@@ -10757,6 +10757,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 .fx-in[data-fx="fact-check"] p { opacity: 1; }
 [data-fx="fact-check"] small { opacity: .55; font-size: 9px; }
 
+/* source-trail : les sources d'un article */
+[data-fx="source-trail"] { width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="source-trail"] button { width: 100%; padding: 6px 0; border: 0; border-top: 2px solid currentColor; background: none; color: inherit; font: inherit; font-weight: 800; text-align: left; cursor: pointer; }
+[data-fx="source-trail"] button span { font-weight: 400; opacity: .7; }
+[data-fx="source-trail"] button::after { content: '+'; float: right; transition: transform .25s; }
+[data-fx="source-trail"] [aria-expanded="true"]::after { transform: rotate(45deg); }
+[data-fx="source-trail"] ol { display: grid; gap: 4px; margin: 4px 0 0; padding: 0 0 0 16px; }
+[data-fx="source-trail"] ol[hidden] { display: none; }
+[data-fx="source-trail"] li { animation: fx-source-in .3s var(--fx-ease-out) calc(var(--fx-i) * 70ms) backwards; }
+[data-fx="source-trail"] em { padding: 0 5px; border-radius: 3px; background: color-mix(in srgb, var(--fx-accent) 25%, transparent); font-style: normal; font-size: 9px; font-weight: 700; text-transform: uppercase; }
+@keyframes fx-source-in { from { opacity: 0; transform: translateX(-5px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

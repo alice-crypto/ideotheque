@@ -98,4 +98,14 @@
       el.innerHTML = '<q>' + c.replace(/[«»]/g, '').trim() + '</q><div class="fx-fc4"><i aria-hidden="true">' + k[2] + '</i><b>' + k[0] + '</b></div><p>' + w + '</p><small>Exemple fictif</small>';
     }
   });
+
+  // Les sources d'un article, rangées et dépliables
+  FX.register('source-trail', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Rapport:Observatoire du littoral:2026|Entretien:Maire de la commune:2026|Données:Relevés marégraphiques:2025').split('|').map(function (r) { return r.split(':'); }), id = 'fxst' + Math.floor(U.rand(1e5, 1e6));
+      el.innerHTML = '<button type="button" aria-expanded="false" aria-controls="' + id + '">Nos sources <span>(' + S.length + ')</span></button><ol id="' + id + '" hidden>' + S.map(function (s, i) { return '<li style="--fx-i:' + i + '"><em>' + s[0] + '</em> ' + s[1] + ', ' + s[2] + '</li>'; }).join('') + '</ol>';
+      var b = el.querySelector('button'), ol = el.querySelector('ol');
+      b.addEventListener('click', function () { var o = ol.hidden; ol.hidden = !o; b.setAttribute('aria-expanded', o); });
+    }
+  });
 })(window.FX);
