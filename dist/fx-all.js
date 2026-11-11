@@ -16298,6 +16298,20 @@
       el.innerHTML = '<div class="fx-hm" aria-hidden="true"><i></i></div><b>' + v + ' %</b><span>' + k[0] + '</span><small>' + k[1] + ' (valeur fictive)</small>';
     }
   });
+
+  // Une palette de fards : chaque godet donne son nom et son fini
+  FX.register('eyeshadow-palette', {
+    setup: function (el) {
+      var P = (el.dataset.fxItems || 'Sable:#d9b99a:mat|Cuivre:#b0643c:irisé|Prune:#5e2a46:mat|Bronze:#8c6239:métal|Rose:#d48c96:satin|Nuit:#26283a:mat').split('|').map(function (r) { return r.split(':'); });
+      el.innerHTML = '<div class="fx-esp" role="radiogroup" aria-label="Fards"></div><output aria-live="polite">Touchez un fard</output>';
+      var g = el.firstChild, o = el.lastChild;
+      P.forEach(function (p) {
+        var b = U.make('button', 'fx-' + (p[2] === 'mat' ? 'm' : 's'), g);
+        b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', p[0] + ', fini ' + p[2]); b.style.setProperty('--fx-c', p[1]);
+        b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); o.innerHTML = '<b>' + p[0] + '</b>, fini ' + p[2]; });
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

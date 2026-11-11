@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="hydration-meter" data-fx-value="42"></div>',
     '<div data-fx="hydration-meter" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Rôle `meter`, valeur et état dans `aria-label`.' }),
+  E('eyeshadow-palette', 'Micro-interaction',
+    'Une palette de fards montre le nom et le fini de chaque godet, avec un reflet pour les irisés.',
+    'Ouvrir une palette neuve, ce petit plaisir.',
+    '- `data-fx-items` : « nom:couleur:fini » séparés par `|`',
+    'Maquillage, nuanciers, peintures.',
+    'De promettre le rendu réel des finis.',
+    '<div data-fx="eyeshadow-palette"></div>',
+    '<div data-fx="eyeshadow-palette" style="color:var(--ink)"></div>',
+    { a11y: 'Godets en groupe radio nommés avec leur fini, choix annoncé.' }),
 ];
