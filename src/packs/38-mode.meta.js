@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="fit-silhouette"></div>',
     '<div data-fx="fit-silhouette" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, tombé annoncé.' }),
+  E('care-labels', 'Présentation',
+    'Les symboles d\'entretien d\'un vêtement s\'expliquent au survol, au focus ou au toucher.',
+    'On n\'abîme plus son pull préféré.',
+    '- `data-fx-items` : codes séparés par `|` (wash30, noBleach, iron1, noDry, dryClean)',
+    'Fiches produit, conseils d\'entretien.',
+    'De recopier une norme officielle sans la vérifier : ces dessins sont simplifiés.',
+    '<div data-fx="care-labels" data-fx-items="wash30|iron1"></div>',
+    '<div data-fx="care-labels" style="color:var(--ink)"></div>',
+    { a11y: 'Chaque symbole est un bouton nommé, et l\'explication est annoncée.' }),
 ];
