@@ -300,4 +300,22 @@
       el.querySelector('button').addEventListener('click', function () { g.innerHTML = ''; x = 26; o.textContent = 'Portée effacée'; });
     }
   });
+
+  // Construire une gamme : une tonique, un mode, et ses notes
+  FX.register('scale-builder', {
+    setup: function (el) {
+      var N = ['Do', 'Do♯', 'Ré', 'Ré♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'], M = { Majeur: [2, 2, 1, 2, 2, 2, 1], Mineur: [2, 1, 2, 2, 1, 2, 2], Pentatonique: [2, 2, 3, 2, 3], Blues: [3, 2, 1, 1, 3, 2] };
+      el.innerHTML = '<div class="fx-sc3"><select aria-label="Tonique">' + N.map(function (n) { return '<option>' + n + '</option>'; }).join('') + '</select><select aria-label="Mode">' + Object.keys(M).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select></div><div class="fx-sc3-k" aria-hidden="true"></div><output aria-live="polite"></output>';
+      var S = el.querySelectorAll('select'), k = el.querySelector('.fx-sc3-k'), o = el.querySelector('output');
+      N.forEach(function (n) { U.make('i', n.indexOf('♯') > 0 ? 'b' : '', k); });
+      var go = function () {
+        var r = S[0].selectedIndex, I = M[S[1].value], set = [r], c = r;
+        I.slice(0, -1).forEach(function (s) { c = (c + s) % 12; set.push(c); });
+        Array.prototype.forEach.call(k.children, function (x, i) { x.classList.toggle('fx-on', set.indexOf(i) >= 0); x.classList.toggle('fx-root', i === r); });
+        o.textContent = set.map(function (i) { return N[i]; }).join(' · ');
+      };
+      el.addEventListener('change', go);
+      go();
+    }
+  });
 })(window.FX);
