@@ -303,4 +303,22 @@
       el.innerHTML = h;
     }
   });
+
+  // Ajouter un film à sa liste : l'affiche file vers le compteur
+  FX.register('watchlist-add', {
+    setup: function (el) {
+      var n = U.num(el, 'fxCount', 7), on = false;
+      el.innerHTML = '<div class="fx-wl3"><img alt="" src="' + (el.dataset.fxImage || 'assets/wave.svg') + '"><button type="button" aria-pressed="false">+ Ma liste</button></div><span class="fx-wl3-c" aria-live="polite"></span>';
+      var b = el.querySelector('button'), c = el.querySelector('.fx-wl3-c'), img = el.querySelector('img');
+      var show = function () { c.textContent = 'À voir : ' + n; };
+      b.addEventListener('click', function () {
+        on = !on; n += on ? 1 : -1;
+        b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Dans ma liste' : '+ Ma liste';
+        if (on && !U.reduced) { var g = img.cloneNode(); g.className = 'fx-wl3-g'; el.appendChild(g); setTimeout(function () { g.remove(); }, 700); }
+        c.classList.remove('fx-go'); void c.offsetWidth; c.classList.add('fx-go');
+        show();
+      });
+      show();
+    }
+  });
 })(window.FX);

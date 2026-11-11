@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="screenplay-format" data-fx-text="EXT. PORT - NUIT|NOA|Tu entends ?"></div>',
     '<div data-fx="screenplay-format"></div>',
     { trigger: 'Rejouer', a11y: 'Paragraphes réels, lus dans l\'ordre.' }),
+  E('watchlist-add', 'Micro-interaction',
+    'Ajouter un film à sa liste fait voler son affiche vers le compteur, qui rebondit.',
+    'Ne plus oublier le film dont tout le monde parle.',
+    '- `data-fx-image`, `data-fx-count` (7)',
+    'Plateformes, librairies, envies d\'achat.',
+    'De faire croire à une sauvegarde si rien n\'est enregistré côté serveur.',
+    '<div data-fx="watchlist-add" data-fx-image="affiche.jpg"></div>',
+    '<div data-fx="watchlist-add" style="color:var(--ink)"></div>',
+    { a11y: 'Bouton `aria-pressed`, compteur annoncé.' }),
 ];
