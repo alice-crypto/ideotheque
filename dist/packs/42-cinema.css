@@ -101,3 +101,13 @@
 [data-fx="subtitle-size"] .fx-ss4-c { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
 [data-fx="subtitle-size"] label { display: flex; gap: 4px; align-items: center; }
 [data-fx="subtitle-size"] input[type=range] { width: 80px; accent-color: var(--fx-accent); }
+
+/* aspect-ratio-switch : des formats d'image */
+[data-fx="aspect-ratio-switch"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="aspect-ratio-switch"] .fx-ar { display: grid; place-items: center; height: 120px; background: #000; }
+[data-fx="aspect-ratio-switch"] .fx-ar-f { width: min(100%, calc(120px * var(--fx-r, 1.78))); height: calc(min(225px, 120px * var(--fx-r, 1.78)) / var(--fx-r, 1.78)); overflow: hidden; transition: width .5s var(--fx-ease-out), height .5s var(--fx-ease-out); }
+[data-fx="aspect-ratio-switch"] img { width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-fx="aspect-ratio-switch"] .fx-ar-b { display: flex; gap: 3px; }
+[data-fx="aspect-ratio-switch"] button { flex: 1; padding: 3px 0; border: 1px solid currentColor; border-radius: 5px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="aspect-ratio-switch"] [aria-checked="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
+[data-fx="aspect-ratio-switch"] output { font-weight: 700; }

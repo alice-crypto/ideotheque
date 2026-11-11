@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="subtitle-size"></div>',
     '<div data-fx="subtitle-size" style="color:var(--ink)"></div>',
     { a11y: 'Vrais contrôles étiquetés, image décorative.' }),
+  E('aspect-ratio-switch', 'Micro-interaction',
+    'Le cadre d\'une image se recadre selon le format choisi, avec son nom d\'usage.',
+    'Comprendre pourquoi les bandes noires existent.',
+    '- `data-fx-image`',
+    'Cinéma, photo, écoles d\'image.',
+    'De croire que l\'image est recalculée : elle est simplement recadrée.',
+    '<div data-fx="aspect-ratio-switch"></div>',
+    '<div data-fx="aspect-ratio-switch" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, format annoncé.' }),
 ];

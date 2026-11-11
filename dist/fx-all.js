@@ -17562,6 +17562,21 @@
       go();
     }
   });
+
+  // Passer d'un format d'image à l'autre : 4:3, 16:9, scope
+  FX.register('aspect-ratio-switch', {
+    setup: function (el) {
+      var F = [['4:3', 1.333, 'Télévision d\'autrefois'], ['16:9', 1.778, 'Écran large'], ['1,85', 1.85, 'Cinéma courant'], ['2,39', 2.39, 'Cinémascope']];
+      el.innerHTML = '<div class="fx-ar"><div class="fx-ar-f"><img alt="" src="' + (el.dataset.fxImage || 'assets/dune.svg') + '"></div></div><div class="fx-ar-b" role="radiogroup" aria-label="Format"></div><output aria-live="polite"></output>';
+      var f = el.querySelector('.fx-ar-f'), g = el.querySelector('.fx-ar-b'), o = el.querySelector('output');
+      F.forEach(function (x, i) {
+        var b = U.make('button', '', g);
+        b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = x[0];
+        b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (y) { y.setAttribute('aria-checked', y === b); }); f.style.setProperty('--fx-r', x[1]); o.textContent = x[0] + ' · ' + x[2]; });
+        if (i === 1) b.click();
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
