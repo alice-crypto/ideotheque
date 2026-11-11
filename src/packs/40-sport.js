@@ -189,4 +189,23 @@
       el.innerHTML = h + '</tbody></table><small>Classement fictif</small>';
     }
   });
+
+  // Convertir une cotation d'escalade d'un système à l'autre
+  FX.register('grade-convert', {
+    setup: function (el) {
+      var G = [['4', '5.6', 'VD'], ['5a', '5.7', 'S'], ['5b', '5.8', 'HS'], ['5c', '5.9', 'VS'], ['6a', '5.10a', 'HVS'], ['6b', '5.10c', 'E1'], ['6c', '5.11a', 'E2'], ['7a', '5.11d', 'E4'], ['7b', '5.12b', 'E5'], ['8a', '5.13b', 'E7']];
+      el.innerHTML = '<div class="fx-gc3" aria-hidden="true"></div><label>Cotation française <input type="range" min="0" max="' + (G.length - 1) + '"></label><dl><div><dt>France</dt><dd data-a></dd></div><div><dt>États-Unis</dt><dd data-b></dd></div><div><dt>Royaume-Uni</dt><dd data-c></dd></div></dl><small>Équivalences approximatives.</small>';
+      var r = el.querySelector('input'), w = el.querySelector('.fx-gc3');
+      G.forEach(function () { U.make('i', '', w); });
+      r.value = U.num(el, 'fxIndex', 4);
+      var go = function () {
+        var g = G[+r.value];
+        el.querySelector('[data-a]').textContent = g[0]; el.querySelector('[data-b]').textContent = g[1]; el.querySelector('[data-c]').textContent = g[2];
+        Array.prototype.forEach.call(w.children, function (x, i) { x.classList.toggle('fx-on', i <= +r.value); });
+        r.setAttribute('aria-valuetext', g[0]);
+      };
+      r.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
