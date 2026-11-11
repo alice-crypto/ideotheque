@@ -48,4 +48,13 @@ module.exports = [
     '<p data-fx="byline-card" data-fx-name="Inès Faure"></p>',
     '<p data-fx="byline-card" style="margin:0 0 110px;color:var(--ink)"></p>',
     { a11y: 'Bouton `aria-expanded`, fermeture par Échap, liens réels.' }),
+  E('fact-check', 'Présentation',
+    'Une affirmation reçoit son verdict en tampon, puis l\'explication chiffrée.',
+    'Remettre les faits à leur place, calmement.',
+    '- `data-fx-claim`, `data-fx-verdict` (vrai, faux, trompeur), `data-fx-why`',
+    'Médias, institutions, pédagogie de l\'information.',
+    'Un verdict sans source : la crédibilité d\'une vérification tient à ses références.',
+    '<div data-fx="fact-check" data-fx-verdict="trompeur" data-fx-claim="…" data-fx-why="…"></div>',
+    '<div data-fx="fact-check" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Verdict écrit en mot, pas seulement en couleur.' }),
 ];
