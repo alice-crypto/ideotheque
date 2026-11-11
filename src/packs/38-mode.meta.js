@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="pattern-mixer"></div>',
     '<div data-fx="pattern-mixer" style="color:var(--ink)"></div>',
     { a11y: 'Boutons `aria-pressed`, sélecteurs de couleur nommés, aperçu nommé.' }),
+  E('stitch-progress', 'État',
+    'Une barre de progression se coud en points de croix jusqu\'à la valeur.',
+    'Le temps du fait-main rendu visible.',
+    '- `data-fx-value` (62), `data-fx-label`, `--fx-thread`',
+    'Ateliers, commandes sur mesure, projets créatifs.',
+    'Une progression qui recule souvent : les points sont pensés pour s\'ajouter.',
+    '<div data-fx="stitch-progress" data-fx-value="62"></div>',
+    '<div data-fx="stitch-progress" style="color:var(--ink)"></div>',
+    { a11y: 'Rôle `progressbar` avec sa valeur, écrite aussi.' }),
 ];

@@ -15931,6 +15931,18 @@
       draw();
     }
   });
+
+  // Une barre de progression cousue, point par point
+  FX.register('stitch-progress', {
+    setup: function (el) {
+      var v = U.num(el, 'fxValue', 62), n = 30, row = U.make('div', 'fx-stp', el), o = U.make('span', '', el);
+      el.setAttribute('role', 'progressbar'); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', 100); el.setAttribute('aria-valuenow', v);
+      el.setAttribute('aria-label', el.dataset.fxLabel || 'Avancement de la fabrication');
+      row.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < n; i++) { var s = U.make('i', i / n * 100 < v ? 'fx-on' : '', row); s.style.setProperty('--fx-i', i); }
+      o.textContent = v + ' %';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

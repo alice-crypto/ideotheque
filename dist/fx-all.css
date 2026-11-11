@@ -9341,6 +9341,13 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="pattern-mixer"] label { display: flex; gap: 5px; align-items: center; }
 [data-fx="pattern-mixer"] input { width: 30px; height: 24px; padding: 0; border: 0; background: none; }
 
+/* stitch-progress : une progression cousue */
+[data-fx="stitch-progress"] { display: flex; gap: 8px; align-items: center; width: min(100%, var(--fx-w, 230px)); font-size: 13px; font-weight: 700; }
+[data-fx="stitch-progress"] .fx-stp { flex: 1; display: flex; gap: 2px; padding: 6px; border: 2px dashed color-mix(in srgb, currentColor 35%, transparent); border-radius: 6px; }
+[data-fx="stitch-progress"] i { flex: 1; height: 8px; background: linear-gradient(to top right, transparent 42%, color-mix(in srgb, currentColor 18%, transparent) 42% 58%, transparent 58%); }
+[data-fx="stitch-progress"] .fx-on { background: linear-gradient(to top right, transparent 40%, var(--fx-thread, var(--fx-accent)) 40% 60%, transparent 60%), linear-gradient(to top left, transparent 40%, var(--fx-thread, var(--fx-accent)) 40% 60%, transparent 60%); animation: fx-stitch-in .2s calc(var(--fx-i) * 40ms) backwards; }
+@keyframes fx-stitch-in { from { opacity: 0; transform: scale(1.6); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
