@@ -18582,6 +18582,15 @@
       go();
     }
   });
+
+  // Un journal plié qui s'ouvre sur son contenu
+  FX.register('newspaper-unfold', {
+    entrance: true,
+    setup: function (el) {
+      var c = el.innerHTML;
+      el.innerHTML = '<div class="fx-nu"><div class="fx-nu-b">' + c + '</div><div class="fx-nu-t" aria-hidden="true"></div></div>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

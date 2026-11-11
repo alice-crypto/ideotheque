@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="embargo-countdown" data-fx-date="2027-03-01T09:00">…</div>',
     '<div data-fx="embargo-countdown" style="color:var(--ink)"><p style="margin:0">Le festival annonce sa programmation complète : quarante concerts sur trois jours.</p></div>',
     { a11y: 'Rôle `timer`, contenu `hidden` jusqu\'à la levée.' }),
+  E('newspaper-unfold', 'Entrée',
+    'Un journal plié s\'ouvre sur son contenu, la moitié du haut se dépliant vers l\'arrière.',
+    'Le premier geste du matin, avec le café.',
+    '- `--fx-w`\n- le contenu de l\'élément est le journal',
+    'Médias, newsletters, archives.',
+    'De retarder un contenu urgent.',
+    '<div data-fx="newspaper-unfold"><h2>…</h2><p>…</p></div>',
+    '<div data-fx="newspaper-unfold"><b style="font:900 18px Georgia,serif">Le Quotidien du Port</b><p style="margin:6px 0 0;font-size:12px">Marée record attendue ce week-end sur toute la côte.</p></div>',
+    { trigger: 'Rejouer', a11y: 'Le contenu reste lisible, le pli est décoratif.' }),
 ];

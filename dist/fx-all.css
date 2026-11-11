@@ -10921,6 +10921,13 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="embargo-countdown"] .fx-em-c[hidden] { display: none; }
 @keyframes fx-embargo-out { from { opacity: 0; transform: translateY(-6px); } }
 
+/* newspaper-unfold : un journal qui s'ouvre */
+[data-fx="newspaper-unfold"] { display: block; width: min(100%, var(--fx-w, 220px)); perspective: 700px; }
+[data-fx="newspaper-unfold"] .fx-nu { position: relative; }
+[data-fx="newspaper-unfold"] .fx-nu-b { padding: 10px; background: #fbf9f3; color: #1b1b1b; box-shadow: 0 4px 12px #0004; }
+[data-fx="newspaper-unfold"] .fx-nu-t { position: absolute; left: 0; right: 0; top: 0; height: 50%; background: linear-gradient(#e8e3d7, #fbf9f3); transform-origin: 50% 100%; transform: rotateX(0); transition: transform 1s var(--fx-ease-out) .2s, opacity .2s 1.1s; box-shadow: 0 2px 6px #0003; }
+.fx-in[data-fx="newspaper-unfold"] .fx-nu-t { transform: rotateX(-178deg); opacity: 0; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
