@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="focus-pull" data-fx-image="plan.jpg"></div>',
     '<div data-fx="focus-pull" style="color:var(--ink)"></div>',
     { a11y: 'Bouton `aria-pressed` qui dit où est le point.' }),
+  E('dolly-zoom', 'Défilement',
+    'Le fond s\'éloigne au fil du défilement pendant que le sujet reste presque immobile.',
+    'Le vertige d\'un plan célèbre, recréé autrement.',
+    '- `--fx-h`',
+    'Récits immersifs, cinéma, pages d\'ambiance.',
+    'Les personnes sensibles au mouvement : gardez l\'effet court et respectez le mouvement réduit.',
+    '<div data-fx="dolly-zoom"></div>',
+    '<div data-fx="dolly-zoom" style="width:215px"></div>',
+    { a11y: 'Décoratif, masqué.' }),
 ];

@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1003<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1004<!-- /total --> effets.
 
 ## Règles
 
@@ -707,6 +707,7 @@ La bibliothèque contient <!-- total -->1003<!-- /total --> effets.
 | `chandelier-sway` | Défilement | Un lustre se balance selon la vitesse de défilement, et s'immobilise peu à peu |
 | `sailboat-progress` | Défilement | Un voilier traverse la largeur de la page à mesure qu'on avance dans la lecture |
 | `credits-roll` | Défilement | Un générique de fin défile au rythme de la page, rôle après rôle |
+| `dolly-zoom` | Défilement | Le fond s'éloigne au fil du défilement pendant que le sujet reste presque immobile |
 | `silk-ribbon` | Défilement | Un ruban de soie irisée en 3D se dessine sur toute la largeur au rythme du défilement, en se vrillant et en faisant une boucle |
 | `depth-meter` | Défilement | Une règle graduée glisse sur le côté et compte les mètres : la page devient une distance à parcourir |
 | `chapter-pin` | Défilement | Un récit en chapitres tenu à l'écran : le défilement fait passer de l'un à l'autre, et une frise segmentée montre l'avancement |

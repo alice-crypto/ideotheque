@@ -169,3 +169,10 @@
 [data-fx="focus-pull"].fx-back .bg { filter: none; }
 [data-fx="focus-pull"].fx-back .fg { filter: blur(5px); }
 [data-fx="focus-pull"] button { padding: 3px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+
+/* dolly-zoom : le travelling compensé */
+[data-fx="dolly-zoom"] { display: block; width: 100%; height: var(--fx-h, 150px); overflow: hidden; }
+[data-fx="dolly-zoom"] .fx-dz { position: relative; height: 100%; background: #1a1a20; }
+[data-fx="dolly-zoom"] .bg { position: absolute; inset: -40%; background: repeating-conic-gradient(from 0deg at 50% 50%, #3a3f52 0 10deg, #2a2e3d 10deg 20deg); transform: scale(calc(1.6 - var(--fx-q, .5) * 1.1)); }
+[data-fx="dolly-zoom"] .bg::after { content: ''; position: absolute; left: 44%; right: 44%; top: 40%; bottom: 40%; background: #f6d07a; box-shadow: 0 0 30px #f6d07a; }
+[data-fx="dolly-zoom"] .s { position: absolute; left: 50%; bottom: 0; width: 34px; height: 76px; margin-left: -17px; border-radius: 17px 17px 4px 4px; background: #0c0c0f; transform: scale(calc(.95 + var(--fx-q, .5) * .1)); transform-origin: bottom; }

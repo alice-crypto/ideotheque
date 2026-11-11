@@ -17662,6 +17662,15 @@
       el.querySelector('.fx-fp2').addEventListener('pointerleave', function () { set(false); });
     }
   });
+
+  // Le travelling compensé : le fond s'éloigne pendant que le sujet reste
+  FX.register('dolly-zoom', {
+    setup: function (el) {
+      el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<div class="fx-dz"><i class="bg"></i><i class="s"></i></div>';
+    },
+    scroll: function (el, info) { el.style.setProperty('--fx-q', info.pass.toFixed(3)); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
