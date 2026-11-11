@@ -119,4 +119,24 @@
       });
     }
   });
+
+  // Un portant : les cintres se balancent quand on les frôle
+  FX.register('hanger-swing', {
+    setup: function (el) {
+      var C = (el.dataset.fxItems || '#1d2b4f|#b4472c|#e9e4d6|#8aa58a|#d6a23a').split('|'), box = U.make('div', 'fx-hs2', el), H = [], lx = null;
+      box.setAttribute('aria-hidden', 'true');
+      C.forEach(function (c) { var h = U.make('i', '', box); h.style.setProperty('--fx-c', c); H.push({ e: h, a: 0, v: 0 }); });
+      box.addEventListener('pointermove', function (e) {
+        var dx = lx === null ? 0 : e.clientX - lx;
+        lx = e.clientX;
+        H.forEach(function (h) { var r = h.e.getBoundingClientRect(); if (Math.abs(e.clientX - (r.left + r.width / 2)) < r.width / 2) h.v += dx * .6; });
+      });
+      box.addEventListener('pointerleave', function () { lx = null; });
+      el._fxH = H;
+    },
+    tick: function (el, dt) {
+      if (U.reduced) return;
+      el._fxH.forEach(function (h) { h.v += (-h.a * 40 - h.v * 3) * dt; h.a = U.clamp(h.a + h.v * dt * 10, -25, 25); h.e.style.transform = 'rotate(' + h.a.toFixed(2) + 'deg)'; });
+    }
+  });
 })(window.FX);
