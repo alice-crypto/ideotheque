@@ -62,3 +62,17 @@
 [data-fx="chord-diagram"] .d { fill: var(--fx-accent); animation: fx-chord-finger .3s var(--fx-ease-spring) calc(var(--fx-i) * 60ms) backwards; transform-box: fill-box; transform-origin: center; }
 [data-fx="chord-diagram"] text { fill: currentColor; font-size: 8px; text-anchor: middle; }
 @keyframes fx-chord-finger { from { transform: scale(0); } }
+
+/* setlist-duration : une setlist */
+[data-fx="setlist-duration"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="setlist-duration"] ol { margin: 0; padding: 0 0 0 16px; }
+[data-fx="setlist-duration"] li { padding: 1px 0; }
+[data-fx="setlist-duration"] li { display: list-item; }
+[data-fx="setlist-duration"] li > * { vertical-align: middle; }
+[data-fx="setlist-duration"] li span { display: inline-block; width: 52%; }
+[data-fx="setlist-duration"] small { display: inline-block; width: 18%; opacity: .7; }
+[data-fx="setlist-duration"] button { width: 20px; height: 18px; padding: 0; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font-size: 8px; cursor: pointer; }
+[data-fx="setlist-duration"] button:disabled { opacity: .2; }
+[data-fx="setlist-duration"] .fx-mv { animation: fx-setlist-move .6s; }
+[data-fx="setlist-duration"] output { font-weight: 700; }
+@keyframes fx-setlist-move { from { background: color-mix(in srgb, var(--fx-accent) 40%, transparent); } }

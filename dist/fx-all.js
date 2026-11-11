@@ -17053,6 +17053,29 @@
       draw(el.dataset.fxChord || 'Sol');
     }
   });
+
+  // Une setlist qu'on réordonne, avec sa durée et l'heure de fin
+  FX.register('setlist-duration', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Ouverture:3:40|Les quais:4:15|Nuit d\'été:5:02|Le pont:3:28|Rappel:6:10').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1] * 60 + +p[2]]; }), start = el.dataset.fxStart || '21:00';
+      var ol = U.make('ol', '', el), o = U.make('output', '', el);
+      o.setAttribute('aria-live', 'polite');
+      var f = function (s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+      var draw = function (moved) {
+        ol.innerHTML = '';
+        S.forEach(function (s, i) {
+          var li = U.make('li', i === moved ? 'fx-mv' : '', ol);
+          li.innerHTML = '<span>' + s[0] + '</span><small>' + f(s[1]) + '</small><button type="button" aria-label="Monter ' + s[0] + '"' + (i ? '' : ' disabled') + '>▲</button><button type="button" aria-label="Descendre ' + s[0] + '"' + (i < S.length - 1 ? '' : ' disabled') + '>▼</button>';
+          var B = li.querySelectorAll('button');
+          B[0].addEventListener('click', function () { var t = S[i]; S[i] = S[i - 1]; S[i - 1] = t; draw(i - 1); ol.children[i - 1].querySelectorAll('button')[i - 1 ? 0 : 1].focus(); });
+          B[1].addEventListener('click', function () { var t = S[i]; S[i] = S[i + 1]; S[i + 1] = t; draw(i + 1); ol.children[i + 1].querySelectorAll('button')[i + 1 < S.length - 1 ? 1 : 0].focus(); });
+        });
+        var tot = S.reduce(function (a, b) { return a + b[1]; }, 0), p = start.split(':'), end = new Date(2000, 0, 1, +p[0], +p[1] + Math.ceil(tot / 60));
+        o.textContent = 'Durée ' + f(tot) + ' · fin vers ' + end.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      };
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

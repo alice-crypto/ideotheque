@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="chord-diagram" data-fx-chord="Sol"></div>',
     '<div data-fx="chord-diagram" style="color:var(--ink)"></div>',
     { a11y: 'Image nommée avec les cases, groupe radio des accords.' }),
+  E('setlist-duration', 'Micro-interaction',
+    'Une setlist se réordonne morceau par morceau, avec la durée totale et l\'heure de fin.',
+    'La préparation du concert, sur un coin de table.',
+    '- `data-fx-items` : « titre:min:s » séparés par `|`\n- `data-fx-start` (21:00)',
+    'Concerts, DJ, conférences, mariages.',
+    'Des titres réels sans autorisation de l\'artiste.',
+    '<div data-fx="setlist-duration" data-fx-start="21:00"></div>',
+    '<div data-fx="setlist-duration" style="color:var(--ink)"></div>',
+    { a11y: 'Liste ordonnée, boutons nommés, focus conservé après déplacement.' }),
 ];
