@@ -10390,6 +10390,12 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="color-grade"] button { padding: 2px 7px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 [data-fx="color-grade"] [aria-checked="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
 
+/* timecode : un code temporel */
+[data-fx="timecode"] { display: inline-grid; gap: 4px; justify-items: center; padding: 8px 12px; border-radius: 6px; background: #0b0b0d; color: #ff4b3e; font-size: 11px; }
+[data-fx="timecode"] b { font: 700 24px/1 ui-monospace, monospace; letter-spacing: .04em; text-shadow: 0 0 6px #ff4b3e88; font-variant-numeric: tabular-nums; }
+[data-fx="timecode"] div { display: flex; gap: 8px; align-items: center; color: #ddd; }
+[data-fx="timecode"] button { padding: 1px 9px; border: 1px solid #fff5; border-radius: 99px; background: none; color: #ddd; font: inherit; cursor: pointer; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

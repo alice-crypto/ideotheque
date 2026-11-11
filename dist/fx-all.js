@@ -17689,6 +17689,21 @@
       img.addEventListener('pointerleave', function () { if (img.dataset.f !== undefined) img.style.filter = img.dataset.f; });
     }
   });
+
+  // Un compteur de code temporel, image par image
+  FX.register('timecode', {
+    setup: function (el) {
+      var fps = U.num(el, 'fxFps', 24), on = true;
+      el._fxF = 0; el._fxA = 0;
+      el.innerHTML = '<b role="timer" aria-label="Code temporel"></b><div><button type="button">Pause</button><small>' + fps + ' i/s</small></div>';
+      var b = el.querySelector('b'), btn = el.querySelector('button');
+      el._fxDraw = function () { var f = el._fxF, s = Math.floor(f / fps), p = function (n) { return String(n).padStart(2, '0'); }; b.textContent = p(Math.floor(s / 3600)) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60) + ':' + p(f % fps); };
+      btn.addEventListener('click', function () { on = !on; btn.textContent = on ? 'Pause' : 'Lecture'; el._fxOn = on; });
+      el._fxOn = true;
+      el._fxDraw();
+    },
+    tick: function (el, dt) { if (!el._fxOn) return; el._fxA += dt * U.num(el, 'fxFps', 24); var n = Math.floor(el._fxA); if (n) { el._fxF += n; el._fxA -= n; el._fxDraw(); } }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

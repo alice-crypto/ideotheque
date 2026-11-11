@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="color-grade" data-fx-image="plan.jpg"></div>',
     '<div data-fx="color-grade" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé ; la comparaison est un complément.' }),
+  E('timecode', 'État',
+    'Un code temporel défile image par image, à la cadence choisie, avec une pause.',
+    'La salle de montage à deux heures du matin.',
+    '- `data-fx-fps` (24)',
+    'Montage, production vidéo, écoles d\'image.',
+    'Une synchronisation réelle : ce compteur suit l\'horloge du navigateur.',
+    '<div data-fx="timecode" data-fx-fps="25"></div>',
+    '<div data-fx="timecode"></div>',
+    { a11y: 'Rôle `timer` nommé, bouton réel.' }),
 ];
