@@ -60,3 +60,15 @@
 [data-fx="rep-counter"] .fx-go { animation: fx-rep-pop .2s ease-out; }
 [data-fx="rep-counter"] p { margin: 0; font-weight: 700; }
 @keyframes fx-rep-pop { 50% { transform: scale(.93); } }
+
+/* race-splits : les temps par kilomètre */
+[data-fx="race-splits"] { width: min(100%, var(--fx-w, 230px)); font-size: 11px; }
+[data-fx="race-splits"] .fx-rsp { position: relative; display: flex; gap: 2px; height: 80px; }
+[data-fx="race-splits"] em { position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed currentColor; }
+[data-fx="race-splits"] i { position: relative; flex: 1; }
+[data-fx="race-splits"] i::before { content: ''; position: absolute; left: 0; right: 0; height: 0; transition: height .5s var(--fx-ease-out) calc(var(--fx-i) * 60ms); }
+[data-fx="race-splits"] .fx-ko::before { bottom: 50%; background: var(--fx-down, #e10600); }
+[data-fx="race-splits"] .fx-ok::before { top: 50%; background: var(--fx-up, #2eaf63); }
+.fx-in[data-fx="race-splits"] .fx-ko::before { height: calc(var(--fx-g) * 50%); }
+.fx-in[data-fx="race-splits"] .fx-ok::before { height: calc(var(--fx-g) * -50%); }
+[data-fx="race-splits"] p { margin: 6px 0 0; }

@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="rep-counter" data-fx-reps="10" data-fx-sets="3"></div>',
     '<div data-fx="rep-counter" style="color:var(--ink)"></div>',
     { a11y: 'Vrai bouton, état et repos annoncés.' }),
+  E('race-splits', 'Présentation',
+    'Chaque kilomètre se compare à l\'allure visée, plus rapide en vert, plus lent en rouge.',
+    'Revivre sa course et comprendre où on a perdu du temps.',
+    '- `data-fx-target` (315) : secondes par kilomètre\n- `data-fx-data` : secondes par kilomètre',
+    'Course, vélo, natation, analyses de performance.',
+    'De se limiter à la couleur : le total et l\'écart restent écrits.',
+    '<div data-fx="race-splits" data-fx-target="315"></div>',
+    '<div data-fx="race-splits" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Le bilan est écrit, les barres sont décoratives.' }),
 ];

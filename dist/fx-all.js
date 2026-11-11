@@ -16618,6 +16618,17 @@
       say();
     }
   });
+
+  // Les temps de chaque kilomètre, face à l'allure visée
+  FX.register('race-splits', {
+    entrance: true,
+    setup: function (el) {
+      var T = U.num(el, 'fxTarget', 315), D = (el.dataset.fxData || '312,309,318,321,314,306,325,310,303,298').split(',').map(Number), max = 30, sum = D.reduce(function (a, b) { return a + b; }, 0), f = function (s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+      var h = '<div class="fx-rsp" aria-hidden="true"><em></em>';
+      D.forEach(function (d, i) { var g = d - T; h += '<i class="' + (g <= 0 ? 'fx-ok' : 'fx-ko') + '" style="--fx-g:' + U.clamp(g / max, -1, 1) + ';--fx-i:' + i + '"></i>'; });
+      el.innerHTML = h + '</div><p>Total ' + f(sum) + ' · ' + (sum <= T * D.length ? 'objectif tenu de ' + f(T * D.length - sum) : 'au-dessus de ' + f(sum - T * D.length)) + '</p>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
