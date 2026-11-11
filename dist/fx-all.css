@@ -9988,6 +9988,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="eq-sliders"] input { writing-mode: vertical-lr; direction: rtl; width: 20px; height: 70px; margin: 0; accent-color: var(--fx-accent); }
 [data-fx="eq-sliders"] output { text-align: center; font-weight: 700; font-size: 11px; }
 
+/* tuner-needle : un accordeur */
+[data-fx="tuner-needle"] { display: grid; gap: 5px; justify-items: center; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="tuner-needle"] .fx-tn { position: relative; width: 160px; height: 84px; overflow: hidden; border-radius: 80px 80px 0 0; background: conic-gradient(from -70deg at 50% 100%, var(--fx-down, #e10600) 0 60deg, var(--fx-up, #2eaf63) 60deg 80deg, var(--fx-down, #e10600) 80deg 140deg, transparent 0); }
+[data-fx="tuner-needle"] .fx-tn::after { content: ''; position: absolute; left: 12px; right: 12px; top: 12px; bottom: -70px; border-radius: 50%; background: var(--fx-bg, #16151a); }
+[data-fx="tuner-needle"] i { position: absolute; left: 50%; bottom: 0; width: 3px; height: 74px; margin-left: -1.5px; background: currentColor; transform-origin: bottom; transform: rotate(var(--fx-a, 0deg)); transition: transform .15s; z-index: 1; }
+[data-fx="tuner-needle"] b { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 22px; z-index: 2; }
+[data-fx="tuner-needle"].fx-ok b { color: var(--fx-up, #2eaf63); }
+[data-fx="tuner-needle"] label { display: grid; grid-template-columns: 1fr auto; width: 100%; }
+[data-fx="tuner-needle"] em { font-style: normal; font-weight: 700; }
+[data-fx="tuner-needle"] input { grid-column: 1 / -1; width: 100%; accent-color: var(--fx-accent); }
+[data-fx="tuner-needle"] output { font-weight: 700; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

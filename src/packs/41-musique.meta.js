@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="eq-sliders"></div>',
     '<div data-fx="eq-sliders" style="color:var(--ink)"></div>',
     { a11y: 'Curseurs nommés par fréquence, profil annoncé.' }),
+  E('tuner-needle', 'Micro-interaction',
+    'Une fréquence donne la note la plus proche et son écart en cents, sur un cadran.',
+    'L\'accordage avant de monter sur scène.',
+    '- `data-fx-hz` (108), `--fx-bg`',
+    'Écoles, guitares, pédagogie du son.',
+    'De croire qu\'il écoute le micro : il convertit une fréquence saisie.',
+    '<div data-fx="tuner-needle" data-fx-hz="108"></div>',
+    '<div data-fx="tuner-needle" style="color:var(--ink);--fx-bg:var(--surface,#16151a)"></div>',
+    { a11y: 'Curseur étiqueté, note et écart annoncés.' }),
 ];
