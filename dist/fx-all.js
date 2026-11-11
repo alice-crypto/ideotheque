@@ -17735,6 +17735,24 @@
       show();
     }
   });
+
+  // Avancer image par image dans une courte séquence
+  FX.register('frame-step', {
+    setup: function (el) {
+      var n = U.num(el, 'fxFrames', 12), fps = U.num(el, 'fxFps', 12), k = 0;
+      el.innerHTML = '<div class="fx-fs3" aria-hidden="true"><i></i></div><div class="fx-fs3-b"><button type="button" aria-label="Image précédente">◀</button><output aria-live="polite"></output><button type="button" aria-label="Image suivante">▶</button></div>';
+      var ball = el.querySelector('.fx-fs3 i'), o = el.querySelector('output'), B = el.querySelectorAll('button');
+      var show = function () {
+        var t = k / (n - 1), y = Math.abs(Math.sin(t * Math.PI * 2));
+        ball.style.left = 6 + t * 80 + '%'; ball.style.bottom = 6 + y * 60 + '%';
+        ball.style.transform = 'scale(' + (1 + (1 - y) * .2) + ',' + (1 - (1 - y) * .2) + ')';
+        o.textContent = 'Image ' + (k + 1) + ' / ' + n + ' · ' + (k / fps).toFixed(2).replace('.', ',') + ' s';
+      };
+      B[0].addEventListener('click', function () { k = (k + n - 1) % n; show(); });
+      B[1].addEventListener('click', function () { k = (k + 1) % n; show(); });
+      show();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

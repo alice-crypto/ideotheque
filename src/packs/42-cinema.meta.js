@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="watchlist-add" data-fx-image="affiche.jpg"></div>',
     '<div data-fx="watchlist-add" style="color:var(--ink)"></div>',
     { a11y: 'Bouton `aria-pressed`, compteur annoncé.' }),
+  E('frame-step', 'Micro-interaction',
+    'Une courte séquence avance image par image, avec le numéro et le temps de chaque image.',
+    'La table lumineuse de l\'animateur.',
+    '- `data-fx-frames` (12), `data-fx-fps` (12)',
+    'Écoles d\'animation, analyse de film, pédagogie.',
+    'D\'y mettre un vrai film : chaque image serait une image à charger.',
+    '<div data-fx="frame-step" data-fx-frames="12"></div>',
+    '<div data-fx="frame-step" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons nommés, position annoncée.' }),
 ];
