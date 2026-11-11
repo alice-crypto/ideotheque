@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="spritz-mist"></div>',
     '<div data-fx="spritz-mist"></div>',
     { trigger: 'Vaporiser', a11y: 'Bouton nommé. Le nuage est décoratif.' }),
+  E('hydration-meter', 'Présentation',
+    'Une goutte se remplit jusqu\'au niveau d\'hydratation, avec un conseil simple.',
+    'Un bilan doux, sans jugement.',
+    '- `data-fx-value` (42)',
+    'Instituts, soins, applications de beauté.',
+    'De présenter une valeur fictive comme une mesure.',
+    '<div data-fx="hydration-meter" data-fx-value="42"></div>',
+    '<div data-fx="hydration-meter" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Rôle `meter`, valeur et état dans `aria-label`.' }),
 ];

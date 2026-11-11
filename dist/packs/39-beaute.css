@@ -112,3 +112,12 @@
 [data-fx="spritz-mist"].fx-go .fx-sm2-c { animation: fx-spritz-press .25s; }
 [data-fx="spritz-mist"] canvas { width: 160px; height: 90px; margin-left: -10px; }
 @keyframes fx-spritz-press { 40% { transform: translateY(5px); } }
+
+/* hydration-meter : l'hydratation de la peau */
+[data-fx="hydration-meter"] { display: grid; justify-items: center; gap: 2px; width: min(100%, var(--fx-w, 180px)); font-size: 12px; text-align: center; }
+[data-fx="hydration-meter"] .fx-hm { position: relative; width: 66px; height: 86px; overflow: hidden; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; clip-path: polygon(50% 0, 100% 62%, 92% 86%, 70% 100%, 30% 100%, 8% 86%, 0 62%); background: color-mix(in srgb, currentColor 14%, transparent); }
+[data-fx="hydration-meter"] .fx-hm i { position: absolute; left: -20%; right: -20%; bottom: 0; height: 0; background: radial-gradient(circle 10px at 10px 2px, transparent 98%, #4fb2ea) 0 0 / 20px 100% repeat-x; transition: height 1.2s var(--fx-ease-out); animation: fx-hydra-wave 2s linear infinite; }
+.fx-in[data-fx="hydration-meter"] .fx-hm i { height: calc(var(--fx-q) * 100%); }
+[data-fx="hydration-meter"] b { font-size: 22px; }
+[data-fx="hydration-meter"] small { opacity: .7; font-size: 10px; }
+@keyframes fx-hydra-wave { to { background-position-x: 20px; } }
