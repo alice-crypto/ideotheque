@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="film-leader">Ouverture</div>',
     '<div data-fx="film-leader" style="color:var(--ink)">Ouverture</div>',
     { trigger: 'Rejouer', a11y: 'Le contenu reste dans la page. En mouvement réduit, il s\'affiche directement.' }),
+  E('popcorn-pop', 'Micro-interaction',
+    'Chaque clic fait éclater des grains de pop-corn qui retombent dans le cornet.',
+    'La salle avant le film, un peu de gourmandise.',
+    'Aucun réglage.',
+    'Cinémas, soirées, jeux d\'attente.',
+    'De l\'utiliser pour une action sérieuse : c\'est un jeu.',
+    '<div data-fx="popcorn-pop"></div>',
+    '<div data-fx="popcorn-pop" style="color:var(--ink)"></div>',
+    { trigger: 'Faire éclater', a11y: 'Bouton réel, compte annoncé, cornet décoratif.' }),
 ];
