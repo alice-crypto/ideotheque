@@ -53,4 +53,14 @@
       });
     }
   });
+
+  // La limite d'âge d'un film, avec ce qu'il faut savoir
+  FX.register('age-rating', {
+    setup: function (el) {
+      var a = el.dataset.fxAge || '12', W = (el.dataset.fxItems || 'Violence|Langage grossier').split('|'), C = { TP: '#2eaf63', '10': '#7ab934', '12': '#e8b11f', '16': '#e8752c', '18': '#d0261c' };
+      el.innerHTML = '<b style="--fx-c:' + (C[a] || '#888') + '">' + (a === 'TP' ? 'Tous publics' : '−' + a) + '</b><ul>' + W.map(function (w, i) { return '<li style="--fx-i:' + i + '">' + w + '</li>'; }).join('') + '</ul><small>Exemple fictif</small>';
+      el.setAttribute('aria-label', (a === 'TP' ? 'Tous publics' : 'Déconseillé aux moins de ' + a + ' ans') + ', ' + W.join(', '));
+      el.setAttribute('role', 'group');
+    }
+  });
 })(window.FX);
