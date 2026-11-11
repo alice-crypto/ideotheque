@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="tuner-needle" data-fx-hz="108"></div>',
     '<div data-fx="tuner-needle" style="color:var(--ink);--fx-bg:var(--surface,#16151a)"></div>',
     { a11y: 'Curseur étiqueté, note et écart annoncés.' }),
+  E('chord-diagram', 'Présentation',
+    'Un accord choisi affiche sa grille, avec les doigts qui se posent sur les cases.',
+    'Le carnet du guitariste, toujours à portée.',
+    '- `data-fx-chord` (Sol)',
+    'Écoles de musique, partitions, chansons.',
+    'D\'oublier les autres positions possibles d\'un même accord.',
+    '<div data-fx="chord-diagram" data-fx-chord="Sol"></div>',
+    '<div data-fx="chord-diagram" style="color:var(--ink)"></div>',
+    { a11y: 'Image nommée avec les cases, groupe radio des accords.' }),
 ];

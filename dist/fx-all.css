@@ -10000,6 +10000,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="tuner-needle"] input { grid-column: 1 / -1; width: 100%; accent-color: var(--fx-accent); }
 [data-fx="tuner-needle"] output { font-weight: 700; }
 
+/* chord-diagram : un diagramme d'accord */
+[data-fx="chord-diagram"] { display: grid; grid-template-columns: 1fr 80px; gap: 8px; align-items: center; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="chord-diagram"] .fx-cd { display: flex; flex-wrap: wrap; gap: 3px; }
+[data-fx="chord-diagram"] button { padding: 2px 7px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="chord-diagram"] [aria-checked="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
+[data-fx="chord-diagram"] svg { width: 100%; overflow: visible; }
+[data-fx="chord-diagram"] line { stroke: currentColor; stroke-width: .7; }
+[data-fx="chord-diagram"] .n { fill: currentColor; }
+[data-fx="chord-diagram"] .o { fill: none; stroke: currentColor; }
+[data-fx="chord-diagram"] .d { fill: var(--fx-accent); animation: fx-chord-finger .3s var(--fx-ease-spring) calc(var(--fx-i) * 60ms) backwards; transform-box: fill-box; transform-origin: center; }
+[data-fx="chord-diagram"] text { fill: currentColor; font-size: 8px; text-anchor: middle; }
+@keyframes fx-chord-finger { from { transform: scale(0); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -17033,6 +17033,26 @@
       go();
     }
   });
+
+  // Un diagramme d'accord de guitare qui change à la demande
+  FX.register('chord-diagram', {
+    setup: function (el) {
+      var C = { Do: 'x32010', Ré: 'xx0232', Mi: '022100', Sol: '320003', La: 'x02220', 'La m': 'x02210', 'Mi m': '022000' };
+      el.innerHTML = '<div class="fx-cd" role="radiogroup" aria-label="Accord"></div><svg viewBox="0 0 70 84" role="img"></svg>';
+      var g = el.querySelector('.fx-cd'), s = el.querySelector('svg');
+      var draw = function (k) {
+        var f = C[k].split(''), h = '<rect x="8" y="12" width="54" height="2" class="n"/>';
+        for (var i = 0; i < 6; i++) h += '<line x1="' + (8 + i * 10.8) + '" y1="12" x2="' + (8 + i * 10.8) + '" y2="80"/>';
+        for (var j = 1; j <= 4; j++) h += '<line x1="8" y1="' + (12 + j * 17) + '" x2="62" y2="' + (12 + j * 17) + '"/>';
+        f.forEach(function (v, i) { var x = 8 + i * 10.8; if (v === 'x') h += '<text x="' + x + '" y="9">×</text>'; else if (v === '0') h += '<circle class="o" cx="' + x + '" cy="6" r="3"/>'; else h += '<circle class="d" cx="' + x + '" cy="' + (12 + (+v - .5) * 17) + '" r="4.5" style="--fx-i:' + i + '"/>'; });
+        s.innerHTML = h;
+        s.setAttribute('aria-label', 'Accord de ' + k + ', cases ' + f.join(' '));
+        g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-checked', b.textContent === k); });
+      };
+      Object.keys(C).forEach(function (k) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = k; b.addEventListener('click', function () { draw(k); }); });
+      draw(el.dataset.fxChord || 'Sol');
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
