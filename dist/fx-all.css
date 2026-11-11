@@ -9857,6 +9857,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="warmup-sequence"] button { padding: 5px 14px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 [data-fx="warmup-sequence"] button:disabled { opacity: .4; }
 
+/* one-rep-max : estimer sa charge maximale */
+[data-fx="one-rep-max"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="one-rep-max"] label { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+[data-fx="one-rep-max"] input { width: 64px; padding: 3px; font: inherit; text-align: right; }
+[data-fx="one-rep-max"] output b { font-size: 19px; }
+[data-fx="one-rep-max"] ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+[data-fx="one-rep-max"] li { display: grid; grid-template-columns: 96px 1fr 50px; gap: 5px; align-items: center; }
+[data-fx="one-rep-max"] li i { height: 7px; background: linear-gradient(90deg, var(--fx-accent) calc(var(--fx-q) * 100%), color-mix(in srgb, currentColor 15%, transparent) 0); }
+[data-fx="one-rep-max"] li b { text-align: right; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

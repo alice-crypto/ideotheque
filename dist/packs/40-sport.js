@@ -267,4 +267,19 @@
       btn.addEventListener('click', function () { btn.disabled = true; k = -1; next(); clearInterval(iv); iv = setInterval(tick, 200); });
     }
   });
+
+  // Estimer sa charge maximale, et les charges d'entraînement qui en découlent
+  FX.register('one-rep-max', {
+    setup: function (el) {
+      el.innerHTML = '<label>Charge (kg) <input type="number" min="5" step="2.5" value="' + U.num(el, 'fxKg', 80) + '"></label><label>Répétitions <input type="number" min="1" max="15" value="' + U.num(el, 'fxReps', 6) + '"></label><output aria-live="polite"></output><ul></ul>';
+      var I = el.querySelectorAll('input'), o = el.querySelector('output'), ul = el.querySelector('ul');
+      var go = function () {
+        var w = +I[0].value, r = U.clamp(+I[1].value, 1, 15), m = w * (1 + r / 30);
+        o.innerHTML = 'Charge max estimée <b>' + Math.round(m) + ' kg</b>';
+        ul.innerHTML = [[90, 'Force'], [75, 'Volume'], [60, 'Endurance']].map(function (x) { return '<li style="--fx-q:' + x[0] / 100 + '"><span>' + x[1] + ' (' + x[0] + ' %)</span><i></i><b>' + Math.round(m * x[0] / 100 / 2.5) * 2.5 + ' kg</b></li>'; }).join('');
+      };
+      el.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);

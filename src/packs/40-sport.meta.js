@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="warmup-sequence"></div>',
     '<div data-fx="warmup-sequence" data-fx-scale=".1" style="color:var(--ink)"></div>',
     { a11y: 'Rôle `timer`, exercice annoncé, vrai bouton.' }),
+  E('one-rep-max', 'Micro-interaction',
+    'Une charge et un nombre de répétitions estiment la charge maximale et les charges d\'entraînement.',
+    'Savoir quoi charger, sans tenter le maximum.',
+    '- `data-fx-kg` (80), `data-fx-reps` (6)',
+    'Musculation, préparation physique, coaching.',
+    'De pousser à tester ce maximum : l\'estimation évite justement de le faire.',
+    '<div data-fx="one-rep-max" data-fx-kg="80" data-fx-reps="6"></div>',
+    '<div data-fx="one-rep-max" style="color:var(--ink)"></div>',
+    { a11y: 'Champs étiquetés, résultat annoncé.' }),
 ];

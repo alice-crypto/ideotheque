@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->951<!-- /total --> effets.
+La bibliothèque contient <!-- total -->952<!-- /total --> effets.
 
 ## Règles
 
@@ -596,6 +596,7 @@ La bibliothèque contient <!-- total -->951<!-- /total --> effets.
 | `formation-switch` | Micro-interaction | Un schéma tactique choisi fait glisser les joueurs vers leur nouvelle place |
 | `grade-convert` | Micro-interaction | Une cotation française se convertit en cotations américaine et britannique, avec une paroi qui s'allume |
 | `tennis-score` | Micro-interaction | Un compteur applique les règles du tennis jusqu'à l'avantage et au jeu |
+| `one-rep-max` | Micro-interaction | Une charge et un nombre de répétitions estiment la charge maximale et les charges d'entraînement |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |
