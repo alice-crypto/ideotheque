@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="nail-polish"></div>',
     '<div data-fx="nail-polish" style="color:var(--ink)"></div>',
     { a11y: 'Flacons en groupe radio nommé, couleur annoncée.' }),
+  E('hair-length', 'Micro-interaction',
+    'Un curseur allonge la chevelure, et donne le nom de la coupe correspondante.',
+    'Le dialogue avec le coiffeur, avant même d\'arriver.',
+    '- `data-fx-cm` (25), `--fx-hair`',
+    'Salons de coiffure, extensions, soins.',
+    'De confondre avec un vrai simulateur : la coupe dépend de la nature des cheveux.',
+    '<div data-fx="hair-length" data-fx-cm="25"></div>',
+    '<div data-fx="hair-length" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur étiqueté, coupe annoncée.' }),
 ];

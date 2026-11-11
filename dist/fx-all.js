@@ -16232,6 +16232,24 @@
       });
     }
   });
+
+  // Régler la longueur des cheveux et lire le nom de la coupe
+  FX.register('hair-length', {
+    setup: function (el) {
+      var N = [[5, 'Très court'], [15, 'Carré court'], [25, 'Carré long'], [40, 'Mi-long'], [70, 'Long']];
+      el.innerHTML = '<div class="fx-hl3" aria-hidden="true"><i class="h"></i><i class="f"></i></div><label>Longueur <b></b><input type="range" min="3" max="70"></label><output aria-live="polite"></output>';
+      var r = el.querySelector('input'), o = el.querySelector('output');
+      r.value = U.num(el, 'fxCm', 25);
+      var go = function () {
+        var v = +r.value, k = N.filter(function (n) { return v <= n[0]; })[0] || N[N.length - 1];
+        el.style.setProperty('--fx-q', v / 70);
+        el.querySelector('label b').textContent = v + ' cm';
+        o.textContent = k[1];
+      };
+      r.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
