@@ -10871,6 +10871,13 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="reader-settings"] .fx-rs4 button { flex: 1; padding: 3px 0; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font: 700 10px system-ui, sans-serif; cursor: pointer; }
 [data-fx="reader-settings"] p { margin: 0; font-family: Georgia, serif; transition: font-size .2s, line-height .2s; }
 
+/* correction-notice : un rectificatif */
+[data-fx="correction-notice"] { display: grid; gap: 3px; width: min(100%, var(--fx-w, 225px)); padding: 8px 10px; border-left: 3px solid var(--fx-warn, #e8930c); background: color-mix(in srgb, var(--fx-warn, #e8930c) 12%, transparent); font-size: 11px; box-sizing: border-box; animation: fx-correction-in .4s var(--fx-ease-out); }
+[data-fx="correction-notice"] b { font-size: 12px; }
+[data-fx="correction-notice"] summary { cursor: pointer; font-weight: 700; }
+[data-fx="correction-notice"] p { margin: 4px 0 0; }
+@keyframes fx-correction-in { from { opacity: 0; transform: translateX(-8px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

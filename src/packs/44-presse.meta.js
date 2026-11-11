@@ -156,4 +156,13 @@ module.exports = [
     '<article data-fx="reader-settings"><p>…</p></article>',
     '<div data-fx="reader-settings"><p>La nuit tombait sur le port quand le phare, enfin, se ralluma.</p></div>',
     { a11y: 'Vrais boutons nommés, le texte reste un vrai texte.' }),
+  E('correction-notice', 'État',
+    'Un rectificatif daté s\'affiche en tête d\'article, avec le détail dépliable.',
+    'Une erreur corrigée en toute transparence.',
+    '- `data-fx-date`, `data-fx-summary`, `data-fx-detail`',
+    'Médias, documentation, communication de crise.',
+    'De minimiser une erreur grave : le ton reste sobre, mais le contenu complet.',
+    '<div data-fx="correction-notice" data-fx-date="12 mars"></div>',
+    '<div data-fx="correction-notice" style="color:var(--ink)"></div>',
+    { a11y: 'Rôle `note`, détail dans un `details` natif.' }),
 ];
