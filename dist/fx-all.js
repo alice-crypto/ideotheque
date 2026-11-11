@@ -16141,6 +16141,23 @@
       show();
     }
   });
+
+  // Trois questions pour connaître son type de peau
+  FX.register('skin-type-quiz', {
+    setup: function (el) {
+      var Q = [['En fin de journée, votre peau brille :', ['Pas du tout', 'Sur le front et le nez', 'Partout']], ['Après la douche, elle tiraille :', ['Souvent', 'Parfois', 'Jamais']], ['Vos pores sont :', ['Fins', 'Visibles sur le nez', 'Visibles partout']]], T = ['sèche', 'mixte', 'grasse'], i = 0, s = 0;
+      var box = U.make('div', 'fx-stq', el);
+      box.setAttribute('aria-live', 'polite');
+      var show = function () {
+        box.innerHTML = '';
+        el.style.setProperty('--fx-q', i / Q.length);
+        if (i === Q.length) { box.innerHTML = '<p>Peau plutôt <b>' + T[Math.round(s / Q.length)] + '</b></p><small>Indication simple, pas un diagnostic.</small><button type="button">Recommencer</button>'; box.querySelector('button').addEventListener('click', function () { i = 0; s = 0; show(); }); return; }
+        U.make('p', '', box).textContent = Q[i][0];
+        Q[i][1].forEach(function (a, k) { var b = U.make('button', '', box); b.type = 'button'; b.textContent = a; b.addEventListener('click', function () { s += k; i++; show(); }); });
+      };
+      show();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

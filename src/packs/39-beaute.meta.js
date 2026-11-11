@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="skin-routine"></div>',
     '<div data-fx="skin-routine" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, vraies cases, avancement annoncé.' }),
+  E('skin-type-quiz', 'Micro-interaction',
+    'Trois questions mènent à un type de peau, avec une barre d\'avancement.',
+    'Un conseil personnalisé, en dix secondes.',
+    'Aucun réglage dans l\'attribut.',
+    'Soin de la peau, choix de produits.',
+    'De présenter le résultat comme un diagnostic médical.',
+    '<div data-fx="skin-type-quiz"></div>',
+    '<div data-fx="skin-type-quiz" style="color:var(--ink)"></div>',
+    { a11y: 'Vrais boutons, résultat annoncé.' }),
 ];

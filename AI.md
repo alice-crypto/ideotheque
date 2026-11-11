@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->914<!-- /total --> effets.
+La bibliothèque contient <!-- total -->915<!-- /total --> effets.
 
 ## Règles
 
@@ -566,6 +566,7 @@ La bibliothèque contient <!-- total -->914<!-- /total --> effets.
 | `shade-match` | Micro-interaction | Clarté et sous-ton trouvent la teinte la plus proche dans une gamme de fond de teint |
 | `lip-swatch` | Micro-interaction | Une teinte choisie colore les lèvres dessinées, en mat ou en brillant |
 | `skin-routine` | Micro-interaction | Une routine de soin se coche étape par étape, selon le moment de la journée |
+| `skin-type-quiz` | Micro-interaction | Trois questions mènent à un type de peau, avec une barre d'avancement |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |
