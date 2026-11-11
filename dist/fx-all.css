@@ -10666,6 +10666,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="dialog-box"].fx-ready button { opacity: 1; animation: fx-dialog-arrow .5s ease-in-out infinite alternate; }
 @keyframes fx-dialog-arrow { to { transform: translateY(3px); } }
 
+/* save-slots : des emplacements de sauvegarde */
+[data-fx="save-slots"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="save-slots"] ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+[data-fx="save-slots"] button { display: grid; width: 100%; padding: 6px 9px; border: 2px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+[data-fx="save-slots"] .fx-empty button { border-style: dashed; opacity: .55; }
+[data-fx="save-slots"] .fx-saved button { animation: fx-save-flash .6s; }
+[data-fx="save-slots"] small { opacity: .65; font-size: 9px; }
+@keyframes fx-save-flash { 0% { background: var(--fx-accent); color: #fff; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

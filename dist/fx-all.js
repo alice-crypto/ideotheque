@@ -18193,6 +18193,32 @@
       type();
     }
   });
+
+  // Trois emplacements de sauvegarde, avec leur progression et leur date
+  FX.register('save-slots', {
+    setup: function (el) {
+      var key = el.dataset.fxKey, S = [null, null, null], ul = U.make('ul', '', el), o = U.make('output', '', el);
+      if (key) try { S = JSON.parse(localStorage.getItem(key)) || S; } catch (err) {}
+      o.setAttribute('aria-live', 'polite');
+      var draw = function () {
+        ul.innerHTML = '';
+        S.forEach(function (s, i) {
+          var li = U.make('li', s ? '' : 'fx-empty', ul), b = U.make('button', '', li);
+          b.type = 'button';
+          b.innerHTML = '<b>Emplacement ' + (i + 1) + '</b>' + (s ? '<span>Chapitre ' + s.c + ' · ' + s.p + ' %</span><small>' + new Date(s.d).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</small>' : '<span>Vide</span>');
+          b.addEventListener('click', function () {
+            S[i] = { c: 1 + Math.floor(Math.random() * 6), p: Math.floor(Math.random() * 100), d: Date.now() };
+            if (key) try { localStorage.setItem(key, JSON.stringify(S)); } catch (err) {}
+            draw();
+            ul.children[i].classList.add('fx-saved');
+            ul.children[i].querySelector('button').focus();
+            o.textContent = 'Sauvegardé dans l\'emplacement ' + (i + 1);
+          });
+        });
+      };
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="dialog-box" data-fx-items="Gardienne:Tu es enfin venu."></div>',
     '<div data-fx="dialog-box"></div>',
     { a11y: 'Rôle `log` annoncé, bouton pour compléter ou passer.' }),
+  E('save-slots', 'Micro-interaction',
+    'Trois emplacements de sauvegarde gardent la progression et la date, en local.',
+    'Pouvoir arrêter sans tout perdre.',
+    '- `data-fx-key` : clé de mémorisation locale',
+    'Jeux en navigateur, quiz longs, formations.',
+    'De mémoriser des données sensibles dans le navigateur.',
+    '<div data-fx="save-slots" data-fx-key="mon-jeu"></div>',
+    '<div data-fx="save-slots" style="color:var(--ink)"></div>',
+    { a11y: 'Vrais boutons, focus conservé, sauvegarde annoncée.' }),
 ];

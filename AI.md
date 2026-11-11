@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1031<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1032<!-- /total --> effets.
 
 ## Règles
 
@@ -660,6 +660,7 @@ La bibliothèque contient <!-- total -->1031<!-- /total --> effets.
 | `chess-clock` | Micro-interaction | Une pendule d'échecs décompte le temps de chaque joueur, qui appuie pour passer la main |
 | `stat-radar` | Micro-interaction | On répartit un budget de points entre cinq attributs, et la toile se redessine |
 | `coin-collect` | Micro-interaction | Des pièces tournent dans un décor, et chaque pièce ramassée vole jusqu'au compteur |
+| `save-slots` | Micro-interaction | Trois emplacements de sauvegarde gardent la progression et la date, en local |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |
