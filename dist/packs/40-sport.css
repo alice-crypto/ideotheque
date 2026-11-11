@@ -185,3 +185,11 @@
 [data-fx="ball-bounce"] .fx-bb2-s { position: absolute; left: 15px; bottom: 0; width: 30px; height: 6px; border-radius: 50%; background: #0005; animation: fx-ball-shadow .7s cubic-bezier(.3, 0, .7, 1) infinite alternate; }
 @keyframes fx-ball-up { 0% { transform: translateY(0); } 90% { transform: translateY(54px) scale(1); } 100% { transform: translateY(58px) scale(1.2, .8); } }
 @keyframes fx-ball-shadow { 0% { transform: scale(.5); opacity: .4; } 100% { transform: scale(1.1); opacity: 1; } }
+
+/* swim-lanes : une course de natation */
+[data-fx="swim-lanes"] { width: min(100%, var(--fx-w, 225px)); font-size: 12px; }
+[data-fx="swim-lanes"] .fx-sl3 { display: grid; gap: 0; background: #2a8fc9; border: 4px solid #e8edf0; }
+[data-fx="swim-lanes"] .fx-sl3 > div { position: relative; height: 20px; border-bottom: 3px dashed #ffd24c99; }
+[data-fx="swim-lanes"] .fx-sl3 > div:last-child { border-bottom: 0; }
+[data-fx="swim-lanes"] .fx-sl3 i { position: absolute; top: 5px; left: 0; width: 16px; height: 8px; border-radius: 4px; background: #fff; box-shadow: -6px 0 0 -2px #fff8, -11px 0 0 -3px #fff4; }
+[data-fx="swim-lanes"] p { margin: 5px 0 0; min-height: 1.4em; font-weight: 700; }

@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="ball-bounce"></div>',
     '<div data-fx="ball-bounce"></div>',
     { a11y: 'Rôle `status` nommé. La bibliothèque coupe le rebond en mouvement réduit.' }),
+  E('swim-lanes', 'Ambiance',
+    'Des nageurs avancent chacun dans leur couloir, et le premier arrivé est annoncé.',
+    'L\'excitation des derniers mètres.',
+    '- `data-fx-lanes` (5)',
+    'Clubs de natation, piscines, compétitions.',
+    'De la présenter comme une vraie course : les vitesses sont aléatoires.',
+    '<div data-fx="swim-lanes" data-fx-lanes="5"></div>',
+    '<div data-fx="swim-lanes" style="color:var(--ink)"></div>',
+    { trigger: 'Nouvelle course', a11y: 'Le bassin est masqué, l\'arrivée est écrite. Immobile en mouvement réduit.' }),
 ];
