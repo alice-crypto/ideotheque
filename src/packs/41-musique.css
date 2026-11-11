@@ -84,3 +84,13 @@
 [data-fx="waveform-scrub"] i { flex: 1; border-radius: 1px; background: color-mix(in srgb, currentColor 30%, transparent); transition: background .1s; }
 [data-fx="waveform-scrub"] i.fx-on { background: var(--fx-accent); }
 [data-fx="waveform-scrub"] output { font-variant-numeric: tabular-nums; text-align: right; }
+
+/* metronome-pendulum : un métronome */
+[data-fx="metronome-pendulum"] { display: grid; gap: 5px; justify-items: center; width: min(100%, var(--fx-w, 200px)); font-size: 11px; }
+[data-fx="metronome-pendulum"] .fx-mtp { position: relative; width: 90px; height: 110px; background: #6b4426; clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%); }
+[data-fx="metronome-pendulum"] .fx-mtp i { position: absolute; left: 50%; bottom: 14px; width: 3px; height: 88px; margin-left: -1.5px; background: #e4c56c; transform-origin: bottom; animation: fx-metro-swing calc(var(--fx-beat, .6s) * 2) ease-in-out infinite; }
+[data-fx="metronome-pendulum"] .fx-mtp i::after { content: ''; position: absolute; left: -5px; top: 20px; width: 13px; height: 9px; background: #e4c56c; }
+[data-fx="metronome-pendulum"] label { display: grid; grid-template-columns: 1fr auto; width: 100%; }
+[data-fx="metronome-pendulum"] input { grid-column: 1 / -1; width: 100%; accent-color: var(--fx-accent); }
+[data-fx="metronome-pendulum"] output { font: italic 700 15px Georgia, serif; }
+@keyframes fx-metro-swing { 0%, 100% { transform: rotate(-26deg); } 50% { transform: rotate(26deg); } }
