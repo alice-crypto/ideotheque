@@ -15962,6 +15962,15 @@
       go();
     }
   });
+
+  // Un t-shirt qui se plie en trois gestes
+  FX.register('tshirt-fold', {
+    entrance: true,
+    setup: function (el) {
+      var t = el.innerHTML;
+      el.innerHTML = '<div class="fx-tf2" aria-hidden="true"><i class="c"></i><i class="l"></i><i class="r"></i><i class="b"></i></div><div class="fx-tf2-t">' + t + '</div>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="shoe-size-convert" data-fx-cm="26"></div>',
     '<div data-fx="shoe-size-convert" style="color:var(--ink)"></div>',
     { a11y: 'Curseur étiqueté, pointures en liste de définitions.' }),
+  E('tshirt-fold', 'Entrée',
+    'Un t-shirt se plie en trois gestes, puis le message apparaît.',
+    'Une commande préparée avec soin.',
+    '- `--fx-tee`\n- le contenu de l\'élément s\'affiche à la fin',
+    'Mode, confirmation de commande, emballage.',
+    'Une attente répétée : ce geste est fait pour un moment unique.',
+    '<div data-fx="tshirt-fold">Commande préparée</div>',
+    '<div data-fx="tshirt-fold" style="color:var(--ink)">Commande préparée</div>',
+    { trigger: 'Rejouer', a11y: 'Le texte reste lisible, le pliage est décoratif.' }),
 ];
