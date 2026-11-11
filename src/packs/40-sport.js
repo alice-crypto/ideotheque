@@ -412,4 +412,19 @@
       draw();
     }
   });
+
+  // Un défi de gainage : maintenir le bouton aussi longtemps qu'on tient
+  FX.register('plank-timer', {
+    setup: function (el) {
+      var best = 0, start = 0, iv;
+      el.innerHTML = '<button type="button" class="fx-pk2"><b>0,0 s</b><small>Maintenir</small></button><p aria-live="polite">Record : —</p>';
+      var b = el.querySelector('button'), t = b.querySelector('b'), p = el.querySelector('p');
+      var f = function (ms) { return (ms / 1000).toFixed(1).replace('.', ',') + ' s'; };
+      var down = function () { start = Date.now(); el.classList.add('fx-hold'); clearInterval(iv); iv = setInterval(function () { var d = Date.now() - start; t.textContent = f(d); el.style.setProperty('--fx-q', Math.min(1, d / 60000)); }, 100); };
+      var up = function () { if (!start) return; clearInterval(iv); var d = Date.now() - start; start = 0; el.classList.remove('fx-hold'); if (d > best) { best = d; p.textContent = 'Nouveau record : ' + f(d); } else p.textContent = 'Record : ' + f(best); };
+      b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up);
+      b.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } });
+      b.addEventListener('keyup', up);
+    }
+  });
 })(window.FX);
