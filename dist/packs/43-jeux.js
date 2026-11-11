@@ -180,4 +180,22 @@
     tick: function (el) { if (el._fxTick) el._fxTick(); },
     trigger: function (el) { el._fxHit(); }
   });
+
+  // Une mini-carte de jeu, avec son balayage et ses signaux
+  FX.register('minimap-radar', {
+    setup: function (el) {
+      var n = U.num(el, 'fxCount', 7), box = U.make('div', 'fx-mm2', el), P = [];
+      box.setAttribute('aria-hidden', 'true');
+      U.make('u', '', box);
+      for (var i = 0; i < n; i++) { var a = U.rand(0, 6.28), r = U.rand(10, 46), d = U.make('i', i % 3 ? '' : 'fx-ally', box); d.style.left = 50 + Math.cos(a) * r + '%'; d.style.top = 50 + Math.sin(a) * r + '%'; P.push({ e: d, a: (a * 180 / Math.PI + 450) % 360 }); }
+      U.make('b', '', box);
+      el._fxP = P;
+    },
+    tick: function (el, dt, t) {
+      if (U.reduced) return;
+      var ang = (t * 90) % 360;
+      el.style.setProperty('--fx-a', ang + 'deg');
+      el._fxP.forEach(function (p) { var d = (ang - p.a + 360) % 360; p.e.style.opacity = Math.max(.15, 1 - d / 300).toFixed(2); });
+    }
+  });
 })(window.FX);

@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="combo-counter" data-fx-window="900"></div>',
     '<div data-fx="combo-counter" style="color:var(--ink)"></div>',
     { trigger: 'Frapper', a11y: 'Vrai bouton, record annoncé ; le délai est un paramètre réglable.' }),
+  E('minimap-radar', 'Ambiance',
+    'Une mini-carte balaie son secteur, et les signaux s\'allument à son passage.',
+    'La partie en cours, la tension du repérage.',
+    '- `data-fx-count` (7), `--fx-s`',
+    'Jeux, sites de e-sport, ambiance technologique.',
+    'De la faire passer pour un vrai suivi de position.',
+    '<div data-fx="minimap-radar"></div>',
+    '<div data-fx="minimap-radar"></div>',
+    { a11y: 'Décoratif, masqué. Fixe en mouvement réduit.' }),
 ];

@@ -106,3 +106,11 @@
 [data-fx="combo-counter"] .fx-cbc i { height: 4px; width: 0; margin-top: 4px; background: var(--fx-accent); align-self: start; }
 [data-fx="combo-counter"] button { padding: 6px 18px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation; }
 @keyframes fx-combo-hit { 0% { transform: scale(calc(var(--fx-s, 1) * 1.4)) rotate(-8deg); } }
+
+/* minimap-radar : une mini-carte de jeu */
+[data-fx="minimap-radar"] { display: inline-block; width: var(--fx-s, 140px); }
+[data-fx="minimap-radar"] .fx-mm2 { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: radial-gradient(circle, transparent 32%, #3fe08a33 33%, transparent 34% 65%, #3fe08a33 66%, transparent 67%), linear-gradient(#3fe08a22 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, #3fe08a22 1px, transparent 1px) 0 0 / 20px 20px, #08140e; box-shadow: inset 0 0 0 3px #3fe08a66; }
+[data-fx="minimap-radar"] u { position: absolute; inset: 0; background: conic-gradient(from var(--fx-a, 0deg), #3fe08a66, transparent 22%); transform: scaleX(-1); }
+[data-fx="minimap-radar"] i { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: #ff5147; box-shadow: 0 0 6px #ff5147; }
+[data-fx="minimap-radar"] .fx-ally { background: #46c8ff; box-shadow: 0 0 6px #46c8ff; }
+[data-fx="minimap-radar"] b { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -6px -5px; border: 5px solid transparent; border-bottom: 10px solid #fff; }
