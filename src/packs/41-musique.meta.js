@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="cassette-reels" data-fx-title="Face A"></div>',
     '<div data-fx="cassette-reels" style="color:var(--ink)"></div>',
     { a11y: 'Boutons nommés avec `aria-pressed`, cassette décorative.' }),
+  E('radial-spectrum', 'Ambiance',
+    'Des barres rayonnent autour d\'un disque qui bat au tempo, sans écouter de micro.',
+    'Le son rendu visible, en boucle hypnotique.',
+    '- `data-fx-bars` (48), `data-fx-bpm` (120), `--fx-s`',
+    'Lecteurs, radios, soirées, hero d\'artiste.',
+    'De la présenter comme une analyse réelle du son : elle est simulée.',
+    '<div data-fx="radial-spectrum" data-fx-bpm="120"></div>',
+    '<div data-fx="radial-spectrum"></div>',
+    { a11y: 'Décoratif, masqué. Immobile en mouvement réduit.' }),
 ];
