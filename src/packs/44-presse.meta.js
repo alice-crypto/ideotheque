@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="update-diff" data-fx-before="…" data-fx-after="…" data-fx-time="14 h 05"></div>',
     '<div data-fx="update-diff" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Balises `del` et `ins` réelles, lues par les lecteurs d\'écran.' }),
+  E('hemicycle', 'Présentation',
+    'Un hémicycle se remplit siège par siège, groupe par groupe, avec la majorité indiquée.',
+    'La soirée électorale, lisible d\'un coup d\'œil.',
+    '- `data-fx-items` : « groupe:sièges:couleur » séparés par `|`',
+    'Médias, institutions, élections associatives.',
+    'Des résultats provisoires présentés comme définitifs.',
+    '<div data-fx="hemicycle" data-fx-items="Groupe A:18:#d0261c|Groupe B:24:#e8930c"></div>',
+    '<div data-fx="hemicycle" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Résultats écrits dans une liste ; le dessin est décoratif.' }),
 ];

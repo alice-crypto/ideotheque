@@ -117,4 +117,18 @@
       el.innerHTML = '<p class="fx-ud-h">Mis à jour à ' + t + '</p><p><del>' + a + '</del></p><p><ins>' + b + '</ins></p>';
     }
   });
+
+  // Un hémicycle : les sièges se remplissent groupe par groupe
+  FX.register('hemicycle', {
+    entrance: true,
+    setup: function (el) {
+      var G = (el.dataset.fxItems || 'Groupe A:18:#d0261c|Groupe B:24:#e8930c|Groupe C:9:#2eaf63|Groupe D:21:#2d6fd2|Groupe E:8:#6b4fa0').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], p[2]]; }), tot = G.reduce(function (a, g) { return a + g[1]; }, 0), R = 5, P = [];
+      for (var r = 0; r < R; r++) { var rad = 40 + r * 11, n = Math.round(tot * rad / (R * 40 + 110)); for (var k = 0; k < n; k++) P.push([Math.PI * (1 - k / Math.max(1, n - 1)), rad]); }
+      while (P.length < tot) P.push([Math.PI / 2, 40 + R * 11]);
+      P = P.slice(0, tot).sort(function (a, b) { return b[0] - a[0]; });
+      var s = '<svg viewBox="-100 -100 200 108" aria-hidden="true">', i = 0;
+      G.forEach(function (g) { for (var k = 0; k < g[1]; k++, i++) { var p = P[i]; s += '<circle r="4" cx="' + (Math.cos(p[0]) * p[1]).toFixed(1) + '" cy="' + (-Math.sin(p[0]) * p[1]).toFixed(1) + '" fill="' + g[2] + '" style="--fx-i:' + i + '"/>'; } });
+      el.innerHTML = s + '<text y="-4">' + tot + '</text></svg><ul>' + G.map(function (g) { return '<li><i style="background:' + g[2] + '"></i>' + g[0] + ' ' + g[1] + '</li>'; }).join('') + '</ul><small>Majorité : ' + (Math.floor(tot / 2) + 1) + ' sièges. Résultats fictifs.</small>';
+    }
+  });
 })(window.FX);

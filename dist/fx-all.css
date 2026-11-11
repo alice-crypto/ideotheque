@@ -10778,6 +10778,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="update-diff"] ins { text-decoration: none; background: linear-gradient(color-mix(in srgb, var(--fx-up, #2eaf63) 35%, transparent), color-mix(in srgb, var(--fx-up, #2eaf63) 35%, transparent)) no-repeat 0 0 / 0 100%; transition: background-size .6s .8s; }
 .fx-in[data-fx="update-diff"] ins { background-size: 100% 100%; }
 
+/* hemicycle : un hémicycle */
+[data-fx="hemicycle"] { width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="hemicycle"] svg { display: block; width: 100%; }
+[data-fx="hemicycle"] circle { opacity: 0; transition: opacity .2s calc(var(--fx-i) * 12ms); }
+.fx-in[data-fx="hemicycle"] circle { opacity: 1; }
+[data-fx="hemicycle"] text { fill: currentColor; font: 800 18px system-ui, sans-serif; text-anchor: middle; }
+[data-fx="hemicycle"] ul { display: flex; flex-wrap: wrap; gap: 2px 9px; margin: 4px 0; padding: 0; list-style: none; }
+[data-fx="hemicycle"] li i { display: inline-block; width: 8px; height: 8px; margin-right: 3px; border-radius: 50%; }
+[data-fx="hemicycle"] small { opacity: .65; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
