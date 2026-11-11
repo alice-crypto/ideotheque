@@ -222,3 +222,10 @@
 .fx-in[data-fx="medal-podium"] li i { opacity: 1; transform: none; }
 [data-fx="medal-podium"] li span { font-weight: 700; opacity: 0; transition: opacity .3s calc(var(--fx-i) * 250ms + 600ms); }
 .fx-in[data-fx="medal-podium"] li span { opacity: 1; }
+
+/* activity-calories : la dépense d'une activité */
+[data-fx="activity-calories"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="activity-calories"] select { padding: 4px; font: inherit; }
+[data-fx="activity-calories"] label { display: grid; grid-template-columns: 1fr auto; }
+[data-fx="activity-calories"] input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--fx-accent); }
+[data-fx="activity-calories"] output b { font-size: 22px; color: var(--fx-accent); }

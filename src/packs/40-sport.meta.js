@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="medal-podium" data-fx-items="Alex|Sam|Noa"></div>',
     '<div data-fx="medal-podium" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Le classement complet est dans `aria-label` et la liste est ordonnée.' }),
+  E('activity-calories', 'Micro-interaction',
+    'Une activité, une durée et un poids donnent une estimation des calories dépensées.',
+    'Un repère simple, sans compter à la virgule.',
+    'Aucun réglage dans l\'attribut.',
+    'Applications de sport, salles, bien-être.',
+    'De culpabiliser autour de la nourriture : restez sur un repère d\'activité.',
+    '<div data-fx="activity-calories"></div>',
+    '<div data-fx="activity-calories" style="color:var(--ink)"></div>',
+    { a11y: 'Vraie liste, curseurs étiquetés, résultat annoncé.' }),
 ];

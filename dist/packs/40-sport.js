@@ -349,4 +349,21 @@
       el.setAttribute('aria-label', 'Podium : 1er ' + N[0] + ', 2e ' + N[1] + ', 3e ' + N[2]);
     }
   });
+
+  // Une activité, une durée, et une estimation des calories dépensées
+  FX.register('activity-calories', {
+    setup: function (el) {
+      var A = { Marche: 3.5, Vélo: 7, Course: 9.8, Natation: 8, Yoga: 2.5 };
+      el.innerHTML = '<select aria-label="Activité">' + Object.keys(A).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select><label>Durée <b data-d></b><input data-k="d" type="range" min="10" max="120" step="5" value="45"></label><label>Poids <b data-w></b><input data-k="w" type="range" min="40" max="120" value="68"></label><output aria-live="polite"></output>';
+      var s = el.querySelector('select'), o = el.querySelector('output');
+      s.selectedIndex = 2;
+      var go = function () {
+        var d = +el.querySelector('[data-k=d]').value, w = +el.querySelector('[data-k=w]').value, k = A[s.value] * w * d / 60;
+        el.querySelector('[data-d]').textContent = d + ' min'; el.querySelector('[data-w]').textContent = w + ' kg';
+        o.innerHTML = 'Environ <b>' + Math.round(k / 10) * 10 + ' kcal</b> (estimation)';
+      };
+      el.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
