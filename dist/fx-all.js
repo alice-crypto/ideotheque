@@ -16342,6 +16342,16 @@
       go();
     }
   });
+
+  // Un pot de crème dont la spirale tourne doucement
+  FX.register('cream-swirl', {
+    setup: function (el) {
+      el.setAttribute('aria-hidden', 'true');
+      var p = 'M50 50', a = 0, r = 2;
+      for (var i = 0; i < 70; i++) { a += .35; r += .6; p += 'L' + (50 + Math.cos(a) * r).toFixed(1) + ' ' + (50 + Math.sin(a) * r * .9).toFixed(1); }
+      el.innerHTML = '<div class="fx-cr3"><svg viewBox="0 0 100 100"><path d="' + p + '"/></svg></div>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="treatment-menu"></div>',
     '<div data-fx="treatment-menu" style="color:var(--ink)"></div>',
     { a11y: 'Vraies cases, résumé annoncé.' }),
+  E('cream-swirl', 'Ambiance',
+    'Un pot de crème vu de dessus montre une spirale qui tourne très lentement.',
+    'Onctueux et calme, presque hypnotique.',
+    '- `--fx-s`, `--fx-cream`, `--fx-jar`',
+    'Soins, crèmes, cuisine pâtissière.',
+    'Une rotation rapide : elle casserait l\'effet de douceur.',
+    '<div data-fx="cream-swirl"></div>',
+    '<div data-fx="cream-swirl"></div>',
+    { a11y: 'Décoratif, masqué. La bibliothèque coupe la rotation en mouvement réduit.' }),
 ];
