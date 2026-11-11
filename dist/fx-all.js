@@ -17247,6 +17247,22 @@
       go();
     }
   });
+
+  // Un bouton rotatif d'ampli, de 0 à 11
+  FX.register('volume-knob', {
+    setup: function (el) {
+      var v = U.num(el, 'fxValue', 5), y0 = null, v0 = 0;
+      el.innerHTML = '<div class="fx-vk" role="slider" tabindex="0" aria-label="' + (el.dataset.fxLabel || 'Volume') + '" aria-valuemin="0" aria-valuemax="11"><i></i></div><b></b>';
+      var k = el.firstChild, b = el.querySelector('b');
+      var set = function (x) { v = Math.round(U.clamp(x, 0, 11) * 2) / 2; el.style.setProperty('--fx-a', (-135 + v / 11 * 270) + 'deg'); k.setAttribute('aria-valuenow', v); b.textContent = String(v).replace('.', ','); el.classList.toggle('fx-max', v === 11); };
+      k.addEventListener('pointerdown', function (e) { y0 = e.clientY; v0 = v; if (e.isTrusted) k.setPointerCapture(e.pointerId); });
+      k.addEventListener('pointermove', function (e) { if (y0 !== null) set(v0 + (y0 - e.clientY) / 12); });
+      k.addEventListener('pointerup', function () { y0 = null; });
+      k.addEventListener('wheel', function (e) { e.preventDefault(); set(v + (e.deltaY < 0 ? .5 : -.5)); }, { passive: false });
+      k.addEventListener('keydown', function (e) { var d = { ArrowUp: .5, ArrowRight: .5, ArrowDown: -.5, ArrowLeft: -.5, Home: -11, End: 11 }[e.key]; if (d) { e.preventDefault(); set(v + d); } });
+      set(v);
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

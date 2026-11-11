@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="scale-builder"></div>',
     '<div data-fx="scale-builder" style="color:var(--ink)"></div>',
     { a11y: 'Listes nommées, notes de la gamme écrites et annoncées.' }),
+  E('volume-knob', 'Micro-interaction',
+    'Un bouton rotatif d\'ampli se règle de 0 à 11, au glissé, à la molette ou au clavier.',
+    'Le plaisir de monter le son, un peu au-delà de dix.',
+    '- `data-fx-value` (5), `data-fx-label`',
+    'Applications audio, synthés, réglages ludiques.',
+    'De remplacer un curseur simple là où il serait plus clair.',
+    '<div data-fx="volume-knob" data-fx-value="5"></div>',
+    '<div data-fx="volume-knob" style="color:var(--ink)"></div>',
+    { a11y: 'Rôle `slider`, flèches, Début et Fin, valeur écrite.' }),
 ];

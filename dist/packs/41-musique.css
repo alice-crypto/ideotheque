@@ -166,3 +166,11 @@
 [data-fx="scale-builder"] .fx-sc3-k .b.fx-on { background: color-mix(in srgb, var(--fx-accent) 70%, #000); }
 [data-fx="scale-builder"] .fx-sc3-k .fx-root { background: var(--fx-accent) !important; }
 [data-fx="scale-builder"] output { font-weight: 700; }
+
+/* volume-knob : un bouton d'ampli */
+[data-fx="volume-knob"] { display: inline-grid; gap: 4px; justify-items: center; font: 800 18px/1 ui-monospace, monospace; }
+[data-fx="volume-knob"] .fx-vk { position: relative; width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle, #2b2b2e 52%, transparent 53%), repeating-conic-gradient(from -135deg, currentColor 0 1.5deg, transparent 1.5deg 24.5deg); cursor: ns-resize; touch-action: none; }
+[data-fx="volume-knob"] .fx-vk:focus-visible { outline: 3px solid var(--fx-accent); outline-offset: 3px; }
+[data-fx="volume-knob"] i { position: absolute; inset: 18%; border-radius: 50%; background: repeating-conic-gradient(#3a3a3e 0 6deg, #2a2a2d 6deg 12deg); box-shadow: 0 3px 6px #0008; transform: rotate(var(--fx-a, 0deg)); }
+[data-fx="volume-knob"] i::after { content: ''; position: absolute; left: 50%; top: 4px; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px; background: #fff; }
+[data-fx="volume-knob"].fx-max i::after { background: var(--fx-down, #e10600); box-shadow: 0 0 6px var(--fx-down, #e10600); }
