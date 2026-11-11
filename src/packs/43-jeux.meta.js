@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="respawn-overlay" data-fx-seconds="5"></div>',
     '<div data-fx="respawn-overlay"></div>',
     { trigger: 'Recommencer', a11y: 'Rôle `timer`, bouton pour reprendre sans attendre.' }),
+  E('coin-collect', 'Micro-interaction',
+    'Des pièces tournent dans un décor, et chaque pièce ramassée vole jusqu\'au compteur.',
+    'Le petit tintement des jeux de plateforme.',
+    'Aucun réglage.',
+    'Jeux, pages d\'erreur ludiques, fidélité.',
+    'De lier le compteur à une vraie valeur sans règle claire.',
+    '<div data-fx="coin-collect"></div>',
+    '<div data-fx="coin-collect"></div>',
+    { a11y: 'Pièces en boutons nommés, compteur annoncé.' }),
 ];

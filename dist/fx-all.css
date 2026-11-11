@@ -10646,6 +10646,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="respawn-overlay"].fx-back .fx-ro { opacity: .25; transform: scale(.96); }
 @keyframes fx-respawn-drop { from { transform: translateY(-30px) scale(1.4); opacity: 0; } }
 
+/* coin-collect : des pièces à ramasser */
+[data-fx="coin-collect"] { position: relative; display: block; width: min(100%, var(--fx-w, 220px)); font-size: 14px; }
+[data-fx="coin-collect"] .fx-cc5 { position: relative; height: 120px; border-radius: 8px; background: linear-gradient(#5aa9e6, #a7dcf7 70%, #5bb35e 70%); overflow: hidden; }
+[data-fx="coin-collect"] button { position: absolute; width: 20px; height: 20px; margin: -10px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6a8, #f0b419 60%, #b37c00); box-shadow: inset 0 0 0 2px #c58b00; cursor: pointer; animation: fx-coin-spin 1.2s linear infinite; }
+[data-fx="coin-collect"] button.fx-got { animation: fx-coin-fly .5s ease-in forwards; }
+[data-fx="coin-collect"] output { position: absolute; right: 8px; top: 6px; padding: 2px 8px; border-radius: 99px; background: #0007; color: #ffd24c; font: 800 13px ui-monospace, monospace; }
+[data-fx="coin-collect"] output.fx-go { animation: fx-coin-hud .3s var(--fx-ease-spring); }
+@keyframes fx-coin-spin { 50% { transform: scaleX(.15); } }
+@keyframes fx-coin-fly { to { transform: translate(60px, -90px) scale(.4); opacity: 0; } }
+@keyframes fx-coin-hud { 40% { transform: scale(1.3); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -18155,6 +18155,22 @@
     },
     trigger: function (el) { el._fxStart(); }
   });
+
+  // Des pièces à ramasser, qui volent jusqu'au compteur
+  FX.register('coin-collect', {
+    setup: function (el) {
+      var n = 0, box = U.make('div', 'fx-cc5', el), hud = U.make('output', '', el);
+      hud.setAttribute('aria-live', 'polite');
+      hud.textContent = '× 0';
+      var spawn = function (c) { c.style.left = U.rand(8, 86) + '%'; c.style.top = U.rand(14, 80) + '%'; c.className = ''; c.disabled = false; };
+      for (var i = 0; i < 5; i++) {
+        var c = U.make('button', '', box);
+        c.type = 'button'; c.setAttribute('aria-label', 'Pièce');
+        spawn(c);
+        c.addEventListener('click', function () { var b = this; b.disabled = true; b.className = 'fx-got'; n++; hud.textContent = '× ' + n; hud.classList.remove('fx-go'); void hud.offsetWidth; hud.classList.add('fx-go'); setTimeout(function () { spawn(b); }, U.reduced ? 100 : 900); });
+      }
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
