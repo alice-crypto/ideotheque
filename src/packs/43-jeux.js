@@ -399,4 +399,26 @@
       }
     }
   });
+
+  // Une boîte de dialogue de jeu : le texte s'écrit, on appuie pour la suite
+  FX.register('dialog-box', {
+    setup: function (el) {
+      var L = (el.dataset.fxItems || 'Gardienne:Tu es enfin venu.|Gardienne:Le phare attend sa lumière depuis longtemps.|Gardienne:Prends cette lanterne, et monte.').split('|').map(function (r) { var k = r.indexOf(':'); return [r.slice(0, k), r.slice(k + 1)]; }), k = 0, c = 0, iv;
+      el.innerHTML = '<div class="fx-dg2" role="log" aria-live="polite"><b></b><p></p><button type="button" aria-label="Suite">▼</button></div>';
+      var b = el.querySelector('b'), p = el.querySelector('p'), btn = el.querySelector('button');
+      var type = function () {
+        var t = L[k][1];
+        b.textContent = L[k][0]; c = 0; p.textContent = '';
+        el.classList.remove('fx-ready');
+        clearInterval(iv);
+        if (U.reduced) { p.textContent = t; el.classList.add('fx-ready'); return; }
+        iv = setInterval(function () { c++; p.textContent = t.slice(0, c); if (c >= t.length) { clearInterval(iv); el.classList.add('fx-ready'); } }, 28);
+      };
+      btn.addEventListener('click', function () {
+        if (!el.classList.contains('fx-ready')) { clearInterval(iv); p.textContent = L[k][1]; el.classList.add('fx-ready'); return; }
+        k = (k + 1) % L.length; type();
+      });
+      type();
+    }
+  });
 })(window.FX);
