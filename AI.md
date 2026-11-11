@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->948<!-- /total --> effets.
+La bibliothèque contient <!-- total -->949<!-- /total --> effets.
 
 ## Règles
 
@@ -968,6 +968,7 @@ La bibliothèque contient <!-- total -->948<!-- /total --> effets.
 | `stitch-progress` | État | Une barre de progression se coud en points de croix jusqu'à la valeur |
 | `spf-reapply` | État | Un minuteur compte le temps depuis la dernière application de crème solaire |
 | `nail-dry-timer` | État | Un minuteur de séchage dépend du nombre de couches, et un ventilateur tourne pendant l'attente |
+| `piste-status` | État | Les pistes du jour s'affichent avec leur couleur, ouvertes ou fermées en toutes lettres |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)

@@ -16706,6 +16706,20 @@
       go();
     }
   });
+
+  // Les pistes du jour : ouvertes ou fermées, par couleur
+  FX.register('piste-status', {
+    setup: function (el) {
+      var P = (el.dataset.fxItems || 'Les Écureuils:v:1|La Combe:b:1|Le Chamois:r:1|Le Couloir:n:0|Les Mélèzes:b:1|Grand Pic:r:0').split('|').map(function (r) { return r.split(':'); }), N = { v: 'verte', b: 'bleue', r: 'rouge', n: 'noire' }, ul = U.make('ul', '', el), open = 0;
+      P.forEach(function (p, i) {
+        var li = U.make('li', 'fx-' + p[1] + (p[2] === '1' ? '' : ' fx-closed'), ul);
+        li.style.setProperty('--fx-i', i);
+        li.innerHTML = '<i aria-hidden="true"></i><span>' + p[0] + '</span><small>' + N[p[1]] + ', ' + (p[2] === '1' ? 'ouverte' : 'fermée') + '</small>';
+        if (p[2] === '1') open++;
+      });
+      U.make('p', '', el).textContent = open + ' pistes ouvertes sur ' + P.length + ' (exemple)';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

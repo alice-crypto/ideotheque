@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="grade-convert" data-fx-index="4"></div>',
     '<div data-fx="grade-convert" style="color:var(--ink)"></div>',
     { a11y: 'Curseur avec `aria-valuetext`, équivalences écrites.' }),
+  E('piste-status', 'État',
+    'Les pistes du jour s\'affichent avec leur couleur, ouvertes ou fermées en toutes lettres.',
+    'Choisir sa première descente avant de chausser.',
+    '- `data-fx-items` : « nom:v, b, r ou n:1 ou 0 » séparés par `|`',
+    'Stations de ski, parcs de loisirs, sentiers.',
+    'De laisser des données d\'exemple : la sécurité des pratiquants est en jeu.',
+    '<div data-fx="piste-status" data-fx-items="La Combe:b:1"></div>',
+    '<div data-fx="piste-status" style="color:var(--ink)"></div>',
+    { a11y: 'Couleur et état écrits en mots dans chaque ligne.' }),
 ];

@@ -9823,6 +9823,21 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="grade-convert"] dd { margin: 0; font-size: 16px; font-weight: 800; }
 [data-fx="grade-convert"] small { font-size: 9px; opacity: .65; }
 
+/* piste-status : les pistes du jour */
+[data-fx="piste-status"] { width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="piste-status"] ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+[data-fx="piste-status"] li { display: grid; grid-template-columns: 12px 1fr auto; gap: 6px; align-items: center; animation: fx-piste-in .3s var(--fx-ease-out) calc(var(--fx-i) * 60ms) backwards; }
+[data-fx="piste-status"] li i { width: 11px; height: 11px; border-radius: 50%; }
+[data-fx="piste-status"] .fx-v i { background: #2eaf63; }
+[data-fx="piste-status"] .fx-b i { background: #2d6fd2; }
+[data-fx="piste-status"] .fx-r i { background: #e1352c; }
+[data-fx="piste-status"] .fx-n i { background: #111; box-shadow: 0 0 0 1px #fff; }
+[data-fx="piste-status"] .fx-closed { opacity: .5; }
+[data-fx="piste-status"] .fx-closed span { text-decoration: line-through; }
+[data-fx="piste-status"] small { opacity: .7; font-size: 9px; }
+[data-fx="piste-status"] p { margin: 6px 0 0; font-weight: 700; }
+@keyframes fx-piste-in { from { opacity: 0; transform: translateY(5px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
