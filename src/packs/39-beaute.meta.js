@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="refill-saving" data-fx-new="32" data-fx-refill="24"></div>',
     '<div data-fx="refill-saving" style="color:var(--ink)"></div>',
     { a11y: 'Curseur étiqueté, économie annoncée.' }),
+  E('pao-check', 'Micro-interaction',
+    'La date d\'ouverture d\'un produit donne la date limite d\'utilisation, avec un pot qui se remplit.',
+    'Faire le tri dans sa trousse, sans hésiter.',
+    '- `data-fx-months` (12) : durée indiquée sur le pot',
+    'Cosmétiques, pharmacie familiale.',
+    'De garder un produit qui a changé d\'odeur ou d\'aspect, même avant la date.',
+    '<div data-fx="pao-check" data-fx-months="12"></div>',
+    '<div data-fx="pao-check" style="color:var(--ink)"></div>',
+    { a11y: 'Champ date étiqueté, résultat annoncé.' }),
 ];

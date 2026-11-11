@@ -16371,6 +16371,28 @@
       go();
     }
   });
+
+  // Après ouverture : jusqu'à quand utiliser ce produit ?
+  FX.register('pao-check', {
+    setup: function (el) {
+      var M = U.num(el, 'fxMonths', 12);
+      el.innerHTML = '<div class="fx-pao" aria-hidden="true"><b>' + M + 'M</b></div><label>Ouvert le <input type="date"></label><output aria-live="polite"></output>';
+      var i = el.querySelector('input'), o = el.querySelector('output');
+      var d0 = new Date(Date.now() - 86400000 * 200);
+      i.value = d0.toISOString().slice(0, 10);
+      var go = function () {
+        var d = new Date(i.value);
+        if (isNaN(d)) return;
+        var end = new Date(d); end.setMonth(end.getMonth() + M);
+        var left = Math.ceil((end - Date.now()) / 86400000), q = U.clamp(1 - left / (M * 30.4), 0, 1);
+        el.style.setProperty('--fx-q', q);
+        el.dataset.fxLevel = left < 0 ? 'out' : left < 30 ? 'soon' : 'ok';
+        o.innerHTML = left < 0 ? '<b>À remplacer</b> depuis ' + -left + ' jours' : 'Bon jusqu\'au <b>' + end.toLocaleDateString('fr-FR') + '</b>';
+      };
+      i.addEventListener('change', go);
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
