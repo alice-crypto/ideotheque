@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="key-figures" data-fx-items="61:km:de pistes"></div>',
     '<div data-fx="key-figures" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'La valeur finale est déjà dans le texte avant l\'animation.' }),
+  E('reader-poll', 'Micro-interaction',
+    'On vote à un sondage de lecteurs, puis les résultats se remplissent, avec un rappel méthodologique.',
+    'Donner son avis, et le comparer.',
+    '- `data-fx-question`, `data-fx-items` : « réponse:votes » séparés par `|`',
+    'Médias, communautés, événements.',
+    'De présenter ces résultats comme un sondage représentatif.',
+    '<div data-fx="reader-poll" data-fx-question="…" data-fx-items="Oui:412|Non:287"></div>',
+    '<div data-fx="reader-poll" style="color:var(--ink)"></div>',
+    { a11y: 'Vrais boutons, résultats en région `status`, mention méthodologique écrite.' }),
 ];

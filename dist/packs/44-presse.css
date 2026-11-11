@@ -152,3 +152,16 @@
 [data-fx="key-figures"] small { font-weight: 800; }
 [data-fx="key-figures"] span { line-height: 1.25; }
 [data-fx="key-figures"] p { grid-column: 1 / -1; margin: 3px 0 0; opacity: .6; font-size: 9px; }
+
+/* reader-poll : un sondage de lecteurs */
+[data-fx="reader-poll"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="reader-poll"] p { margin: 0; font: 700 13px Georgia, serif; }
+[data-fx="reader-poll"] .fx-rp { display: grid; gap: 4px; }
+[data-fx="reader-poll"] button { padding: 6px 9px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+[data-fx="reader-poll"] button:hover { background: color-mix(in srgb, var(--fx-accent) 18%, transparent); }
+[data-fx="reader-poll"] .fx-rp > div { position: relative; display: flex; justify-content: space-between; padding: 6px 9px; border-radius: 6px; overflow: hidden; background: color-mix(in srgb, currentColor 8%, transparent); }
+[data-fx="reader-poll"] .fx-rp > div::before { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--fx-accent) 35%, transparent); transform: scaleX(var(--fx-q)); transform-origin: left; animation: fx-rpoll-fill .7s var(--fx-ease-out); }
+[data-fx="reader-poll"] .fx-rp > div > * { position: relative; }
+[data-fx="reader-poll"] .fx-me { font-weight: 800; }
+[data-fx="reader-poll"] small { opacity: .65; font-size: 9px; }
+@keyframes fx-rpoll-fill { from { transform: scaleX(0); } }
