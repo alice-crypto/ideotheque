@@ -10878,6 +10878,13 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="correction-notice"] p { margin: 4px 0 0; }
 @keyframes fx-correction-in { from { opacity: 0; transform: translateX(-8px); } }
 
+/* trending-tags : les sujets du moment */
+[data-fx="trending-tags"] .fx-tt3 { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; width: min(100%, var(--fx-w, 225px)); }
+[data-fx="trending-tags"] a { color: inherit; font-size: calc(11px + var(--fx-q) * 15px); font-weight: calc(400 + var(--fx-q) * 500); text-decoration: none; opacity: calc(.5 + var(--fx-q) * .5); animation: fx-trend-in .4s var(--fx-ease-out) calc(var(--fx-i) * 50ms) backwards; transition: color .2s; }
+[data-fx="trending-tags"] a:hover, [data-fx="trending-tags"] a:focus-visible { color: var(--fx-accent); opacity: 1; }
+[data-fx="trending-tags"] a::before { content: '#'; opacity: .45; }
+@keyframes fx-trend-in { from { opacity: 0; transform: scale(.8); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -18525,6 +18525,19 @@
       el.innerHTML = '<b>Rectificatif du ' + d + '</b><span>' + s + '</span><details><summary>Lire le détail</summary><p>' + x + '</p></details>';
     }
   });
+
+  // Les sujets du moment, à la taille de leur importance
+  FX.register('trending-tags', {
+    setup: function (el) {
+      var T = (el.dataset.fxItems || 'Élections:92|Tempête:78|Budget:55|Pont:40|Festival:34|Marée:28|École:20').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1]]; }), max = Math.max.apply(null, T.map(function (t) { return t[1]; })), box = U.make('div', 'fx-tt3', el);
+      T.forEach(function (t, i) {
+        var a = U.make('a', '', box);
+        a.href = '#'; a.textContent = t[0];
+        a.style.setProperty('--fx-q', (t[1] / max).toFixed(2)); a.style.setProperty('--fx-i', i);
+        a.setAttribute('aria-label', t[0] + ', tendance ' + (i + 1));
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

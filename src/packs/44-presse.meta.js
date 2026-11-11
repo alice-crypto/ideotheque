@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="correction-notice" data-fx-date="12 mars"></div>',
     '<div data-fx="correction-notice" style="color:var(--ink)"></div>',
     { a11y: 'Rôle `note`, détail dans un `details` natif.' }),
+  E('trending-tags', 'Navigation',
+    'Les sujets du moment s\'affichent en nuage, à la taille de leur importance.',
+    'Le pouls de l\'actualité, d\'un regard.',
+    '- `data-fx-items` : « sujet:volume » séparés par `|`',
+    'Médias, forums, blogs.',
+    'De mettre en avant des sujets sensibles pour faire du clic.',
+    '<div data-fx="trending-tags" data-fx-items="Élections:92|Tempête:78"></div>',
+    '<div data-fx="trending-tags" style="color:var(--ink)"></div>',
+    { a11y: 'Liens réels, nommés avec leur rang.' }),
 ];
