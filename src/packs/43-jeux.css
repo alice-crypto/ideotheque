@@ -166,3 +166,14 @@
 [data-fx="quest-log"].fx-done::after { content: '✓'; position: absolute; right: 10px; top: 8px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #a32a1d; color: #f3e3bf; font-size: 18px; animation: fx-quest-seal .5s var(--fx-ease-spring); }
 [data-fx="quest-log"] output b { color: #8a5a1f; }
 @keyframes fx-quest-seal { from { transform: scale(2) rotate(-30deg); opacity: 0; } }
+
+/* tic-tac-toe : un morpion */
+[data-fx="tic-tac-toe"] { display: grid; gap: 6px; justify-items: center; font-size: 12px; }
+[data-fx="tic-tac-toe"] .fx-ttt { display: grid; grid-template-columns: repeat(3, 44px); gap: 3px; }
+[data-fx="tic-tac-toe"] .fx-ttt button { height: 44px; padding: 0; border: 0; border-radius: 6px; background: color-mix(in srgb, currentColor 12%, transparent); color: inherit; font: 900 22px system-ui, sans-serif; cursor: pointer; }
+[data-fx="tic-tac-toe"] .fx-ttt button:not(:empty) { animation: fx-ttt-mark .25s var(--fx-ease-spring); }
+[data-fx="tic-tac-toe"] .fx-ttt button:disabled { cursor: default; }
+[data-fx="tic-tac-toe"] .fx-ttt .fx-win { background: var(--fx-accent); color: #fff; }
+[data-fx="tic-tac-toe"] .fx-ttt-r { padding: 3px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="tic-tac-toe"] output { font-weight: 700; }
+@keyframes fx-ttt-mark { from { transform: scale(.4); } }
