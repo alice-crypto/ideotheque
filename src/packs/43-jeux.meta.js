@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="quest-log" data-fx-title="Le phare oublié"></div>',
     '<div data-fx="quest-log"></div>',
     { a11y: 'Vraies cases, avancement et récompense annoncés.' }),
+  E('tic-tac-toe', 'Micro-interaction',
+    'Un morpion se joue contre un adversaire simple qui sait gagner et bloquer.',
+    'Une petite partie pour patienter, avec une vraie résistance.',
+    'Aucun réglage.',
+    'Pages d\'erreur, attente, sites ludiques.',
+    'De le présenter comme imbattable : l\'adversaire reste simple.',
+    '<div data-fx="tic-tac-toe"></div>',
+    '<div data-fx="tic-tac-toe" style="color:var(--ink)"></div>',
+    { a11y: 'Cases en boutons nommés, résultat annoncé.' }),
 ];

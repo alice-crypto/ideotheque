@@ -10604,6 +10604,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="quest-log"] output b { color: #8a5a1f; }
 @keyframes fx-quest-seal { from { transform: scale(2) rotate(-30deg); opacity: 0; } }
 
+/* tic-tac-toe : un morpion */
+[data-fx="tic-tac-toe"] { display: grid; gap: 6px; justify-items: center; font-size: 12px; }
+[data-fx="tic-tac-toe"] .fx-ttt { display: grid; grid-template-columns: repeat(3, 44px); gap: 3px; }
+[data-fx="tic-tac-toe"] .fx-ttt button { height: 44px; padding: 0; border: 0; border-radius: 6px; background: color-mix(in srgb, currentColor 12%, transparent); color: inherit; font: 900 22px system-ui, sans-serif; cursor: pointer; }
+[data-fx="tic-tac-toe"] .fx-ttt button:not(:empty) { animation: fx-ttt-mark .25s var(--fx-ease-spring); }
+[data-fx="tic-tac-toe"] .fx-ttt button:disabled { cursor: default; }
+[data-fx="tic-tac-toe"] .fx-ttt .fx-win { background: var(--fx-accent); color: #fff; }
+[data-fx="tic-tac-toe"] .fx-ttt-r { padding: 3px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="tic-tac-toe"] output { font-weight: 700; }
+@keyframes fx-ttt-mark { from { transform: scale(.4); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

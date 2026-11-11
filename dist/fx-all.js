@@ -18075,6 +18075,28 @@
       go();
     }
   });
+
+  // Un morpion contre une petite intelligence qui sait gagner et bloquer
+  FX.register('tic-tac-toe', {
+    setup: function (el) {
+      var B = Array(9).fill(''), L = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]], over = false;
+      var g = U.make('div', 'fx-ttt', el), o = U.make('output', '', el), r = U.make('button', 'fx-ttt-r', el);
+      o.setAttribute('aria-live', 'polite');
+      var win = function (p) { return L.filter(function (l) { return l.every(function (i) { return B[i] === p; }); })[0]; };
+      var find = function (p) { var m = -1; L.some(function (l) { var v = l.map(function (i) { return B[i]; }); if (v.filter(function (x) { return x === p; }).length === 2 && v.indexOf('') >= 0) { m = l[v.indexOf('')]; return true; } return false; }); return m; };
+      var draw = function (w) { Array.prototype.forEach.call(g.children, function (c, i) { c.textContent = B[i]; c.disabled = over || !!B[i]; c.classList.toggle('fx-win', !!w && w.indexOf(i) >= 0); c.setAttribute('aria-label', 'Case ' + (i + 1) + (B[i] ? ', ' + B[i] : '')); }); };
+      var end = function () { var w = win('X') || win('O'); if (w) { over = true; o.textContent = B[w[0]] === 'X' ? 'Vous avez gagné' : 'L\'ordinateur gagne'; draw(w); return true; } if (B.indexOf('') < 0) { over = true; o.textContent = 'Match nul'; draw(); return true; } return false; };
+      for (var i = 0; i < 9; i++) (function (i) { var c = U.make('button', '', g); c.type = 'button'; c.addEventListener('click', function () {
+        B[i] = 'X'; if (end()) return;
+        var m = find('O'); if (m < 0) m = find('X'); if (m < 0 && !B[4]) m = 4; if (m < 0) { var f = B.map(function (v, k) { return v ? -1 : k; }).filter(function (k) { return k >= 0; }); m = f[Math.floor(Math.random() * f.length)]; }
+        B[m] = 'O'; if (!end()) { o.textContent = 'À vous'; draw(); }
+      }); })(i);
+      r.type = 'button'; r.textContent = 'Rejouer';
+      r.addEventListener('click', function () { B = Array(9).fill(''); over = false; o.textContent = 'À vous de jouer (X)'; draw(); });
+      o.textContent = 'À vous de jouer (X)';
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
