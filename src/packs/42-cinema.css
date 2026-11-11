@@ -81,3 +81,12 @@
 [data-fx="film-leader"] .fx-fl2-c { display: grid; place-items: center; font-weight: 800; }
 @property --fx-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @keyframes fx-leader-sweep { from { --fx-a: 0deg; } to { --fx-a: 360deg; } }
+
+/* popcorn-pop : un cornet de pop-corn */
+[data-fx="popcorn-pop"] { display: grid; gap: 5px; justify-items: center; font-size: 12px; }
+[data-fx="popcorn-pop"] .fx-pc4 { position: relative; width: 100px; height: 130px; }
+[data-fx="popcorn-pop"] .cup { position: absolute; left: 14px; right: 14px; bottom: 0; height: 74px; background: repeating-linear-gradient(90deg, #d7262c 0 12px, #f6f1e7 12px 24px); clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); z-index: 1; }
+[data-fx="popcorn-pop"] .fx-pc4-in { position: absolute; left: 50%; bottom: 66px; width: 0; }
+[data-fx="popcorn-pop"] .fx-pc4-in i { position: absolute; left: -7px; bottom: 0; width: 14px; height: 12px; border-radius: 45% 55% 50% 40%; background: radial-gradient(circle at 40% 40%, #fffdf2, #f1d98d); animation: fx-popcorn-arc .7s cubic-bezier(.3, .6, .4, 1) forwards; }
+[data-fx="popcorn-pop"] button { padding: 4px 12px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+@keyframes fx-popcorn-arc { 0% { transform: none; } 45% { transform: translate(var(--fx-x), var(--fx-y)) rotate(160deg); } 100% { transform: translate(var(--fx-e), var(--fx-f)) rotate(300deg); } }
