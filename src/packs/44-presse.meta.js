@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="read-later" data-fx-id="article-42"></div>',
     '<div data-fx="read-later" data-fx-key="fx-demo-later" style="color:var(--ink)"></div>',
     { a11y: 'Bouton `aria-pressed`, compte annoncé.' }),
+  E('key-figures', 'Entrée',
+    'Trois chiffres clés se comptent jusqu\'à leur valeur, avec leur contexte et leur source.',
+    'L\'essentiel d\'un sujet, en trois nombres.',
+    '- `data-fx-items` : « valeur:unité:contexte » séparés par `|`\n- `data-fx-source`',
+    'Médias, rapports annuels, pages d\'impact.',
+    'Un chiffre sans source ni date.',
+    '<div data-fx="key-figures" data-fx-items="61:km:de pistes"></div>',
+    '<div data-fx="key-figures" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'La valeur finale est déjà dans le texte avant l\'animation.' }),
 ];
