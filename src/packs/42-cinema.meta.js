@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="trailer-button" data-fx-seconds="128"></div>',
     '<div data-fx="trailer-button" style="color:var(--ink)"></div>',
     { a11y: 'Bouton nommé, `aria-pressed` et libellé mis à jour.' }),
+  E('age-rating', 'Présentation',
+    'Une pastille donne la limite d\'âge, avec les avertissements de contenu.',
+    'Choisir un film en famille, sans mauvaise surprise.',
+    '- `data-fx-age` (TP, 10, 12, 16, 18), `data-fx-items` : avertissements séparés par `|`',
+    'Cinémas, plateformes, jeux vidéo.',
+    'D\'inventer une classification : reprenez la décision officielle.',
+    '<div data-fx="age-rating" data-fx-age="12" data-fx-items="Violence"></div>',
+    '<div data-fx="age-rating" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe nommé avec la limite et les avertissements en toutes lettres.' }),
 ];

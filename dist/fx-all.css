@@ -10241,6 +10241,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="trailer-button"] .i { fill: currentColor; transform: rotate(90deg); transform-origin: 30px 30px; }
 @keyframes fx-trailer-halo { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--fx-accent) 25%, transparent); } }
 
+/* age-rating : une limite d'âge */
+[data-fx="age-rating"] { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; align-items: center; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="age-rating"] b { display: grid; place-items: center; min-width: 54px; height: 54px; padding: 0 6px; border-radius: 10px; background: var(--fx-c); color: #fff; font-size: 18px; text-align: center; line-height: 1.1; animation: fx-age-stamp .4s var(--fx-ease-spring); box-sizing: border-box; }
+[data-fx="age-rating"] ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+[data-fx="age-rating"] li { padding-left: 12px; position: relative; animation: fx-age-in .3s var(--fx-ease-out) calc(var(--fx-i) * 90ms + 200ms) backwards; }
+[data-fx="age-rating"] li::before { content: '!'; position: absolute; left: 0; font-weight: 800; color: var(--fx-warn, #e8930c); }
+[data-fx="age-rating"] small { grid-column: 1 / -1; opacity: .6; font-size: 9px; }
+@keyframes fx-age-stamp { from { transform: scale(1.5); opacity: 0; } }
+@keyframes fx-age-in { from { opacity: 0; transform: translateX(-5px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
