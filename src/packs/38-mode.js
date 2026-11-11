@@ -150,4 +150,14 @@
       el.innerHTML = '<i class="fx-pt2-s" aria-hidden="true"></i><div class="fx-pt2" aria-hidden="true"><s>' + a + ' €</s><b>' + b + ' €</b><small>−' + pc + ' %</small></div>';
     }
   });
+
+  // Un titre souligné par une couture qui se fait point par point
+  FX.register('stitch-underline', {
+    entrance: true,
+    setup: function (el) {
+      var n = U.make('i', 'fx-su-n', el);
+      n.setAttribute('aria-hidden', 'true');
+      U.ensurePositioned(el);
+    }
+  });
 })(window.FX);
