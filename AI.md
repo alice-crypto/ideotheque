@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->894<!-- /total --> effets.
+La bibliothèque contient <!-- total -->895<!-- /total --> effets.
 
 ## Règles
 
@@ -172,6 +172,7 @@ La bibliothèque contient <!-- total -->894<!-- /total --> effets.
 | `weld-sparks` | Texte | Un point de soudure court sous le titre, en projetant des étincelles |
 | `tractor-plow` | Texte | Un tracteur traverse le titre, et le texte apparaît dans son sillage |
 | `chalk-board` | Texte | Une ardoise s'écrit à la craie, ligne après ligne, avec ses prix |
+| `stitch-underline` | Texte | Une aiguille coud un soulignement pointillé sous le titre, point par point |
 | `water-title` | Texte | Un grand titre rendu sous l'eau : il apparaît par grains, ondule en continu et se trouble autour du curseur |
 | `film-sheen` | Texte | Un reflet de nacre qui tourne vers le curseur, sur un texte ou sur la bordure d'une carte |
 | `count-up` | Présentation | Mettre en scène un chiffre clé en le faisant défiler de 0 jusqu'à sa valeur |

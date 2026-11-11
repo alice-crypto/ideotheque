@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="price-tag-swing" data-fx-was="89" data-fx-now="59"></div>',
     '<div data-fx="price-tag-swing" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Rôle `img`, prix et réduction dans `aria-label`.' }),
+  E('stitch-underline', 'Texte',
+    'Une aiguille coud un soulignement pointillé sous le titre, point par point.',
+    'Le fait-main, le soin du détail.',
+    '- `--fx-thread` : couleur du fil',
+    'Mode artisanale, couture, maroquinerie.',
+    'Un titre long sur plusieurs lignes : la couture n\'en suit qu\'une.',
+    '<h2 data-fx="stitch-underline">Fait main</h2>',
+    '<h2 class="demo-title" data-fx="stitch-underline">Fait main</h2>',
+    { trigger: 'Rejouer', a11y: 'Le texte reste intact, l\'aiguille est masquée.' }),
 ];
