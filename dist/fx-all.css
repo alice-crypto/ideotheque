@@ -10801,6 +10801,14 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="poll-margin"] p { margin: 6px 0 2px; font-weight: 700; }
 [data-fx="poll-margin"] small { opacity: .65; font-size: 9px; }
 
+/* region-tiles : une carte en tuiles */
+[data-fx="region-tiles"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="region-tiles"] .fx-rt3 { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 34px); gap: 3px; }
+[data-fx="region-tiles"] button { padding: 0; border: 0; border-radius: 4px; background: color-mix(in srgb, #1b4f9a calc(20% + var(--fx-q) * 80%), #e8f0fa); color: var(--fx-tc); font: inherit; font-weight: 800; cursor: pointer; opacity: 0; transform: scale(.8); transition: opacity .3s calc(var(--fx-i) * 60ms), transform .3s var(--fx-ease-spring) calc(var(--fx-i) * 60ms); }
+.fx-in[data-fx="region-tiles"] button { opacity: 1; transform: none; }
+[data-fx="region-tiles"] button:hover, [data-fx="region-tiles"] button:focus-visible { outline: 2px solid var(--fx-accent); }
+[data-fx="region-tiles"] small { font-size: 9px; opacity: .65; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

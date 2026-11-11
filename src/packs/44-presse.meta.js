@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="poll-margin" data-fx-margin="3.1"></div>',
     '<div data-fx="poll-margin" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Résultats, marge et conclusion écrits.' }),
+  E('region-tiles', 'Présentation',
+    'Une carte en tuiles colore chaque région selon sa valeur, à consulter au toucher.',
+    'Une géographie simplifiée, mais lisible.',
+    '- `data-fx-items` : « code:colonne:ligne:valeur » séparés par `|`',
+    'Médias, rapports régionaux, élections.',
+    'De la présenter comme une vraie carte : les surfaces ne sont pas respectées.',
+    '<div data-fx="region-tiles" data-fx-items="NO:1:1:42|NE:3:1:58"></div>',
+    '<div data-fx="region-tiles" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Chaque tuile est un bouton nommé avec sa valeur.' }),
 ];
