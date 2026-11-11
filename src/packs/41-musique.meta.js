@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="crossfader" data-fx-value="30"></div>',
     '<div data-fx="crossfader" style="color:var(--ink)"></div>',
     { a11y: 'Curseur nommé, volumes écrits et annoncés.' }),
+  E('now-playing', 'État',
+    'Une barre de lecture avance, avec un titre qui défile seulement s\'il est trop long.',
+    'Le morceau du moment, toujours à portée d\'œil.',
+    '- `data-fx-title`, `data-fx-artist`, `data-fx-duration` (247), `data-fx-at` (63)',
+    'Lecteurs, radios, podcasts.',
+    'De faire croire à une lecture réelle : branchez cette barre à votre lecteur.',
+    '<div data-fx="now-playing" data-fx-title="Rives" data-fx-duration="247"></div>',
+    '<div data-fx="now-playing" style="color:var(--ink)"></div>',
+    { a11y: 'Bouton nommé, titre et temps en texte réel.' }),
 ];
