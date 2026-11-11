@@ -229,3 +229,12 @@
 [data-fx="activity-calories"] label { display: grid; grid-template-columns: 1fr auto; }
 [data-fx="activity-calories"] input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--fx-accent); }
 [data-fx="activity-calories"] output b { font-size: 22px; color: var(--fx-accent); }
+
+/* recovery-score : un score de récupération */
+[data-fx="recovery-score"] { display: grid; grid-template-columns: 76px 1fr; gap: 3px 10px; align-items: center; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="recovery-score"] .fx-rcs { grid-row: span 3; display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--fx-bg, #16151a) 60%, transparent 61%), conic-gradient(hsl(var(--fx-h, 60) 70% 48%) calc(var(--fx-q, .5) * 360deg), color-mix(in srgb, currentColor 14%, transparent) 0); }
+[data-fx="recovery-score"] .fx-rcs b { font-size: 22px; }
+[data-fx="recovery-score"] label { display: grid; grid-template-columns: 1fr auto; }
+[data-fx="recovery-score"] em { font-style: normal; font-weight: 700; }
+[data-fx="recovery-score"] input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--fx-accent); }
+[data-fx="recovery-score"] output { grid-column: 1 / -1; font-size: 12px; font-weight: 700; }

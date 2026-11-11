@@ -16864,6 +16864,25 @@
       go();
     }
   });
+
+  // Un score de récupération : sommeil, fatigue, courbatures
+  FX.register('recovery-score', {
+    setup: function (el) {
+      var F = [['Sommeil (h)', 's', 4, 10, 7.5, .5], ['Fatigue', 'f', 0, 10, 4, 1], ['Courbatures', 'c', 0, 10, 3, 1]];
+      el.innerHTML = '<div class="fx-rcs" aria-hidden="true"><b></b></div>' + F.map(function (f) { return '<label>' + f[0] + ' <em data-o="' + f[1] + '"></em><input data-k="' + f[1] + '" type="range" min="' + f[2] + '" max="' + f[3] + '" step="' + f[5] + '" value="' + f[4] + '"></label>'; }).join('') + '<output aria-live="polite"></output>';
+      var o = el.querySelector('output'), b = el.querySelector('.fx-rcs b');
+      var go = function () {
+        var g = function (k) { return +el.querySelector('[data-k=' + k + ']').value; }, s = U.clamp((g('s') - 4) / 4.5, 0, 1) * 50 + (10 - g('f')) * 2.5 + (10 - g('c')) * 2.5, sc = Math.round(U.clamp(s, 0, 100));
+        F.forEach(function (f) { el.querySelector('[data-o=' + f[1] + ']').textContent = g(f[1]); });
+        el.style.setProperty('--fx-q', sc / 100);
+        el.style.setProperty('--fx-h', sc * 1.2);
+        b.textContent = sc;
+        o.textContent = sc > 70 ? 'Prêt pour une séance intense' : sc > 45 ? 'Séance modérée conseillée' : 'Journée calme ou repos';
+      };
+      el.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

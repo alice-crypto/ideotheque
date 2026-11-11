@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="activity-calories"></div>',
     '<div data-fx="activity-calories" style="color:var(--ink)"></div>',
     { a11y: 'Vraie liste, curseurs étiquetés, résultat annoncé.' }),
+  E('recovery-score', 'Micro-interaction',
+    'Sommeil, fatigue et courbatures donnent un score de récupération et le conseil du jour.',
+    'S\'écouter, avec un chiffre pour se décider.',
+    '- `--fx-bg` : fond du cercle',
+    'Montres, coaching, applications de sport.',
+    'D\'en faire un avis médical : le score est une formule simple.',
+    '<div data-fx="recovery-score"></div>',
+    '<div data-fx="recovery-score" style="color:var(--ink);--fx-bg:var(--surface,#16151a)"></div>',
+    { a11y: 'Curseurs étiquetés, conseil annoncé.' }),
 ];
