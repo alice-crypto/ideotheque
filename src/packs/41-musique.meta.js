@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="setlist-duration" data-fx-start="21:00"></div>',
     '<div data-fx="setlist-duration" style="color:var(--ink)"></div>',
     { a11y: 'Liste ordonnée, boutons nommés, focus conservé après déplacement.' }),
+  E('waveform-scrub', 'Micro-interaction',
+    'Une forme d\'onde se parcourt du doigt, la partie lue prenant la couleur.',
+    'Retrouver le refrain du premier coup.',
+    '- `data-fx-seed` (4), `data-fx-duration` (214)',
+    'Plateformes d\'écoute, podcasts, montages audio.',
+    'De la présenter comme l\'onde réelle du morceau : elle est générée.',
+    '<div data-fx="waveform-scrub" data-fx-duration="214"></div>',
+    '<div data-fx="waveform-scrub" style="color:var(--ink)"></div>',
+    { a11y: 'Rôle `slider`, flèches du clavier, position écrite.' }),
 ];

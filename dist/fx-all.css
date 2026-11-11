@@ -10027,6 +10027,14 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="setlist-duration"] output { font-weight: 700; }
 @keyframes fx-setlist-move { from { background: color-mix(in srgb, var(--fx-accent) 40%, transparent); } }
 
+/* waveform-scrub : une forme d'onde */
+[data-fx="waveform-scrub"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 230px)); font-size: 11px; }
+[data-fx="waveform-scrub"] .fx-wv { display: flex; gap: 1px; align-items: center; height: 60px; cursor: pointer; touch-action: none; }
+[data-fx="waveform-scrub"] .fx-wv:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 2px; }
+[data-fx="waveform-scrub"] i { flex: 1; border-radius: 1px; background: color-mix(in srgb, currentColor 30%, transparent); transition: background .1s; }
+[data-fx="waveform-scrub"] i.fx-on { background: var(--fx-accent); }
+[data-fx="waveform-scrub"] output { font-variant-numeric: tabular-nums; text-align: right; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
