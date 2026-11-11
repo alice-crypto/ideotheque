@@ -176,3 +176,11 @@
 [data-fx="dolly-zoom"] .bg { position: absolute; inset: -40%; background: repeating-conic-gradient(from 0deg at 50% 50%, #3a3f52 0 10deg, #2a2e3d 10deg 20deg); transform: scale(calc(1.6 - var(--fx-q, .5) * 1.1)); }
 [data-fx="dolly-zoom"] .bg::after { content: ''; position: absolute; left: 44%; right: 44%; top: 40%; bottom: 40%; background: #f6d07a; box-shadow: 0 0 30px #f6d07a; }
 [data-fx="dolly-zoom"] .s { position: absolute; left: 50%; bottom: 0; width: 34px; height: 76px; margin-left: -17px; border-radius: 17px 17px 4px 4px; background: #0c0c0f; transform: scale(calc(.95 + var(--fx-q, .5) * .1)); transform-origin: bottom; }
+
+/* color-grade : des étalonnages */
+[data-fx="color-grade"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="color-grade"] .fx-cg2 { height: 120px; overflow: hidden; }
+[data-fx="color-grade"] img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .5s; cursor: pointer; }
+[data-fx="color-grade"] .fx-cg2-b { display: flex; flex-wrap: wrap; gap: 3px; }
+[data-fx="color-grade"] button { padding: 2px 7px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="color-grade"] [aria-checked="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
