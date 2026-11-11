@@ -156,3 +156,17 @@
 [data-fx="shoe-size-convert"] dl div { flex: 1; padding: 4px; border: 1px solid currentColor; border-radius: 6px; text-align: center; }
 [data-fx="shoe-size-convert"] dd { margin: 0; font-size: 18px; font-weight: 800; }
 [data-fx="shoe-size-convert"] small { font-size: 9px; opacity: .65; }
+
+/* tshirt-fold : un t-shirt qui se plie */
+[data-fx="tshirt-fold"] { display: inline-grid; gap: 8px; justify-items: center; }
+[data-fx="tshirt-fold"] .fx-tf2 { position: relative; width: 120px; height: 100px; perspective: 400px; }
+[data-fx="tshirt-fold"] .fx-tf2 i { position: absolute; background: var(--fx-tee, #e9e4d6); box-shadow: inset 0 0 0 1px #0002; }
+[data-fx="tshirt-fold"] .c { left: 30px; top: 0; width: 60px; height: 64px; }
+[data-fx="tshirt-fold"] .l { left: 0; top: 0; width: 30px; height: 30px; transform-origin: right; transition: transform .45s var(--fx-ease-out) .1s; }
+[data-fx="tshirt-fold"] .r { right: 0; top: 0; width: 30px; height: 30px; transform-origin: left; transition: transform .45s var(--fx-ease-out) .5s; }
+[data-fx="tshirt-fold"] .b { left: 30px; top: 64px; width: 60px; height: 34px; transform-origin: top; transition: transform .45s var(--fx-ease-out) .9s; }
+.fx-in[data-fx="tshirt-fold"] .l { transform: rotateY(180deg); }
+.fx-in[data-fx="tshirt-fold"] .r { transform: rotateY(-180deg); }
+.fx-in[data-fx="tshirt-fold"] .b { transform: rotateX(-180deg); }
+[data-fx="tshirt-fold"] .fx-tf2-t { opacity: 0; transition: opacity .4s 1.35s; font-weight: 800; }
+.fx-in[data-fx="tshirt-fold"] .fx-tf2-t { opacity: 1; }
