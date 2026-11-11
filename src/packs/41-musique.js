@@ -429,4 +429,19 @@
       go();
     }
   });
+
+  // Une barre de lecture en cours, avec un titre qui défile s'il est trop long
+  FX.register('now-playing', {
+    setup: function (el) {
+      var t = el.dataset.fxTitle || 'Les nuits blanches sur le port, version longue', a = el.dataset.fxArtist || 'Rives', d = U.num(el, 'fxDuration', 247), p = U.num(el, 'fxAt', 63), on = true;
+      el.innerHTML = '<i class="fx-np3-c" aria-hidden="true"></i><div class="fx-np3"><div class="fx-np3-t"><span>' + t + '</span></div><small>' + a + '</small><div class="fx-np3-b" aria-hidden="true"><i></i></div><small class="tm"></small></div><button type="button" aria-label="Pause">❚❚</button>';
+      var bar = el.querySelector('.fx-np3-b i'), tm = el.querySelector('.tm'), b = el.querySelector('button'), sp = el.querySelector('.fx-np3-t span'), box = el.querySelector('.fx-np3-t');
+      var f = function (s) { return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+      el._fxTick = function (dt) { if (on) p = (p + dt) % d; bar.style.width = p / d * 100 + '%'; tm.textContent = f(p) + ' / ' + f(d); };
+      b.addEventListener('click', function () { on = !on; b.textContent = on ? '❚❚' : '▶'; b.setAttribute('aria-label', on ? 'Pause' : 'Lecture'); el.classList.toggle('fx-paused', !on); });
+      requestAnimationFrame(function () { el.classList.toggle('fx-long', sp.scrollWidth > box.clientWidth); el.style.setProperty('--fx-over', -(sp.scrollWidth - box.clientWidth + 8) + 'px'); });
+      el._fxTick(0);
+    },
+    tick: function (el, dt) { if (el._fxTick) el._fxTick(dt); }
+  });
 })(window.FX);
