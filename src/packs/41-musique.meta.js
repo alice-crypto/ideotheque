@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="volume-knob" data-fx-value="5"></div>',
     '<div data-fx="volume-knob" style="color:var(--ink)"></div>',
     { a11y: 'Rôle `slider`, flèches, Début et Fin, valeur écrite.' }),
+  E('mood-plot', 'Micro-interaction',
+    'Un point choisi sur un plan humeur et énergie propose le morceau le plus proche.',
+    'Trouver la musique qui va avec son moment.',
+    '- `data-fx-items` : « titre:énergie:humeur » séparés par `|`',
+    'Applications musicales, radios, ambiances de lieux.',
+    'Une précision qu\'aucune classification d\'humeur ne peut garantir.',
+    '<div data-fx="mood-plot"></div>',
+    '<div data-fx="mood-plot" style="color:var(--ink)"></div>',
+    { a11y: 'Plan focalisable, flèches du clavier, proposition annoncée.' }),
 ];
