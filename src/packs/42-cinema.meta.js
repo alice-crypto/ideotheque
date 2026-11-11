@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="popcorn-pop"></div>',
     '<div data-fx="popcorn-pop" style="color:var(--ink)"></div>',
     { trigger: 'Faire éclater', a11y: 'Bouton réel, compte annoncé, cornet décoratif.' }),
+  E('subtitle-size', 'Micro-interaction',
+    'Taille, fond et position des sous-titres se règlent, avec un aperçu sur l\'image.',
+    'Le confort de lecture, réglé à sa vue.',
+    '- `data-fx-image`, `data-fx-text`',
+    'Lecteurs vidéo, plateformes, formation en ligne.',
+    'De s\'en passer : ces réglages sont essentiels pour beaucoup de spectateurs.',
+    '<div data-fx="subtitle-size"></div>',
+    '<div data-fx="subtitle-size" style="color:var(--ink)"></div>',
+    { a11y: 'Vrais contrôles étiquetés, image décorative.' }),
 ];

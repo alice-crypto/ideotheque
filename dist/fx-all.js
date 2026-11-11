@@ -17551,6 +17551,17 @@
     },
     trigger: function (el) { el._fxPop(); }
   });
+
+  // Régler ses sous-titres : taille, fond, position
+  FX.register('subtitle-size', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-ss4"><img alt="" src="' + (el.dataset.fxImage || 'assets/city.svg') + '"><p>' + (el.dataset.fxText || 'Tu as vu la lumière, là-bas ?') + '</p></div><div class="fx-ss4-c"><label>Taille <input type="range" min="10" max="22" value="14"></label><label><input type="checkbox" checked> Fond</label><label><input class="top" type="checkbox"> En haut</label></div>';
+      var box = el.querySelector('.fx-ss4'), I = el.querySelectorAll('input');
+      var go = function () { box.style.setProperty('--fx-s', I[0].value + 'px'); box.classList.toggle('fx-bg', I[1].checked); box.classList.toggle('fx-top', I[2].checked); };
+      el.addEventListener('input', go); el.addEventListener('change', go);
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
