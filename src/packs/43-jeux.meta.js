@@ -12,4 +12,13 @@ module.exports = [
     '<div data-fx="dice-roll" data-fx-dice="2"></div>',
     '<div data-fx="dice-roll" style="color:var(--ink)"></div>',
     { trigger: 'Lancer', a11y: 'Vrai bouton, résultat annoncé en texte.' }),
+  E('health-bar', 'Micro-interaction',
+    'Une jauge de vie encaisse dégâts et soins, avec une traîne qui rattrape.',
+    'Le frisson du combat, lisible d\'un coup d\'œil.',
+    '- `data-fx-max` (100), `data-fx-value` (80)',
+    'Jeux, gamification, progression ludique.',
+    'De l\'utiliser pour une jauge sérieuse (budget, santé) : le ton est ludique.',
+    '<div data-fx="health-bar" data-fx-value="80"></div>',
+    '<div data-fx="health-bar" style="color:var(--ink)"></div>',
+    { a11y: 'Rôle `meter` avec sa valeur, vrais boutons.' }),
 ];
