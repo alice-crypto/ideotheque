@@ -42,4 +42,28 @@
       });
     }
   });
+
+  // Un tissage dessiné fil par fil : toile, sergé ou chevron
+  FX.register('fabric-weave', {
+    setup: function (el) {
+      var c = U.make('canvas', '', el), f = U.make('div', 'fx-fw2', el), a = el.dataset.fxWarp || '#2a3a5c', b = el.dataset.fxWeft || '#d8cbb0';
+      c.setAttribute('role', 'img');
+      var draw = function (k) {
+        var n = 18, s = 8, x = c.getContext('2d');
+        c.width = c.height = n * s;
+        for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) {
+          var up = k === 'Toile' ? (i + j) % 2 : k === 'Sergé' ? (i + j) % 4 < 2 : ((Math.floor(i / 4) % 2 ? i + j : i - j) % 4 + 4) % 4 < 2;
+          x.fillStyle = up ? a : b; x.fillRect(i * s, j * s, s, s);
+          x.fillStyle = up ? '#ffffff22' : '#00000022'; x.fillRect(i * s + (up ? 1 : 0), j * s + (up ? 0 : 1), up ? 2 : s, up ? s : 2);
+        }
+        c.setAttribute('aria-label', 'Armure ' + k.toLowerCase());
+      };
+      ['Toile', 'Sergé', 'Chevron'].forEach(function (k, i) {
+        var t = U.make('button', '', f);
+        t.type = 'button'; t.textContent = k; t.setAttribute('aria-pressed', !i);
+        t.addEventListener('click', function () { f.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === t); }); draw(k); });
+      });
+      draw('Toile');
+    }
+  });
 })(window.FX);
