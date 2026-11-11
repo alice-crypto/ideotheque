@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="loot-chest"></div>',
     '<div data-fx="loot-chest" style="color:var(--ink)"></div>',
     { trigger: 'Ouvrir', a11y: 'Bouton nommé, résultat annoncé, probabilités écrites.' }),
+  E('gamepad-buttons', 'Micro-interaction',
+    'Une manette s\'allume quand on presse les touches du clavier qui lui correspondent.',
+    'Apprendre les commandes en jouant déjà.',
+    'Aucun réglage dans l\'attribut.',
+    'Jeux en navigateur, tutoriels, pages d\'aide.',
+    'De voler des raccourcis du navigateur ou des lecteurs d\'écran.',
+    '<div data-fx="gamepad-buttons"></div>',
+    '<div data-fx="gamepad-buttons" style="color:var(--ink)"></div>',
+    { a11y: 'Zone focalisable, boutons nommés par leur action, action annoncée.' }),
 ];

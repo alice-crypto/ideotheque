@@ -17900,6 +17900,20 @@
     },
     trigger: function (el) { el._fxOpen(); }
   });
+
+  // Une manette qui s'allume quand on presse les touches correspondantes
+  FX.register('gamepad-buttons', {
+    setup: function (el) {
+      var M = { A: ['Sauter', 'k'], B: ['Courir', 'l'], X: ['Action', 'j'], Y: ['Menu', 'i'] };
+      el.tabIndex = 0;
+      el.setAttribute('aria-label', 'Manette : touches J, K, L, I');
+      el.innerHTML = '<div class="fx-gp"><i class="dp"></i><div class="fx-gp-b">' + Object.keys(M).map(function (k) { return '<button type="button" data-k="' + k + '" aria-label="' + k + ', ' + M[k][0] + '">' + k + '</button>'; }).join('') + '</div></div><output aria-live="polite">Pressez J, K, L ou I</output>';
+      var o = el.querySelector('output');
+      var hit = function (k) { var b = el.querySelector('[data-k=' + k + ']'); b.classList.remove('fx-down'); void b.offsetWidth; b.classList.add('fx-down'); o.textContent = k + ' : ' + M[k][0]; };
+      el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) hit(b.dataset.k); });
+      el.addEventListener('keydown', function (e) { Object.keys(M).forEach(function (k) { if (e.key.toLowerCase() === M[k][1]) hit(k); }); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
