@@ -9509,6 +9509,13 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="mirror-fog"] > :not(canvas) { display: block; width: 100%; height: var(--fx-h, 160px); object-fit: cover; }
 [data-fx="mirror-fog"] canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; filter: blur(.5px); }
 
+/* foam-bubbles : des bulles de savon */
+[data-fx="foam-bubbles"] .fx-fb2 { position: absolute; inset: 0; overflow: hidden; }
+[data-fx="foam-bubbles"] .fx-fb2 i { position: absolute; bottom: -40px; width: var(--fx-s); height: var(--fx-s); border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0 12%, transparent 13%), radial-gradient(circle, transparent 58%, #bfe7ff88 70%, #ffc6f088 88%, #fff9 100%); animation: fx-foam-rise var(--fx-t) linear var(--fx-d) infinite; cursor: pointer; }
+[data-fx="foam-bubbles"] .fx-fb2 i.fx-pop { animation: fx-foam-pop .3s ease-out forwards; }
+@keyframes fx-foam-rise { 0% { transform: translate(0, 0); } 50% { transform: translate(10px, -120px); } 100% { transform: translate(-6px, -260px); } }
+@keyframes fx-foam-pop { to { transform: scale(1.8); opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

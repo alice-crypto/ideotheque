@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="mirror-fog"><img src="visage.jpg" alt="Une peau éclatante"></div>',
     '<div data-fx="mirror-fog"><img src="assets/bloom.svg" alt="Une fleur"></div>',
     { a11y: 'Le contenu reste lu tel quel ; la buée est décorative.' }),
+  E('foam-bubbles', 'Ambiance',
+    'Des bulles de savon montent, et éclatent quand on les touche.',
+    'La légèreté d\'un bain moussant.',
+    '- `data-fx-count` (14)',
+    'Produits de bain, savonneries, enfants.',
+    'Derrière un texte long : les bulles l\'animeraient sans cesse.',
+    '<section data-fx="foam-bubbles">…</section>',
+    '<div data-fx="foam-bubbles" style="width:215px;height:150px;background:linear-gradient(#a8d8f0,#e9f6fc);display:grid;place-items:center;font-weight:800;color:#1d4a63">Bain moussant</div>',
+    { a11y: 'Décoratif, masqué. La bibliothèque coupe l\'animation en mouvement réduit.' }),
 ];
