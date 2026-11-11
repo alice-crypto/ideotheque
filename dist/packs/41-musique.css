@@ -153,3 +153,16 @@
 [data-fx="staff-notes"] output { font-size: 18px; font-weight: 800; }
 [data-fx="staff-notes"] button { justify-self: start; padding: 2px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 @keyframes fx-staff-drop { from { transform: translateY(-8px) scale(1.4); } }
+
+/* scale-builder : construire une gamme */
+[data-fx="scale-builder"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="scale-builder"] .fx-sc3 { display: flex; gap: 4px; }
+[data-fx="scale-builder"] select { flex: 1; padding: 4px; font: inherit; }
+[data-fx="scale-builder"] .fx-sc3-k { display: flex; align-items: flex-start; gap: 1px; height: 46px; }
+[data-fx="scale-builder"] .fx-sc3-k i:not(.b) { height: 100%; }
+[data-fx="scale-builder"] .fx-sc3-k i { flex: 1; background: #f4f2ec; border-radius: 0 0 3px 3px; transition: background .2s; }
+[data-fx="scale-builder"] .fx-sc3-k .b { background: #222; height: 64%; }
+[data-fx="scale-builder"] .fx-sc3-k .fx-on { background: color-mix(in srgb, var(--fx-accent) 60%, #fff); }
+[data-fx="scale-builder"] .fx-sc3-k .b.fx-on { background: color-mix(in srgb, var(--fx-accent) 70%, #000); }
+[data-fx="scale-builder"] .fx-sc3-k .fx-root { background: var(--fx-accent) !important; }
+[data-fx="scale-builder"] output { font-weight: 700; }

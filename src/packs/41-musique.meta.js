@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="staff-notes"></div>',
     '<div data-fx="staff-notes" style="color:var(--ink)"></div>',
     { a11y: 'Note annoncée, bouton réel. Le pointeur est nécessaire pour poser une note.' }),
+  E('scale-builder', 'Micro-interaction',
+    'Une tonique et un mode allument les notes de la gamme sur un clavier, et les nomment.',
+    'La théorie musicale, enfin visible.',
+    'Aucun réglage dans l\'attribut.',
+    'Écoles de musique, improvisation, pédagogie.',
+    'D\'oublier l\'orthographe des notes : les dièses remplacent ici les bémols.',
+    '<div data-fx="scale-builder"></div>',
+    '<div data-fx="scale-builder" style="color:var(--ink)"></div>',
+    { a11y: 'Listes nommées, notes de la gamme écrites et annoncées.' }),
 ];
