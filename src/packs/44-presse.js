@@ -210,4 +210,16 @@
       show();
     }
   });
+
+  // Trois chiffres clés qui se comptent, avec leur contexte
+  FX.register('key-figures', {
+    entrance: true,
+    setup: function (el) {
+      var F = (el.dataset.fxItems || '61:km:de pistes cyclables|12:%:de trafic automobile en moins|4 200::cyclistes par jour sur le pont').split('|').map(function (r) { return r.split(':'); });
+      el.innerHTML = F.map(function (f, i) { return '<div style="--fx-i:' + i + '"><b data-v="' + f[0].replace(/\s/g, '') + '">' + f[0] + '</b><small>' + f[1] + '</small><span>' + f[2] + '</span></div>'; }).join('') + '<p>' + (el.dataset.fxSource || 'Source fictive, 2026') + '</p>';
+    },
+    enter: function (el) {
+      el.querySelectorAll('b').forEach(function (b) { var v = +b.dataset.v; U.tween(b, 1200, function (p) { b.textContent = Math.round(v * U.easeOut(p)).toLocaleString('fr-FR'); }); });
+    }
+  });
 })(window.FX);
