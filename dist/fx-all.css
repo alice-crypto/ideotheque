@@ -10574,6 +10574,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="board-move"] output { font-size: 11px; font-weight: 700; }
 @keyframes fx-board-hop { 50% { transform: translateY(-6px); } }
 
+/* cooldown-icons : des compétences à recharge */
+[data-fx="cooldown-icons"] { display: grid; gap: 6px; justify-items: center; font-size: 11px; }
+[data-fx="cooldown-icons"] .fx-cd2 { display: flex; gap: 6px; }
+[data-fx="cooldown-icons"] button { position: relative; width: 50px; height: 50px; padding: 0; border: 2px solid #c9a24b; border-radius: 8px; background: #23252c; font-size: 22px; cursor: pointer; overflow: hidden; }
+[data-fx="cooldown-icons"] i { position: absolute; inset: 0; background: conic-gradient(#000b calc(var(--fx-q, 0) * 360deg), transparent 0); }
+[data-fx="cooldown-icons"] b { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 800 18px ui-monospace, monospace; }
+[data-fx="cooldown-icons"] button:disabled { cursor: not-allowed; }
+[data-fx="cooldown-icons"] .fx-ready { animation: fx-cooldown-ready .5s; }
+@keyframes fx-cooldown-ready { 30% { box-shadow: 0 0 14px #ffd24c; border-color: #ffd24c; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

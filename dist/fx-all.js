@@ -18015,6 +18015,28 @@
       place();
     }
   });
+
+  // Des compétences à temps de recharge, qui balaient leur icône
+  FX.register('cooldown-icons', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Bouclier:🛡:3|Éclair:⚡:6|Soin:✚:9').split('|').map(function (r) { var p = r.split(':'); return [p[0], p[1], +p[2]]; }), box = U.make('div', 'fx-cd2', el), o = U.make('output', '', el);
+      o.setAttribute('aria-live', 'polite');
+      S.forEach(function (s) {
+        var b = U.make('button', '', box);
+        b.type = 'button'; b.setAttribute('aria-label', s[0]); b.innerHTML = '<span>' + s[1] + '</span><i></i><b></b>';
+        b.addEventListener('click', function () {
+          var end = Date.now() + s[2] * 1000;
+          b.disabled = true; o.textContent = s[0] + ' utilisé';
+          var iv = setInterval(function () {
+            var l = end - Date.now();
+            b.style.setProperty('--fx-q', Math.max(0, l / (s[2] * 1000)));
+            b.querySelector('b').textContent = l > 0 ? Math.ceil(l / 1000) : '';
+            if (l <= 0) { clearInterval(iv); b.disabled = false; b.classList.remove('fx-ready'); void b.offsetWidth; b.classList.add('fx-ready'); o.textContent = s[0] + ' prêt'; }
+          }, 50);
+        });
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

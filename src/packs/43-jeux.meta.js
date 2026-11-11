@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="board-move"></div>',
     '<div data-fx="board-move" style="color:var(--ink)"></div>',
     { a11y: 'Vrai bouton, position annoncée après chaque lancer.' }),
+  E('cooldown-icons', 'Micro-interaction',
+    'Des compétences se rechargent après usage, avec un voile qui balaie leur icône.',
+    'Le rythme du combat, l\'attente qui se voit.',
+    '- `data-fx-items` : « nom:icône:secondes » séparés par `|`',
+    'Jeux, limites d\'envoi (relances), actions rate-limitées.',
+    'De cacher le temps restant : il reste écrit.',
+    '<div data-fx="cooldown-icons" data-fx-items="Bouclier:🛡:3"></div>',
+    '<div data-fx="cooldown-icons"></div>',
+    { a11y: 'Boutons nommés, désactivés pendant la recharge, état annoncé.' }),
 ];
