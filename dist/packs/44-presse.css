@@ -1,0 +1,11 @@
+/* Pack 44 — Presse */
+
+/* breaking-banner : la dernière minute */
+[data-fx="breaking-banner"] { display: flex; align-items: stretch; width: min(100%, var(--fx-w, 240px)); font-size: 11px; overflow: hidden; border: 1px solid #c8102e; }
+[data-fx="breaking-banner"] b { display: flex; align-items: center; padding: 6px 8px; background: #c8102e; color: #fff; font-weight: 800; text-transform: uppercase; white-space: nowrap; animation: fx-breaking-pulse 1.6s infinite; }
+[data-fx="breaking-banner"] .fx-bb3 { display: flex; gap: 6px; align-items: center; padding: 6px 8px; min-width: 0; }
+[data-fx="breaking-banner"] .fx-go { animation: fx-breaking-in .4s var(--fx-ease-out); }
+[data-fx="breaking-banner"] time { font-weight: 800; color: #c8102e; }
+[data-fx="breaking-banner"] span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes fx-breaking-in { from { transform: translateY(100%); opacity: 0; } }
+@keyframes fx-breaking-pulse { 50% { background: #9e0c24; } }
