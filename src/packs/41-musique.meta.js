@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="piano-keys"></div>',
     '<div data-fx="piano-keys" style="color:var(--ink)"></div>',
     { a11y: 'Touches nommées par leur note, jouables au clavier, note annoncée.' }),
+  E('drum-pad', 'Micro-interaction',
+    'Quatre pads de batterie jouent des sons synthétisés, au toucher ou au clavier.',
+    'Taper le rythme, et l\'entendre.',
+    'Aucun réglage. Le son ne démarre qu\'après un geste.',
+    'Production musicale, écoles, jeux.',
+    'Une page où le son surprendrait : prévenez-en le visiteur.',
+    '<div data-fx="drum-pad"></div>',
+    '<div data-fx="drum-pad"></div>',
+    { a11y: 'Pads en vrais boutons nommés, jouables à Entrée.' }),
 ];

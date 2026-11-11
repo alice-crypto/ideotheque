@@ -16970,6 +16970,29 @@
       S.forEach(function (s) { var b = U.make('button', 'k', box); b.type = 'button'; b.setAttribute('aria-label', s[2]); b.style.left = (s[0] + 1) / N.length * 100 + '%'; b.addEventListener('pointerdown', function () { play(s[1], s[2], b); }); b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(s[1], s[2], b); } }); });
     }
   });
+
+  // Quatre pads de batterie, synthétisés à la volée
+  FX.register('drum-pad', {
+    setup: function (el) {
+      var P = [['Grosse caisse', 'q'], ['Caisse claire', 's'], ['Charleston', 'd'], ['Claquement', 'f']], ctx = null, box = U.make('div', 'fx-dp2', el);
+      var noise = function (t, d, hp) { var n = ctx.sampleRate * d, b = ctx.createBuffer(1, n, ctx.sampleRate), a = b.getChannelData(0); for (var i = 0; i < n; i++) a[i] = Math.random() * 2 - 1; var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = b; f.type = 'highpass'; f.frequency.value = hp; g.gain.setValueAtTime(.4, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(f); f.connect(g); g.connect(ctx.destination); s.start(t); };
+      var hit = function (k) {
+        try {
+          ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+          var t = ctx.currentTime;
+          if (k === 0) { var o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + .3); g.gain.setValueAtTime(.8, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + .4); }
+          if (k === 1) noise(t, .18, 1200);
+          if (k === 2) noise(t, .05, 7000);
+          if (k === 3) { noise(t, .1, 1800); noise(t + .02, .08, 1800); }
+        } catch (err) {}
+        var b = box.children[k];
+        b.classList.remove('fx-hit'); void b.offsetWidth; b.classList.add('fx-hit');
+      };
+      P.forEach(function (p, i) { var b = U.make('button', '', box); b.type = 'button'; b.innerHTML = p[0] + '<small>' + p[1].toUpperCase() + '</small>'; b.addEventListener('pointerdown', function () { hit(i); }); b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hit(i); } }); });
+      el.tabIndex = -1;
+      el.addEventListener('keydown', function (e) { var k = P.map(function (p) { return p[1]; }).indexOf(e.key.toLowerCase()); if (k >= 0 && e.target === el) hit(k); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
