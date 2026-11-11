@@ -134,3 +134,10 @@
 [data-fx="cassette-reels"] .fx-cs5-b { display: flex; gap: 4px; }
 [data-fx="cassette-reels"] .fx-cs5-b button { width: 38px; height: 26px; padding: 0; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font-size: 10px; cursor: pointer; }
 [data-fx="cassette-reels"] [aria-pressed="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
+
+/* radial-spectrum : un spectre circulaire */
+[data-fx="radial-spectrum"] { display: inline-block; width: var(--fx-s, 150px); }
+[data-fx="radial-spectrum"] .fx-rs3 { position: relative; aspect-ratio: 1; }
+[data-fx="radial-spectrum"] i { position: absolute; left: 50%; top: 0; width: 3px; height: 50%; margin-left: -1.5px; transform-origin: 50% 100%; }
+[data-fx="radial-spectrum"] i::before { content: ''; position: absolute; left: 0; right: 0; top: calc((1 - var(--fx-v, .3)) * 60%); height: calc(var(--fx-v, .3) * 60%); border-radius: 2px; background: linear-gradient(var(--fx-accent), var(--fx-accent-2)); }
+[data-fx="radial-spectrum"] u { position: absolute; left: 50%; top: 50%; width: 40%; height: 40%; margin: -20%; border-radius: 50%; background: radial-gradient(circle, var(--fx-accent-2), var(--fx-accent)); transform: scale(calc(.85 + var(--fx-beat, 0) * .25)); }
