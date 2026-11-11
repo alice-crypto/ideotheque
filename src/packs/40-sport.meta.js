@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="jersey-builder" data-fx-name="MARTIN" data-fx-number="10"></div>',
     '<div data-fx="jersey-builder" style="color:var(--ink)"></div>',
     { a11y: 'Champs étiquetés ; le maillot reprend leur contenu.' }),
+  E('formation-switch', 'Micro-interaction',
+    'Un schéma tactique choisi fait glisser les joueurs vers leur nouvelle place.',
+    'Le tableau noir de l\'entraîneur, en mouvement.',
+    '- `data-fx-formation` (4-4-2)',
+    'Clubs, médias sportifs, jeux.',
+    'De représenter de vrais joueurs sans leur nom et leur accord.',
+    '<div data-fx="formation-switch" data-fx-formation="4-3-3"></div>',
+    '<div data-fx="formation-switch" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons `aria-pressed` nommés par schéma ; le terrain est décoratif.' }),
 ];

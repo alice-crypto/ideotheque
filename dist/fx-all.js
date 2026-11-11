@@ -16644,6 +16644,23 @@
       go();
     }
   });
+
+  // Changer de schéma tactique : les joueurs glissent à leur place
+  FX.register('formation-switch', {
+    setup: function (el) {
+      var F = { '4-4-2': [4, 4, 2], '4-3-3': [4, 3, 3], '3-5-2': [3, 5, 2], '5-3-2': [5, 3, 2] }, field = U.make('div', 'fx-fsw', el), f = U.make('div', 'fx-fsw-b', el), P = [];
+      field.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 11; i++) P.push(U.make('i', i ? '' : 'fx-gk', field));
+      var set = function (k) {
+        var L = F[k], n = 1;
+        P[0].style.left = '50%'; P[0].style.top = '90%';
+        L.forEach(function (c, r) { for (var j = 0; j < c; j++) { P[n].style.left = (j + 1) / (c + 1) * 100 + '%'; P[n].style.top = 72 - r * 24 + '%'; n++; } });
+        f.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.textContent === k); });
+      };
+      Object.keys(F).forEach(function (k) { var b = U.make('button', '', f); b.type = 'button'; b.textContent = k; b.addEventListener('click', function () { set(k); }); });
+      set(el.dataset.fxFormation || '4-4-2');
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
