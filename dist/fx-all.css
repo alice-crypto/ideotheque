@@ -10259,6 +10259,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="credits-roll"] dd { margin: 0; font: 600 15px Georgia, serif; }
 [data-fx="credits-roll"] .fx-cr4-e { margin: 22px 0 0; font: italic 700 20px Georgia, serif; }
 
+/* letterbox-reveal : des bandes noires qui s'écartent */
+[data-fx="letterbox-reveal"] { display: block; overflow: hidden; }
+[data-fx="letterbox-reveal"] img { display: block; width: 100%; height: var(--fx-h, 150px); object-fit: cover; transform: scale(1.12); transition: transform 1.8s var(--fx-ease-out); }
+.fx-in[data-fx="letterbox-reveal"] img { transform: none; }
+[data-fx="letterbox-reveal"] .fx-lb2 { position: absolute; left: 0; right: 0; height: 50%; background: #000; transition: height 1.4s cubic-bezier(.7, 0, .2, 1) .2s; z-index: 1; }
+[data-fx="letterbox-reveal"] .t { top: 0; }
+[data-fx="letterbox-reveal"] .b { bottom: 0; }
+.fx-in[data-fx="letterbox-reveal"] .fx-lb2 { height: var(--fx-bar, 12%); }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

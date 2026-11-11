@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="credits-roll" data-fx-items="Réalisation:Camille Roy"></div>',
     '<div data-fx="credits-roll" style="width:215px"></div>',
     { a11y: 'Vraie liste de définitions, lisible par les lecteurs d\'écran en entier.' }),
+  E('letterbox-reveal', 'Entrée',
+    'Deux bandes noires s\'écartent sur l\'image, jusqu\'au format large.',
+    'Les lumières s\'éteignent, le film commence.',
+    '- `--fx-bar` (12%) : hauteur finale des bandes, `--fx-h`',
+    'Films, séries, récits immersifs.',
+    'De masquer un texte important sous les bandes finales.',
+    '<figure data-fx="letterbox-reveal"><img src="plan.jpg" alt="Une plage au crépuscule"></figure>',
+    '<figure data-fx="letterbox-reveal" style="margin:0;width:215px"><img src="assets/dune.svg" alt="Des dunes au coucher du soleil"></figure>',
+    { trigger: 'Rejouer', a11y: 'L\'image garde son texte alternatif, les bandes sont masquées.' }),
 ];
