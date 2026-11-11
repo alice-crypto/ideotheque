@@ -9582,6 +9582,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 .fx-in[data-fx="blush-stroke"] .fx-bls { animation: fx-blush-brush 1s ease-out forwards; }
 @keyframes fx-blush-brush { 0% { left: -10%; opacity: 1; } 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
 
+/* treatment-menu : composer sa séance */
+[data-fx="treatment-menu"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="treatment-menu"] ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+[data-fx="treatment-menu"] label { display: grid; grid-template-columns: auto 1fr auto; gap: 5px; align-items: center; cursor: pointer; }
+[data-fx="treatment-menu"] input { margin: 0; accent-color: var(--fx-accent); }
+[data-fx="treatment-menu"] small { opacity: .7; }
+[data-fx="treatment-menu"] .fx-tm2 { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, currentColor 12%, transparent); }
+[data-fx="treatment-menu"] .fx-tm2 i { animation: fx-treatment-in .35s var(--fx-ease-out); }
+[data-fx="treatment-menu"] .fx-tm2 i:nth-child(odd) { background: var(--fx-accent); }
+[data-fx="treatment-menu"] .fx-tm2 i:nth-child(even) { background: var(--fx-accent-2); }
+[data-fx="treatment-menu"] output b { font-size: 15px; }
+@keyframes fx-treatment-in { from { flex-grow: .001; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

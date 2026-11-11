@@ -16322,6 +16322,26 @@
       U.ensurePositioned(el);
     }
   });
+
+  // Composer sa séance de soins : la durée et le prix s'additionnent
+  FX.register('treatment-menu', {
+    setup: function (el) {
+      var T = (el.dataset.fxItems || 'Gommage:30:45|Soin visage:50:75|Massage du dos:30:50|Bain hammam:20:25').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], +p[2]]; }), ul = U.make('ul', '', el), bar = U.make('div', 'fx-tm2', el), o = U.make('output', '', el);
+      bar.setAttribute('aria-hidden', 'true');
+      o.setAttribute('aria-live', 'polite');
+      T.forEach(function (t) { var l = U.make('label', '', U.make('li', '', ul)); l.innerHTML = '<input type="checkbox"><span>' + t[0] + '</span><small>' + t[1] + ' min · ' + t[2] + ' €</small>'; });
+      var go = function () {
+        var m = 0, e = 0;
+        bar.innerHTML = '';
+        ul.querySelectorAll('input').forEach(function (c, i) { if (c.checked) { m += T[i][1]; e += T[i][2]; U.make('i', '', bar).style.flex = T[i][1] + ' 1 0'; } });
+        var end = new Date(Date.now() + 3600000);
+        end.setMinutes(0); end = new Date(+end + m * 60000);
+        o.innerHTML = m ? '<b>' + m + ' min</b> · ' + e + ' € · fin vers ' + end.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : 'Choisissez vos soins';
+      };
+      ul.addEventListener('change', go);
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

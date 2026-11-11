@@ -129,4 +129,13 @@ module.exports = [
     '<h2 data-fx="blush-stroke">Éclat</h2>',
     '<h2 class="demo-title" data-fx="blush-stroke">Éclat</h2>',
     { trigger: 'Rejouer', a11y: 'Texte intact, pinceau masqué.' }),
+  E('treatment-menu', 'Micro-interaction',
+    'Des soins cochés composent une séance, avec durée, prix et heure de fin.',
+    'On s\'imagine déjà détendu, en sachant à quelle heure on ressort.',
+    '- `data-fx-items` : « soin:minutes:prix » séparés par `|`',
+    'Spas, instituts, salons, ateliers.',
+    'De confondre avec une réservation : l\'heure de fin est indicative.',
+    '<div data-fx="treatment-menu"></div>',
+    '<div data-fx="treatment-menu" style="color:var(--ink)"></div>',
+    { a11y: 'Vraies cases, résumé annoncé.' }),
 ];
