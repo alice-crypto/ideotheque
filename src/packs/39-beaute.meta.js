@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="lip-swatch"></div>',
     '<div data-fx="lip-swatch" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, case réelle, teinte annoncée.' }),
+  E('skin-routine', 'Micro-interaction',
+    'Une routine de soin se coche étape par étape, selon le moment de la journée.',
+    'Un petit rituel, sans rien oublier.',
+    'Aucun réglage dans l\'attribut. Le moment se choisit selon l\'heure.',
+    'Soin de la peau, sport, routines quotidiennes.',
+    'D\'y voir un avis dermatologique.',
+    '<div data-fx="skin-routine"></div>',
+    '<div data-fx="skin-routine" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, vraies cases, avancement annoncé.' }),
 ];

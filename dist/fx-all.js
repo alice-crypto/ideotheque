@@ -16122,6 +16122,25 @@
       gloss.addEventListener('change', function () { el.classList.toggle('fx-gloss', gloss.checked); g.querySelector('[aria-checked=true]').click(); });
     }
   });
+
+  // Une routine de soin, matin ou soir, à cocher
+  FX.register('skin-routine', {
+    setup: function (el) {
+      var R = { Matin: ['Nettoyer', 'Sérum', 'Crème', 'Protection solaire'], Soir: ['Démaquiller', 'Nettoyer', 'Sérum', 'Crème de nuit'] }, h = new Date().getHours(), k = h < 15 ? 'Matin' : 'Soir';
+      el.innerHTML = '<div class="fx-sr4" role="radiogroup" aria-label="Moment"></div><ol></ol><output aria-live="polite"></output>';
+      var g = el.querySelector('.fx-sr4'), ol = el.querySelector('ol'), o = el.querySelector('output');
+      var count = function () { var n = ol.querySelectorAll(':checked').length, t = R[k].length; el.style.setProperty('--fx-q', n / t); o.textContent = n === t ? 'Routine terminée' : n + ' sur ' + t; };
+      var show = function () {
+        g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x.textContent === k); });
+        ol.innerHTML = '';
+        R[k].forEach(function (s, i) { var l = U.make('label', '', U.make('li', '', ol)); l.innerHTML = '<input type="checkbox"><span>' + (i + 1) + '. ' + s + '</span>'; l.parentNode.style.setProperty('--fx-i', i); });
+        count();
+      };
+      Object.keys(R).forEach(function (n) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = n; b.addEventListener('click', function () { k = n; show(); }); });
+      ol.addEventListener('change', count);
+      show();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
