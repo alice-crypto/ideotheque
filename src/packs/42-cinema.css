@@ -45,3 +45,11 @@
 [data-fx="age-rating"] small { grid-column: 1 / -1; opacity: .6; font-size: 9px; }
 @keyframes fx-age-stamp { from { transform: scale(1.5); opacity: 0; } }
 @keyframes fx-age-in { from { opacity: 0; transform: translateX(-5px); } }
+
+/* credits-roll : un générique de fin */
+[data-fx="credits-roll"] { display: block; height: var(--fx-h, 150px); overflow: hidden; background: #050505; color: #f3f1ea; mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+[data-fx="credits-roll"] .fx-cr4 { margin: 0; padding: 0; text-align: center; transform: translateY(calc(var(--fx-h, 150px) - var(--fx-q, 0) * (100% + var(--fx-h, 150px)))); }
+[data-fx="credits-roll"] .fx-cr4 > div { margin-bottom: 12px; }
+[data-fx="credits-roll"] dt { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+[data-fx="credits-roll"] dd { margin: 0; font: 600 15px Georgia, serif; }
+[data-fx="credits-roll"] .fx-cr4-e { margin: 22px 0 0; font: italic 700 20px Georgia, serif; }
