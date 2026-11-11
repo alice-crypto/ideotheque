@@ -88,4 +88,14 @@
       el.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
     }
   });
+
+  // Une affirmation vérifiée, avec son verdict et ses sources
+  FX.register('fact-check', {
+    entrance: true,
+    setup: function (el) {
+      var V = { vrai: ['Vrai', '#2eaf63', '✓'], faux: ['Faux', '#d0261c', '✕'], trompeur: ['Trompeur', '#e8930c', '!'] }, k = V[el.dataset.fxVerdict] || V.trompeur, c = el.dataset.fxClaim || '« La ville a doublé ses pistes cyclables en un an. »', w = el.dataset.fxWhy || 'Le réseau est passé de 42 à 61 km : une hausse de 45 %, pas un doublement.';
+      el.style.setProperty('--fx-c', k[1]);
+      el.innerHTML = '<q>' + c.replace(/[«»]/g, '').trim() + '</q><div class="fx-fc4"><i aria-hidden="true">' + k[2] + '</i><b>' + k[0] + '</b></div><p>' + w + '</p><small>Exemple fictif</small>';
+    }
+  });
 })(window.FX);
