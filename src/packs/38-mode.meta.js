@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="runway-walk"></div>',
     '<div data-fx="runway-walk"></div>',
     { a11y: 'Décoratif, masqué. La bibliothèque coupe l\'animation en mouvement réduit.' }),
+  E('button-sew', 'Micro-interaction',
+    'Un bouton se coud au clic, le fil croisant ses quatre trous.',
+    'Un clin d\'œil de mercerie, qui confirme l\'action.',
+    '- `--fx-button`, `--fx-thread`',
+    'Merceries, couture, confirmation d\'action.',
+    'Une action critique : le geste reste un clin d\'œil.',
+    '<button data-fx="button-sew">Ajouter au panier</button>',
+    '<button data-fx="button-sew" style="color:var(--ink)">Ajouter au panier</button>',
+    { trigger: 'Coudre', a11y: 'Vrai bouton, son texte reste son nom.' }),
 ];

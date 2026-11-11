@@ -219,3 +219,13 @@
 [data-fx="runway-walk"] i::before { content: ''; position: absolute; left: 50%; top: -12px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #d8b393; }
 @keyframes fx-runway-walk { 0% { transform: scale(.3) translateY(0); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: scale(1.5) translateY(30px); opacity: 0; } }
 @keyframes fx-runway-flash { 0%, 90% { opacity: 0; } 92% { opacity: 1; } }
+
+/* button-sew : un bouton cousu */
+[data-fx="button-sew"] { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px 6px 6px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="button-sew"] .fx-bs2 { width: 32px; height: 32px; }
+[data-fx="button-sew"] svg { width: 100%; height: 100%; }
+[data-fx="button-sew"] svg circle:first-child { fill: var(--fx-button, #c4884f); }
+[data-fx="button-sew"] .h { fill: #3a2410; }
+[data-fx="button-sew"] path { fill: none; stroke: var(--fx-thread, #fff); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-fx="button-sew"].fx-sewn path { animation: fx-button-sew .8s steps(6) forwards; }
+@keyframes fx-button-sew { to { stroke-dashoffset: 0; } }
