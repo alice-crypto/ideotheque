@@ -167,3 +167,13 @@
 [data-fx="refill-saving"] .fx-rf .fx-r { width: 16px; height: 30px; border-radius: 3px; background: #b7d3b0; }
 [data-fx="refill-saving"] output b { font-size: 15px; color: var(--fx-up, #2eaf63); }
 @keyframes fx-refill-in { from { transform: translateY(-10px); opacity: 0; } }
+
+/* pao-check : jusqu'à quand l'utiliser */
+[data-fx="pao-check"] { display: grid; grid-template-columns: 60px 1fr; gap: 4px 10px; align-items: center; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="pao-check"] .fx-pao { grid-row: span 2; position: relative; display: grid; place-items: center; height: 54px; border: 2px solid currentColor; border-radius: 4px 4px 12px 12px; background: linear-gradient(to top, var(--fx-c, var(--fx-up, #2eaf63)) calc(var(--fx-q) * 100%), transparent 0); }
+[data-fx="pao-check"] .fx-pao::before { content: ''; position: absolute; left: -4px; right: -4px; top: -12px; height: 8px; border: 2px solid currentColor; border-radius: 3px; transform: rotate(-16deg); transform-origin: left; }
+[data-fx="pao-check"][data-fx-level="soon"] { --fx-c: var(--fx-warn, #e8930c); }
+[data-fx="pao-check"][data-fx-level="out"] { --fx-c: var(--fx-down, #e10600); }
+[data-fx="pao-check"] label { display: grid; gap: 2px; }
+[data-fx="pao-check"] input { padding: 3px; font: inherit; }
+[data-fx="pao-check"] output b { font-size: 13px; }
