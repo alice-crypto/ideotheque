@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="save-slots" data-fx-key="mon-jeu"></div>',
     '<div data-fx="save-slots" style="color:var(--ink)"></div>',
     { a11y: 'Vrais boutons, focus conservé, sauvegarde annoncée.' }),
+  E('difficulty-select', 'Micro-interaction',
+    'Trois niveaux de difficulté se choisissent, chacun avec sa description.',
+    'Choisir son défi, sans honte pour le plus facile.',
+    'Aucun réglage dans l\'attribut.',
+    'Jeux, quiz, entraînements.',
+    'De dévaloriser le niveau facile : il rend le jeu accessible.',
+    '<div data-fx="difficulty-select"></div>',
+    '<div data-fx="difficulty-select" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, niveau annoncé.' }),
 ];
