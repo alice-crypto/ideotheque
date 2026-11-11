@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="face-zones"></div>',
     '<div data-fx="face-zones" style="color:var(--ink)"></div>',
     { a11y: 'Zones focalisables et nommées, conseil annoncé.' }),
+  E('nail-dry-timer', 'État',
+    'Un minuteur de séchage dépend du nombre de couches, et un ventilateur tourne pendant l\'attente.',
+    'Ne plus abîmer sa manucure en fouillant son sac.',
+    '- `data-fx-scale` (1) : multiplie la durée',
+    'Onglerie, instituts, peinture.',
+    'De se fier à ce temps : il dépend du vernis et de la pièce.',
+    '<div data-fx="nail-dry-timer"></div>',
+    '<div data-fx="nail-dry-timer" style="color:var(--ink)"></div>',
+    { trigger: 'Lancer', a11y: 'Rôle `timer`, liste et bouton réels.' }),
 ];

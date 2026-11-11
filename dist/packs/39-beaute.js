@@ -337,4 +337,21 @@
       el.addEventListener('mouseover', function (e) { if (e.target.dataset.i) pick(e.target); });
     }
   });
+
+  // Un vernis qui sèche : on attend, le ventilateur tourne
+  FX.register('nail-dry-timer', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-nd2" aria-hidden="true"><i></i></div><label>Couches <select><option>1</option><option selected>2</option><option>3</option></select></label><button type="button">Lancer</button><b role="timer">—</b>';
+      var s = el.querySelector('select'), b = el.querySelector('button'), t = el.querySelector('b'), end = 0, iv;
+      var tick = function () {
+        var l = Math.max(0, end - Date.now()), m = Math.ceil(l / 1000);
+        t.textContent = l ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') : 'Sec !';
+        el.classList.toggle('fx-run', l > 0);
+        if (!l) clearInterval(iv);
+      };
+      b.addEventListener('click', function () { end = Date.now() + (+s.value * 2 + 1) * 60000 * U.num(el, 'fxScale', 1); clearInterval(iv); iv = setInterval(tick, 500); tick(); });
+      el._fxGo = function () { end = Date.now() + 6000; clearInterval(iv); iv = setInterval(tick, 500); tick(); };
+    },
+    trigger: function (el) { el._fxGo(); }
+  });
 })(window.FX);

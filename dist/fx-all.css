@@ -9634,6 +9634,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="face-zones"] path.fx-on { fill: color-mix(in srgb, var(--fx-accent) 50%, transparent); }
 [data-fx="face-zones"] b { font-size: 13px; }
 
+/* nail-dry-timer : un vernis qui sèche */
+[data-fx="nail-dry-timer"] { display: grid; grid-template-columns: 60px 1fr; gap: 4px 10px; align-items: center; width: min(100%, var(--fx-w, 210px)); font-size: 12px; }
+[data-fx="nail-dry-timer"] .fx-nd2 { grid-row: span 3; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 3px solid currentColor; }
+[data-fx="nail-dry-timer"] .fx-nd2 i { width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(currentColor 0 30deg, transparent 0 120deg, currentColor 0 150deg, transparent 0 240deg, currentColor 0 270deg, transparent 0); }
+[data-fx="nail-dry-timer"].fx-run .fx-nd2 i { animation: fx-nailfan-spin .3s linear infinite; }
+[data-fx="nail-dry-timer"] label { display: flex; gap: 6px; align-items: center; }
+[data-fx="nail-dry-timer"] select { padding: 2px; font: inherit; }
+[data-fx="nail-dry-timer"] button { justify-self: start; padding: 3px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="nail-dry-timer"] b { font-size: 18px; font-variant-numeric: tabular-nums; }
+@keyframes fx-nailfan-spin { to { transform: rotate(360deg); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
