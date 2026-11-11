@@ -10339,6 +10339,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="genre-blend"] .fx-gb i { flex: 1 1 0; transition: flex-grow .3s; }
 [data-fx="genre-blend"] output b { font-size: 15px; }
 
+/* box-office-bars : les entrées de la semaine */
+[data-fx="box-office-bars"] { width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="box-office-bars"] ol { display: grid; gap: 3px; margin: 0; padding: 0 0 0 14px; }
+[data-fx="box-office-bars"] li { display: grid; grid-template-columns: 74px 1fr 34px 44px; gap: 4px; align-items: center; }
+[data-fx="box-office-bars"] li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-fx="box-office-bars"] li i { height: 10px; width: 0; background: var(--fx-accent); transition: width .7s var(--fx-ease-out) calc(var(--fx-i) * 90ms); }
+.fx-in[data-fx="box-office-bars"] li i { width: calc(var(--fx-q) * 100%); }
+[data-fx="box-office-bars"] b { text-align: right; }
+[data-fx="box-office-bars"] small { text-align: right; font-weight: 700; }
+[data-fx="box-office-bars"] .u { color: var(--fx-up, #2eaf63); }
+[data-fx="box-office-bars"] .d { color: var(--fx-down, #e10600); }
+[data-fx="box-office-bars"] .n { color: var(--fx-accent-2); }
+[data-fx="box-office-bars"] p { margin: 5px 0 0; opacity: .6; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

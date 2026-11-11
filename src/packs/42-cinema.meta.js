@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="genre-blend"></div>',
     '<div data-fx="genre-blend" style="color:var(--ink)"></div>',
     { a11y: 'Curseurs étiquetés, proposition annoncée.' }),
+  E('box-office-bars', 'Présentation',
+    'Les entrées de la semaine se classent en barres, avec l\'évolution de chaque film.',
+    'Le lundi matin des passionnés de cinéma.',
+    '- `data-fx-items` : « film:entrées:semaine passée » séparés par `|`',
+    'Médias, distributeurs, classements de ventes.',
+    'De publier des chiffres non sourcés.',
+    '<div data-fx="box-office-bars" data-fx-items="Nuit blanche:412:390"></div>',
+    '<div data-fx="box-office-bars" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Liste ordonnée, chiffres et évolutions écrits.' }),
 ];
