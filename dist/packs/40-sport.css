@@ -42,3 +42,13 @@
 [data-fx="lap-timer"] li { text-align: center; animation: fx-lap-in .25s var(--fx-ease-out); }
 [data-fx="lap-timer"] .fx-best { color: var(--fx-up, #2eaf63); font-weight: 800; }
 @keyframes fx-lap-in { from { opacity: 0; transform: translateY(-6px); } }
+
+/* week-load : une semaine d'entraînement */
+[data-fx="week-load"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 235px)); font-size: 9px; }
+[data-fx="week-load"] .fx-wl2 { display: flex; gap: 2px; align-items: flex-end; height: 110px; }
+[data-fx="week-load"] button { position: relative; flex: 1; display: grid; align-content: end; gap: 1px; height: calc(30% + var(--fx-h) * 70%); padding: 3px 0; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; overflow: hidden; transition: background .25s, color .25s; }
+[data-fx="week-load"] button span { font-size: 7px; line-height: 1.1; }
+[data-fx="week-load"] button b { font-size: 11px; }
+[data-fx="week-load"] .fx-rest { opacity: .35; border-style: dashed; cursor: default; }
+[data-fx="week-load"] [aria-pressed="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
+[data-fx="week-load"] output { padding-bottom: 4px; font-size: 12px; font-weight: 700; background: linear-gradient(var(--fx-accent), var(--fx-accent)) no-repeat 0 100% / calc(var(--fx-q, 0) * 100%) 3px; transition: background-size .3s; }

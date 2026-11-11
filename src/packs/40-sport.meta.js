@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="lap-timer"></div>',
     '<div data-fx="lap-timer" style="color:var(--ink)"></div>',
     { a11y: 'Rôle `timer`, vrais boutons, liste ordonnée des tours.' }),
+  E('week-load', 'Micro-interaction',
+    'Les séances de la semaine se cochent, et la charge réalisée se compare à la charge prévue.',
+    'Une semaine bien tenue, visible d\'un coup d\'œil.',
+    '- `data-fx-items` : « jour:séance:minutes » séparés par `|`',
+    'Course, triathlon, salles de sport, rééducation.',
+    'D\'y voir un plan médicalement adapté.',
+    '<div data-fx="week-load"></div>',
+    '<div data-fx="week-load" style="color:var(--ink)"></div>',
+    { a11y: 'Séances en boutons `aria-pressed`, repos désactivés, bilan annoncé.' }),
 ];
