@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="care-labels" data-fx-items="wash30|iron1"></div>',
     '<div data-fx="care-labels" style="color:var(--ink)"></div>',
     { a11y: 'Chaque symbole est un bouton nommé, et l\'explication est annoncée.' }),
+  E('hanger-swing', 'Micro-interaction',
+    'Des vêtements pendus se balancent quand le pointeur les frôle.',
+    'Feuilleter un portant, comme en boutique.',
+    '- `data-fx-items` : couleurs séparées par `|`',
+    'Mode, friperies, vitrines.',
+    'De cacher un lien derrière : le portant reste décoratif.',
+    '<div data-fx="hanger-swing"></div>',
+    '<div data-fx="hanger-swing" style="color:var(--ink)"></div>',
+    { a11y: 'Décoratif, masqué. Immobile en mouvement réduit.' }),
 ];

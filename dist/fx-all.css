@@ -9258,6 +9258,13 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="care-labels"] text { fill: currentColor; stroke: none; font: 700 9px sans-serif; text-anchor: middle; }
 [data-fx="care-labels"] output { font-weight: 700; }
 
+/* hanger-swing : un portant */
+[data-fx="hanger-swing"] { display: block; width: min(100%, var(--fx-w, 230px)); }
+[data-fx="hanger-swing"] .fx-hs2 { display: flex; justify-content: space-around; padding-top: 6px; border-top: 3px solid currentColor; height: 120px; }
+[data-fx="hanger-swing"] i { position: relative; width: 38px; height: 96px; transform-origin: 50% 0; }
+[data-fx="hanger-swing"] i::before { content: ''; position: absolute; left: 50%; top: -6px; width: 10px; height: 14px; margin-left: -5px; border: 2px solid currentColor; border-bottom: 0; border-radius: 6px 6px 0 0; box-sizing: border-box; }
+[data-fx="hanger-swing"] i::after { content: ''; position: absolute; left: 0; right: 0; top: 8px; bottom: 0; background: var(--fx-c); clip-path: polygon(30% 0, 70% 0, 100% 16%, 90% 30%, 82% 26%, 82% 100%, 18% 100%, 18% 26%, 10% 30%, 0 16%); }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
