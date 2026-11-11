@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="stitch-progress" data-fx-value="62"></div>',
     '<div data-fx="stitch-progress" style="color:var(--ink)"></div>',
     { a11y: 'Rôle `progressbar` avec sa valeur, écrite aussi.' }),
+  E('shoe-size-convert', 'Micro-interaction',
+    'Une longueur de pied donne la pointure européenne, britannique et américaine.',
+    'Commander des chaussures étrangères sans hésiter.',
+    '- `data-fx-cm` (26)',
+    'Chaussures, sport, voyage.',
+    'De la présenter comme exacte : les conversions varient selon les fabricants.',
+    '<div data-fx="shoe-size-convert" data-fx-cm="26"></div>',
+    '<div data-fx="shoe-size-convert" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur étiqueté, pointures en liste de définitions.' }),
 ];

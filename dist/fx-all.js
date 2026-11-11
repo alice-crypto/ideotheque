@@ -15943,6 +15943,25 @@
       o.textContent = v + ' %';
     }
   });
+
+  // Une longueur de pied, et sa pointure dans chaque système
+  FX.register('shoe-size-convert', {
+    setup: function (el) {
+      el.innerHTML = '<label>Longueur du pied <b></b><input type="range" min="21" max="31" step=".5"></label><div class="fx-ssc" aria-hidden="true"><i></i></div><dl><div><dt>EU</dt><dd data-eu></dd></div><div><dt>UK</dt><dd data-uk></dd></div><div><dt>US homme</dt><dd data-us></dd></div></dl><small>Approximations : chaque marque a ses formes.</small>';
+      var r = el.querySelector('input');
+      r.value = U.num(el, 'fxCm', 26);
+      var go = function () {
+        var cm = +r.value, eu = Math.round((cm + 1.5) * 1.5), uk = Math.round((eu - 33.5) * 2) / 2 - .5, us = uk + 1;
+        el.querySelector('label b').textContent = String(cm).replace('.', ',') + ' cm';
+        el.style.setProperty('--fx-q', (cm - 21) / 10);
+        el.querySelector('[data-eu]').textContent = eu;
+        el.querySelector('[data-uk]').textContent = String(uk).replace('.', ',');
+        el.querySelector('[data-us]').textContent = String(us).replace('.', ',');
+      };
+      r.addEventListener('input', go);
+      go();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
