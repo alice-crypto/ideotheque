@@ -291,4 +291,20 @@
       el.innerHTML = '<i class="fx-bb2-b" aria-hidden="true"></i><i class="fx-bb2-s" aria-hidden="true"></i>';
     }
   });
+
+  // Une course de natation, couloir par couloir
+  FX.register('swim-lanes', {
+    setup: function (el) {
+      var n = U.num(el, 'fxLanes', 5), box = U.make('div', 'fx-sl3', el), o = U.make('p', '', el), S = [];
+      box.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < n; i++) { var l = U.make('div', '', box), s = U.make('i', '', l); S.push({ e: s, v: U.rand(.12, .18), x: 0 }); }
+      el._fxS = S; el._fxO = o; el._fxDone = false;
+      el._fxReset = function () { S.forEach(function (s) { s.x = 0; s.v = U.rand(.12, .18); }); el._fxDone = false; o.textContent = ''; };
+    },
+    tick: function (el, dt) {
+      if (U.reduced || el._fxDone) return;
+      el._fxS.forEach(function (s, i) { s.x = Math.min(1, s.x + s.v * dt); s.e.style.left = s.x * 92 + '%'; if (s.x >= 1 && !el._fxDone) { el._fxDone = true; el._fxO.textContent = 'Couloir ' + (i + 1) + ' arrive en premier'; setTimeout(el._fxReset, 2500); } });
+    },
+    trigger: function (el) { el._fxReset(); }
+  });
 })(window.FX);
