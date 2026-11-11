@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="storyboard-panels" data-fx-items="Plan large|Gros plan"></div>',
     '<div data-fx="storyboard-panels" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Liste ordonnée de légendes, croquis décoratifs.' }),
+  E('focus-pull', 'Image',
+    'La mise au point passe du premier plan à l\'arrière-plan, au survol ou d\'un bouton.',
+    'Un geste de pointeur, comme sur le plateau.',
+    '- `data-fx-image`, `data-fx-front`, `data-fx-back`',
+    'Cinéma, photographie, récits visuels.',
+    'De rendre un texte flou : réservez l\'effet à l\'image.',
+    '<div data-fx="focus-pull" data-fx-image="plan.jpg"></div>',
+    '<div data-fx="focus-pull" style="color:var(--ink)"></div>',
+    { a11y: 'Bouton `aria-pressed` qui dit où est le point.' }),
 ];

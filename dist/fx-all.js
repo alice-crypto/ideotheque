@@ -17649,6 +17649,19 @@
       });
     }
   });
+
+  // Une bascule de point : le net passe du premier plan à l'arrière-plan
+  FX.register('focus-pull', {
+    setup: function (el) {
+      var t = el.dataset.fxFront || 'Premier plan', b = el.dataset.fxBack || 'Arrière-plan';
+      el.innerHTML = '<div class="fx-fp2" aria-hidden="true"><img alt="" class="bg" src="' + (el.dataset.fxImage || 'assets/city.svg') + '"><i class="fg"></i></div><button type="button" aria-pressed="false">Point sur : ' + t + '</button>';
+      var btn = el.querySelector('button');
+      var set = function (back) { el.classList.toggle('fx-back', back); btn.setAttribute('aria-pressed', back); btn.textContent = 'Point sur : ' + (back ? b : t); };
+      btn.addEventListener('click', function () { set(!el.classList.contains('fx-back')); });
+      el.querySelector('.fx-fp2').addEventListener('pointerenter', function () { set(true); });
+      el.querySelector('.fx-fp2').addEventListener('pointerleave', function () { set(false); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
