@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="karaoke-lines" data-fx-items="Première ligne|Deuxième ligne"></div>',
     '<div data-fx="karaoke-lines" style="color:var(--ink)"></div>',
     { a11y: 'Les paroles complètes sont dans `aria-label`. Tout est coloré en mouvement réduit.' }),
+  E('album-fan', 'Image',
+    'Des pochettes d\'albums en éventail se redressent au premier plan quand on les désigne.',
+    'Feuilleter sa collection de disques.',
+    '- `data-fx-items` : « titre:image:année » séparés par `|`',
+    'Artistes, labels, disquaires, livres.',
+    'Plus de cinq pochettes : l\'éventail devient illisible.',
+    '<div data-fx="album-fan" data-fx-items="Rives:rives.jpg:2023"></div>',
+    '<div data-fx="album-fan" style="color:var(--ink)"></div>',
+    { a11y: 'Chaque pochette est un bouton nommé, titre et année annoncés.' }),
 ];
