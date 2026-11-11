@@ -334,4 +334,28 @@
       set(v);
     }
   });
+
+  // Un plan humeur et énergie : choisir un coin, trouver le morceau
+  FX.register('mood-plot', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Aube:.2:.7|Course:.9:.8|Pluie:.25:.2|Fête:.85:.95|Nuit:.4:.35|Route:.65:.55').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], +p[2]]; }), box = U.make('div', 'fx-mp3', el), o = U.make('output', '', el);
+      o.setAttribute('aria-live', 'polite');
+      box.innerHTML = '<span class="x">Énergie →</span><span class="y">Humeur →</span><b></b>';
+      S.forEach(function (s) { var d = U.make('i', '', box); d.style.left = s[1] * 100 + '%'; d.style.bottom = s[2] * 100 + '%'; d.title = s[0]; });
+      var mark = box.querySelector('b'), D = box.querySelectorAll('i');
+      var pick = function (x, y) {
+        var best = 0, bd = 9;
+        S.forEach(function (s, i) { var d = Math.hypot(s[1] - x, s[2] - y); if (d < bd) { bd = d; best = i; } });
+        mark.style.left = x * 100 + '%'; mark.style.bottom = y * 100 + '%';
+        D.forEach(function (d, i) { d.classList.toggle('fx-on', i === best); });
+        o.innerHTML = 'À écouter : <b>' + S[best][0] + '</b>';
+      };
+      box.addEventListener('pointerdown', function (e) { var r = box.getBoundingClientRect(); pick(U.clamp((e.clientX - r.left) / r.width, 0, 1), U.clamp(1 - (e.clientY - r.top) / r.height, 0, 1)); });
+      box.tabIndex = 0;
+      box.setAttribute('aria-label', 'Plan humeur et énergie, flèches pour se déplacer');
+      var cx = .5, cy = .5;
+      box.addEventListener('keydown', function (e) { var k = { ArrowLeft: [-.1, 0], ArrowRight: [.1, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (k) { e.preventDefault(); cx = U.clamp(cx + k[0], 0, 1); cy = U.clamp(cy + k[1], 0, 1); pick(cx, cy); } });
+      pick(.5, .5);
+    }
+  });
 })(window.FX);
