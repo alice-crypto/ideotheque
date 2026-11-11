@@ -203,4 +203,13 @@
       el.innerHTML = '<div class="fx-sp3" aria-hidden="true"><i class="b"><u></u></i><svg viewBox="0 0 100 40"><path pathLength="1" d="M8 20C22 4 34 36 50 20S78 4 96 20"/></svg></div>';
     }
   });
+
+  // La composition d'un tissu, en bande colorée
+  FX.register('fiber-composition', {
+    entrance: true,
+    setup: function (el) {
+      var F = (el.dataset.fxItems || 'Coton biologique:72:n|Lin:20:n|Élasthanne:8:s').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], p[2]]; }), nat = F.filter(function (f) { return f[2] === 'n'; }).reduce(function (a, b) { return a + b[1]; }, 0), C = ['#d9c7a2', '#9fb48e', '#7d8ab0', '#c08a76'];
+      el.innerHTML = '<div class="fx-fc2" aria-hidden="true">' + F.map(function (f, i) { return '<i style="flex:' + f[1] + ' 1 0;background:' + C[i % 4] + ';--fx-i:' + i + '"></i>'; }).join('') + '</div><ul>' + F.map(function (f, i) { return '<li><i style="background:' + C[i % 4] + '"></i>' + f[1] + ' % ' + f[0] + '</li>'; }).join('') + '</ul><p>' + nat + ' % de fibres naturelles</p>';
+    }
+  });
 })(window.FX);
