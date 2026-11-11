@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="drop-countdown" data-fx-date="2027-03-01T10:00"></div>',
     '<div data-fx="drop-countdown" style="color:var(--ink)"></div>',
     { a11y: 'Rôle `timer`, lien réel qui apparaît à la sortie.' }),
+  E('cost-per-wear', 'Micro-interaction',
+    'Le prix d\'un vêtement se divise par le nombre de ports, pour comparer deux pièces.',
+    'Acheter moins, mais mieux, chiffres à l\'appui.',
+    '- `data-fx-price-a` (25), `data-fx-price-b` (140), `data-fx-per-month` (4)',
+    'Mode durable, réparation, location de vêtements.',
+    'De présenter les durées de vie comme réelles : elles sont hypothétiques.',
+    '<div data-fx="cost-per-wear" data-fx-price-a="25" data-fx-price-b="140"></div>',
+    '<div data-fx="cost-per-wear" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur étiqueté, conclusion annoncée.' }),
 ];

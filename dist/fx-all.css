@@ -9293,6 +9293,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="drop-countdown"] a { color: inherit; background: var(--fx-accent); }
 @keyframes fx-drop-digit { from { transform: translateY(-8px); opacity: 0; } }
 
+/* cost-per-wear : le prix par port */
+[data-fx="cost-per-wear"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="cost-per-wear"] label { display: grid; grid-template-columns: 1fr auto; }
+[data-fx="cost-per-wear"] input { grid-column: 1 / -1; width: 100%; accent-color: var(--fx-accent); }
+[data-fx="cost-per-wear"] ul { margin: 0; padding: 0; list-style: none; }
+[data-fx="cost-per-wear"] li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dotted color-mix(in srgb, currentColor 35%, transparent); }
+[data-fx="cost-per-wear"] li b { font-size: 14px; }
+[data-fx="cost-per-wear"] output { font-size: 12px; }
+[data-fx="cost-per-wear"] small { font-size: 9px; opacity: .65; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
