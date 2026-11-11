@@ -94,4 +94,21 @@
       go();
     }
   });
+
+  // Un miroir embué qu'on essuie du doigt
+  FX.register('mirror-fog', {
+    setup: function (el) {
+      var c = U.make('canvas', '', el), x, W, H;
+      c.setAttribute('aria-hidden', 'true');
+      U.ensurePositioned(el);
+      var fog = function (a) { x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(225,232,236,' + a + ')'; x.fillRect(0, 0, W, H); };
+      var size = function () { var r = el.getBoundingClientRect(), d = window.devicePixelRatio || 1; W = r.width; H = r.height; c.width = W * d; c.height = H * d; x = c.getContext('2d'); x.scale(d, d); fog(.92); };
+      size(); U.onResize(size);
+      var wipe = function (e) { var r = c.getBoundingClientRect(); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(e.clientX - r.left, e.clientY - r.top, 18, 0, 6.3); x.fill(); };
+      c.addEventListener('pointermove', wipe);
+      c.addEventListener('pointerdown', wipe);
+      el._fxFog = fog;
+    },
+    tick: function (el, dt) { if (el._fxFog && !U.reduced) el._fxFog(dt * .04); }
+  });
 })(window.FX);
