@@ -17753,6 +17753,21 @@
       show();
     }
   });
+
+  // La distribution d'un film : chaque carte se retourne sur son rôle
+  FX.register('cast-cards', {
+    setup: function (el) {
+      var C = (el.dataset.fxItems || 'Camille Roy:Noa, la gardienne|Sam Lefort:Le capitaine|Inès Faure:Lise, la sœur').split('|').map(function (r) { return r.split(':'); }), box = U.make('div', 'fx-cc3', el);
+      C.forEach(function (c, i) {
+        var b = U.make('button', '', box), h = 0;
+        for (var k = 0; k < c[0].length; k++) h = (h * 31 + c[0].charCodeAt(k)) % 360;
+        b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', c[0] + ', joue ' + c[1]);
+        b.style.setProperty('--fx-h', h);
+        b.innerHTML = '<span class="f"><b>' + c[0].split(' ').map(function (s) { return s[0]; }).join('') + '</b>' + c[0] + '</span><span class="k">' + c[1] + '</span>';
+        b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

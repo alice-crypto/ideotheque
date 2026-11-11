@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="frame-step" data-fx-frames="12"></div>',
     '<div data-fx="frame-step" style="color:var(--ink)"></div>',
     { a11y: 'Boutons nommés, position annoncée.' }),
+  E('cast-cards', 'Présentation',
+    'Des cartes de distribution se retournent pour montrer le rôle de chacun.',
+    'On reconnaît enfin l\'actrice qu\'on avait sur le bout de la langue.',
+    '- `data-fx-items` : « nom:rôle » séparés par `|`',
+    'Films, théâtres, spectacles, équipes.',
+    'De mettre de vraies personnes sans leur accord, ou de fausses distributions.',
+    '<div data-fx="cast-cards" data-fx-items="Camille Roy:Noa"></div>',
+    '<div data-fx="cast-cards" style="color:var(--ink)"></div>',
+    { a11y: 'Chaque carte est un bouton nommé avec le rôle complet.' }),
 ];

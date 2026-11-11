@@ -10425,6 +10425,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="frame-step"] button { width: 30px; height: 24px; padding: 0; border: 1px solid currentColor; border-radius: 5px; background: none; color: inherit; cursor: pointer; }
 [data-fx="frame-step"] output { font-variant-numeric: tabular-nums; }
 
+/* cast-cards : la distribution */
+[data-fx="cast-cards"] { display: block; width: min(100%, var(--fx-w, 235px)); }
+[data-fx="cast-cards"] .fx-cc3 { display: flex; gap: 6px; }
+[data-fx="cast-cards"] button { flex: 1; height: 120px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 10px; cursor: pointer; perspective: 500px; position: relative; transform-style: preserve-3d; transition: transform .5s var(--fx-ease-out); }
+[data-fx="cast-cards"] [aria-pressed="true"] { transform: rotateY(180deg); }
+[data-fx="cast-cards"] .f, [data-fx="cast-cards"] .k { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; padding: 6px; border-radius: 8px; backface-visibility: hidden; text-align: center; }
+[data-fx="cast-cards"] .f { background: color-mix(in srgb, currentColor 10%, transparent); }
+[data-fx="cast-cards"] .f b { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: hsl(var(--fx-h) 45% 42%); color: #fff; font-size: 16px; }
+[data-fx="cast-cards"] .k { background: var(--fx-accent); color: #fff; font: italic 700 12px Georgia, serif; transform: rotateY(180deg); }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
