@@ -8,3 +8,14 @@
 [data-fx="size-finder"] .fx-szf i { flex: 1; padding: 5px 0; border: 1px solid currentColor; border-radius: 6px; font-style: normal; font-weight: 700; text-align: center; transition: background .2s, color .2s, transform .25s var(--fx-ease-spring); }
 [data-fx="size-finder"] .fx-szf .fx-on { background: var(--fx-accent); color: #fff; border-color: transparent; transform: translateY(-3px); }
 [data-fx="size-finder"] output b { font-size: 18px; }
+
+/* swatch-stock : coloris et tailles */
+[data-fx="swatch-stock"] { display: grid; gap: 6px; justify-items: center; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="swatch-stock"] .fx-ss3 { width: 90px; height: 76px; clip-path: polygon(30% 0, 70% 0, 100% 22%, 88% 40%, 80% 34%, 80% 100%, 20% 100%, 20% 34%, 12% 40%, 0 22%); transition: background .4s; }
+[data-fx="swatch-stock"] .fx-ss3-c { display: flex; gap: 6px; }
+[data-fx="swatch-stock"] .fx-ss3-c button { width: 22px; height: 22px; padding: 0; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #0007; cursor: pointer; }
+[data-fx="swatch-stock"] .fx-ss3-c [aria-checked="true"] { box-shadow: 0 0 0 2px var(--fx-accent); }
+[data-fx="swatch-stock"] .fx-ss3-s { display: flex; gap: 3px; }
+[data-fx="swatch-stock"] .fx-ss3-s button { min-width: 30px; padding: 4px 2px; border: 1px solid currentColor; border-radius: 5px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="swatch-stock"] .fx-ss3-s button:disabled { opacity: .35; cursor: not-allowed; background: linear-gradient(to top right, transparent 47%, currentColor 47% 53%, transparent 53%); }
+[data-fx="swatch-stock"] .fx-ss3-s [aria-pressed="true"] { background: var(--fx-accent); color: #fff; border-color: transparent; }
