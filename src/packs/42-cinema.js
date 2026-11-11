@@ -73,4 +73,13 @@
     },
     scroll: function (el, info) { el.style.setProperty('--fx-q', info.pass.toFixed(3)); }
   });
+
+  // Deux bandes noires qui s'écartent sur l'image, comme au cinéma
+  FX.register('letterbox-reveal', {
+    entrance: true,
+    setup: function (el) {
+      ['t', 'b'].forEach(function (c) { var i = U.make('i', 'fx-lb2 ' + c, el); i.setAttribute('aria-hidden', 'true'); });
+      U.ensurePositioned(el);
+    }
+  });
 })(window.FX);
