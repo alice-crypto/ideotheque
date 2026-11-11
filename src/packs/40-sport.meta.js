@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="one-rep-max" data-fx-kg="80" data-fx-reps="6"></div>',
     '<div data-fx="one-rep-max" style="color:var(--ink)"></div>',
     { a11y: 'Champs étiquetés, résultat annoncé.' }),
+  E('ball-bounce', 'État',
+    'Une balle rebondit avec son ombre, pendant l\'attente.',
+    'Énergique et léger.',
+    '- `--fx-ball`, `data-fx-label`',
+    'Clubs, applications de sport, jeux.',
+    'Une attente sans fin : complétez-la par un message.',
+    '<div data-fx="ball-bounce"></div>',
+    '<div data-fx="ball-bounce"></div>',
+    { a11y: 'Rôle `status` nommé. La bibliothèque coupe le rebond en mouvement réduit.' }),
 ];

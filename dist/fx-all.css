@@ -9867,6 +9867,13 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="one-rep-max"] li i { height: 7px; background: linear-gradient(90deg, var(--fx-accent) calc(var(--fx-q) * 100%), color-mix(in srgb, currentColor 15%, transparent) 0); }
 [data-fx="one-rep-max"] li b { text-align: right; }
 
+/* ball-bounce : une balle qui rebondit */
+[data-fx="ball-bounce"] { position: relative; display: inline-block; width: 60px; height: 90px; }
+[data-fx="ball-bounce"] .fx-bb2-b { position: absolute; left: 15px; top: 0; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8, transparent 40%), var(--fx-ball, #e8752c); animation: fx-ball-up .7s cubic-bezier(.3, 0, .7, 1) infinite alternate; }
+[data-fx="ball-bounce"] .fx-bb2-s { position: absolute; left: 15px; bottom: 0; width: 30px; height: 6px; border-radius: 50%; background: #0005; animation: fx-ball-shadow .7s cubic-bezier(.3, 0, .7, 1) infinite alternate; }
+@keyframes fx-ball-up { 0% { transform: translateY(0); } 90% { transform: translateY(54px) scale(1); } 100% { transform: translateY(58px) scale(1.2, .8); } }
+@keyframes fx-ball-shadow { 0% { transform: scale(.5); opacity: .4; } 100% { transform: scale(1.1); opacity: 1; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -16780,6 +16780,15 @@
       go();
     }
   });
+
+  // Une balle qui rebondit en attendant
+  FX.register('ball-bounce', {
+    setup: function (el) {
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-label', el.dataset.fxLabel || 'Chargement');
+      el.innerHTML = '<i class="fx-bb2-b" aria-hidden="true"></i><i class="fx-bb2-s" aria-hidden="true"></i>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

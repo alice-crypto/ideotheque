@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->952<!-- /total --> effets.
+La bibliothèque contient <!-- total -->953<!-- /total --> effets.
 
 ## Règles
 
@@ -972,6 +972,7 @@ La bibliothèque contient <!-- total -->952<!-- /total --> effets.
 | `nail-dry-timer` | État | Un minuteur de séchage dépend du nombre de couches, et un ventilateur tourne pendant l'attente |
 | `piste-status` | État | Les pistes du jour s'affichent avec leur couleur, ouvertes ou fermées en toutes lettres |
 | `warmup-sequence` | État | Un échauffement enchaîne ses exercices, chacun avec son minuteur |
+| `ball-bounce` | État | Une balle rebondit avec son ombre, pendant l'attente |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)
