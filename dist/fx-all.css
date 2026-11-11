@@ -10862,6 +10862,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="reader-poll"] small { opacity: .65; font-size: 9px; }
 @keyframes fx-rpoll-fill { from { transform: scaleX(0); } }
 
+/* reader-settings : régler sa lecture */
+[data-fx="reader-settings"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); padding: 8px; border-radius: 8px; transition: background .3s, color .3s; box-sizing: border-box; }
+[data-fx="reader-settings"][data-fx-theme="clair"] { background: #fbfaf7; color: #1b1b1b; }
+[data-fx="reader-settings"][data-fx-theme="sépia"] { background: #f2e6cf; color: #4b3a22; }
+[data-fx="reader-settings"][data-fx-theme="sombre"] { background: #1c1d22; color: #e7e5df; }
+[data-fx="reader-settings"] .fx-rs4 { display: flex; gap: 3px; }
+[data-fx="reader-settings"] .fx-rs4 button { flex: 1; padding: 3px 0; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font: 700 10px system-ui, sans-serif; cursor: pointer; }
+[data-fx="reader-settings"] p { margin: 0; font-family: Georgia, serif; transition: font-size .2s, line-height .2s; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

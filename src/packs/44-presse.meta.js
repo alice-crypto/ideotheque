@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="reader-poll" data-fx-question="…" data-fx-items="Oui:412|Non:287"></div>',
     '<div data-fx="reader-poll" style="color:var(--ink)"></div>',
     { a11y: 'Vrais boutons, résultats en région `status`, mention méthodologique écrite.' }),
+  E('reader-settings', 'Micro-interaction',
+    'Taille, interligne et thème d\'un article se règlent et restent mémorisés.',
+    'Lire à son confort, le soir comme le matin.',
+    '- `data-fx-key` : mémorisation locale',
+    'Médias, documentation, livres en ligne.',
+    'De bloquer le zoom du navigateur : ces réglages viennent en plus.',
+    '<article data-fx="reader-settings"><p>…</p></article>',
+    '<div data-fx="reader-settings"><p>La nuit tombait sur le port quand le phare, enfin, se ralluma.</p></div>',
+    { a11y: 'Vrais boutons nommés, le texte reste un vrai texte.' }),
 ];

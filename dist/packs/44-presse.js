@@ -240,4 +240,30 @@
       sm.textContent = 'Votez pour voir les résultats';
     }
   });
+
+  // Régler la lecture d'un article : taille, interligne, thème
+  FX.register('reader-settings', {
+    setup: function (el) {
+      var key = el.dataset.fxKey, st = { s: 14, l: 1.5, t: 'clair' };
+      if (key) try { st = Object.assign(st, JSON.parse(localStorage.getItem(key))); } catch (err) {}
+      var txt = el.querySelector('p') || el.firstElementChild, bar = document.createElement('div');
+      bar.className = 'fx-rs4';
+      bar.innerHTML = '<button type="button" data-a="-">A−</button><button type="button" data-a="+">A+</button><button type="button" data-a="l">Interligne</button><button type="button" data-a="t">Thème</button>';
+      el.insertBefore(bar, el.firstChild);
+      var apply = function () {
+        txt.style.fontSize = st.s + 'px'; txt.style.lineHeight = st.l;
+        el.dataset.fxTheme = st.t;
+        if (key) try { localStorage.setItem(key, JSON.stringify(st)); } catch (err) {}
+      };
+      bar.addEventListener('click', function (e) {
+        var a = e.target.dataset.a;
+        if (a === '-') st.s = Math.max(11, st.s - 1);
+        if (a === '+') st.s = Math.min(22, st.s + 1);
+        if (a === 'l') st.l = st.l >= 1.9 ? 1.3 : +(st.l + .2).toFixed(1);
+        if (a === 't') st.t = { clair: 'sépia', 'sépia': 'sombre', sombre: 'clair' }[st.t];
+        apply();
+      });
+      apply();
+    }
+  });
 })(window.FX);
