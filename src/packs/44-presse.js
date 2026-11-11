@@ -266,4 +266,13 @@
       apply();
     }
   });
+
+  // Un rectificatif clair en tête d'article
+  FX.register('correction-notice', {
+    setup: function (el) {
+      var d = el.dataset.fxDate || '12 mars', s = el.dataset.fxSummary || 'Une version précédente indiquait un mauvais montant.', x = el.dataset.fxDetail || 'Le budget voté est de 4,2 millions d\'euros, et non de 42 millions.';
+      el.setAttribute('role', 'note');
+      el.innerHTML = '<b>Rectificatif du ' + d + '</b><span>' + s + '</span><details><summary>Lire le détail</summary><p>' + x + '</p></details>';
+    }
+  });
 })(window.FX);
