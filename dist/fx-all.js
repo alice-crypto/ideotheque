@@ -22314,6 +22314,18 @@
       b.addEventListener('click', function () { var o = c.hidden; c.hidden = !o; b.setAttribute('aria-expanded', o); });
     }
   });
+
+  // Une lettre change, toute l'empreinte change
+  FX.register('hash-avalanche', {
+    setup: function (el) {
+      el.innerHTML = '<input aria-label="Texte A" value="Bonjour"><code></code><input aria-label="Texte B" value="bonjour"><code></code><p aria-live="polite"></p>';
+      var I = el.querySelectorAll('input'), C = el.querySelectorAll('code'), p = el.querySelector('p');
+      var h = function (s) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) { return [].map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); };
+      var run = function () { if (!(window.crypto && crypto.subtle)) { p.textContent = 'Calcul indisponible ici.'; return; } Promise.all([h(I[0].value), h(I[1].value)]).then(function (H) { var n = 0; C[0].textContent = H[0]; C[1].innerHTML = H[1].split('').map(function (c, i) { var d = c !== H[0][i]; if (d) n++; return d ? '<mark>' + c + '</mark>' : c; }).join(''); p.innerHTML = '<b>' + n + '</b> caractères sur 64 diffèrent' + (I[0].value === I[1].value ? ' : textes identiques' : ''); }); };
+      I.forEach(function (x) { x.addEventListener('input', run); });
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

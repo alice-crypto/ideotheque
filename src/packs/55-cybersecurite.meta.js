@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="cert-details" data-fx-host="exemple.fr"></div>',
     '<div data-fx="cert-details" style="color:var(--ink)"></div>',
     { a11y: 'Bouton `aria-expanded`, informations en paires terme-valeur.' }),
+  E('hash-avalanche', 'Présentation',
+    'Deux textes presque identiques donnent des empreintes totalement différentes, caractères changés surlignés.',
+    'Comprendre pourquoi une empreinte trahit la moindre modification.',
+    'Aucun réglage. Empreintes SHA-256 calculées par le navigateur.',
+    'Vulgarisation, formations à la sécurité, cours d\'informatique.',
+    'De confondre hachage et chiffrement : une empreinte ne se « déchiffre » pas.',
+    '<div data-fx="hash-avalanche"></div>',
+    '<div data-fx="hash-avalanche" style="color:var(--ink)"></div>',
+    { a11y: 'Champs nommés, nombre de différences annoncé.' }),
 ];

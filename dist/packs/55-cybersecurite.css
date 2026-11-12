@@ -213,3 +213,11 @@
 [data-fx="cert-details"] small { opacity: .7; }
 @keyframes fx-cert-open { from { opacity: 0; transform: scale(.9); } }
 @keyframes fx-cert-fill { from { width: 0; } }
+
+/* hash-avalanche : l'effet avalanche */
+[data-fx="hash-avalanche"] { display: grid; gap: 3px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="hash-avalanche"] input { min-width: 0; padding: 3px 5px; font: 11px ui-monospace, monospace; }
+[data-fx="hash-avalanche"] code { padding: 4px; border-radius: 4px; background: #14141c; color: #aaa; font: 8px/1.4 ui-monospace, monospace; word-break: break-all; }
+[data-fx="hash-avalanche"] mark { background: none; color: #ffd166; animation: fx-hash-flip .4s; }
+[data-fx="hash-avalanche"] p { margin: 0; }
+@keyframes fx-hash-flip { from { color: #fff; } }
