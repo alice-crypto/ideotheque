@@ -19961,6 +19961,23 @@
       });
     }
   });
+
+  // Choisir son créneau de visite, places restantes à l'appui
+  FX.register('ticket-slot', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || '10:00:12|11:00:0|12:00:28|14:00:5|15:00:40|16:00:18').split('|').map(function (r) { var p = r.split(':'); return [p[0] + ':' + p[1], +p[2]]; }), cap = U.num(el, 'fxCapacity', 40);
+      el.innerHTML = '<div class="fx-tks" role="radiogroup" aria-label="Créneau"></div><p aria-live="polite">Choisissez un créneau · places fictives</p>';
+      var g = el.querySelector('.fx-tks'), p = el.querySelector('p');
+      S.forEach(function (s) {
+        var b = U.make('button', '', g), full = !s[1];
+        b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.disabled = full;
+        b.style.setProperty('--fx-f', 1 - s[1] / cap);
+        b.innerHTML = '<b>' + s[0].replace(':', ' h ') + '</b><small>' + (full ? 'Complet' : s[1] + ' place' + (s[1] > 1 ? 's' : '')) + '</small><i></i>';
+        if (s[1] && s[1] <= 5) b.classList.add('fx-few');
+        b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); p.innerHTML = 'Créneau de <b>' + s[0].replace(':', ' h ') + '</b> retenu' + (s[1] <= 5 ? ', dépêchez-vous' : '') + '.'; });
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="museum-map"></div>',
     '<div data-fx="museum-map" style="color:var(--ink)"></div>',
     { a11y: 'Collections en boutons `aria-pressed`, salles annoncées en texte ; le plan est décoratif.' }),
+  E('ticket-slot', 'Micro-interaction',
+    'Les créneaux de visite montrent leur remplissage ; les complets sont barrés, le choix se résume.',
+    'Réserver sans mauvaise surprise à l\'entrée.',
+    '- `data-fx-items` : « hh:mm:places » séparés par `|`\n- `data-fx-capacity` (40)',
+    'Musées, monuments, ateliers, piscines.',
+    'D\'inventer une rareté : le compteur doit refléter les vraies places.',
+    '<div data-fx="ticket-slot" data-fx-items="10:00:12|11:00:0"></div>',
+    '<div data-fx="ticket-slot" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, créneaux complets désactivés et écrits « Complet ».' }),
 ];
