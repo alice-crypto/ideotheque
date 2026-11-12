@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="cohort-grid"></div>',
     '<div data-fx="cohort-grid" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Vrai tableau avec légende et en-têtes, valeurs écrites dans chaque case.' }),
+  E('pareto-chart', 'Présentation',
+    'Un diagramme de Pareto trie les causes, trace le cumul et repère celles qui font 80 % du problème.',
+    'S\'attaquer d\'abord à ce qui compte vraiment.',
+    '- `data-fx-items` : « cause:fréquence » séparés par `|`',
+    'Démarches qualité, service client, audits, ateliers d\'amélioration.',
+    'De négliger les causes rares mais graves : la fréquence n\'est pas la gravité.',
+    '<div data-fx="pareto-chart" data-fx-items="Retards:48|Erreurs:27"></div>',
+    '<div data-fx="pareto-chart" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Causes et parts listées en texte, conclusion écrite.' }),
 ];

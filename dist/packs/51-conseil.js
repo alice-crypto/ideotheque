@@ -112,4 +112,14 @@
       el.innerHTML = '<table><caption>Clients restants (%) · données fictives</caption><tr><th></th>' + C[0][1].map(function (v, i) { return '<th>M' + i + '</th>'; }).join('') + '</tr>' + C.map(function (c) { return '<tr><th>' + c[0] + '</th>' + c[1].map(function (v) { return '<td style="--fx-v:' + v / 100 + ';--fx-i:' + (k++) + ';color:' + (v >= 45 ? '#fff' : '#1b1b1b') + '">' + v + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
     }
   });
+
+  // Un diagramme de Pareto : quelles causes font l'essentiel ?
+  FX.register('pareto-chart', {
+    entrance: true,
+    setup: function (el) {
+      var D = (el.dataset.fxItems || 'Retards livraison:48|Erreurs de facture:27|Produit abîmé:14|Mauvaise taille:7|Autre:4').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1]]; }).sort(function (a, b) { return b[1] - a[1]; }), T = D.reduce(function (a, d) { return a + d[1]; }, 0), M = D[0][1], c = 0, n = D.length, pts = [], k = 0;
+      D.forEach(function (d, i) { c += d[1]; pts.push(((i + .5) / n * 100).toFixed(1) + ' ' + (60 - c / T * 58).toFixed(1)); if (c / T <= .8 || !k) k = i + 1; });
+      el.innerHTML = '<svg viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true">' + D.map(function (d, i) { return '<rect x="' + (i / n * 100 + 2) + '" width="' + (100 / n - 4) + '" y="' + (60 - d[1] / M * 50) + '" height="' + d[1] / M * 50 + '" class="' + (i < k ? 'fx-key' : '') + '" style="--fx-i:' + i + '"/>'; }).join('') + '<line x1="0" x2="100" y1="' + (60 - .8 * 58) + '" y2="' + (60 - .8 * 58) + '"/><path d="M' + pts.join('L') + '" pathLength="1"/></svg><ol>' + D.map(function (d, i) { return '<li class="' + (i < k ? 'fx-key' : '') + '">' + d[0] + ' <b>' + Math.round(d[1] / T * 100) + ' %</b></li>'; }).join('') + '</ol><p>' + k + ' cause' + (k > 1 ? 's' : '') + ' sur ' + n + ' font environ 80 % des réclamations (données fictives).</p>';
+    }
+  });
 })(window.FX);

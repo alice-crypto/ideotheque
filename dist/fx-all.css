@@ -12775,6 +12775,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="cohort-grid"] td { height: 20px; border-radius: 3px; text-align: center; font-weight: 700; background: color-mix(in srgb, #2d6fd2 calc(var(--fx-v) * 100%), #e8f0fa); opacity: 0; transform: scale(.7); transition: opacity .3s calc(var(--fx-i) * 30ms), transform .3s var(--fx-ease-spring) calc(var(--fx-i) * 30ms); }
 .fx-in[data-fx="cohort-grid"] td { opacity: 1; transform: none; }
 
+/* pareto-chart : un diagramme de Pareto */
+[data-fx="pareto-chart"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 9px; }
+[data-fx="pareto-chart"] svg { width: 100%; height: 80px; }
+[data-fx="pareto-chart"] rect { fill: color-mix(in srgb, currentColor 30%, transparent); transform: scaleY(0); transform-origin: 0 60px; transition: transform .45s var(--fx-ease-out) calc(var(--fx-i) * 90ms); }
+.fx-in[data-fx="pareto-chart"] rect { transform: none; }
+[data-fx="pareto-chart"] rect.fx-key { fill: var(--fx-accent); }
+[data-fx="pareto-chart"] line { stroke: currentColor; stroke-dasharray: 2 2; opacity: .5; vector-effect: non-scaling-stroke; }
+[data-fx="pareto-chart"] path { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s var(--fx-ease-out) .6s; }
+.fx-in[data-fx="pareto-chart"] path { stroke-dashoffset: 0; }
+[data-fx="pareto-chart"] ol { margin: 0; padding-left: 14px; }
+[data-fx="pareto-chart"] li.fx-key { font-weight: 700; }
+[data-fx="pareto-chart"] p { margin: 0; font-size: 10px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
