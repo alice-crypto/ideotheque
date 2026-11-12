@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1160<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1161<!-- /total --> effets.
 
 ## Règles
 
@@ -109,6 +109,7 @@ La bibliothèque contient <!-- total -->1160<!-- /total --> effets.
 | `open-access` | Entrée | Un cadenas s'ouvre pour signaler un article en accès libre, avec sa licence |
 | `gilded-frame` | Entrée | Un cadre doré se dessine autour d'une œuvre, ses ornements éclosent aux angles, puis l'œuvre apparaît |
 | `mosaic-assemble` | Entrée | Les tesselles d'une mosaïque volent de partout et se posent pour former l'image |
+| `lineup-poster` | Entrée | Une affiche de festival compose ses lignes, la tête d'affiche en grand puis les noms de plus en plus petits |
 | `dive-intro` | Entrée | Une ouverture plein écran : on descend en comptant, des anneaux s'ouvrent, puis la page apparaît dans un éclat |
 | `node-bloom` | Entrée | Une petite constellation se forme : un noyau, des liens qui se tracent, des points qui éclosent, puis une orbite très lente |
 | `text-split` | Texte | Donner du poids à un titre en le faisant apparaître lettre par lettre |

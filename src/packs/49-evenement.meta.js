@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="rsvp-toggle" data-fx-question="Serez-vous là samedi ?"></div>',
     '<div data-fx="rsvp-toggle" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, réponse annoncée.' }),
+  E('lineup-poster', 'Entrée',
+    'Une affiche de festival compose ses lignes, la tête d\'affiche en grand puis les noms de plus en plus petits.',
+    'L\'excitation de découvrir la programmation.',
+    '- `data-fx-items` : lignes séparées par `|` (de la plus grande à la plus petite)\n- `data-fx-title`, `data-fx-dates`',
+    'Festivals, saisons culturelles, clubs, soirées.',
+    'D\'y mettre de vrais noms d\'artistes non confirmés.',
+    '<div data-fx="lineup-poster" data-fx-items="Tête d\'affiche|Deuxième ligne"></div>',
+    '<div data-fx="lineup-poster"></div>',
+    { trigger: 'Rejouer', a11y: 'Noms en texte réel, ordre de lecture respecté.' }),
 ];
