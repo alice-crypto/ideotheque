@@ -58,4 +58,16 @@
       draw();
     }
   });
+
+  // Les autorisations d'une application, une à une
+  FX.register('app-permissions', {
+    setup: function (el) {
+      var P = (el.dataset.fxItems || '📍:Position:1:Pour trouver les magasins proches|📷:Appareil photo:0:Pour scanner les tickets|🎙️:Micro:0:Non utilisé|👥:Contacts:1:Pour inviter des amis').split('|').map(function (r) { return r.split(':'); });
+      el.innerHTML = '<ul>' + P.map(function (p) { return '<li><i aria-hidden="true">' + p[0] + '</i><span><b>' + p[1] + '</b><small>' + p[3] + '</small></span><button type="button" role="switch" aria-checked="' + (p[2] === '1') + '" aria-label="' + p[1] + '"></button></li>'; }).join('') + '</ul><p aria-live="polite"></p>';
+      var p = el.querySelector('p');
+      var count = function () { var n = el.querySelectorAll('[aria-checked="true"]').length; p.textContent = n + ' autorisation' + (n > 1 ? 's' : '') + ' accordée' + (n > 1 ? 's' : '') + ' · application fictive'; };
+      el.querySelectorAll('[role=switch]').forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); count(); }); });
+      count();
+    }
+  });
 })(window.FX);

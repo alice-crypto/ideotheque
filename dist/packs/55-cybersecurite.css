@@ -51,3 +51,16 @@
 [data-fx="active-sessions"] li button { padding: 2px 7px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 [data-fx="active-sessions"] .fx-acs-all { padding: 5px; border: 0; border-radius: 6px; background: var(--fx-down, #d0261c); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 [data-fx="active-sessions"] p { margin: 0; min-height: 1.2em; }
+
+/* app-permissions : les autorisations d'une application */
+[data-fx="app-permissions"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="app-permissions"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="app-permissions"] li { display: grid; grid-template-columns: 20px 1fr auto; gap: 6px; align-items: center; padding: 4px 6px; border-radius: 8px; background: color-mix(in srgb, currentColor 6%, transparent); }
+[data-fx="app-permissions"] li i { font-style: normal; font-size: 14px; }
+[data-fx="app-permissions"] li span { display: grid; }
+[data-fx="app-permissions"] li small { opacity: .65; }
+[data-fx="app-permissions"] [role="switch"] { position: relative; width: 30px; height: 17px; padding: 0; border: 0; border-radius: 9px; background: color-mix(in srgb, currentColor 30%, transparent); cursor: pointer; transition: background .25s; }
+[data-fx="app-permissions"] [role="switch"]::after { content: ''; position: absolute; left: 2px; top: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; transition: transform .25s var(--fx-ease-spring); }
+[data-fx="app-permissions"] [aria-checked="true"] { background: var(--fx-accent); }
+[data-fx="app-permissions"] [aria-checked="true"]::after { transform: translateX(13px); }
+[data-fx="app-permissions"] p { margin: 0; opacity: .7; }

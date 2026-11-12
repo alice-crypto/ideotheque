@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="active-sessions"></div>',
     '<div data-fx="active-sessions" style="color:var(--ink)"></div>',
     { a11y: 'Boutons nommés, déconnexion annoncée, appareil courant écrit.' }),
+  E('app-permissions', 'Micro-interaction',
+    'Les autorisations d\'une application se listent avec leur usage, et s\'accordent ou se retirent une à une.',
+    'Savoir ce qu\'une application peut voir, et décider.',
+    '- `data-fx-items` : « icône:autorisation:0 ou 1:usage » séparés par `|`',
+    'Applications, paramètres de confidentialité, pédagogie.',
+    'De demander une autorisation sans expliquer à quoi elle sert.',
+    '<div data-fx="app-permissions"></div>',
+    '<div data-fx="app-permissions" style="color:var(--ink)"></div>',
+    { a11y: 'Interrupteurs `role="switch"` nommés, total annoncé.' }),
 ];
