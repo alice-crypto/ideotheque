@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1129<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1130<!-- /total --> effets.
 
 ## Règles
 
@@ -1149,6 +1149,7 @@ La bibliothèque contient <!-- total -->1129<!-- /total --> effets.
 | `homework-check` | État | Un cahier de textes trie les devoirs par échéance, et raye ceux qui sont faits |
 | `lesson-segments` | État | Le déroulé d'une séance avance segment par segment, avec l'étape en cours et le temps restant |
 | `lab-timer` | État | Plusieurs minuteurs tournent en parallèle, chacun avec son anneau, et sonnent visuellement à leur terme |
+| `sensor-stream` | État | Un capteur envoie ses mesures en direct : la courbe défile, avec la dernière valeur, le minimum et le maximum |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)

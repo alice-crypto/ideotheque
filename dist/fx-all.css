@@ -11761,6 +11761,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="orbit-model"] .fx-orm-r i { position: absolute; left: 50%; top: 0; width: var(--fx-s); height: var(--fx-s); margin: calc(var(--fx-s) / -2); border-radius: 50%; }
 [data-fx="orbit-model"] input { width: 130px; accent-color: var(--fx-accent); }
 
+/* sensor-stream : le flux d'un capteur */
+[data-fx="sensor-stream"] { display: grid; gap: 3px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="sensor-stream"] .fx-sns-h { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+[data-fx="sensor-stream"] .fx-sns-h i { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--fx-up, #2eaf63); animation: fx-sensor-live 1.2s infinite; }
+[data-fx="sensor-stream"].fx-paused .fx-sns-h i { animation: none; background: var(--fx-warn, #e8930c); }
+[data-fx="sensor-stream"] .fx-sns-h button { padding: 1px 8px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="sensor-stream"] svg { width: 100%; height: 70px; }
+[data-fx="sensor-stream"] .fx-sns-l { fill: none; stroke: var(--fx-accent); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+[data-fx="sensor-stream"] .fx-sns-a { fill: color-mix(in srgb, var(--fx-accent) 15%, transparent); }
+[data-fx="sensor-stream"] circle { fill: var(--fx-accent); }
+[data-fx="sensor-stream"] p { margin: 0; font-size: 11px; }
+[data-fx="sensor-stream"] small { opacity: .55; font-size: 9px; }
+@keyframes fx-sensor-live { 50% { opacity: .3; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

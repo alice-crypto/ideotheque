@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="orbit-model"></div>',
     '<div data-fx="orbit-model" style="color:var(--ink)"></div>',
     { a11y: 'Dessin nommé, curseur de vitesse nommé ; mouvement arrêté si l\'animation est réduite.' }),
+  E('sensor-stream', 'État',
+    'Un capteur envoie ses mesures en direct : la courbe défile, avec la dernière valeur, le minimum et le maximum.',
+    'Prendre le pouls d\'une station de mesure.',
+    '- `data-fx-label`, `data-fx-start` (18), `data-fx-every` (600 ms)',
+    'Stations météo, laboratoires, objets connectés, tableaux de bord.',
+    'D\'afficher des données simulées sans le dire : branchez de vraies mesures.',
+    '<div data-fx="sensor-stream" data-fx-label="Température, station Nord"></div>',
+    '<div data-fx="sensor-stream" style="color:var(--ink)"></div>',
+    { a11y: 'Valeurs écrites, mise en pause par un bouton `aria-pressed` ; arrêt si l\'animation est réduite.' }),
 ];

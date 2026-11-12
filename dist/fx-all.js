@@ -19846,6 +19846,25 @@
       (function loop(n) { var dt = Math.min(.1, (n - last) / 1000); last = n; if (!U.reduced) P.forEach(function (p, i) { a[i] += dt * r.value / 12 * 360 / Math.pow(p[1], 1.5); R[i].style.transform = 'rotate(' + a[i] + 'deg)'; }); requestAnimationFrame(loop); })(last);
     }
   });
+
+  // Le flux en direct d'un capteur
+  FX.register('sensor-stream', {
+    setup: function (el) {
+      var D = [], v = U.num(el, 'fxStart', 18), N = 40, run = true;
+      for (var i = 0; i < N; i++) { v += U.rand(-.4, .4); D.push(v); }
+      el.innerHTML = '<div class="fx-sns-h"><span><i aria-hidden="true"></i>' + (el.dataset.fxLabel || 'Température, station Nord') + '</span><button type="button" aria-pressed="false">Pause</button></div><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="fx-sns-a"/><path class="fx-sns-l"/><circle r="1.6"/></svg><p aria-live="off"></p><small>Données simulées</small>';
+      var pa = el.querySelector('.fx-sns-a'), pl = el.querySelector('.fx-sns-l'), c = el.querySelector('circle'), p = el.querySelector('p'), b = el.querySelector('button');
+      var draw = function () {
+        var lo = Math.min.apply(null, D), hi = Math.max.apply(null, D), sp = hi - lo || 1, d = D.map(function (x, i) { return (i / (N - 1) * 100).toFixed(1) + ' ' + (36 - (x - lo) / sp * 32).toFixed(1); });
+        pl.setAttribute('d', 'M' + d.join('L')); pa.setAttribute('d', 'M' + d.join('L') + 'L100 40L0 40Z');
+        var e = d[N - 1].split(' '); c.setAttribute('cx', e[0]); c.setAttribute('cy', e[1]);
+        p.innerHTML = '<b>' + D[N - 1].toFixed(1).replace('.', ',') + ' °C</b> · min ' + lo.toFixed(1).replace('.', ',') + ' · max ' + hi.toFixed(1).replace('.', ',');
+      };
+      setInterval(function () { if (!run || U.reduced) return; v = U.clamp(v + U.rand(-.5, .5), 10, 30); D.push(v); D.shift(); draw(); }, U.num(el, 'fxEvery', 600));
+      b.addEventListener('click', function () { run = !run; b.setAttribute('aria-pressed', !run); b.textContent = run ? 'Pause' : 'Reprendre'; el.classList.toggle('fx-paused', !run); });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
