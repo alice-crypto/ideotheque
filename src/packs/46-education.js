@@ -171,4 +171,17 @@
       g.addEventListener('mouseover', hl); g.addEventListener('focusin', hl); g.addEventListener('click', hl);
     }
   });
+
+  // Une case d'élément chimique qui se retourne
+  FX.register('element-tile', {
+    setup: function (el) {
+      var E = [[1, 'H', 'Hydrogène', '1,008', 'Le plus léger de tous les éléments.', '#4a90d9'], [6, 'C', 'Carbone', '12,011', 'La base de la chimie du vivant.', '#5d6b78'], [8, 'O', 'Oxygène', '15,999', 'Environ 21 % de l\'air que nous respirons.', '#d0453a'], [26, 'Fe', 'Fer', '55,845', 'Le métal le plus utilisé au monde.', '#a0623b'], [79, 'Au', 'Or', '196,97', 'Ne s\'oxyde pas à l\'air libre.', '#c9a227']], k = 0;
+      el.innerHTML = '<button type="button" class="fx-elt"><span class="fx-elt-f"></span><span class="fx-elt-b"></span></button><div class="fx-elt-n" role="group" aria-label="Élément"></div>';
+      var c = el.querySelector('.fx-elt'), F = c.children, nav = el.querySelector('.fx-elt-n');
+      var show = function () { var e = E[k]; c.classList.remove('fx-turn'); c.style.setProperty('--fx-c', e[5]); F[0].innerHTML = '<small>' + e[0] + '</small><b>' + e[1] + '</b><span>' + e[2] + '</span><small>' + e[4 - 1] + '</small>'; F[1].textContent = e[4]; c.setAttribute('aria-label', e[2] + ', symbole ' + e[1] + ', numéro ' + e[0] + '. Retourner pour une anecdote'); nav.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === k); }); };
+      E.forEach(function (e, i) { var b = U.make('button', '', nav); b.type = 'button'; b.textContent = e[1]; b.addEventListener('click', function () { k = i; show(); }); });
+      c.addEventListener('click', function () { c.classList.toggle('fx-turn'); });
+      show();
+    }
+  });
 })(window.FX);
