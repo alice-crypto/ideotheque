@@ -171,4 +171,19 @@
       run();
     }
   });
+
+  // Deviner la langue d'un texte
+  FX.register('lang-detect', {
+    setup: function (el) {
+      var L = { 'Français': 'le la les des et est un une pour que dans pas', 'Anglais': 'the and is are of to in for not you that', 'Espagnol': 'el los las y es un una para que en por no', 'Allemand': 'der die das und ist ein eine nicht zu mit auf', 'Italien': 'il lo gli e è un una per che non della' };
+      el.innerHTML = '<textarea aria-label="Texte à analyser">The tide is coming in and the boats are back in the harbour.</textarea><div class="fx-lgd" aria-live="polite"></div><small>Détection simple par mots courants</small>';
+      var t = el.querySelector('textarea'), d = el.querySelector('.fx-lgd');
+      var run = function () {
+        var W = t.value.toLowerCase().match(/[\p{L}]+/gu) || [], S = Object.keys(L).map(function (k) { var set = L[k].split(' '); return [k, W.filter(function (w) { return set.indexOf(w) >= 0; }).length]; }).sort(function (a, b) { return b[1] - a[1]; }), tot = S.reduce(function (a, s) { return a + s[1]; }, 0);
+        d.innerHTML = tot ? S.slice(0, 3).map(function (s, i) { var q = s[1] / tot; return '<div class="' + (i ? '' : 'fx-top') + '" style="--fx-q:' + q + '"><span>' + s[0] + '</span><i></i><b>' + Math.round(q * 100) + ' %</b></div>'; }).join('') : '<p>Écrivez quelques mots…</p>';
+      };
+      t.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);

@@ -14421,6 +14421,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="summary-length"] small { opacity: .6; font-size: 9px; }
 @keyframes fx-summary-in { from { opacity: 0; clip-path: inset(0 0 100% 0); } }
 
+/* lang-detect : deviner la langue */
+[data-fx="lang-detect"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="lang-detect"] textarea { height: 46px; padding: 5px; font: 11px/1.4 system-ui, sans-serif; resize: vertical; box-sizing: border-box; width: 100%; }
+[data-fx="lang-detect"] .fx-lgd { display: grid; gap: 3px; min-height: 50px; }
+[data-fx="lang-detect"] .fx-lgd div { display: grid; grid-template-columns: 56px 1fr 32px; gap: 5px; align-items: center; }
+[data-fx="lang-detect"] .fx-lgd i { height: 8px; border-radius: 4px; background: linear-gradient(color-mix(in srgb, currentColor 35%, transparent), color-mix(in srgb, currentColor 35%, transparent)) no-repeat 0 0 / calc(var(--fx-q) * 100%) 100%, color-mix(in srgb, currentColor 8%, transparent); transition: background-size .3s var(--fx-ease-out); }
+[data-fx="lang-detect"] .fx-top { font-weight: 800; }
+[data-fx="lang-detect"] .fx-top i { background-image: linear-gradient(var(--fx-accent), var(--fx-accent)); }
+[data-fx="lang-detect"] .fx-lgd b { text-align: right; }
+[data-fx="lang-detect"] .fx-lgd p { margin: 0; opacity: .6; }
+[data-fx="lang-detect"] small { opacity: .55; font-size: 8px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

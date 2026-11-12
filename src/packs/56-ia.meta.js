@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="summary-length"></div>',
     '<div data-fx="summary-length" style="color:var(--ink)"></div>',
     { a11y: 'Curseur nommé avec une valeur en mots, résumé annoncé.' }),
+  E('lang-detect', 'Micro-interaction',
+    'La langue d\'un texte se devine en direct, les trois plus probables comparées en barres.',
+    'Le bon traducteur, choisi d\'office.',
+    'Aucun réglage. Cinq langues reconnues par leurs mots courants.',
+    'Formulaires multilingues, outils de traduction, démonstrations.',
+    'De s\'y fier sur un texte très court : quelques mots ne suffisent pas.',
+    '<div data-fx="lang-detect"></div>',
+    '<div data-fx="lang-detect" style="color:var(--ink)"></div>',
+    { a11y: 'Champ nommé, résultats écrits en pourcentage et annoncés.' }),
 ];
