@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="consent-purposes"></div>',
     '<div data-fx="consent-purposes" style="color:var(--ink)"></div>',
     { a11y: 'Interrupteurs natifs `role="switch"` étiquetés, choix annoncés.' }),
+  E('legal-tldr', 'Présentation',
+    'Les points clés de conditions générales s\'alignent, avantages et points d\'attention, chacun avec son article.',
+    'Comprendre ce qu\'on accepte, en trente secondes.',
+    '- `data-fx-items` : « ✓ ou !:point:renvoi » séparés par `|`',
+    'Conditions générales, contrats d\'abonnement, politiques de confidentialité.',
+    'Un résumé qui omet un point défavorable : il doit être loyal.',
+    '<div data-fx="legal-tldr" data-fx-items="✓:Résiliation en un clic:Art. 7"></div>',
+    '<div data-fx="legal-tldr" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Liste textuelle, nature du point écrite par le texte lui-même, renvois en liens.' }),
 ];

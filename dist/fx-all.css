@@ -12413,6 +12413,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="consent-purposes"] .fx-cnp-s { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 [data-fx="consent-purposes"] output { min-height: 1.3em; font-weight: 700; }
 
+/* legal-tldr : l'essentiel */
+[data-fx="legal-tldr"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); padding: 9px; border-radius: 8px; background: color-mix(in srgb, currentColor 6%, transparent); font-size: 11px; box-sizing: border-box; }
+[data-fx="legal-tldr"] > b { font-size: 12px; }
+[data-fx="legal-tldr"] ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+[data-fx="legal-tldr"] li { display: grid; grid-template-columns: 18px 1fr auto; gap: 6px; align-items: start; opacity: 0; transform: translateX(-6px); transition: opacity .35s calc(var(--fx-i) * 110ms), transform .35s calc(var(--fx-i) * 110ms); }
+.fx-in[data-fx="legal-tldr"] li { opacity: 1; transform: none; }
+[data-fx="legal-tldr"] li i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--fx-up, #2eaf63); color: #fff; font-style: normal; font-weight: 900; font-size: 10px; }
+[data-fx="legal-tldr"] .fx-warn i { background: var(--fx-warn, #e8930c); }
+[data-fx="legal-tldr"] li a { color: inherit; font-size: 9px; opacity: .7; white-space: nowrap; }
+[data-fx="legal-tldr"] small { opacity: .6; font-size: 9px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

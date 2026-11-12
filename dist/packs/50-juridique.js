@@ -76,4 +76,13 @@
       el.querySelector('.fx-cnp-s').addEventListener('click', save);
     }
   });
+
+  // L'essentiel de conditions générales, en points clés
+  FX.register('legal-tldr', {
+    entrance: true,
+    setup: function (el) {
+      var P = (el.dataset.fxItems || '✓:Vous pouvez résilier à tout moment, en un clic.:Art. 7|✓:Vos données ne sont pas revendues.:Art. 9|!:Le prix peut évoluer, avec un préavis d\'un mois.:Art. 5').split('|').map(function (r) { return r.split(':'); });
+      el.innerHTML = '<b>Ce qu\'il faut retenir</b><ul>' + P.map(function (p, i) { return '<li class="' + (p[0] === '!' ? 'fx-warn' : '') + '" style="--fx-i:' + i + '"><i aria-hidden="true">' + p[0] + '</i><span>' + p[1] + '</span><a href="#">' + p[2] + '</a></li>'; }).join('') + '</ul><small>Résumé indicatif : seul le texte complet fait foi.</small>';
+    }
+  });
 })(window.FX);
