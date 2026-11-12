@@ -198,4 +198,18 @@
       run();
     }
   });
+
+  // Extraire le texte d'un ticket, zone par zone
+  FX.register('ocr-scan', {
+    entrance: true,
+    setup: function (el) {
+      var Z = (el.dataset.fxItems || 'BOULANGERIE DU PORT|Baguette 1,20|Croissant x2 2,40|TOTAL 3,60 €').split('|');
+      el.innerHTML = '<div class="fx-ocr"><i class="fx-ocr-l" aria-hidden="true"></i>' + Z.map(function (z, i) { return '<span style="--fx-i:' + i + '">' + z + '</span>'; }).join('') + '</div><pre aria-live="off"></pre>';
+      el._fxZ = Z;
+    },
+    enter: function (el) {
+      var pre = el.querySelector('pre'), Z = el._fxZ, run = (el._fxRun || 0) + 1; el._fxRun = run; pre.textContent = '';
+      Z.forEach(function (z, i) { setTimeout(function () { if (run === el._fxRun) pre.textContent += z + '\n'; if (i === Z.length - 1) pre.setAttribute('aria-live', 'polite'); }, U.reduced ? 0 : 500 + i * 450); });
+    }
+  });
 })(window.FX);
