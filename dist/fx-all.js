@@ -20264,6 +20264,18 @@
       el.innerHTML = S.map(function (s, i) { var ini = s[0].split(' ').map(function (w) { return w[0]; }).join(''); return '<div class="fx-spg" tabindex="0" style="--fx-c:' + C[i % 4] + ';--fx-i:' + i + '"><i aria-hidden="true">' + ini + '</i><b>' + s[0] + '</b><small>' + s[1] + '</small><p>' + s[2] + '</p></div>'; }).join('') + '<em>Intervenants fictifs</em>';
     }
   });
+
+  // Répondre à une invitation : oui, peut-être, non
+  FX.register('rsvp-toggle', {
+    setup: function (el) {
+      var C = { 'Oui': U.num(el, 'fxYes', 23), 'Peut-être': U.num(el, 'fxMaybe', 8), 'Non': U.num(el, 'fxNo', 4) }, me = null;
+      el.innerHTML = '<p>' + (el.dataset.fxQuestion || 'Serez-vous là samedi ?') + '</p><div class="fx-rsv" role="radiogroup" aria-label="Votre réponse"></div><div class="fx-rsv-s" aria-hidden="true"></div><small aria-live="polite"></small>';
+      var g = el.querySelector('.fx-rsv'), st = el.querySelector('.fx-rsv-s'), s = el.querySelector('small');
+      var draw = function () { g.querySelectorAll('button').forEach(function (b) { var k = b.dataset.k; b.setAttribute('aria-checked', k === me); b.querySelector('b').textContent = C[k]; }); var n = Math.min(6, C['Oui']); st.innerHTML = ''; for (var i = 0; i < n; i++) { var a = U.make('i', i === n - 1 && me === 'Oui' ? 'fx-me' : '', st); a.textContent = i === n - 1 && me === 'Oui' ? 'Moi' : ''; a.style.setProperty('--fx-h', i * 50); } s.textContent = me ? 'Réponse enregistrée : ' + me.toLowerCase() : 'Les autres réponses sont fictives.'; };
+      Object.keys(C).forEach(function (k) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.k = k; b.innerHTML = k + ' <b></b>'; b.addEventListener('click', function () { if (me) C[me]--; me = me === k ? null : k; if (me) C[me]++; draw(); }); });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

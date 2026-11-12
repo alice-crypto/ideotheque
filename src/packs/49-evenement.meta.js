@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="speaker-grid" data-fx-items="Inès Faure:Climat:Bio…"></div>',
     '<div data-fx="speaker-grid" style="color:var(--ink)"></div>',
     { a11y: 'Vignettes focalisables, biographie présente dans le texte de la page.' }),
+  E('rsvp-toggle', 'Micro-interaction',
+    'On répond à une invitation ; les compteurs se mettent à jour et son avatar rejoint la pile des « oui ».',
+    'Rejoindre la bande, d\'un clic.',
+    '- `data-fx-question`, `data-fx-yes` (23), `data-fx-maybe` (8), `data-fx-no` (4)',
+    'Événements, associations, apéros d\'équipe, mariages.',
+    'D\'afficher qui a répondu « non » : seul le compte est public.',
+    '<div data-fx="rsvp-toggle" data-fx-question="Serez-vous là samedi ?"></div>',
+    '<div data-fx="rsvp-toggle" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, réponse annoncée.' }),
 ];
