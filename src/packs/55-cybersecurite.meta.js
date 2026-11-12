@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="secure-wipe"></div>',
     '<div data-fx="secure-wipe" style="color:var(--ink)"></div>',
     { a11y: 'Confirmation demandée avant l\'action, avancement annoncé en région `status`.' }),
+  E('scam-quiz', 'Micro-interaction',
+    'Un message s\'affiche ; on décide s\'il s\'agit d\'une arnaque, puis l\'explication tombe.',
+    'S\'entraîner à flairer l\'arnaque avant qu\'elle n\'arrive.',
+    '- `data-fx-data` : JSON `[[message, 1 si arnaque, explication], …]`',
+    'Sensibilisation, banques, associations d\'aide aux seniors, écoles.',
+    'D\'utiliser de vrais numéros ou de vraies marques dans les exemples.',
+    '<div data-fx="scam-quiz"></div>',
+    '<div data-fx="scam-quiz" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons explicites, explication annoncée, focus remis sur la question suivante.' }),
 ];

@@ -14245,6 +14245,21 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="secure-wipe"].fx-done p { color: var(--fx-up, #2eaf63); font-weight: 700; }
 @keyframes fx-wipe-hit { from { background: #fff; } }
 
+/* scam-quiz : arnaque ou pas */
+[data-fx="scam-quiz"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="scam-quiz"] small { opacity: .6; }
+[data-fx="scam-quiz"] blockquote { margin: 0; padding: 7px 9px; border-radius: 10px 10px 10px 2px; background: color-mix(in srgb, currentColor 8%, transparent); font-size: 11px; line-height: 1.4; }
+[data-fx="scam-quiz"] .fx-scq { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+[data-fx="scam-quiz"] .fx-scq button { padding: 6px; border: 1.5px solid currentColor; border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="scam-quiz"] .fx-scq button:disabled { opacity: .45; cursor: default; }
+[data-fx="scam-quiz"] .fx-scq .fx-ok { opacity: 1; border-color: var(--fx-up, #2eaf63); background: color-mix(in srgb, var(--fx-up, #2eaf63) 22%, transparent); }
+[data-fx="scam-quiz"] .fx-scq .fx-ko { opacity: 1; border-color: var(--fx-down, #d0261c); background: color-mix(in srgb, var(--fx-down, #d0261c) 20%, transparent); animation: fx-scam-ko .3s; }
+[data-fx="scam-quiz"] p { margin: 0; line-height: 1.4; }
+[data-fx="scam-quiz"] p:not(:empty) { animation: fx-scam-in .3s var(--fx-ease-out); }
+[data-fx="scam-quiz"] .fx-scq-n { margin-left: 3px; padding: 1px 8px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; cursor: pointer; }
+@keyframes fx-scam-ko { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes fx-scam-in { from { opacity: 0; transform: translateY(-4px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

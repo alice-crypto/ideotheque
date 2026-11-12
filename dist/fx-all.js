@@ -22389,6 +22389,15 @@
       });
     }
   });
+
+  // Arnaque ou pas ? Un quiz de sensibilisation
+  FX.register('scam-quiz', {
+    setup: function (el) {
+      var Q = JSON.parse(el.dataset.fxData || '[["SMS : « Votre colis est bloqué, payez 1,99 € ici : lien-court.example »",1,"Les transporteurs ne réclament pas de frais par SMS avec un lien raccourci."],["Courriel de votre mutuelle vous invitant à vous connecter à votre espace habituel, sans lien.",0,"Pas de lien, pas d\'urgence, pas de demande de données : c\'est rassurant."],["Appel : « Ici votre banque, donnez-moi le code reçu par SMS pour annuler une fraude. »",1,"Votre banque ne vous demandera jamais un code reçu par SMS."]]'), k = 0, sc = 0;
+      var show = function () { var q = Q[k]; el.innerHTML = '<small>' + (k + 1) + ' / ' + Q.length + ' · score ' + sc + '</small><blockquote>' + q[0] + '</blockquote><div class="fx-scq"><button type="button" data-v="1">🚩 Arnaque</button><button type="button" data-v="0">✅ Fiable</button></div><p aria-live="polite"></p>'; el.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () { var ok = +b.dataset.v === q[1]; if (ok) sc++; el.querySelectorAll('[data-v]').forEach(function (x) { x.disabled = true; }); b.classList.add(ok ? 'fx-ok' : 'fx-ko'); var p = el.querySelector('p'); p.innerHTML = '<b>' + (ok ? 'Bien vu !' : 'Raté.') + '</b> ' + q[2] + ' <button type="button" class="fx-scq-n">' + (k < Q.length - 1 ? 'Suivant' : 'Recommencer') + '</button>'; p.querySelector('.fx-scq-n').addEventListener('click', function () { k = (k + 1) % Q.length; if (!k) sc = 0; show(); el.querySelector('[data-v]').focus(); }); }); }); };
+      show();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
