@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="remote-days" data-fx-days="2"></div>',
     '<div data-fx="remote-days" style="color:var(--ink)"></div>',
     { a11y: 'Curseur étiqueté, chaque jour nommé en mots, résumé annoncé.' }),
+  E('culture-values', 'Présentation',
+    'Les valeurs d\'une équipe défilent, chacune avec une preuve concrète en dessous.',
+    'Des valeurs qui se vérifient, pas des slogans.',
+    '- `data-fx-data` : JSON `[[valeur, preuve], …]`',
+    'Sites carrières, livrets d\'accueil, présentations d\'entreprise.',
+    'Des valeurs sans preuve : la carte perd toute crédibilité.',
+    '<div data-fx="culture-values"></div>',
+    '<div data-fx="culture-values" style="color:var(--ink)"></div>',
+    { trigger: 'Valeur suivante', a11y: 'Zone annoncée, défilement suspendu au survol et au focus, points nommés.' }),
 ];

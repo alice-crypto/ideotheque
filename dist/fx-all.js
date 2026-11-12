@@ -21376,6 +21376,21 @@
       run();
     }
   });
+
+  // Les valeurs de l'équipe, chacune avec une preuve
+  FX.register('culture-values', {
+    setup: function (el) {
+      var V = JSON.parse(el.dataset.fxData || '[["Transparence","Les salaires sont publiés en interne."],["Entraide","Chaque recrue a un binôme pendant trois mois."],["Équilibre","Pas de réunion après 17 h."],["Curiosité","Un vendredi par mois pour apprendre."]]'), k = 0;
+      el.innerHTML = '<div class="fx-cuv" aria-live="polite"></div><div class="fx-cuv-n">' + V.map(function (v, i) { return '<button type="button" aria-label="' + v[0] + '"></button>'; }).join('') + '</div>';
+      var box = el.querySelector('.fx-cuv'), N = el.querySelectorAll('.fx-cuv-n button');
+      var show = function (i) { k = i; box.innerHTML = '<b>' + V[k][0] + '</b><p>' + V[k][1] + '</p>'; box.classList.remove('fx-go'); void box.offsetWidth; box.classList.add('fx-go'); N.forEach(function (n, j) { n.setAttribute('aria-current', j === k); }); };
+      N.forEach(function (n, i) { n.addEventListener('click', function () { show(i); }); });
+      el._fxNext = function () { show((k + 1) % V.length); };
+      setInterval(function () { if (!U.reduced && !el.matches(':hover, :focus-within')) el._fxNext(); }, 3500);
+      show(0);
+    },
+    trigger: function (el) { el._fxNext(); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

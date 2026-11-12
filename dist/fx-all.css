@@ -13268,6 +13268,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-remote-hop { 50% { transform: translateY(-5px); } }
 @keyframes fx-remote-hop2 { 50% { transform: translateY(-5px); } }
 
+/* culture-values : les valeurs de l'équipe */
+[data-fx="culture-values"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="culture-values"] .fx-cuv { min-height: 70px; padding: 10px; border-radius: 10px; background: linear-gradient(135deg, color-mix(in srgb, var(--fx-accent) 22%, transparent), transparent); }
+[data-fx="culture-values"] .fx-cuv b { display: block; font: 900 20px/1.1 system-ui, sans-serif; }
+[data-fx="culture-values"] .fx-cuv p { margin: 4px 0 0; }
+[data-fx="culture-values"] .fx-cuv.fx-go b { animation: fx-values-up .45s var(--fx-ease-out); }
+[data-fx="culture-values"] .fx-cuv.fx-go p { animation: fx-values-up .45s var(--fx-ease-out) .12s backwards; }
+[data-fx="culture-values"] .fx-cuv-n { display: flex; gap: 5px; justify-content: center; }
+[data-fx="culture-values"] .fx-cuv-n button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px; background: color-mix(in srgb, currentColor 25%, transparent); cursor: pointer; transition: width .3s; }
+[data-fx="culture-values"] .fx-cuv-n [aria-current="true"] { width: 20px; background: var(--fx-accent); }
+@keyframes fx-values-up { from { opacity: 0; transform: translateY(8px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
