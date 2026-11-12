@@ -19260,6 +19260,23 @@
       show();
     }
   });
+
+  // Des indices qui se révèlent un par un
+  FX.register('hint-ladder', {
+    setup: function (el) {
+      var q = el.dataset.fxQuestion || 'Je suis un nombre premier compris entre 20 et 30, et mes chiffres font 11 en tout.', H = (el.dataset.fxItems || 'Il n\'y en a que deux possibles : 23 et 29.|L\'un des deux fait 5 en tout.').split('|'), a = el.dataset.fxAnswer || '29', k = 0;
+      el.innerHTML = '<p>' + q + '</p><ol aria-live="polite"></ol><button type="button"></button>';
+      var ol = el.querySelector('ol'), b = el.querySelector('button');
+      var lab = function () { b.textContent = k < H.length ? 'Indice ' + (k + 1) + ' / ' + H.length : k === H.length ? 'Voir la réponse' : 'Recommencer'; };
+      b.addEventListener('click', function () {
+        if (k < H.length) U.make('li', '', ol).textContent = H[k];
+        else if (k === H.length) { var li = U.make('li', 'fx-ans', ol); li.textContent = 'Réponse : ' + a; }
+        else { ol.innerHTML = ''; k = -1; }
+        k++; lab();
+      });
+      lab();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

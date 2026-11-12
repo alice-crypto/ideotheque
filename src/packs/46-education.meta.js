@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="conjugation-table" data-fx-items="chanter|parler"></div>',
     '<div data-fx="conjugation-table" style="color:var(--ink)"></div>',
     { a11y: 'Vrai tableau avec légende, menu nommé.' }),
+  E('hint-ladder', 'Micro-interaction',
+    'Des indices se révèlent un par un, puis la réponse, pour chercher sans rester bloqué.',
+    'Un coup de pouce, pas la solution toute faite.',
+    '- `data-fx-question`, `data-fx-items` : indices séparés par `|`, `data-fx-answer`',
+    'Exercices en ligne, énigmes, escape games pédagogiques.',
+    'De montrer la réponse d\'emblée : l\'intérêt est de chercher.',
+    '<div data-fx="hint-ladder" data-fx-question="…" data-fx-items="Indice 1|Indice 2" data-fx-answer="29"></div>',
+    '<div data-fx="hint-ladder" style="color:var(--ink)"></div>',
+    { a11y: 'Indices annoncés à leur apparition, bouton qui dit l\'étape.' }),
 ];
