@@ -127,4 +127,15 @@
       draw();
     }
   });
+
+  // Donner son avis sur une session, en un toucher
+  FX.register('session-feedback', {
+    setup: function (el) {
+      var F = [['😞', 'Décevant'], ['😐', 'Moyen'], ['🙂', 'Bien'], ['😃', 'Très bien'], ['🤩', 'Excellent']];
+      el.innerHTML = '<p>' + (el.dataset.fxQuestion || 'Qu\'avez-vous pensé de cette session ?') + '</p><div class="fx-ssf" role="radiogroup" aria-label="Note">' + F.map(function (f, i) { return '<button type="button" role="radio" aria-checked="false" aria-label="' + f[1] + '" style="--fx-i:' + i + '">' + f[0] + '</button>'; }).join('') + '</div><form hidden><input aria-label="Commentaire facultatif" placeholder="Un mot ? (facultatif)"><button>Envoyer</button></form><output aria-live="polite"></output>';
+      var B = el.querySelectorAll('[role=radio]'), f = el.querySelector('form'), o = el.querySelector('output'), k = -1;
+      B.forEach(function (b, i) { b.addEventListener('click', function () { k = i; B.forEach(function (x, j) { x.setAttribute('aria-checked', j === i); }); f.hidden = false; o.textContent = F[i][1] + ', merci !'; }); });
+      f.addEventListener('submit', function (e) { e.preventDefault(); el.dispatchEvent(new CustomEvent('fx:feedback', { bubbles: true, detail: { note: k + 1, comment: f.querySelector('input').value } })); f.hidden = true; o.textContent = 'Avis envoyé, merci pour votre retour.'; el.classList.add('fx-sent'); });
+    }
+  });
 })(window.FX);

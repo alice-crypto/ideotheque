@@ -12174,6 +12174,22 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="waitlist-position"].fx-won .fx-wlp i { background: var(--fx-up, #2eaf63); }
 @keyframes fx-wait-drop { from { transform: translateY(-12px); opacity: 0; } }
 
+/* session-feedback : un avis express */
+[data-fx="session-feedback"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="session-feedback"] p { margin: 0; font-weight: 700; }
+[data-fx="session-feedback"] .fx-ssf { display: flex; justify-content: space-between; }
+[data-fx="session-feedback"] .fx-ssf button { padding: 2px; border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; filter: grayscale(.4); transition: transform .3s var(--fx-ease-spring), opacity .3s, filter .3s; }
+[data-fx="session-feedback"] .fx-ssf button:hover { transform: scale(1.15); filter: none; }
+[data-fx="session-feedback"] .fx-ssf:has([aria-checked="true"]) button { opacity: .35; }
+[data-fx="session-feedback"] .fx-ssf [aria-checked="true"] { opacity: 1 !important; filter: none; transform: scale(1.35); animation: fx-feedback-hop .5s var(--fx-ease-spring); }
+[data-fx="session-feedback"] form { display: flex; gap: 3px; animation: fx-feedback-in .3s var(--fx-ease-out); }
+[data-fx="session-feedback"] form[hidden] { display: none; }
+[data-fx="session-feedback"] input { flex: 1; min-width: 0; padding: 4px; font: inherit; }
+[data-fx="session-feedback"] form button { padding: 4px 9px; border: 0; border-radius: 5px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="session-feedback"] output { min-height: 1.3em; font-weight: 700; }
+@keyframes fx-feedback-hop { 40% { transform: scale(1.35) translateY(-6px); } }
+@keyframes fx-feedback-in { from { opacity: 0; transform: translateY(-4px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

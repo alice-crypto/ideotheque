@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="waitlist-position" data-fx-position="14"></div>',
     '<div data-fx="waitlist-position" style="color:var(--ink)"></div>',
     { a11y: 'Rang annoncé, chances écrites en toutes lettres.' }),
+  E('session-feedback', 'Micro-interaction',
+    'Cinq visages pour noter une session d\'un toucher, puis un commentaire facultatif.',
+    'Donner son avis sans remplir un formulaire.',
+    '- `data-fx-question`\n- événement `fx:feedback`',
+    'Conférences, formations, ateliers, service client.',
+    'De rendre le commentaire obligatoire : la note seule doit suffire.',
+    '<div data-fx="session-feedback"></div>',
+    '<div data-fx="session-feedback" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, chaque visage a un libellé en mots.' }),
 ];
