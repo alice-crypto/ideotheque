@@ -223,3 +223,17 @@
 [data-fx="training-path"] li button:disabled i::after { content: '🔒'; position: absolute; font-size: 7px; transform: translate(9px, 8px); }
 [data-fx="training-path"] p { margin: 0; }
 @keyframes fx-training-next { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--fx-accent) 30%, transparent); } }
+
+/* headcount-bars : l'évolution des effectifs */
+[data-fx="headcount-bars"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 215px)); font-size: 9px; }
+[data-fx="headcount-bars"] .fx-hcb { display: flex; gap: 8px; align-items: flex-end; height: 120px; }
+[data-fx="headcount-bars"] .fx-hcb > div { flex: 1; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; height: 100%; }
+[data-fx="headcount-bars"] .fx-hcb > div > b { align-self: end; font-size: 11px; opacity: 0; transition: opacity .3s calc(var(--fx-i) * 150ms + 500ms); }
+.fx-in[data-fx="headcount-bars"] .fx-hcb > div > b { opacity: 1; }
+[data-fx="headcount-bars"] .fx-hcb span { display: flex; flex-direction: column-reverse; align-self: end; width: 100%; border-radius: 4px 4px 0 0; overflow: hidden; transform: scaleY(0); transform-origin: bottom; transition: transform .5s var(--fx-ease-out) calc(var(--fx-i) * 150ms); }
+.fx-in[data-fx="headcount-bars"] .fx-hcb span { transform: none; }
+[data-fx="headcount-bars"] .fx-hcb i { display: block; border-top: 1px solid #fff6; }
+[data-fx="headcount-bars"] .fx-hcb small { opacity: .7; }
+[data-fx="headcount-bars"] .fx-hcb-l { display: flex; gap: 8px; }
+[data-fx="headcount-bars"] .fx-hcb-l i { display: inline-block; width: 8px; height: 8px; margin-right: 3px; border-radius: 2px; }
+[data-fx="headcount-bars"] > small { opacity: .55; }
