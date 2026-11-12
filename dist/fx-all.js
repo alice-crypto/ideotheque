@@ -20404,6 +20404,19 @@
       draw();
     }
   });
+
+  // Une carte « réservez la date », avec ajout à l'agenda
+  FX.register('save-the-date', {
+    setup: function (el) {
+      var t = el.dataset.fxTitle || 'Fête du Port', d = el.dataset.fxDate ? new Date(el.dataset.fxDate) : new Date(Date.now() + 45 * 864e5), place = el.dataset.fxPlace || 'Quai des Pêcheurs';
+      el.innerHTML = '<small>Réservez la date</small><div class="fx-std"><b>' + d.getDate() + '</b><span>' + d.toLocaleDateString('fr-FR', { month: 'long' }) + '</span></div><strong>' + t + '</strong><em>' + place + ' · événement fictif</em><button type="button">📅 Ajouter à mon agenda</button>';
+      el.querySelector('button').addEventListener('click', function () {
+        var f = function (x) { return x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'; }, e = new Date(+d + 3 * 36e5);
+        var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ideotheque//save-the-date//FR', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@ideotheque', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(d), 'DTEND:' + f(e), 'SUMMARY:' + t, 'LOCATION:' + place, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = t.replace(/\W+/g, '-').toLowerCase() + '.ics'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

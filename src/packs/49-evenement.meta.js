@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="ticket-tiers" data-fx-items="Lève-tôt:19:0|Normal:29:120"></div>',
     '<div data-fx="ticket-tiers" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, tarifs épuisés désactivés, quantité et total annoncés.' }),
+  E('save-the-date', 'Micro-interaction',
+    'Une carte « réservez la date » s\'ouvre et propose d\'ajouter l\'événement à son agenda.',
+    'Ne plus pouvoir dire « je ne savais pas ».',
+    '- `data-fx-title`, `data-fx-date` (ISO), `data-fx-place`',
+    'Mariages, festivals, assemblées, lancements.',
+    'D\'oublier le fuseau horaire : le fichier utilise l\'heure universelle.',
+    '<div data-fx="save-the-date" data-fx-title="Fête du Port" data-fx-date="2027-07-03T18:00"></div>',
+    '<div data-fx="save-the-date"></div>',
+    { a11y: 'Date en texte réel, bouton explicite ; le fichier d\'agenda est au format standard.' }),
 ];
