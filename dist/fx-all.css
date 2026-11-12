@@ -13619,6 +13619,21 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="storage-donut"] li span { margin-left: auto; font-weight: 700; }
 [data-fx="storage-donut"] .fx-dim { opacity: .25; }
 
+/* audit-log : le journal d'activité */
+[data-fx="audit-log"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="audit-log"] select { justify-self: start; padding: 3px; font: inherit; }
+[data-fx="audit-log"] ol { display: grid; gap: 4px; margin: 0; padding: 0 0 0 4px; list-style: none; border-left: 2px solid color-mix(in srgb, currentColor 15%, transparent); }
+[data-fx="audit-log"] li { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: 4px; padding-left: 8px; animation: fx-audit-in .3s var(--fx-ease-out) calc(var(--fx-i) * 50ms) backwards; }
+[data-fx="audit-log"] li::before { content: ''; position: absolute; left: -10px; top: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--fx-c, #8a8f98); }
+[data-fx="audit-log"] .fx-al-connexion { --fx-c: #2d6fd2; }
+[data-fx="audit-log"] .fx-al-modification { --fx-c: #e8930c; }
+[data-fx="audit-log"] .fx-al-suppression { --fx-c: #d0261c; }
+[data-fx="audit-log"] .fx-al-invitation { --fx-c: #2eaf63; }
+[data-fx="audit-log"] time { opacity: .6; font-variant-numeric: tabular-nums; }
+[data-fx="audit-log"] li small { display: block; opacity: .65; }
+[data-fx="audit-log"] > small { opacity: .5; font-size: 8px; }
+@keyframes fx-audit-in { from { opacity: 0; transform: translateX(-5px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

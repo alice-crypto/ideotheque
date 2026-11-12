@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="storage-donut" data-fx-items="Vidéos:1.9:#ff6a3d" data-fx-capacity="5"></div>',
     '<div data-fx="storage-donut" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Valeurs écrites dans la légende, focalisable ; l\'anneau est décoratif.' }),
+  E('audit-log', 'Navigation',
+    'Un journal d\'activité liste qui a fait quoi et quand, filtrable par type d\'action.',
+    'Savoir ce qui s\'est passé, sans enquête.',
+    '- `data-fx-items` : « hh:mm:auteur:type:détail » séparés par `|`',
+    'Logiciels en ligne, administration, conformité.',
+    'D\'y exposer des données sensibles : le détail doit rester minimal.',
+    '<div data-fx="audit-log"></div>',
+    '<div data-fx="audit-log" style="color:var(--ink)"></div>',
+    { a11y: 'Menu de filtre nommé, liste ordonnée annoncée, type écrit en mot.' }),
 ];

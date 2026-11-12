@@ -21695,6 +21695,18 @@
       el.querySelectorAll('li').forEach(function (li) { ['mouseenter', 'focus'].forEach(function (e) { li.addEventListener(e, function () { hl(li.dataset.i); }); }); ['mouseleave', 'blur'].forEach(function (e) { li.addEventListener(e, function () { hl(null); }); }); });
     }
   });
+
+  // Le journal d'activité d'un espace
+  FX.register('audit-log', {
+    setup: function (el) {
+      var A = (el.dataset.fxItems || '10:42:Lou:connexion:depuis Nantes|10:15:Noé:modification:Projet « Site »|09:58:Sami:suppression:Fichier brouillon.pdf|09:30:Lou:invitation:inès@exemple.fr').split('|').map(function (r) { var p = r.split(':'); return [p[0] + ':' + p[1], p[2], p[3], p.slice(4).join(':')]; }), T = ['toutes', 'connexion', 'modification', 'suppression', 'invitation'];
+      el.innerHTML = '<select aria-label="Type d\'action">' + T.map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select><ol aria-live="polite"></ol><small>Journal fictif</small>';
+      var s = el.querySelector('select'), ol = el.querySelector('ol');
+      var draw = function () { ol.innerHTML = A.filter(function (a) { return s.value === 'toutes' || a[2] === s.value; }).map(function (a, i) { return '<li class="fx-al-' + a[2] + '" style="--fx-i:' + i + '"><time>' + a[0] + '</time><span><b>' + a[1] + '</b> · ' + a[2] + '<small>' + a[3] + '</small></span></li>'; }).join('') || '<li>Aucune action</li>'; };
+      s.addEventListener('change', draw);
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
