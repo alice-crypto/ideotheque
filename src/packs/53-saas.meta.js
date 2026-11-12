@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="webhook-log"></div>',
     '<div data-fx="webhook-log" style="color:var(--ink)"></div>',
     { a11y: 'Journal annoncé, codes écrits en chiffres.' }),
+  E('plan-upgrade', 'Micro-interaction',
+    'Deux offres se comparent côte à côte, avec le surcoût exact au prorata du mois en cours.',
+    'Monter en gamme en sachant exactement ce qu\'on paie.',
+    'Aucun réglage. Offres et tarifs décrits dans le code.',
+    'Logiciels en ligne, abonnements, hébergement.',
+    'De facturer un mois plein sans le dire : le prorata est affiché.',
+    '<div data-fx="plan-upgrade"></div>',
+    '<div data-fx="plan-upgrade" style="color:var(--ink)"></div>',
+    { a11y: 'Offres en texte, montant écrit, confirmation annoncée.' }),
 ];
