@@ -84,4 +84,16 @@
       el.querySelector('[data-a="d"]').addEventListener('click', function () { if (!last) { anim('Chiffrez d\'abord un message.'); return; } key().then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: last[0] }, k, last[1]); }).then(function (p) { anim('« ' + new TextDecoder().decode(p) + ' »'); }, function () { anim('Échec : la phrase secrète ne correspond pas.'); }); });
     }
   });
+
+  // Le score de sécurité de son compte
+  FX.register('security-score', {
+    setup: function (el) {
+      var M = (el.dataset.fxItems || 'Double authentification:35:1|Mot de passe unique:25:1|Adresse de secours:15:0|Codes de récupération:15:0|Alertes de connexion:10:0').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], p[2] === '1']; });
+      el.innerHTML = '<div class="fx-scs"><svg viewBox="0 0 36 36" aria-hidden="true"><circle r="15" cx="18" cy="18"/><circle r="15" cx="18" cy="18" pathLength="100"/></svg><b aria-live="polite"></b></div><ul></ul><p aria-live="polite"></p>';
+      var ul = el.querySelector('ul'), b = el.querySelector('.fx-scs b'), p = el.querySelector('p');
+      M.forEach(function (m) { var li = U.make('li', '', ul); li.innerHTML = '<label><input type="checkbox"' + (m[2] ? ' checked' : '') + '> ' + m[0] + ' <small>+' + m[1] + '</small></label>'; li.querySelector('input').addEventListener('change', function (e) { m[2] = e.target.checked; run(); }); });
+      var run = function () { var s = M.reduce(function (a, m) { return a + (m[2] ? m[1] : 0); }, 0), nx = M.filter(function (m) { return !m[2]; }).sort(function (a, c) { return c[1] - a[1]; })[0]; el.style.setProperty('--fx-q', s / 100); el.dataset.fxLevel = s >= 80 ? 'high' : s >= 50 ? 'mid' : 'low'; b.textContent = s; p.textContent = nx ? 'Prochaine étape : ' + nx[0].toLowerCase() + ' (+' + nx[1] + ')' : 'Votre compte est très bien protégé.'; };
+      run();
+    }
+  });
 })(window.FX);
