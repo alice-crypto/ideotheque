@@ -19728,6 +19728,27 @@
       });
     }
   });
+
+  // Une lunette qui grossit le ciel sous le pointeur
+  FX.register('telescope-view', {
+    setup: function (el) {
+      var W = 240, H = 150, cv = document.createElement('canvas'), x = cv.getContext('2d'), seed = 3, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      cv.width = W * 2; cv.height = H * 2;
+      x.fillStyle = '#05060f'; x.fillRect(0, 0, W * 2, H * 2);
+      var g = x.createRadialGradient(330, 110, 0, 330, 110, 60); g.addColorStop(0, '#6c5ce755'); g.addColorStop(1, 'transparent'); x.fillStyle = g; x.fillRect(0, 0, W * 2, H * 2);
+      for (var i = 0; i < 420; i++) { var r = rnd() < .92 ? rnd() * .9 + .2 : rnd() * 1.6 + 1; x.fillStyle = ['#fff', '#cfe0ff', '#ffe8c4'][Math.floor(rnd() * 3)]; x.globalAlpha = .4 + rnd() * .6; x.beginPath(); x.arc(rnd() * W * 2, rnd() * H * 2, r, 0, 7); x.fill(); }
+      var url = cv.toDataURL();
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Champ d\'étoiles fictif, avec une lunette grossissante');
+      el.tabIndex = 0;
+      el.style.backgroundImage = 'url(' + url + ')';
+      var lens = U.make('div', 'fx-tlv', el), lx = W / 2, ly = H / 2, z = 2.5;
+      lens.style.backgroundImage = 'url(' + url + ')';
+      var put = function () { lens.style.left = lx + 'px'; lens.style.top = ly + 'px'; lens.style.backgroundSize = W * z + 'px ' + H * z + 'px'; lens.style.backgroundPosition = (-lx * z + 40) + 'px ' + (-ly * z + 40) + 'px'; };
+      el.addEventListener('pointermove', function (e) { var R = el.getBoundingClientRect(); lx = U.clamp(e.clientX - R.left, 0, W); ly = U.clamp(e.clientY - R.top, 0, H); put(); });
+      el.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key]; if (d) { e.preventDefault(); lx = U.clamp(lx + d[0], 0, W); ly = U.clamp(ly + d[1], 0, H); put(); } });
+      put();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

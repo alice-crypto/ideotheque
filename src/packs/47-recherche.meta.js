@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="preprint-versions" data-fx-items="v1:12 janv.:Première version|v2:3 mars:Corrections"></div>',
     '<div data-fx="preprint-versions" style="color:var(--ink)"></div>',
     { a11y: 'Onglets `aria-selected`, détail annoncé.' }),
+  E('telescope-view', 'Image',
+    'Une lunette ronde suit le pointeur sur un champ d\'étoiles et grossit le ciel sous elle.',
+    'L\'œil collé à l\'oculaire, un soir clair.',
+    'Aucun réglage. Le ciel est généré, fictif.',
+    'Astronomie, vulgarisation, musées, planétariums.',
+    'De faire passer ce ciel généré pour une vraie observation.',
+    '<div data-fx="telescope-view"></div>',
+    '<div data-fx="telescope-view"></div>',
+    { a11y: 'Image nommée, focalisable et pilotable aux flèches.' }),
 ];

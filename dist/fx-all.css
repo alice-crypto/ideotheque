@@ -11694,6 +11694,12 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="preprint-versions"] .fx-ppv2-d p { margin: 2px 0 0; font-size: 11px; }
 @keyframes fx-preprint-in { from { opacity: 0; transform: translateY(-4px); } }
 
+/* telescope-view : une lunette sur le ciel */
+[data-fx="telescope-view"] { position: relative; width: 240px; height: 150px; max-width: 100%; border-radius: 8px; background-size: 240px 150px; overflow: hidden; cursor: none; outline: none; }
+[data-fx="telescope-view"]:focus-visible { box-shadow: 0 0 0 2px var(--fx-accent); }
+[data-fx="telescope-view"] .fx-tlv { position: absolute; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 3px solid #c9d1e0; box-shadow: 0 0 0 2px #0008, 0 0 20px #6c5ce766, inset 0 0 18px #000c; background-repeat: no-repeat; pointer-events: none; }
+[data-fx="telescope-view"] .fx-tlv::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border: 1px solid #ffffff55; border-radius: 50%; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
