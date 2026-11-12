@@ -10988,6 +10988,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="highlight-note"] output { min-height: 1.3em; font-size: 10px; opacity: .75; }
 @keyframes fx-highlight-sweep { from { background-size: 0 70%; } }
 
+/* word-goal : un objectif d'écriture */
+[data-fx="word-goal"] { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; width: min(100%, var(--fx-w, 235px)); font-size: 11px; }
+[data-fx="word-goal"] textarea { height: 90px; padding: 6px; font: 12px/1.4 Georgia, serif; resize: none; box-sizing: border-box; width: 100%; }
+[data-fx="word-goal"] .fx-wg { display: grid; justify-items: center; gap: 3px; width: 70px; text-align: center; }
+[data-fx="word-goal"] svg { width: 52px; transform: rotate(-90deg); }
+[data-fx="word-goal"] circle { fill: none; stroke: color-mix(in srgb, currentColor 15%, transparent); stroke-width: 4; }
+[data-fx="word-goal"] .fx-wg-v { stroke: var(--fx-accent); stroke-linecap: round; stroke-dasharray: calc(var(--fx-q) * 100) 100; transition: stroke-dasharray .3s, stroke .3s; }
+[data-fx="word-goal"].fx-ok .fx-wg-v { stroke: var(--fx-up, #2eaf63); }
+[data-fx="word-goal"].fx-pop svg { animation: fx-wordgoal-pop .5s var(--fx-ease-spring); }
+[data-fx="word-goal"] p { margin: 0; }
+@keyframes fx-wordgoal-pop { 50% { transform: rotate(-90deg) scale(1.2); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

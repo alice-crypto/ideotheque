@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="highlight-note"><p>…</p></div>',
     '<div data-fx="highlight-note" style="color:var(--ink)"><p>Sélectionnez quelques mots de cette phrase, puis choisissez une couleur pour les surligner.</p></div>',
     { a11y: 'Couleurs nommées, résultat annoncé ; les surlignages sont de vraies balises `mark`.' }),
+  E('word-goal', 'État',
+    'Un anneau se remplit à mesure qu\'on écrit, jusqu\'à l\'objectif de mots de la séance.',
+    'Avancer page après page, avec un petit encouragement.',
+    '- `data-fx-goal` : nombre de mots (50)',
+    'Outils d\'écriture, concours de nouvelles, ateliers.',
+    'D\'en faire une source de pression : l\'objectif reste choisi par la personne.',
+    '<div data-fx="word-goal" data-fx-goal="500"></div>',
+    '<div data-fx="word-goal" data-fx-goal="12" style="color:var(--ink)"></div>',
+    { a11y: 'Champ nommé, compte annoncé en texte.' }),
 ];

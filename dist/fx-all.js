@@ -18697,6 +18697,25 @@
       });
     }
   });
+
+  // Un objectif de mots pour la séance d'écriture
+  FX.register('word-goal', {
+    setup: function (el) {
+      var g = U.num(el, 'fxGoal', 50);
+      el.innerHTML = '<textarea aria-label="Votre texte" placeholder="Écrivez ici…"></textarea><div class="fx-wg"><svg viewBox="0 0 36 36" aria-hidden="true"><circle r="15" cx="18" cy="18"/><circle r="15" cx="18" cy="18" class="fx-wg-v" pathLength="100"/></svg><p aria-live="polite"></p></div>';
+      var t = el.querySelector('textarea'), p = el.querySelector('p'), was = false;
+      var upd = function () {
+        var n = (t.value.match(/[\p{L}\p{N}'’-]+/gu) || []).length, q = Math.min(1, n / g), ok = n >= g;
+        el.style.setProperty('--fx-q', q);
+        el.classList.toggle('fx-ok', ok);
+        p.innerHTML = '<b>' + n + '</b> / ' + g + ' mots' + (ok ? '<br>Objectif atteint !' : '');
+        if (ok && !was) { el.classList.remove('fx-pop'); void el.offsetWidth; el.classList.add('fx-pop'); }
+        was = ok;
+      };
+      t.addEventListener('input', upd);
+      upd();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
