@@ -106,3 +106,16 @@
 [data-fx="hypothesis-card"] p.fx-go { animation: fx-hypo-slide .4s var(--fx-ease-out); }
 [data-fx="hypothesis-card"][data-fx-step="2"] .fx-hyc-c { box-shadow: inset 3px 0 0 var(--fx-up, #2eaf63); }
 @keyframes fx-hypo-slide { from { opacity: 0; transform: translateX(calc(var(--fx-dir) * 16px)); } }
+
+/* citation-graph : un graphe de citations */
+[data-fx="citation-graph"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="citation-graph"] svg { width: 170px; justify-self: center; }
+[data-fx="citation-graph"] line { stroke: color-mix(in srgb, currentColor 35%, transparent); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .5s calc(var(--fx-i) * 120ms); }
+.fx-in[data-fx="citation-graph"] line { stroke-dashoffset: 0; }
+[data-fx="citation-graph"] circle { fill: var(--fx-accent-2, #2d6fd2); transform: scale(0); transform-box: fill-box; transform-origin: center; transition: transform .4s var(--fx-ease-spring) calc(var(--fx-i) * 120ms + 300ms), fill .2s; }
+.fx-in[data-fx="citation-graph"] circle { transform: none; }
+[data-fx="citation-graph"] .fx-ctg-c { fill: var(--fx-accent); transform: none; }
+[data-fx="citation-graph"] .fx-sel { fill: var(--fx-accent); stroke: currentColor; stroke-width: 1.5; }
+[data-fx="citation-graph"] .fx-ctg-l { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; }
+[data-fx="citation-graph"] .fx-ctg-l button { padding: 1px 6px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="citation-graph"] output { text-align: center; }
