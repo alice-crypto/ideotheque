@@ -140,4 +140,16 @@
       draw();
     }
   });
+
+  // Une balance qui penche selon les arguments retenus
+  FX.register('argument-balance', {
+    setup: function (el) {
+      var A = JSON.parse(el.dataset.fxData || '[["Pour","Contrat signé",3],["Pour","Factures datées",2],["Contre","Retard de livraison",2],["Contre","Pas de relance écrite",1]]');
+      el.innerHTML = '<svg viewBox="0 0 120 70" aria-hidden="true"><path d="M60 10v52M44 66h32" class="fx-agb-p"/><g class="fx-agb-b"><path d="M14 14h92"/><path d="M14 14l-10 22h20Z M106 14l-10 22h20Z" class="fx-agb-c"/></g><circle cx="60" cy="12" r="3"/></svg><ul>' + A.map(function (a, i) { return '<li><label><input type="checkbox" checked data-i="' + i + '"><span class="fx-agb-' + (a[0] === 'Pour' ? 'p' : 'c') + '">' + a[0] + '</span> ' + a[1] + ' <small>(' + a[2] + ')</small></label></li>'; }).join('') + '</ul><p aria-live="polite"></p>';
+      var B = el.querySelector('.fx-agb-b'), p = el.querySelector('p');
+      var run = function () { var s = 0; el.querySelectorAll('input').forEach(function (c) { if (c.checked) { var a = A[+c.dataset.i]; s += a[0] === 'Pour' ? a[2] : -a[2]; } }); B.style.transform = 'rotate(' + U.clamp(-s * 4, -16, 16) + 'deg)'; p.textContent = s > 0 ? 'La balance penche du côté « pour » (+' + s + ').' : s < 0 ? 'La balance penche du côté « contre » (' + s + ').' : 'Équilibre parfait.'; };
+      el.querySelectorAll('input').forEach(function (c) { c.addEventListener('change', run); });
+      run();
+    }
+  });
 })(window.FX);

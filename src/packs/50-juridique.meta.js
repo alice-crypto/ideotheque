@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="exhibit-list" data-fx-items="Contrat signé|Facture"></div>',
     '<div data-fx="exhibit-list" style="color:var(--ink)"></div>',
     { a11y: 'Boutons nommés avec la pièce, focus conservé après déplacement, changement annoncé.' }),
+  E('argument-balance', 'Présentation',
+    'Une balance penche selon les arguments pour et contre que l\'on retient, chacun avec son poids.',
+    'Peser le pour et le contre, au sens propre.',
+    '- `data-fx-data` : JSON `[[Pour ou Contre, argument, poids], …]`',
+    'Pédagogie du droit, aide à la décision, débats, ateliers.',
+    'De suggérer l\'issue d\'un procès : c\'est une illustration, pas une prédiction.',
+    '<div data-fx="argument-balance"></div>',
+    '<div data-fx="argument-balance" style="color:var(--ink)"></div>',
+    { a11y: 'Cases à cocher étiquetées avec leur camp et leur poids, conclusion écrite.' }),
 ];
