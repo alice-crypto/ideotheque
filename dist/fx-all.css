@@ -13383,6 +13383,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="status-bars"] small { opacity: .55; font-size: 8px; }
 @keyframes fx-status-in { from { transform: scaleY(0); } }
 
+/* trial-countdown : la fin de l'essai */
+[data-fx="trial-countdown"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 220px)); padding: 9px; border-radius: 10px; background: color-mix(in srgb, currentColor 6%, transparent); font-size: 11px; box-sizing: border-box; }
+[data-fx="trial-countdown"] .fx-trc { height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 12%, transparent); overflow: hidden; }
+[data-fx="trial-countdown"] .fx-trc i { display: block; height: 100%; width: 100%; background: var(--fx-up, #2eaf63); transition: width 1s var(--fx-ease-out); }
+.fx-in[data-fx="trial-countdown"] .fx-trc i { width: calc(var(--fx-q) * 100%); }
+[data-fx="trial-countdown"][data-fx-state="soon"] .fx-trc i { background: var(--fx-warn, #e8930c); }
+[data-fx="trial-countdown"] p { margin: 0; }
+[data-fx="trial-countdown"][data-fx-state="soon"] p b { color: var(--fx-warn, #e8930c); }
+[data-fx="trial-countdown"] a { justify-self: start; padding: 4px 12px; border-radius: 99px; background: var(--fx-accent); color: #fff; font-weight: 700; text-decoration: none; }
+[data-fx="trial-countdown"] small { opacity: .6; font-size: 9px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

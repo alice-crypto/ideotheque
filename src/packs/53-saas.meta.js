@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="status-bars"></div>',
     '<div data-fx="status-bars" style="color:var(--ink)"></div>',
     { a11y: 'Disponibilité écrite par service, état de chaque jour dans l\'info-bulle.' }),
+  E('trial-countdown', 'État',
+    'Un bandeau compte les jours d\'essai restants, et passe à l\'orange dans les derniers jours.',
+    'Décider à temps, sans mauvaise surprise sur la carte bancaire.',
+    '- `data-fx-days` (4), `data-fx-total` (14)',
+    'Logiciels en ligne, applications, abonnements.',
+    'De prélever automatiquement sans l\'avoir dit clairement au départ.',
+    '<div data-fx="trial-countdown" data-fx-days="4"></div>',
+    '<div data-fx="trial-countdown" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Jours restants écrits, engagement de non-prélèvement visible.' }),
 ];
