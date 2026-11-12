@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="meeting-cost" data-fx-people="6" data-fx-rate="45"></div>',
     '<div data-fx="meeting-cost" data-fx-speed="60" style="color:var(--ink)"></div>',
     { a11y: 'Champs étiquetés, coût et durée en texte.' }),
+  E('milestone-path', 'Présentation',
+    'Un chemin de mission se trace jusqu\'au jalon en cours, des drapeaux plantés sur les étapes franchies.',
+    'Un client qui voit la mission avancer, étape par étape.',
+    '- `data-fx-items` : jalons séparés par `|`, `data-fx-done` (3)',
+    'Conseil, agences, accompagnement, formations longues.',
+    'Plus de six jalons : les étiquettes se chevauchent.',
+    '<div data-fx="milestone-path" data-fx-done="3"></div>',
+    '<div data-fx="milestone-path" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Avancement et prochain jalon écrits ; le dessin est un doublon visuel.' }),
 ];

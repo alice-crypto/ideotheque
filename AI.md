@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1218<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1219<!-- /total --> effets.
 
 ## Règles
 
@@ -429,6 +429,7 @@ La bibliothèque contient <!-- total -->1218<!-- /total --> effets.
 | `pareto-chart` | Présentation | Un diagramme de Pareto trie les causes, trace le cumul et repère celles qui font 80 % du problème |
 | `benchmark-bars` | Présentation | Chaque critère se compare à la moyenne du secteur, avec l'écart en points |
 | `case-study` | Présentation | Une étude de cas bascule entre les chiffres avant et après la mission, un à un |
+| `milestone-path` | Présentation | Un chemin de mission se trace jusqu'au jalon en cours, des drapeaux plantés sur les étapes franchies |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |
