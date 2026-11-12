@@ -282,3 +282,15 @@
 [data-fx="shortcut-sheet"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
 [data-fx="shortcut-sheet"] li { display: flex; justify-content: space-between; gap: 6px; }
 @keyframes fx-shortcut-up { from { opacity: 0; transform: translateY(8px); } }
+
+/* sla-calc : la disponibilité en clair */
+[data-fx="sla-calc"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="sla-calc"] .fx-slc { display: flex; flex-wrap: wrap; gap: 3px; }
+[data-fx="sla-calc"] [role="radio"] { padding: 3px 7px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="sla-calc"] [aria-checked="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+[data-fx="sla-calc"] dl { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0; }
+[data-fx="sla-calc"] dl div { padding: 6px; border-radius: 8px; background: color-mix(in srgb, currentColor 6%, transparent); text-align: center; }
+[data-fx="sla-calc"] dt { opacity: .65; }
+[data-fx="sla-calc"] dd { margin: 0; font: 900 15px system-ui, sans-serif; }
+[data-fx="sla-calc"] dl.fx-go dd { animation: fx-sla-drop .35s var(--fx-ease-out); }
+@keyframes fx-sla-drop { from { opacity: 0; transform: translateY(-6px); } }
