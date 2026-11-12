@@ -1,1 +1,14 @@
 /* Pack 47 — Recherche */
+
+/* citation-format : citer un article */
+[data-fx="citation-format"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="citation-format"] .fx-ctf-t { display: flex; gap: 3px; }
+[data-fx="citation-format"] .fx-ctf-t button { padding: 2px 8px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="citation-format"] .fx-ctf-t [aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+[data-fx="citation-format"] pre { margin: 0; max-height: 92px; overflow: auto; padding: 8px; border-radius: 6px; background: color-mix(in srgb, currentColor 7%, transparent); font: 10px/1.45 ui-monospace, monospace; white-space: pre-wrap; }
+[data-fx="citation-format"] pre.fx-go { animation: fx-citation-in .35s var(--fx-ease-out); }
+[data-fx="citation-format"] .fx-ctf-c { justify-self: start; padding: 4px 12px; border: 0; border-radius: 6px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="citation-format"] .fx-ctf-c.fx-go { animation: fx-citation-pop .35s var(--fx-ease-spring); }
+[data-fx="citation-format"] small { opacity: .65; }
+@keyframes fx-citation-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes fx-citation-pop { 50% { transform: scale(1.1); } }
