@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="flashcard-flip" data-fx-items="Capitale du Portugal ?:Lisbonne"></div>',
     '<div data-fx="flashcard-flip" style="color:var(--ink)"></div>',
     { a11y: 'La carte est un bouton nommé selon sa face visible, compteur écrit.' }),
+  E('skill-tree', 'Navigation',
+    'Un arbre de compétences se débloque étape par étape, les liens s\'allumant au fil des acquis.',
+    'Voir le chemin parcouru, et la prochaine marche.',
+    'Aucun réglage. Les compétences sont décrites dans le code.',
+    'Plateformes d\'apprentissage, onboarding, parcours de formation.',
+    'D\'enfermer : laissez voir les compétences verrouillées et ce qui les débloque.',
+    '<div data-fx="skill-tree"></div>',
+    '<div data-fx="skill-tree" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons `aria-pressed`, compétences verrouillées désactivées, changement annoncé.' }),
 ];

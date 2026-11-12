@@ -19080,6 +19080,32 @@
       show();
     }
   });
+
+  // Un arbre de compétences à débloquer
+  FX.register('skill-tree', {
+    setup: function (el) {
+      var N = [['Lettres', 50, 10, []], ['Syllabes', 22, 45, [0]], ['Mots', 78, 45, [0]], ['Phrases', 50, 80, [1, 2]]], done = {}, o;
+      U.ensurePositioned(el);
+      var svg = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
+      N.forEach(function (n, i) { n[3].forEach(function (p) { svg += '<line x1="' + N[p][1] + '" y1="' + N[p][2] + '" x2="' + n[1] + '" y2="' + n[2] + '" data-to="' + i + '"/>'; }); });
+      el.innerHTML = svg + '</svg>';
+      o = U.make('output', '', el); o.setAttribute('aria-live', 'polite');
+      var upd = function () {
+        el.querySelectorAll('.fx-skt').forEach(function (b, i) {
+          var can = N[i][3].every(function (p) { return done[p]; });
+          b.disabled = !can && !done[i];
+          b.setAttribute('aria-pressed', !!done[i]);
+        });
+        el.querySelectorAll('line').forEach(function (l) { l.classList.toggle('fx-on', !!done[+l.dataset.to]); });
+      };
+      N.forEach(function (n, i) {
+        var b = U.make('button', 'fx-skt', el);
+        b.type = 'button'; b.textContent = n[0]; b.style.left = n[1] + '%'; b.style.top = n[2] + '%';
+        b.addEventListener('click', function () { done[i] = !done[i]; if (!done[i]) N.forEach(function (m, j) { if (m[3].indexOf(i) >= 0) done[j] = false; }); upd(); o.textContent = done[i] ? n[0] + ' acquis' : n[0] + ' à retravailler'; });
+      });
+      upd();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
