@@ -12857,6 +12857,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="case-study"] dd { margin: 0; font: 900 16px system-ui, sans-serif; animation: fx-case-flip .4s var(--fx-ease-out) calc(var(--fx-i) * 90ms) backwards; }
 @keyframes fx-case-flip { from { transform: rotateX(90deg); opacity: 0; } }
 
+/* meeting-cost : le coût d'une réunion */
+[data-fx="meeting-cost"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 215px)); font-size: 10px; }
+[data-fx="meeting-cost"] .fx-mtc { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 10px; border-radius: 8px; background: #14141c; color: #4dff9a; font-variant-numeric: tabular-nums; transition: color .5s; }
+[data-fx="meeting-cost"] .fx-mtc b { font: 800 26px ui-monospace, monospace; }
+[data-fx="meeting-cost"] .fx-mtc span { font: 12px ui-monospace, monospace; opacity: .7; }
+[data-fx="meeting-cost"].fx-hot .fx-mtc { color: #ffb347; }
+[data-fx="meeting-cost"] label { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+[data-fx="meeting-cost"] input { width: 60px; padding: 2px 4px; font: inherit; text-align: right; }
+[data-fx="meeting-cost"] button { padding: 5px; border: 0; border-radius: 6px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
