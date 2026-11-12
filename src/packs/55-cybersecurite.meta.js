@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="firewall-flow"></div>',
     '<div data-fx="firewall-flow" style="color:var(--ink)"></div>',
     { a11y: 'Image nommée ; compteurs en texte ; animation absente si le mouvement est réduit.' }),
+  E('login-alerts', 'État',
+    'Les connexions récentes se listent ; une connexion inhabituelle pulse et propose de réagir d\'un clic.',
+    'Repérer l\'intrus avant qu\'il ne fasse de dégâts.',
+    '- `data-fx-items` : « date hh:mm:lieu:appareil:1 si inhabituelle » séparés par `|`',
+    'Comptes en ligne, banques, messageries, administrations.',
+    'D\'alerter pour tout : trop d\'alertes et plus personne ne les lit.',
+    '<div data-fx="login-alerts"></div>',
+    '<div data-fx="login-alerts" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Alerte écrite en mots, bouton explicite, réaction annoncée.' }),
 ];

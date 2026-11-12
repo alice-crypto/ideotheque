@@ -22216,6 +22216,17 @@
       setInterval(spawn, 450);
     }
   });
+
+  // Les connexions récentes, avec les alertes inhabituelles
+  FX.register('login-alerts', {
+    entrance: true,
+    setup: function (el) {
+      var L = (el.dataset.fxItems || 'Aujourd\'hui 09:12:Nantes:Ordinateur:0|Hier 21:40:Nantes:Téléphone:0|Hier 03:17:pays inhabituel:Navigateur inconnu:1').split('|').map(function (r) { return r.split(':').length > 5 ? r : r; }).map(function (r) { var p = r.split(':'); return [p[0] + ':' + p[1], p[2], p[3], p[4] === '1']; });
+      el.innerHTML = '<ol>' + L.map(function (l, i) { return '<li class="' + (l[3] ? 'fx-alert' : '') + '" style="--fx-i:' + i + '"><time>' + l[0] + '</time><span>' + l[1] + ' · ' + l[2] + '</span>' + (l[3] ? '<div><b>Connexion inhabituelle</b><button type="button">Ce n\'était pas moi</button></div>' : '') + '</li>'; }).join('') + '</ol><p aria-live="polite"></p>';
+      var p = el.querySelector('p'), b = el.querySelector('.fx-alert button');
+      if (b) b.addEventListener('click', function () { b.disabled = true; p.textContent = 'Session fermée et mot de passe à changer (démonstration).'; el.querySelector('.fx-alert').classList.add('fx-done'); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
