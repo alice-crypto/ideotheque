@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="applause-meter"></div>',
     '<div data-fx="applause-meter" style="color:var(--ink)"></div>',
     { a11y: 'Vrai bouton, record écrit et annoncé.' }),
+  E('photo-booth', 'Micro-interaction',
+    'Un photomaton compte trois, deux, un, déclenche un flash, et fait tomber un tirage légendé.',
+    'Le fou rire devant le rideau du photomaton.',
+    '- `data-fx-caption` : légende du tirage',
+    'Mariages, soirées, anniversaires, stands d\'animation.',
+    'De déclencher une vraie caméra sans demander : cet effet n\'en utilise aucune.',
+    '<div data-fx="photo-booth" data-fx-caption="Mariage de Lou et Sami"></div>',
+    '<div data-fx="photo-booth" style="color:var(--ink)"></div>',
+    { a11y: 'Compte à rebours annoncé, bouton désactivé pendant la prise.' }),
 ];

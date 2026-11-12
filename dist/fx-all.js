@@ -20343,6 +20343,24 @@
     },
     tick: function (el, dt) { if (el._fxDecay) el._fxDecay(dt); }
   });
+
+  // Un photomaton : 3, 2, 1, flash !
+  FX.register('photo-booth', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-phb"><div class="fx-phb-s" aria-hidden="true"><i></i><i></i></div><b aria-live="assertive"></b><span class="fx-phb-f"></span></div><button type="button">📸 Photo</button><div class="fx-phb-p" aria-live="polite"></div>';
+      var c = el.querySelector('.fx-phb b'), f = el.querySelector('.fx-phb-f'), btn = el.querySelector('button'), out = el.querySelector('.fx-phb-p');
+      btn.addEventListener('click', function () {
+        btn.disabled = true; var n = 3;
+        var step = function () {
+          if (n) { c.textContent = n--; c.classList.remove('fx-go'); void c.offsetWidth; c.classList.add('fx-go'); setTimeout(step, U.reduced ? 200 : 700); return; }
+          c.textContent = ''; f.classList.remove('fx-go'); void f.offsetWidth; f.classList.add('fx-go');
+          out.innerHTML = '<figure><div></div><figcaption>' + (el.dataset.fxCaption || 'Soirée du port') + ' · ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '</figcaption></figure>';
+          btn.disabled = false;
+        };
+        step();
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -153,3 +153,23 @@
 [data-fx="applause-meter"] button.fx-go { animation: fx-applause-clap .25s; }
 [data-fx="applause-meter"] small { opacity: .75; }
 @keyframes fx-applause-clap { 50% { transform: scale(.9) rotate(-4deg); } }
+
+/* photo-booth : un photomaton */
+[data-fx="photo-booth"] { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: start; width: min(100%, var(--fx-w, 230px)); font-size: 11px; }
+[data-fx="photo-booth"] .fx-phb { position: relative; display: grid; place-items: center; height: 100px; border-radius: 8px; background: linear-gradient(#ffd1a8, #ff8a5c); overflow: hidden; }
+[data-fx="photo-booth"] .fx-phb-s { position: absolute; bottom: 0; display: flex; gap: 6px; }
+[data-fx="photo-booth"] .fx-phb-s i { width: 34px; height: 54px; border-radius: 17px 17px 0 0; background: #6b2d5c; box-shadow: 0 -20px 0 -6px #6b2d5c; }
+[data-fx="photo-booth"] .fx-phb-s i + i { height: 46px; background: #2d4f6b; box-shadow: 0 -18px 0 -6px #2d4f6b; }
+[data-fx="photo-booth"] .fx-phb b { position: relative; font: 900 44px system-ui, sans-serif; color: #fff; text-shadow: 0 2px 8px #0005; }
+[data-fx="photo-booth"] .fx-phb b.fx-go { animation: fx-booth-count .7s var(--fx-ease-out); }
+[data-fx="photo-booth"] .fx-phb-f { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+[data-fx="photo-booth"] .fx-phb-f.fx-go { animation: fx-booth-flash .6s ease-out; }
+[data-fx="photo-booth"] > button { padding: 8px 10px; border: 0; border-radius: 8px; background: #1b1b24; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+[data-fx="photo-booth"] > button:disabled { opacity: .5; }
+[data-fx="photo-booth"] .fx-phb-p { grid-column: 1 / -1; min-height: 10px; }
+[data-fx="photo-booth"] figure { width: 110px; margin: 0 auto; padding: 5px 5px 16px; background: #fff; color: #333; box-shadow: 0 4px 10px #0004; animation: fx-booth-print .7s var(--fx-ease-out); }
+[data-fx="photo-booth"] figure div { height: 64px; background: linear-gradient(#ffd1a8, #ff8a5c); filter: sepia(.3); }
+[data-fx="photo-booth"] figcaption { margin-top: 3px; font: 10px "Segoe Print", "Comic Sans MS", cursive; text-align: center; }
+@keyframes fx-booth-count { from { transform: scale(2); opacity: 0; } }
+@keyframes fx-booth-flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fx-booth-print { from { transform: translateY(-30px) rotate(-12deg); opacity: 0; } to { transform: rotate(-3deg); } }
