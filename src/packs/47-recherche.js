@@ -330,4 +330,21 @@
       run();
     }
   });
+
+  // Plusieurs minuteurs de laboratoire en parallèle
+  FX.register('lab-timer', {
+    setup: function (el) {
+      var T = (el.dataset.fxItems || 'Incubation:30|Centrifugeuse:10|Séchage:20').split('|').map(function (r) { var p = r.split(':'); return { n: p[0], d: +p[1], l: +p[1], run: false }; }), ul = U.make('ul', '', el);
+      T.forEach(function (t) {
+        var li = U.make('li', '', ul);
+        li.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true"><circle r="15" cx="18" cy="18"/><circle r="15" cx="18" cy="18" pathLength="100"/></svg><span>' + t.n + '</span><time role="timer"></time><button type="button">▶</button>';
+        t.li = li; t.tm = li.querySelector('time'); t.b = li.querySelector('button');
+        t.b.setAttribute('aria-label', 'Démarrer ' + t.n);
+        t.b.addEventListener('click', function () { if (t.l <= 0) { t.l = t.d; li.classList.remove('fx-done'); } t.run = !t.run; t.b.textContent = t.run ? '❚❚' : '▶'; t.b.setAttribute('aria-label', (t.run ? 'Pause ' : 'Démarrer ') + t.n); });
+      });
+      var draw = function () { T.forEach(function (t) { var s = Math.ceil(t.l); t.tm.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); t.li.style.setProperty('--fx-q', t.l / t.d); }); };
+      var last = performance.now();
+      (function loop(n) { var dt = (n - last) / 1000; last = n; T.forEach(function (t) { if (t.run) { t.l -= dt; if (t.l <= 0) { t.l = 0; t.run = false; t.b.textContent = '↺'; t.b.setAttribute('aria-label', 'Relancer ' + t.n); t.li.classList.add('fx-done'); t.tm.textContent = 'Terminé'; } } }); draw(); requestAnimationFrame(loop); })(last);
+    }
+  });
 })(window.FX);
