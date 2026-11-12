@@ -104,4 +104,22 @@
       upd();
     }
   });
+
+  // Une dictée de mots, lue par le navigateur
+  FX.register('dictation-check', {
+    setup: function (el) {
+      var W = (el.dataset.fxItems || 'éléphant|parapluie|hôpital|bibliothèque').split('|'), k = 0, ok = !!window.speechSynthesis;
+      el.innerHTML = '<button type="button" class="fx-dct-s">🔊 Écouter le mot</button><form><input aria-label="Votre orthographe" autocomplete="off" spellcheck="false"><button>Vérifier</button></form><output aria-live="polite"></output>';
+      var s = el.querySelector('.fx-dct-s'), f = el.querySelector('form'), i = f.querySelector('input'), o = el.querySelector('output');
+      var say = function () { if (!ok) { o.textContent = 'Synthèse vocale indisponible : le mot est « ' + W[k] + ' ».'; return; } var u = new SpeechSynthesisUtterance(W[k]); u.lang = 'fr-FR'; u.rate = .8; speechSynthesis.cancel(); speechSynthesis.speak(u); };
+      s.addEventListener('click', say);
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var good = i.value.trim().toLowerCase() === W[k];
+        el.classList.remove('fx-ok', 'fx-ko'); void el.offsetWidth; el.classList.add(good ? 'fx-ok' : 'fx-ko');
+        o.innerHTML = good ? 'Bravo, c\'est juste ! Mot suivant.' : 'On écrit : <b>' + W[k] + '</b>. Mot suivant.';
+        k = (k + 1) % W.length; i.value = '';
+      });
+    }
+  });
 })(window.FX);
