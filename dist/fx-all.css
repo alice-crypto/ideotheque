@@ -13957,6 +13957,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="env-vars"] pre { margin: 0; padding: 6px; border-radius: 6px; background: #14141c; color: #9fe8c3; font: 9px/1.5 ui-monospace, monospace; animation: fx-env-in .3s var(--fx-ease-out); }
 @keyframes fx-env-in { from { opacity: 0; transform: translateY(-4px); } }
 
+/* Pack 55 — Cybersécurité */
+
+/* otp-input : un code de vérification */
+[data-fx="otp-input"] { display: grid; gap: 6px; justify-items: center; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="otp-input"] .fx-otp { display: flex; gap: 4px; }
+[data-fx="otp-input"] input { width: 28px; height: 36px; padding: 0; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 7px; background: none; color: inherit; font: 800 18px ui-monospace, monospace; text-align: center; transition: border-color .2s, transform .2s; }
+[data-fx="otp-input"] input:focus { outline: none; border-color: var(--fx-accent); transform: translateY(-2px); }
+[data-fx="otp-input"] input:not(:placeholder-shown):valid { border-color: color-mix(in srgb, var(--fx-accent) 60%, transparent); }
+[data-fx="otp-input"].fx-ok input { border-color: var(--fx-up, #2eaf63); animation: fx-otp-ok .4s var(--fx-ease-spring); }
+[data-fx="otp-input"].fx-ko .fx-otp { animation: fx-otp-ko .35s; }
+[data-fx="otp-input"] p { margin: 0; }
+@keyframes fx-otp-ok { 50% { transform: scale(1.1); } }
+@keyframes fx-otp-ko { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
