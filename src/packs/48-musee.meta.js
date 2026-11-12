@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="stained-glass"></div>',
     '<div data-fx="stained-glass"></div>',
     { a11y: 'Image nommée ; la lumière s\'arrête si l\'animation est réduite.' }),
+  E('kids-trail', 'Micro-interaction',
+    'Un parcours-jeu fait chercher des détails dans les salles, tamponne chaque trouvaille et décerne une médaille.',
+    'Le musée devenu chasse au trésor.',
+    '- `data-fx-items` : éléments à trouver séparés par `|`',
+    'Musées, jardins, offices de tourisme, anniversaires.',
+    'Des éléments introuvables : testez le parcours sur place.',
+    '<div data-fx="kids-trail" data-fx-items="🐚 un coquillage|⛵ un bateau"></div>',
+    '<div data-fx="kids-trail" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons `aria-pressed`, progression annoncée.' }),
 ];

@@ -11987,6 +11987,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-glass-light { 0% { transform: translateX(0) skewX(-20deg); } 60%, 100% { transform: translateX(220px) skewX(-20deg); } }
 @media (prefers-reduced-motion: reduce) { [data-fx="stained-glass"] .fx-sgl { animation: none; opacity: 0; } }
 
+/* kids-trail : un parcours-jeu */
+[data-fx="kids-trail"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 12px; }
+[data-fx="kids-trail"] p { margin: 0; font-weight: 800; }
+[data-fx="kids-trail"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="kids-trail"] li button { position: relative; width: 100%; padding: 3px 8px; border: 2px dashed color-mix(in srgb, currentColor 35%, transparent); border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+[data-fx="kids-trail"] li i { position: absolute; right: 8px; top: 50%; padding: 0 5px; border: 2px solid #c62828; border-radius: 4px; color: #c62828; font: 900 10px system-ui, sans-serif; font-style: normal; text-transform: uppercase; transform: translateY(-50%) rotate(-12deg) scale(2.2); opacity: 0; transition: transform .25s cubic-bezier(.5, 0, .7, 1.6), opacity .15s; }
+[data-fx="kids-trail"] [aria-pressed="true"] { border-style: solid; border-color: #c62828; }
+[data-fx="kids-trail"] [aria-pressed="true"] i { opacity: 1; transform: translateY(-50%) rotate(-12deg); }
+[data-fx="kids-trail"] .fx-kdt { min-height: 1.4em; text-align: center; }
+[data-fx="kids-trail"] .fx-win { animation: fx-trail-medal .6s var(--fx-ease-spring); }
+@keyframes fx-trail-medal { from { transform: translateY(-20px) scale(.6); opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
