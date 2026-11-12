@@ -19245,6 +19245,21 @@
       ask();
     }
   });
+
+  // Conjuguer un verbe en -er, terminaisons en couleur
+  FX.register('conjugation-table', {
+    setup: function (el) {
+      var V = (el.dataset.fxItems || 'chanter|parler|aimer|jouer|danser').split('|'), P = [['je', 'e'], ['tu', 'es'], ['il / elle', 'e'], ['nous', 'ons'], ['vous', 'ez'], ['ils / elles', 'ent']];
+      el.innerHTML = '<select aria-label="Verbe">' + V.map(function (v) { return '<option>' + v + '</option>'; }).join('') + '</select><table><caption>Présent de l\'indicatif</caption><tbody></tbody></table>';
+      var s = el.querySelector('select'), tb = el.querySelector('tbody');
+      var show = function () {
+        var rad = s.value.slice(0, -2), vow = /^[aeéèêiîoôuyh]/i.test(rad);
+        tb.innerHTML = P.map(function (p, i) { var pr = i === 0 && vow ? 'j\'' : p[0] + ' '; return '<tr style="--fx-i:' + i + '"><th>' + pr.trim() + '</th><td>' + rad + '<b>' + p[1] + '</b></td></tr>'; }).join('');
+      };
+      s.addEventListener('change', show);
+      show();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

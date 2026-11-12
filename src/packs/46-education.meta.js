@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="number-line" data-fx-min="-10" data-fx-max="10"></div>',
     '<div data-fx="number-line" style="color:var(--ink)"></div>',
     { a11y: 'Curseur natif nommé, utilisable aux flèches ; consigne et correction écrites.' }),
+  E('conjugation-table', 'Texte',
+    'Un verbe en -er se conjugue au présent, avec les terminaisons en couleur au bout du radical.',
+    'La règle qui saute aux yeux.',
+    '- `data-fx-items` : verbes réguliers en -er séparés par `|`',
+    'Apprentissage du français, soutien scolaire, FLE.',
+    'D\'y mettre des verbes irréguliers ou en -ger, -cer : ce composant applique la règle simple.',
+    '<div data-fx="conjugation-table" data-fx-items="chanter|parler"></div>',
+    '<div data-fx="conjugation-table" style="color:var(--ink)"></div>',
+    { a11y: 'Vrai tableau avec légende, menu nommé.' }),
 ];
