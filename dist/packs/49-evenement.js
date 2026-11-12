@@ -253,4 +253,21 @@
       draw();
     }
   });
+
+  // Le planning des bénévoles : on choisit son créneau
+  FX.register('volunteer-shifts', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Accueil 9 h-12 h:4:3|Bar 12 h-15 h:5:5|Billetterie 15 h-18 h:3:1|Rangement 22 h-1 h:6:2').split('|').map(function (r) { var p = r.split(':'); return { n: p[0], cap: +p[1], f: +p[2], me: false }; });
+      el.innerHTML = '<ul></ul><small aria-live="polite">Places fictives</small>';
+      var ul = el.querySelector('ul'), s = el.querySelector('small');
+      S.forEach(function (x) {
+        var li = U.make('li', '', ul);
+        li.innerHTML = '<div><b>' + x.n + '</b><span class="fx-vls"></span></div><button type="button" aria-pressed="false"></button>';
+        var dots = li.querySelector('.fx-vls'), b = li.querySelector('button');
+        var draw = function () { var f = x.f + (x.me ? 1 : 0), full = f >= x.cap; dots.innerHTML = ''; for (var i = 0; i < x.cap; i++) U.make('i', i < f ? (x.me && i === f - 1 ? 'fx-me' : 'fx-on') : '', dots); b.textContent = x.me ? 'Inscrit·e ✓' : full ? 'Complet' : 'Je m\'inscris'; b.disabled = full && !x.me; b.setAttribute('aria-pressed', x.me); b.setAttribute('aria-label', (x.me ? 'Se désinscrire de ' : 'S\'inscrire à ') + x.n + ', ' + (x.cap - f) + ' places restantes'); };
+        b.addEventListener('click', function () { x.me = !x.me; draw(); s.textContent = x.me ? 'Inscription à « ' + x.n + ' » enregistrée' : 'Inscription annulée'; });
+        draw();
+      });
+    }
+  });
 })(window.FX);

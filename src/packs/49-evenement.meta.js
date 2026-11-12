@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="shuttle-times" data-fx-items="Gare:4|Centre:12"></div>',
     '<div data-fx="shuttle-times"></div>',
     { a11y: 'Liste textuelle, mention « À quai » écrite ; le clignotement est lent.' }),
+  E('volunteer-shifts', 'Micro-interaction',
+    'Les créneaux de bénévoles montrent leurs places en pastilles ; on s\'inscrit d\'un clic, les complets se ferment.',
+    'Donner un coup de main, sans tableau papier.',
+    '- `data-fx-items` : « créneau:places:inscrits » séparés par `|`',
+    'Festivals, associations, écoles, clubs sportifs.',
+    'D\'oublier l\'annulation : se désinscrire doit être aussi simple que s\'inscrire.',
+    '<div data-fx="volunteer-shifts" data-fx-items="Accueil 9 h-12 h:4:3"></div>',
+    '<div data-fx="volunteer-shifts" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons `aria-pressed` nommés avec le créneau et les places restantes.' }),
 ];
