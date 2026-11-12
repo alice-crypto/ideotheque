@@ -1,0 +1,11 @@
+/* Pack 54 — Développeurs */
+
+/* code-tabs : un exemple multi-langages */
+[data-fx="code-tabs"] { width: min(100%, var(--fx-w, 235px)); border-radius: 8px; overflow: hidden; background: #14141c; color: #e6e6e6; font-size: 10px; }
+[data-fx="code-tabs"] [role="tablist"] { display: flex; background: #1d1d28; }
+[data-fx="code-tabs"] [role="tab"] { padding: 6px 9px; border: 0; border-bottom: 2px solid transparent; background: none; color: #aaa; font: inherit; cursor: pointer; }
+[data-fx="code-tabs"] [aria-selected="true"] { border-color: var(--fx-accent); color: #fff; }
+[data-fx="code-tabs"] pre { margin: 0; padding: 9px; overflow: auto; font: 10px/1.5 ui-monospace, monospace; outline: none; }
+[data-fx="code-tabs"] pre:focus-visible { box-shadow: inset 0 0 0 2px var(--fx-accent); }
+[data-fx="code-tabs"] pre.fx-go { animation: fx-codetab-in .3s var(--fx-ease-out); }
+@keyframes fx-codetab-in { from { opacity: 0; transform: translateY(3px); } }

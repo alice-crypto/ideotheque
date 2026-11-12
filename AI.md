@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1276<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1277<!-- /total --> effets.
 
 ## Règles
 
@@ -1077,6 +1077,7 @@ La bibliothèque contient <!-- total -->1276<!-- /total --> effets.
 | `shortcut-sheet` | Navigation | La touche « ? » ouvre un aide-mémoire des raccourcis, filtrable, refermé par Échap |
 | `audit-log` | Navigation | Un journal d'activité liste qui a fait quoi et quand, filtrable par type d'action |
 | `facet-filters` | Navigation | Des facettes se combinent et chaque option affiche en direct le nombre de résultats qu'elle donnerait |
+| `code-tabs` | Navigation | Un exemple de code s'affiche dans le langage choisi, et ce choix s'applique aux autres blocs de la page |
 | `scanlines` | Ambiance | Des lignes d'écran cathodique et un balayage lumineux passent sur un visuel, avec un léger scintillement |
 | `dot-grid` | Ambiance | Une trame de points recouvre le fond ; autour du curseur, les points grossissent et prennent la couleur d'accent |
 | `grain` | Ambiance | Un grain de pellicule animé recouvre le contenu, comme un film argentique |
