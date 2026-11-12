@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="answer-versions" data-fx-items="Version 1|Version 2"></div>',
     '<div data-fx="answer-versions" style="color:var(--ink)"></div>',
     { a11y: 'Boutons nommés, version annoncée, position écrite.' }),
+  E('speech-transcript', 'Texte',
+    'Une transcription s\'écrit mot à mot ; un mot douteux apparaît en gris puis se corrige.',
+    'Suivre une conférence sans rien en perdre.',
+    '- `data-fx-text` : texte, `bon~mauvais` pour un mot d\'abord mal reconnu',
+    'Visioconférences, sous-titrage, accessibilité, démonstrations.',
+    'De présenter une transcription automatique comme exacte : prévoyez une relecture.',
+    '<div data-fx="speech-transcript" data-fx-text="Nous parlons du port~porc"></div>',
+    '<div data-fx="speech-transcript" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Le texte complet est annoncé une fois terminé, pas mot à mot.' }),
 ];

@@ -14400,6 +14400,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="answer-versions"] small { opacity: .55; font-size: 8px; }
 @keyframes fx-version-slide { from { opacity: 0; transform: translateX(calc(var(--fx-d) * 20px)); } }
 
+/* speech-transcript : une transcription en direct */
+[data-fx="speech-transcript"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="speech-transcript"] .fx-spt { display: flex; gap: 6px; align-items: center; }
+[data-fx="speech-transcript"] .fx-spt i { width: 8px; height: 8px; border-radius: 50%; background: var(--fx-down, #d0261c); animation: fx-transcript-rec 1.2s infinite; }
+[data-fx="speech-transcript"].fx-end .fx-spt i { animation: none; background: color-mix(in srgb, currentColor 30%, transparent); }
+[data-fx="speech-transcript"] p { min-height: 4em; margin: 0; padding: 8px; border-radius: 8px; background: #14141c; color: #fff; font-size: 13px; line-height: 1.45; }
+[data-fx="speech-transcript"] p span { animation: fx-transcript-word .25s ease-out; }
+[data-fx="speech-transcript"] .fx-tmp { color: #888; font-style: italic; }
+[data-fx="speech-transcript"] .fx-fix { color: #ffd166; transition: color 1s; }
+@keyframes fx-transcript-rec { 50% { opacity: .3; } }
+@keyframes fx-transcript-word { from { opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
