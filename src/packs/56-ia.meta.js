@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="class-confidence" data-fx-items="Chat:0.62|Renard:0.27"></div>',
     '<div data-fx="class-confidence" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Pourcentages et avertissement écrits.' }),
+  E('token-counter', 'Micro-interaction',
+    'Une jauge estime la longueur d\'une consigne et la compare à la limite, en direct.',
+    'Écrire une consigne qui rentre, du premier coup.',
+    '- `data-fx-limit` (200)',
+    'Outils d\'IA, formulaires à longueur limitée, documentation.',
+    'De présenter l\'estimation comme exacte : le découpage réel dépend du modèle.',
+    '<div data-fx="token-counter" data-fx-limit="200"></div>',
+    '<div data-fx="token-counter" style="color:var(--ink)"></div>',
+    { a11y: 'Champ nommé, compte annoncé, avertissement écrit.' }),
 ];

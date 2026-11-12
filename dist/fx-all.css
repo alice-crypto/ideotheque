@@ -14309,6 +14309,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="class-confidence"] p { margin: 0; }
 [data-fx="class-confidence"] small { opacity: .55; font-size: 8px; }
 
+/* token-counter : la longueur d'une consigne */
+[data-fx="token-counter"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="token-counter"] textarea { height: 60px; padding: 5px; font: 11px/1.4 system-ui, sans-serif; resize: vertical; box-sizing: border-box; width: 100%; }
+[data-fx="token-counter"] .fx-tkc { height: 4px; border-radius: 2px; background: color-mix(in srgb, currentColor 10%, transparent); }
+[data-fx="token-counter"] .fx-tkc i { display: block; height: 100%; width: calc(var(--fx-q) * 100%); border-radius: inherit; background: var(--fx-up, #2eaf63); transition: width .2s, background .3s; }
+[data-fx="token-counter"][data-fx-state="warn"] .fx-tkc i { background: var(--fx-warn, #e8930c); }
+[data-fx="token-counter"][data-fx-state="over"] .fx-tkc i { background: var(--fx-down, #d0261c); }
+[data-fx="token-counter"] p { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+[data-fx="token-counter"][data-fx-state="over"] p { color: var(--fx-down, #d0261c); font-weight: 700; }
+[data-fx="token-counter"] small { opacity: .55; font-size: 8px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

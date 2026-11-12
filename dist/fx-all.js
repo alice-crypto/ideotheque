@@ -22450,6 +22450,18 @@
       el.innerHTML = '<ul>' + C.map(function (c, i) { return '<li style="--fx-q:' + c[1] + ';--fx-i:' + i + '" class="' + (i ? '' : 'fx-top') + '"><span>' + c[0] + '</span><i></i><b>' + Math.round(c[1] * 100) + ' %</b></li>'; }).join('') + '</ul><p>' + (doubt ? '⚠ Confiance modérée : une vérification humaine est conseillée.' : 'Résultat net.') + '</p><small>Résultat d\'exemple</small>';
     }
   });
+
+  // Estimer la longueur d'une consigne
+  FX.register('token-counter', {
+    setup: function (el) {
+      var L = U.num(el, 'fxLimit', 200);
+      el.innerHTML = '<textarea aria-label="Consigne">Résume ce compte rendu de réunion en cinq points, en gardant les décisions et les dates.</textarea><div class="fx-tkc"><i></i></div><p aria-live="polite"></p><small>Estimation approximative : environ 4 caractères par unité.</small>';
+      var t = el.querySelector('textarea'), p = el.querySelector('p');
+      var run = function () { var n = Math.ceil(t.value.length / 4), q = n / L; el.style.setProperty('--fx-q', Math.min(1, q)); el.dataset.fxState = q > 1 ? 'over' : q > .8 ? 'warn' : 'ok'; p.textContent = '≈ ' + n + ' / ' + L + ' unités' + (q > 1 ? ' · trop long' : ''); };
+      t.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
