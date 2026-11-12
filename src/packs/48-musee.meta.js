@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="coin-inspect"></div>',
     '<div data-fx="coin-inspect" style="color:var(--ink)"></div>',
     { trigger: 'Retourner', a11y: 'Bouton nommé, description de la face annoncée.' }),
+  E('scale-compare', 'Présentation',
+    'Une œuvre et une silhouette humaine se mettent à la même échelle, pour sentir sa taille réelle.',
+    '« Je l\'imaginais plus grande ! », avant même la visite.',
+    '- `data-fx-items` : « œuvre:hauteur m:largeur m » séparés par `|`',
+    'Collections en ligne, catalogues, galeries, vente d\'art.',
+    'D\'oublier le cadre : précisez si les dimensions l\'incluent.',
+    '<div data-fx="scale-compare" data-fx-items="Portrait:0.73:0.54"></div>',
+    '<div data-fx="scale-compare" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons `aria-pressed`, dimensions écrites et annoncées.' }),
 ];
