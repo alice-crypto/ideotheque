@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="encrypt-demo"></div>',
     '<div data-fx="encrypt-demo" style="color:var(--ink)"></div>',
     { a11y: 'Champs étiquetés, résultat annoncé, message clair si la fonction est indisponible.' }),
+  E('security-score', 'État',
+    'Un score de sécurité se calcule à partir des mesures prises, et désigne la prochaine plus utile.',
+    'Renforcer son compte, une mesure après l\'autre.',
+    '- `data-fx-items` : « mesure:points:0 ou 1 » séparés par `|`',
+    'Comptes en ligne, banques, intranets, sensibilisation.',
+    'D\'en faire un jeu culpabilisant : le score guide, il ne juge pas.',
+    '<div data-fx="security-score"></div>',
+    '<div data-fx="security-score" style="color:var(--ink)"></div>',
+    { a11y: 'Cases à cocher étiquetées, score et conseil annoncés.' }),
 ];

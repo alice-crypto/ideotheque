@@ -14035,6 +14035,21 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="encrypt-demo"] small { opacity: .6; font-size: 8px; }
 @keyframes fx-encrypt-scramble { 0% { filter: blur(3px); letter-spacing: 3px; } 100% { filter: none; letter-spacing: 0; } }
 
+/* security-score : le score de sécurité */
+[data-fx="security-score"] { display: grid; grid-template-columns: 70px 1fr; gap: 4px 10px; align-items: center; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="security-score"] .fx-scs { position: relative; grid-row: span 2; display: grid; place-items: center; }
+[data-fx="security-score"] svg { width: 70px; transform: rotate(-90deg); }
+[data-fx="security-score"] circle { fill: none; stroke: color-mix(in srgb, currentColor 12%, transparent); stroke-width: 4; }
+[data-fx="security-score"] circle + circle { stroke: var(--fx-down, #d0261c); stroke-linecap: round; stroke-dasharray: calc(var(--fx-q) * 100) 100; transition: stroke-dasharray .5s var(--fx-ease-out), stroke .3s; }
+[data-fx="security-score"][data-fx-level="mid"] circle + circle { stroke: var(--fx-warn, #e8930c); }
+[data-fx="security-score"][data-fx-level="high"] circle + circle { stroke: var(--fx-up, #2eaf63); }
+[data-fx="security-score"] .fx-scs b { position: absolute; font: 900 18px system-ui, sans-serif; }
+[data-fx="security-score"] ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+[data-fx="security-score"] label { display: flex; gap: 4px; align-items: center; cursor: pointer; }
+[data-fx="security-score"] input { accent-color: var(--fx-up, #2eaf63); }
+[data-fx="security-score"] label small { opacity: .55; }
+[data-fx="security-score"] p { margin: 0; font-weight: 700; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
