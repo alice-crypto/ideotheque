@@ -20105,6 +20105,20 @@
       });
     }
   });
+
+  // Une mosaïque qui s'assemble tesselle par tesselle
+  FX.register('mosaic-assemble', {
+    entrance: true,
+    setup: function (el) {
+      var W = 14, H = 9, P = ['#e8dcc0', '#c9a227', '#8c2f39', '#2c5d63', '#3b3f6b'], h = '';
+      for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+        var dx = x - 6.5, dy = y - 4, d = Math.hypot(dx * .8, dy), c = d < 1.6 ? 1 : d < 3 ? 2 : d < 3.6 ? 1 : (x + y) % 4 === 0 && (y === 0 || y === H - 1 || x === 0 || x === W - 1) ? 3 : (y === 0 || y === H - 1 || x === 0 || x === W - 1) ? 4 : 0;
+        h += '<i style="background:' + P[c] + ';--fx-x:' + U.rand(-80, 80).toFixed(0) + 'px;--fx-y:' + U.rand(-60, 60).toFixed(0) + 'px;--fx-r:' + U.rand(-90, 90).toFixed(0) + 'deg;--fx-d:' + U.rand(0, 600).toFixed(0) + 'ms"></i>';
+      }
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', el.dataset.fxLabel || 'Mosaïque fictive : une rosace au centre d\'un cadre');
+      el.innerHTML = '<div class="fx-msa" style="--fx-w2:' + W + '">' + h + '</div>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

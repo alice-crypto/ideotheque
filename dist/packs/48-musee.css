@@ -194,3 +194,9 @@
 [data-fx="scale-compare"] .fx-scc-b button { padding: 2px 8px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 [data-fx="scale-compare"] .fx-scc-b [aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
 [data-fx="scale-compare"] p { margin: 0; }
+
+/* mosaic-assemble : une mosaïque */
+[data-fx="mosaic-assemble"] { display: block; width: min(100%, var(--fx-w, 220px)); }
+[data-fx="mosaic-assemble"] .fx-msa { display: grid; grid-template-columns: repeat(var(--fx-w2), 1fr); gap: 2px; padding: 3px; background: #b5aa95; border-radius: 3px; }
+[data-fx="mosaic-assemble"] i { aspect-ratio: 1; border-radius: 2px; box-shadow: inset 0 -1px 0 #0002, inset 1px 1px 0 #fff3; opacity: 0; transform: translate(var(--fx-x), var(--fx-y)) rotate(var(--fx-r)); transition: transform .7s var(--fx-ease-out) var(--fx-d), opacity .3s var(--fx-d); }
+.fx-in[data-fx="mosaic-assemble"] i { opacity: 1; transform: none; }

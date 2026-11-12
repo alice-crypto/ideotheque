@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="scale-compare" data-fx-items="Portrait:0.73:0.54"></div>',
     '<div data-fx="scale-compare" style="color:var(--ink)"></div>',
     { a11y: 'Boutons `aria-pressed`, dimensions écrites et annoncées.' }),
+  E('mosaic-assemble', 'Entrée',
+    'Les tesselles d\'une mosaïque volent de partout et se posent pour former l\'image.',
+    'La patience des mosaïstes, en une seconde.',
+    '- `data-fx-label` : description de l\'image',
+    'Musées d\'archéologie, ateliers de mosaïque, sites patrimoniaux.',
+    'De l\'utiliser comme simple chargement : c\'est une entrée de mise en scène.',
+    '<div data-fx="mosaic-assemble"></div>',
+    '<div data-fx="mosaic-assemble"></div>',
+    { trigger: 'Rejouer', a11y: 'Image nommée par sa description.' }),
 ];
