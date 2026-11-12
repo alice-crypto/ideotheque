@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="photo-booth" data-fx-caption="Mariage de Lou et Sami"></div>',
     '<div data-fx="photo-booth" style="color:var(--ink)"></div>',
     { a11y: 'Compte à rebours annoncé, bouton désactivé pendant la prise.' }),
+  E('stand-finder', 'Navigation',
+    'On tape le nom d\'un exposant ; ses stands s\'allument sur le plan et se listent en dessous.',
+    'Trouver son stand sans faire trois fois le tour du hall.',
+    '- `data-fx-items` : « stand:exposant » séparés par `|`',
+    'Salons, marchés, foires, campus.',
+    'Un plan seul : la liste textuelle des résultats reste indispensable.',
+    '<div data-fx="stand-finder" data-fx-items="A1:Atelier Bois Clair|A2:Café Torréfié"></div>',
+    '<div data-fx="stand-finder" style="color:var(--ink)"></div>',
+    { a11y: 'Champ de recherche nommé, résultats annoncés en liste ; accents ignorés dans la recherche.' }),
 ];

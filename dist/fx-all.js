@@ -20361,6 +20361,18 @@
       });
     }
   });
+
+  // Trouver un exposant sur le plan du salon
+  FX.register('stand-finder', {
+    setup: function (el) {
+      var E = (el.dataset.fxItems || 'A1:Atelier Bois Clair|A2:Café Torréfié|A3:Studio Vélo|B1:Énergie Vent|B2:Bois et Fer|B3:Jardins Secs|C1:Céramique Bleue|C2:Vélos Cargo|C3:Thé du Port').split('|').map(function (r) { return r.split(':'); });
+      el.innerHTML = '<input type="search" aria-label="Chercher un exposant" placeholder="Chercher un exposant…"><div class="fx-stf">' + E.map(function (e) { return '<span data-n="' + e[1].toLowerCase() + '" title="' + e[1] + '">' + e[0] + '</span>'; }).join('') + '</div><ul aria-live="polite"></ul>';
+      var i = el.querySelector('input'), S = el.querySelectorAll('.fx-stf span'), ul = el.querySelector('ul');
+      var norm = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+      var run = function () { var q = norm(i.value.trim().toLowerCase()), n = []; S.forEach(function (s, k) { var on = q.length > 1 && norm(s.dataset.n).indexOf(q) >= 0; s.classList.toggle('fx-on', on); s.classList.toggle('fx-dim', q.length > 1 && !on); if (on) n.push(E[k]); }); ul.innerHTML = q.length > 1 ? (n.length ? n.map(function (e) { return '<li><b>' + e[0] + '</b> ' + e[1] + '</li>'; }).join('') : '<li>Aucun exposant</li>') : ''; };
+      i.addEventListener('input', run);
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
