@@ -381,4 +381,13 @@
       el.innerHTML = '<svg viewBox="0 0 200 ' + (L.length * 30 + 6) + '" aria-hidden="true">' + L.map(function (l, i) { return '<text x="' + (i === L.length - 1 ? 190 : 10) + '" y="' + (i * 30 + 26) + '" style="--fx-i:' + i + '"' + (i === L.length - 1 ? ' text-anchor="end"' : '') + '>' + l + '</text>'; }).join('') + '</svg>';
     }
   });
+
+  // Une pile de livres qui se forme à l'arrivée
+  FX.register('book-stack', {
+    entrance: true,
+    setup: function (el) {
+      var B = (el.dataset.fxItems || 'Les Marées lentes:#1f4e79|Sel et cendre:#8c2f39|Archipel:#c28b2c|La Halte:#5d7a3a|Nuit de mars:#3b3f6b').split('|').map(function (r) { return r.split(':'); }), n = B.length;
+      el.innerHTML = '<ul aria-label="Nouveautés">' + B.map(function (b, i) { return '<li style="--fx-c:' + b[1] + ';--fx-i:' + (n - 1 - i) + ';--fx-r:' + U.rand(-4, 4).toFixed(1) + 'deg;--fx-x:' + U.rand(-10, 10).toFixed(0) + 'px;width:' + U.rand(130, 170).toFixed(0) + 'px">' + b[0] + '</li>'; }).join('') + '</ul>';
+    }
+  });
 })(window.FX);
