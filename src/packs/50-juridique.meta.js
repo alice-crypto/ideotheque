@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="article-outline"></div>',
     '<div data-fx="article-outline" style="color:var(--ink)"></div>',
     { a11y: 'Titres en boutons `aria-expanded`, listes imbriquées.' }),
+  E('notice-period', 'Micro-interaction',
+    'On saisit la date de notification et la durée du préavis ; la date de fin s\'affiche avec le nombre de jours.',
+    'Savoir quand on sera libre, sans calendrier papier.',
+    'Aucun réglage. Durées proposées : un, deux ou trois mois.',
+    'Locations, contrats de travail, abonnements, ressources humaines.',
+    'De l\'utiliser pour des préavis aux règles particulières sans le préciser.',
+    '<div data-fx="notice-period"></div>',
+    '<div data-fx="notice-period" style="color:var(--ink)"></div>',
+    { a11y: 'Champ date étiqueté, groupe radio nommé, résultat annoncé.' }),
 ];

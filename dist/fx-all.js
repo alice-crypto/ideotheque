@@ -20770,6 +20770,24 @@
       el.querySelectorAll('.fx-aro > li > button').forEach(function (b) { b.addEventListener('click', function () { var u = b.nextElementSibling, o = u.hidden; u.hidden = !o; b.setAttribute('aria-expanded', o); }); });
     }
   });
+
+  // Quand se termine mon préavis ?
+  FX.register('notice-period', {
+    setup: function (el) {
+      el.innerHTML = '<label>Notification le <input type="date" value="' + new Date().toISOString().slice(0, 10) + '"></label><div class="fx-ntp" role="radiogroup" aria-label="Durée du préavis"></div><div class="fx-ntp-r" aria-live="polite"></div><small>Calcul indicatif : vérifiez la règle exacte de votre contrat.</small>';
+      var i = el.querySelector('input'), g = el.querySelector('.fx-ntp'), r = el.querySelector('.fx-ntp-r'), m = 1;
+      var run = function () {
+        var d = new Date(i.value + 'T12:00'); if (isNaN(d)) return;
+        var day = d.getDate(), e = new Date(d); e.setDate(1); e.setMonth(e.getMonth() + m); e.setDate(Math.min(day, new Date(e.getFullYear(), e.getMonth() + 1, 0).getDate()));
+        var n = Math.round((e - d) / 864e5);
+        r.innerHTML = 'Fin du préavis : <b>' + e.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '</b><span>soit ' + n + ' jours</span>';
+        r.classList.remove('fx-go'); void r.offsetWidth; r.classList.add('fx-go');
+      };
+      [1, 2, 3].forEach(function (k) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', k === 1); b.textContent = k + ' mois'; b.addEventListener('click', function () { m = k; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); run(); }); });
+      i.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
