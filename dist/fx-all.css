@@ -14143,6 +14143,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="privacy-blur"] .fx-pvb[aria-pressed="true"] span { filter: none; user-select: text; }
 [data-fx="privacy-blur"] small { opacity: .55; font-size: 8px; }
 
+/* key-fingerprint : comparer des empreintes */
+[data-fx="key-fingerprint"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="key-fingerprint"] label { display: grid; gap: 1px; }
+[data-fx="key-fingerprint"] input { min-width: 0; padding: 3px; font: 10px ui-monospace, monospace; }
+[data-fx="key-fingerprint"] .fx-kfp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+[data-fx="key-fingerprint"] .fx-kfp span { display: grid; padding: 2px; border-radius: 4px; font: 700 9px ui-monospace, monospace; text-align: center; animation: fx-finger-in .3s var(--fx-ease-out) calc(var(--fx-i) * 40ms) backwards; }
+[data-fx="key-fingerprint"] .fx-ok { background: color-mix(in srgb, var(--fx-up, #2eaf63) 20%, transparent); }
+[data-fx="key-fingerprint"] .fx-ko { background: color-mix(in srgb, var(--fx-down, #d0261c) 25%, transparent); }
+[data-fx="key-fingerprint"] .fx-kfp b + b { opacity: .6; }
+[data-fx="key-fingerprint"] p { margin: 0; font-weight: 700; color: var(--fx-up, #2eaf63); }
+[data-fx="key-fingerprint"].fx-bad p { color: var(--fx-down, #d0261c); }
+@keyframes fx-finger-in { from { opacity: 0; transform: scale(.8); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

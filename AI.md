@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1315<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1316<!-- /total --> effets.
 
 ## Règles
 
@@ -459,6 +459,7 @@ La bibliothèque contient <!-- total -->1315<!-- /total --> effets.
 | `perf-race` | Présentation | Deux approches font la course : leurs barres avancent à la vitesse de leurs durées mesurées |
 | `severity-badge` | Présentation | Un score de vulnérabilité se place sur l'échelle de gravité, avec son niveau et l'action à mener |
 | `backup-rule` | Présentation | On coche ses sauvegardes ; les trois chiffres de la règle 3-2-1 s'allument quand elle est respectée |
+| `key-fingerprint` | Présentation | Deux empreintes de clé se calculent et se comparent groupe par groupe, en vert ou en rouge |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |

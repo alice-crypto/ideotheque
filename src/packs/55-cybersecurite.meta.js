@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="privacy-blur" data-fx-items="Solde:2 418,30 €"></div>',
     '<div data-fx="privacy-blur" style="color:var(--ink)"></div>',
     { a11y: 'Valeurs masquées aussi aux lecteurs d\'écran tant qu\'elles ne sont pas révélées ; boutons `aria-pressed` explicites.' }),
+  E('key-fingerprint', 'Présentation',
+    'Deux empreintes de clé se calculent et se comparent groupe par groupe, en vert ou en rouge.',
+    'S\'assurer qu\'on parle bien à la bonne personne.',
+    'Aucun réglage. Empreinte SHA-256 tronquée, calculée par le navigateur.',
+    'Messageries chiffrées, documentations de sécurité, formations.',
+    'De comparer des empreintes reçues par le même canal que la clé : vérifiez de vive voix.',
+    '<div data-fx="key-fingerprint"></div>',
+    '<div data-fx="key-fingerprint" style="color:var(--ink)"></div>',
+    { a11y: 'Champs étiquetés, verdict écrit avec ✓ ou ✕ et annoncé.' }),
 ];
