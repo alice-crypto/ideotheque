@@ -271,4 +271,19 @@
     },
     trigger: function (el) { el._fxPlay(); }
   });
+
+  // Un effacement sécurisé, passe après passe
+  FX.register('secure-wipe', {
+    setup: function (el) {
+      var N = 48, P = U.num(el, 'fxPasses', 3);
+      el.innerHTML = '<div class="fx-swp">' + Array.from({ length: N }, function () { return '<i></i>'; }).join('') + '</div><button type="button">Effacer définitivement</button><p role="status">Effacement simulé, aucun fichier n\'est touché.</p>';
+      var B = el.querySelectorAll('.fx-swp i'), b = el.querySelector('button'), p = el.querySelector('p');
+      B.forEach(function (x) { x.className = Math.random() > .5 ? 'fx-d1' : 'fx-d2'; });
+      b.addEventListener('click', function () {
+        if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Confirmer : action irréversible'; return; }
+        b.disabled = true; var pass = 0;
+        (function run() { pass++; p.textContent = 'Passe ' + pass + ' sur ' + P + '…'; B.forEach(function (x, i) { setTimeout(function () { x.className = pass < P ? (Math.random() > .5 ? 'fx-d1' : 'fx-d2') + ' fx-hit' : 'fx-zero'; }, U.reduced ? 0 : i * 15); }); setTimeout(function () { if (pass < P) run(); else { p.textContent = '✓ Données effacées (simulation).'; el.classList.add('fx-done'); } }, U.reduced ? 50 : N * 15 + 300); })();
+      });
+    }
+  });
 })(window.FX);
