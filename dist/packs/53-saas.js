@@ -258,4 +258,15 @@
       document.addEventListener('keydown', function (e) { if (e.key === '?' && !/input|textarea|select/i.test(e.target.tagName) && el.getBoundingClientRect().top < innerHeight && el.getBoundingClientRect().bottom > 0) open(true); });
     }
   });
+
+  // Ce que signifie vraiment « 99,9 % de disponibilité »
+  FX.register('sla-calc', {
+    setup: function (el) {
+      var V = [99, 99.5, 99.9, 99.95, 99.99];
+      el.innerHTML = '<div class="fx-slc" role="radiogroup" aria-label="Disponibilité">' + V.map(function (v) { return '<button type="button" role="radio">' + String(v).replace('.', ',') + ' %</button>'; }).join('') + '</div><dl aria-live="polite"></dl>';
+      var dl = el.querySelector('dl');
+      var fmt = function (m) { return m >= 60 ? Math.floor(m / 60) + ' h ' + Math.round(m % 60) + ' min' : m >= 1 ? Math.round(m) + ' min' : Math.round(m * 60) + ' s'; };
+      el.querySelectorAll('[role=radio]').forEach(function (b, i) { b.addEventListener('click', function () { el.querySelectorAll('[role=radio]').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); var d = (100 - V[i]) / 100; dl.innerHTML = '<div><dt>Par mois</dt><dd>' + fmt(d * 30 * 24 * 60) + '</dd></div><div><dt>Par an</dt><dd>' + fmt(d * 365 * 24 * 60) + '</dd></div>'; dl.classList.remove('fx-go'); void dl.offsetWidth; dl.classList.add('fx-go'); }); if (i === 2) b.click(); });
+    }
+  });
 })(window.FX);

@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="shortcut-sheet" data-fx-items="Ctrl+K:Rechercher|N:Nouvelle tâche"></div>',
     '<div data-fx="shortcut-sheet" style="color:var(--ink)"></div>',
     { a11y: 'Bouton `aria-expanded`, dialogue nommé, champ de filtre focalisé, Échap pour fermer.' }),
+  E('sla-calc', 'Micro-interaction',
+    'Un taux de disponibilité se traduit en durée d\'interruption tolérée par mois et par an.',
+    'Comprendre ce que promet vraiment un engagement de service.',
+    'Aucun réglage. Mois de 30 jours.',
+    'Hébergeurs, logiciels en ligne, contrats de service.',
+    'De confondre disponibilité promise et disponibilité constatée.',
+    '<div data-fx="sla-calc"></div>',
+    '<div data-fx="sla-calc" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, durées écrites et annoncées.' }),
 ];
