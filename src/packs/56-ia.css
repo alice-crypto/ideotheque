@@ -174,3 +174,17 @@
 .fx-in[data-fx="ocr-scan"] .fx-ocr-l { animation: fx-ocr-line 2.2s ease-in-out; }
 [data-fx="ocr-scan"] pre { margin: 0; padding: 6px; border-radius: 6px; background: #14141c; color: #9fe8c3; font: 9px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
 @keyframes fx-ocr-line { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+/* smart-replies : des réponses rapides */
+[data-fx="smart-replies"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="smart-replies"] .fx-smr-m { justify-self: start; max-width: 85%; margin: 0; padding: 6px 9px; border-radius: 12px 12px 12px 2px; background: color-mix(in srgb, currentColor 8%, transparent); font-size: 11px; }
+[data-fx="smart-replies"] .fx-smr-s { justify-self: end; max-width: 85%; margin: 0; padding: 6px 9px; border-radius: 12px 12px 2px 12px; background: var(--fx-accent); color: #fff; font-size: 11px; animation: fx-reply-send .35s var(--fx-ease-out); }
+[data-fx="smart-replies"] .fx-smr { display: flex; flex-wrap: wrap; gap: 3px; justify-content: flex-end; }
+[data-fx="smart-replies"] .fx-smr button { padding: 3px 8px; border: 1px solid var(--fx-accent); border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; animation: fx-reply-pop .35s var(--fx-ease-spring) calc(var(--fx-i) * 90ms) backwards; }
+[data-fx="smart-replies"] form { display: flex; gap: 3px; }
+[data-fx="smart-replies"] input { flex: 1; min-width: 0; padding: 5px 8px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 99px; font: inherit; }
+[data-fx="smart-replies"] input.fx-go { animation: fx-reply-fill .35s; }
+[data-fx="smart-replies"] form button { width: 28px; border: 0; border-radius: 50%; background: var(--fx-accent); color: #fff; cursor: pointer; }
+@keyframes fx-reply-pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes fx-reply-fill { from { box-shadow: 0 0 0 3px color-mix(in srgb, var(--fx-accent) 40%, transparent); } }
+@keyframes fx-reply-send { from { opacity: 0; transform: translateY(6px); } }
