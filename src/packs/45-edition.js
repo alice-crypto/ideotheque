@@ -56,4 +56,28 @@
       upd();
     }
   });
+
+  // Surligner un passage dans la couleur de son choix
+  FX.register('highlight-note', {
+    setup: function (el) {
+      var txt = el.querySelector('p') || el.firstElementChild, bar = document.createElement('div'), o = U.make('output', '', el), n = 0;
+      bar.className = 'fx-hln';
+      bar.innerHTML = '<span>Surligner :</span><button type="button" data-c="#ffe066" aria-label="en jaune"></button><button type="button" data-c="#a6e3b8" aria-label="en vert"></button><button type="button" data-c="#f7b6c8" aria-label="en rose"></button><button type="button" data-c="" class="fx-hln-x">Effacer</button>';
+      el.insertBefore(bar, el.firstChild);
+      o.setAttribute('aria-live', 'polite');
+      bar.querySelectorAll('[data-c]').forEach(function (b) { if (b.dataset.c) b.style.background = b.dataset.c; });
+      bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      bar.addEventListener('click', function (e) {
+        var c = e.target.dataset.c;
+        if (c === undefined) return;
+        if (!c) { txt.querySelectorAll('mark').forEach(function (m) { m.replaceWith(m.textContent); }); txt.normalize(); n = 0; o.textContent = 'Surlignages effacés'; return; }
+        var s = window.getSelection();
+        if (!s.rangeCount || s.isCollapsed || !txt.contains(s.anchorNode)) { o.textContent = 'Sélectionnez d\'abord un passage.'; return; }
+        var m = document.createElement('mark');
+        m.style.setProperty('--fx-hc', c);
+        try { s.getRangeAt(0).surroundContents(m); n++; o.textContent = n + ' passage' + (n > 1 ? 's' : '') + ' surligné' + (n > 1 ? 's' : ''); } catch (err) { o.textContent = 'Sélectionnez un passage plus simple.'; }
+        s.removeAllRanges();
+      });
+    }
+  });
 })(window.FX);
