@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="setup-checklist" data-fx-items="Créer son espace:1|Inviter un collègue:0"></div>',
     '<div data-fx="setup-checklist" style="color:var(--ink)"></div>',
     { a11y: 'Vraies cases à cocher étiquetées, avancement écrit.' }),
+  E('api-key-reveal', 'Micro-interaction',
+    'Une clé d\'API reste masquée, s\'affiche, se copie, et se renouvelle après confirmation.',
+    'Manipuler un secret avec précaution.',
+    'Aucun réglage. La clé est générée pour la démonstration.',
+    'Consoles développeurs, paramètres de comptes, intégrations.',
+    'D\'afficher une vraie clé dans le code de la page : elle doit venir du serveur, à la demande.',
+    '<div data-fx="api-key-reveal"></div>',
+    '<div data-fx="api-key-reveal" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons explicites, confirmation demandée avant renouvellement, état annoncé.' }),
 ];

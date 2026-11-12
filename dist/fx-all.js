@@ -21502,6 +21502,24 @@
       draw();
     }
   });
+
+  // Une clé d'API masquée, à révéler, copier ou renouveler
+  FX.register('api-key-reveal', {
+    setup: function (el) {
+      var gen = function () { var c = 'abcdefghijkmnpqrstuvwxyz23456789', s = 'demo_'; for (var i = 0; i < 24; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }, key = gen(), shown = false;
+      el.innerHTML = '<code></code><div><button type="button" data-a="v" aria-pressed="false">Afficher</button><button type="button" data-a="c">Copier</button><button type="button" data-a="r">Renouveler</button></div><small aria-live="polite">Clé de démonstration, sans valeur</small>';
+      var code = el.querySelector('code'), s = el.querySelector('small');
+      var draw = function () { code.textContent = shown ? key : key.slice(0, 5) + '•'.repeat(16) + key.slice(-3); };
+      el.querySelector('div').addEventListener('click', function (e) {
+        var a = e.target.dataset.a; if (!a) return;
+        if (a === 'v') { shown = !shown; e.target.setAttribute('aria-pressed', shown); e.target.textContent = shown ? 'Masquer' : 'Afficher'; }
+        if (a === 'c') { if (navigator.clipboard) navigator.clipboard.writeText(key).catch(function () {}); s.textContent = 'Clé copiée'; }
+        if (a === 'r') { if (e.target.dataset.sure) { key = gen(); delete e.target.dataset.sure; e.target.textContent = 'Renouveler'; s.textContent = 'Nouvelle clé générée : l\'ancienne ne fonctionne plus.'; code.classList.remove('fx-go'); void code.offsetWidth; code.classList.add('fx-go'); } else { e.target.dataset.sure = 1; e.target.textContent = 'Confirmer ?'; s.textContent = 'L\'ancienne clé cessera de fonctionner.'; } }
+        draw();
+      });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
