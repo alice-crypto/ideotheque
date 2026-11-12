@@ -99,4 +99,14 @@
       });
     }
   });
+
+  // Auteurs et affiliations qui s'éclairent mutuellement
+  FX.register('author-affil', {
+    setup: function (el) {
+      var A = (el.dataset.fxItems || 'C. Orsel:1,2|N. Variel:2|L. Berthe:1,3|S. Ivel:3').split('|').map(function (r) { var p = r.split(':'); return [p[0], p[1].split(',')]; }), F = (el.dataset.fxAffil || 'Institut fictif des côtes|Université imaginaire du Nord|Laboratoire des marées (fictif)').split('|');
+      el.innerHTML = '<p class="fx-afl-a">' + A.map(function (a) { return '<button type="button" data-f="' + a[1].join(' ') + '">' + a[0] + '<sup>' + a[1].join(',') + '</sup></button>'; }).join(', ') + '</p><ol>' + F.map(function (f, i) { return '<li tabindex="0" data-f="' + (i + 1) + '">' + f + '</li>'; }).join('') + '</ol>';
+      var on = function (fs) { el.querySelectorAll('[data-f]').forEach(function (n) { var mine = n.dataset.f.split(' '); n.classList.toggle('fx-lit', !!fs && mine.some(function (x) { return fs.indexOf(x) >= 0; })); }); el.classList.toggle('fx-dim', !!fs); };
+      el.querySelectorAll('[data-f]').forEach(function (n) { ['mouseenter', 'focus'].forEach(function (ev) { n.addEventListener(ev, function () { on(n.dataset.f.split(' ')); }); }); ['mouseleave', 'blur'].forEach(function (ev) { n.addEventListener(ev, function () { on(null); }); }); });
+    }
+  });
 })(window.FX);

@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="sample-tubes" data-fx-items="A1:72:#4aa3df|A2:45:#7cc36b"></div>',
     '<div data-fx="sample-tubes" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Chaque tube est un bouton nommé avec sa valeur.' }),
+  E('author-affil', 'Navigation',
+    'Survoler un auteur éclaire ses institutions, et une institution éclaire ses auteurs.',
+    'Savoir d\'un coup d\'œil qui travaille où.',
+    '- `data-fx-items` : « auteur:numéros » séparés par `|`\n- `data-fx-affil` : institutions séparées par `|`',
+    'Revues, actes de colloques, rapports collectifs.',
+    'D\'inventer des affiliations : elles engagent les institutions citées.',
+    '<div data-fx="author-affil" data-fx-items="C. Orsel:1,2|N. Variel:2" data-fx-affil="Institut A|Université B"></div>',
+    '<div data-fx="author-affil" style="color:var(--ink)"></div>',
+    { a11y: 'Auteurs en boutons, affiliations focalisables ; le lien est aussi écrit en exposant.' }),
 ];
