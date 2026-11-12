@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="fraction-pie" data-fx-num="3" data-fx-den="8"></div>',
     '<div data-fx="fraction-pie" style="color:var(--ink)"></div>',
     { a11y: 'Boutons nommés, valeur écrite et annoncée.' }),
+  E('times-table', 'Présentation',
+    'Une table de multiplication éclaire la ligne et la colonne du produit choisi, et écrit l\'opération.',
+    'Apprendre les tables en les voyant se croiser.',
+    '- `data-fx-size` : taille de la table (9)',
+    'Écoles, soutien scolaire, jeux éducatifs.',
+    'Une table de 12 × 12 sur mobile : les cases deviennent trop petites à toucher.',
+    '<div data-fx="times-table" data-fx-size="9"></div>',
+    '<div data-fx="times-table" style="color:var(--ink)"></div>',
+    { a11y: 'Chaque produit est un bouton nommé (« 7 fois 8 »), l\'opération est annoncée.' }),
 ];

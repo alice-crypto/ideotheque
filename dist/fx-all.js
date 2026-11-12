@@ -19190,6 +19190,29 @@
       draw();
     }
   });
+
+  // Une table de Pythagore : on survole, la multiplication s'écrit
+  FX.register('times-table', {
+    setup: function (el) {
+      var N = U.num(el, 'fxSize', 9), g = U.make('div', 'fx-ttb', el), o = U.make('output', '', el);
+      g.style.setProperty('--fx-n', N + 1);
+      o.setAttribute('aria-live', 'polite');
+      o.textContent = 'Survolez ou touchez une case';
+      for (var r = 0; r <= N; r++) for (var c = 0; c <= N; c++) {
+        var x = U.make(r && c ? 'button' : 'b', '', g);
+        x.textContent = r && c ? r * c : r || c || '×';
+        x.dataset.r = r; x.dataset.c = c;
+        if (r && c) { x.type = 'button'; x.setAttribute('aria-label', r + ' fois ' + c); }
+      }
+      var hl = function (e) {
+        var t = e.target.closest('button'); if (!t) return;
+        var r = t.dataset.r, c = t.dataset.c;
+        g.querySelectorAll('[data-r]').forEach(function (y) { y.classList.toggle('fx-line', (y.dataset.r === r && +y.dataset.c <= +c) || (y.dataset.c === c && +y.dataset.r <= +r)); y.classList.toggle('fx-hit', y === t); });
+        o.textContent = r + ' × ' + c + ' = ' + r * c;
+      };
+      g.addEventListener('mouseover', hl); g.addEventListener('focusin', hl); g.addEventListener('click', hl);
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

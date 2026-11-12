@@ -11309,6 +11309,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="fraction-pie"] output { grid-column: 1 / -1; font-weight: 700; }
 @keyframes fx-fraction-in { from { transform: scale(.85); } }
 
+/* times-table : une table de Pythagore */
+[data-fx="times-table"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 220px)); font-size: 9px; }
+[data-fx="times-table"] .fx-ttb { display: grid; grid-template-columns: repeat(var(--fx-n), 1fr); gap: 1px; }
+[data-fx="times-table"] .fx-ttb > * { display: grid; place-items: center; aspect-ratio: 1; padding: 0; border: 0; border-radius: 2px; font: inherit; font-variant-numeric: tabular-nums; }
+[data-fx="times-table"] .fx-ttb b { background: color-mix(in srgb, currentColor 18%, transparent); font-weight: 800; }
+[data-fx="times-table"] .fx-ttb button { background: color-mix(in srgb, currentColor 6%, transparent); color: inherit; cursor: pointer; transition: background .15s; }
+[data-fx="times-table"] .fx-ttb .fx-line { background: color-mix(in srgb, var(--fx-accent) 30%, transparent); }
+[data-fx="times-table"] .fx-ttb .fx-hit { background: var(--fx-accent); color: #fff; font-weight: 900; transform: scale(1.25); z-index: 1; transition: transform .2s var(--fx-ease-spring); }
+[data-fx="times-table"] output { font: 800 13px system-ui, sans-serif; text-align: center; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
