@@ -154,4 +154,15 @@
       el.innerHTML = '<ol>' + P.map(function (p, i) { return '<li class="' + (p[0] === '?' ? 'fx-gap' : '') + '" style="--fx-i:' + i + '"><time>' + (p[0] === '?' ? '?' : p[0]) + '</time><span>' + p[1] + '</span></li>'; }).join('') + '</ol><small>Historique fictif</small>';
     }
   });
+
+  // La palette d'une œuvre, couleur par couleur
+  FX.register('palette-extract', {
+    entrance: true,
+    setup: function (el) {
+      var C = (el.dataset.fxItems || '#2c4656|#4d6a7a|#c86b52|#e9a86b|#f4d58d').split('|');
+      el.innerHTML = '<div class="fx-plx-a" role="img" aria-label="Composition fictive de couchant sur la mer"></div><div class="fx-plx">' + C.map(function (c, i) { return '<button type="button" style="--fx-c:' + c + ';--fx-i:' + i + '" aria-label="Copier ' + c + '"><span>' + c + '</span></button>'; }).join('') + '</div><output aria-live="polite"></output>';
+      var o = el.querySelector('output');
+      el.querySelectorAll('.fx-plx button').forEach(function (b, i) { b.addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(C[i]).catch(function () {}); o.textContent = C[i] + ' copié'; b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); }); });
+    }
+  });
 })(window.FX);

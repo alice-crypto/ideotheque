@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="provenance-trail" data-fx-items="1890:Atelier|?:Lacune documentaire|1978:Musée"></div>',
     '<div data-fx="provenance-trail" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Liste ordonnée, lacune écrite en toutes lettres.' }),
+  E('palette-extract', 'Micro-interaction',
+    'Les couleurs d\'une œuvre montent en nuancier, et chacune se copie au toucher.',
+    'Emporter la lumière d\'un tableau dans ses projets.',
+    '- `data-fx-items` : couleurs séparées par `|`',
+    'Boutiques de musées, designers, ateliers créatifs.',
+    'De prétendre à une extraction automatique : la palette est choisie à la main.',
+    '<div data-fx="palette-extract" data-fx-items="#2c4656|#c86b52"></div>',
+    '<div data-fx="palette-extract" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Chaque couleur est un bouton nommé avec son code, copie annoncée.' }),
 ];

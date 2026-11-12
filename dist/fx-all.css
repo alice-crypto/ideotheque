@@ -11912,6 +11912,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="provenance-trail"] .fx-gap::after { border-left-style: dashed; }
 [data-fx="provenance-trail"] small { opacity: .55; font-size: 9px; }
 
+/* palette-extract : la palette d'une œuvre */
+[data-fx="palette-extract"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="palette-extract"] .fx-plx-a { height: 90px; border-radius: 4px; background: radial-gradient(circle at 70% 28%, #f4d58d 0 12%, transparent 13%), linear-gradient(#e9a86b, #c86b52 55%, #4d6a7a 56%, #2c4656); }
+[data-fx="palette-extract"] .fx-plx { display: flex; gap: 3px; }
+[data-fx="palette-extract"] .fx-plx button { flex: 1; display: grid; align-items: end; height: 46px; padding: 2px; border: 0; border-radius: 4px; background: var(--fx-c); cursor: pointer; opacity: 0; transform: translateY(-30px) scale(.6); transition: opacity .35s calc(var(--fx-i) * 100ms), transform .45s var(--fx-ease-spring) calc(var(--fx-i) * 100ms); }
+.fx-in[data-fx="palette-extract"] .fx-plx button { opacity: 1; transform: none; }
+[data-fx="palette-extract"] .fx-plx span { padding: 1px 2px; border-radius: 2px; background: #fffd; color: #222; font: 8px ui-monospace, monospace; }
+[data-fx="palette-extract"] .fx-plx .fx-go { animation: fx-palette-copy .35s var(--fx-ease-spring); }
+[data-fx="palette-extract"] output { min-height: 1.3em; }
+@keyframes fx-palette-copy { 50% { transform: scale(1.1); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
