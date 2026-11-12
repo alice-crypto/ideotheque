@@ -327,3 +327,19 @@
 [data-fx="desk-booking"] .fx-dkb [aria-pressed="true"] { border-color: var(--fx-accent); background: var(--fx-accent); color: #fff; }
 [data-fx="desk-booking"] .fx-dkb [aria-pressed="true"]::after { opacity: 1; background: var(--fx-accent); transform: translateY(-2px); }
 [data-fx="desk-booking"] p { margin: 0; }
+
+/* career-ladder : une grille d'évolution */
+[data-fx="career-ladder"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 215px)); font-size: 10px; }
+[data-fx="career-ladder"] ol { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="career-ladder"] li button { display: flex; gap: 6px; align-items: center; width: 100%; padding: 4px 6px; border: 1.5px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 6px; background: none; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; animation: fx-ladder-in .35s var(--fx-ease-out) calc(var(--fx-i) * 90ms) backwards; }
+[data-fx="career-ladder"] li span { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, currentColor 15%, transparent); font-size: 9px; }
+[data-fx="career-ladder"] li:nth-child(1) button { margin-left: 18px; width: calc(100% - 18px); }
+[data-fx="career-ladder"] li:nth-child(2) button { margin-left: 12px; width: calc(100% - 12px); }
+[data-fx="career-ladder"] li:nth-child(3) button { margin-left: 6px; width: calc(100% - 6px); }
+[data-fx="career-ladder"] .fx-past span { background: var(--fx-up, #2eaf63); color: #fff; }
+[data-fx="career-ladder"] .fx-cur button { border-color: var(--fx-accent); }
+[data-fx="career-ladder"] .fx-cur span { background: var(--fx-accent); color: #fff; }
+[data-fx="career-ladder"] em { margin-left: auto; font-style: normal; font-size: 8px; color: var(--fx-accent); }
+[data-fx="career-ladder"] [aria-pressed="true"] { background: color-mix(in srgb, currentColor 7%, transparent); }
+[data-fx="career-ladder"] .fx-crl { padding: 6px 8px; border-left: 3px solid var(--fx-accent); background: color-mix(in srgb, currentColor 5%, transparent); }
+@keyframes fx-ladder-in { from { opacity: 0; transform: translateY(8px); } }
