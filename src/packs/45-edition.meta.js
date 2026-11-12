@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="library-due" data-fx-title="Les Marées lentes" data-fx-days="3"></div>',
     '<div data-fx="library-due" style="color:var(--ink)"></div>',
     { a11y: 'État écrit en toutes lettres et annoncé, bouton désactivé quand la limite est atteinte.' }),
+  E('bookmark-ribbon', 'Micro-interaction',
+    'Un ruban de signet descend sur la page quand on la marque, et remonte quand on l\'enlève.',
+    'Le geste du livre papier, à l\'écran.',
+    '- `data-fx-page` : numéro de page (128)',
+    'Liseuses, sites de lecture, documentation longue.',
+    'De confondre signet et favori : le signet marque un endroit dans un texte.',
+    '<div data-fx="bookmark-ribbon" data-fx-page="128"><p>…</p></div>',
+    '<div data-fx="bookmark-ribbon"><p>Le bateau du soir partit à l\'heure, malgré la pluie.</p></div>',
+    { trigger: 'Marquer', a11y: 'Bouton nommé `aria-pressed`, état annoncé.' }),
 ];
