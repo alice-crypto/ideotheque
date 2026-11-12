@@ -13322,6 +13322,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="seat-pricing"] small { opacity: .55; font-size: 8px; text-align: center; }
 @keyframes fx-seat-bump { 50% { transform: scale(1.15); } }
 
+/* plan-compare : comparer les offres */
+[data-fx="plan-compare"] { width: min(100%, var(--fx-w, 235px)); font-size: 9px; }
+[data-fx="plan-compare"] table { width: 100%; border-collapse: collapse; }
+[data-fx="plan-compare"] th { text-align: left; font-weight: 600; padding: 4px 2px; }
+[data-fx="plan-compare"] thead th { padding: 0 1px; }
+[data-fx="plan-compare"] thead button { width: 100%; padding: 4px 2px; border: 0; border-radius: 6px 6px 0 0; background: none; color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+[data-fx="plan-compare"] td { text-align: center; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); transition: background .25s; }
+[data-fx="plan-compare"] td span { display: inline-block; transition: transform .25s var(--fx-ease-spring); }
+[data-fx="plan-compare"] .fx-on { background: color-mix(in srgb, var(--fx-accent) 16%, transparent); }
+[data-fx="plan-compare"] thead .fx-on { background: var(--fx-accent); color: #fff; }
+[data-fx="plan-compare"] td.fx-on span { transform: scale(1.4); color: var(--fx-accent); font-weight: 900; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
