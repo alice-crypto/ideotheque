@@ -24,3 +24,15 @@
 [data-fx="plan-compare"] .fx-on { background: color-mix(in srgb, var(--fx-accent) 16%, transparent); }
 [data-fx="plan-compare"] thead .fx-on { background: var(--fx-accent); color: #fff; }
 [data-fx="plan-compare"] td.fx-on span { transform: scale(1.4); color: var(--fx-accent); font-weight: 900; }
+
+/* usage-quota : la consommation du forfait */
+[data-fx="usage-quota"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="usage-quota"] > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 6px; }
+[data-fx="usage-quota"] em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+[data-fx="usage-quota"] i { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: color-mix(in srgb, currentColor 10%, transparent); }
+[data-fx="usage-quota"] i::before { content: ''; display: block; height: 100%; width: 0; border-radius: inherit; background: var(--fx-c, var(--fx-up, #2eaf63)); transition: width .7s var(--fx-ease-out) calc(var(--fx-i) * 120ms); }
+.fx-in[data-fx="usage-quota"] i::before { width: calc(var(--fx-q) * 100%); }
+[data-fx="usage-quota"] .fx-uq-warn { --fx-c: var(--fx-warn, #e8930c); }
+[data-fx="usage-quota"] .fx-uq-full { --fx-c: var(--fx-down, #d0261c); }
+[data-fx="usage-quota"] small { grid-column: 1 / -1; color: var(--fx-c); font-weight: 700; }
+[data-fx="usage-quota"] a { justify-self: start; color: inherit; font-weight: 700; }
