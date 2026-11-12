@@ -200,4 +200,15 @@
       run();
     }
   });
+
+  // Ce qui se cache derrière le cadenas
+  FX.register('cert-details', {
+    setup: function (el) {
+      var host = el.dataset.fxHost || 'exemple.fr', exp = new Date(Date.now() + U.num(el, 'fxDays', 54) * 864e5), d = Math.ceil((exp - Date.now()) / 864e5);
+      el.innerHTML = '<button type="button" aria-expanded="false"><span aria-hidden="true">🔒</span> ' + host + '</button><div class="fx-crt" hidden><b>Connexion sécurisée</b><dl><div><dt>Délivré à</dt><dd>' + host + '</dd></div><div><dt>Par</dt><dd>Autorité fictive</dd></div><div><dt>Expire le</dt><dd>' + exp.toLocaleDateString('fr-FR') + '</dd></div></dl><div class="fx-crt-b"><i></i></div><small>' + d + ' jours restants' + (d < 15 ? ' · à renouveler' : '') + '</small></div>';
+      el.style.setProperty('--fx-q', Math.min(1, d / 90)); el.dataset.fxState = d < 15 ? 'soon' : 'ok';
+      var b = el.querySelector('button'), c = el.querySelector('.fx-crt');
+      b.addEventListener('click', function () { var o = c.hidden; c.hidden = !o; b.setAttribute('aria-expanded', o); });
+    }
+  });
 })(window.FX);
