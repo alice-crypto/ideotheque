@@ -138,4 +138,13 @@ module.exports = [
     '<span data-fx="open-access" data-fx-license="CC BY 4.0"></span>',
     '<span data-fx="open-access" style="color:var(--ink)"></span>',
     { trigger: 'Rejouer', a11y: 'Mention et licence écrites ; le cadenas est décoratif.' }),
+  E('preprint-versions', 'Navigation',
+    'Les versions d\'une prépublication s\'alignent sur une frise, chacune avec sa date et ses changements.',
+    'Une recherche qui évolue, en toute transparence.',
+    '- `data-fx-items` : « version:date:changements » séparés par `|`',
+    'Archives ouvertes, documentation, rapports révisés.',
+    'De masquer les anciennes versions : elles restent consultables.',
+    '<div data-fx="preprint-versions" data-fx-items="v1:12 janv.:Première version|v2:3 mars:Corrections"></div>',
+    '<div data-fx="preprint-versions" style="color:var(--ink)"></div>',
+    { a11y: 'Onglets `aria-selected`, détail annoncé.' }),
 ];

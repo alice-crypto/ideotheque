@@ -244,4 +244,18 @@
       el.innerHTML = '<svg viewBox="0 0 24 30" aria-hidden="true"><path class="fx-oac-s" d="M6 13V8a6 6 0 0 1 12 0v5"/><rect x="3" y="13" width="18" height="15" rx="3"/><circle cx="12" cy="20" r="2"/></svg><div><b>Accès libre</b><small>Licence ' + l + '</small></div>';
     }
   });
+
+  // Les versions successives d'une prépublication
+  FX.register('preprint-versions', {
+    setup: function (el) {
+      var V = (el.dataset.fxItems || 'v1:12 janv.:Première version déposée.|v2:3 mars:Ajout d\'une station de mesure, figure 4 corrigée.|v3:20 juin:Version révisée après relecture par les pairs.').split('|').map(function (r) { var p = r.split(':'); return [p[0], p[1], p.slice(2).join(':')]; });
+      el.innerHTML = '<div class="fx-ppv2" role="tablist" aria-label="Versions"></div><div class="fx-ppv2-d" role="tabpanel" aria-live="polite"></div>';
+      var bar = el.querySelector('.fx-ppv2'), d = el.querySelector('.fx-ppv2-d');
+      V.forEach(function (v, i) {
+        var b = U.make('button', '', bar); b.type = 'button'; b.setAttribute('role', 'tab'); b.innerHTML = '<b>' + v[0] + '</b><small>' + v[1] + '</small>';
+        b.addEventListener('click', function () { bar.querySelectorAll('button').forEach(function (x, j) { x.setAttribute('aria-selected', x === b); x.classList.toggle('fx-before', j < i); }); bar.style.setProperty('--fx-p', i / (V.length - 1)); d.innerHTML = '<b>' + v[0] + (i === V.length - 1 ? ' · dernière version' : '') + '</b><p>' + v[2] + '</p>'; d.classList.remove('fx-go'); void d.offsetWidth; d.classList.add('fx-go'); });
+        if (i === V.length - 1) setTimeout(function () { b.click(); });
+      });
+    }
+  });
 })(window.FX);
