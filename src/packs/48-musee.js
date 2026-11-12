@@ -217,4 +217,23 @@
     },
     trigger: function (el) { el._fxFlip(); }
   });
+
+  // La taille réelle d'une œuvre, à côté d'une personne
+  FX.register('scale-compare', {
+    setup: function (el) {
+      var A = (el.dataset.fxItems || 'Miniature:0.12:0.09|Portrait:0.73:0.54|Grand paysage:2.1:3.4|Tapisserie:3.5:5.2').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], +p[2]]; });
+      el.innerHTML = '<div class="fx-scc"><svg class="fx-scc-h" viewBox="0 0 20 60" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M4 14h12l2 22h-4l-1 24h-6l-1-24H2Z"/></svg><i class="fx-scc-a"></i></div><div class="fx-scc-b" role="group" aria-label="Œuvre"></div><p aria-live="polite"></p>';
+      var stage = el.querySelector('.fx-scc'), h = el.querySelector('.fx-scc-h'), a = el.querySelector('.fx-scc-a'), g = el.querySelector('.fx-scc-b'), p = el.querySelector('p');
+      A.forEach(function (x, i) {
+        var b = U.make('button', '', g); b.type = 'button'; b.textContent = x[0];
+        b.addEventListener('click', function () {
+          g.querySelectorAll('button').forEach(function (y) { y.setAttribute('aria-pressed', y === b); });
+          var m = Math.max(1.9, x[1] * 1.05), px = 100 / m;
+          h.style.height = 1.7 * px + 'px'; a.style.height = x[1] * px + 'px'; a.style.width = Math.min(160, x[2] * px) + 'px';
+          p.textContent = x[0] + ' : ' + String(x[1]).replace('.', ',') + ' × ' + String(x[2]).replace('.', ',') + ' m, à côté d\'une personne de 1,70 m';
+        });
+        if (i === 1) setTimeout(function () { b.click(); });
+      });
+    }
+  });
 })(window.FX);
