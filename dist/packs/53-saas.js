@@ -131,4 +131,19 @@
       b.addEventListener('click', function () { el.classList.add('fx-done'); b.disabled = true; b.textContent = '✓ Offre ' + B[0] + ' activée'; s[s.length - 1].textContent = 'Changement simulé, aucun paiement.'; });
     }
   });
+
+  // Inviter son équipe : chaque adresse devient une étiquette
+  FX.register('invite-chips', {
+    setup: function (el) {
+      var L = [];
+      el.innerHTML = '<div class="fx-ivc"><span class="fx-ivc-l"></span><input type="email" aria-label="Adresse à inviter" placeholder="nom@exemple.fr puis Entrée"></div><select aria-label="Rôle"><option>Membre</option><option>Administrateur</option><option>Lecture seule</option></select><button type="button" disabled>Inviter</button><p aria-live="polite"></p>';
+      var box = el.querySelector('.fx-ivc-l'), i = el.querySelector('input'), b = el.querySelector('button'), sel = el.querySelector('select'), p = el.querySelector('p');
+      var draw = function () { box.innerHTML = ''; L.forEach(function (m, k) { var c = U.make('span', 'fx-chip', box); c.innerHTML = m + ' <button type="button" aria-label="Retirer ' + m + '">×</button>'; c.querySelector('button').addEventListener('click', function () { L.splice(k, 1); draw(); i.focus(); }); }); b.disabled = !L.length; b.textContent = 'Inviter' + (L.length ? ' ' + L.length + ' personne' + (L.length > 1 ? 's' : '') : ''); };
+      i.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); var v = i.value.trim().toLowerCase(); if (!v) return; if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { p.textContent = 'Adresse invalide : ' + v; i.classList.remove('fx-bad'); void i.offsetWidth; i.classList.add('fx-bad'); return; } if (L.indexOf(v) >= 0) { p.textContent = 'Déjà dans la liste'; return; } L.push(v); i.value = ''; p.textContent = ''; draw(); }
+        if (e.key === 'Backspace' && !i.value && L.length) { L.pop(); draw(); }
+      });
+      b.addEventListener('click', function () { p.textContent = L.length + ' invitation' + (L.length > 1 ? 's' : '') + ' envoyée' + (L.length > 1 ? 's' : '') + ' en tant que « ' + sel.value + ' » (démonstration).'; L = []; draw(); });
+    }
+  });
 })(window.FX);

@@ -13449,6 +13449,21 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="plan-upgrade"] > small { opacity: .55; font-size: 8px; }
 @keyframes fx-upgrade-glow { 50% { box-shadow: 0 0 0 2px var(--fx-accent), 0 0 12px color-mix(in srgb, var(--fx-accent) 50%, transparent); } }
 
+/* invite-chips : inviter son équipe */
+[data-fx="invite-chips"] { display: grid; grid-template-columns: 1fr auto; gap: 4px; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="invite-chips"] .fx-ivc { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 3px; padding: 4px; border: 1.5px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 6px; }
+[data-fx="invite-chips"] .fx-ivc-l { display: contents; }
+[data-fx="invite-chips"] .fx-chip { display: inline-flex; align-items: center; gap: 2px; padding: 1px 3px 1px 7px; border-radius: 99px; background: color-mix(in srgb, var(--fx-accent-2, #2d6fd2) 22%, transparent); animation: fx-chip-pop .3s var(--fx-ease-spring); }
+[data-fx="invite-chips"] .fx-chip button { width: 14px; height: 14px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="invite-chips"] input { flex: 1; min-width: 110px; padding: 2px; border: 0; background: none; color: inherit; font: inherit; outline: none; }
+[data-fx="invite-chips"] input.fx-bad { animation: fx-chip-shake .3s; }
+[data-fx="invite-chips"] select { padding: 3px; font: inherit; }
+[data-fx="invite-chips"] > button { padding: 4px 10px; border: 0; border-radius: 6px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="invite-chips"] > button:disabled { opacity: .4; cursor: default; }
+[data-fx="invite-chips"] p { grid-column: 1 / -1; margin: 0; min-height: 1.2em; }
+@keyframes fx-chip-pop { from { transform: scale(.5); opacity: 0; } }
+@keyframes fx-chip-shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

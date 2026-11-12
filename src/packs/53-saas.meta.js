@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="plan-upgrade"></div>',
     '<div data-fx="plan-upgrade" style="color:var(--ink)"></div>',
     { a11y: 'Offres en texte, montant écrit, confirmation annoncée.' }),
+  E('invite-chips', 'Micro-interaction',
+    'Chaque adresse saisie devient une étiquette validée ; on choisit le rôle et on invite d\'un clic.',
+    'Faire venir toute son équipe en dix secondes.',
+    'Aucun réglage.',
+    'Logiciels en ligne, espaces de travail, associations.',
+    'D\'envoyer des invitations sans permettre au destinataire de refuser.',
+    '<div data-fx="invite-chips"></div>',
+    '<div data-fx="invite-chips" style="color:var(--ink)"></div>',
+    { a11y: 'Champ et menu nommés, étiquettes retirables par bouton nommé, retours annoncés.' }),
 ];
