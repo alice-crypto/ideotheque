@@ -230,4 +230,18 @@
       draw();
     }
   });
+
+  // L'arbre des dépendances d'un projet
+  FX.register('dep-tree', {
+    setup: function (el) {
+      var T = JSON.parse(el.dataset.fxData || '{"mon-site@1.0.0":{"routeur@4.2.0":{"chemins@2.1.0":{}},"graphiques@3.0.1":{"couleurs@1.4.0":{},"formes@0.9.2":{"maths@2.0.0":{}}},"dates@2.30.1":{}}}'), n = 0;
+      var node = function (o, top) { return '<ul' + (top ? ' role="tree" aria-label="Dépendances"' : ' role="group"') + '>' + Object.keys(o).map(function (k) { n++; var kids = Object.keys(o[k]).length, p = k.lastIndexOf('@'); return '<li role="treeitem"' + (kids ? ' aria-expanded="' + !!top + '"' : '') + '><span tabindex="-1">' + (kids ? '<i aria-hidden="true">▸</i>' : '<i aria-hidden="true">·</i>') + k.slice(0, p) + '<em>' + k.slice(p) + '</em></span>' + (kids ? node(o[k]) : '') + '</li>'; }).join('') + '</ul>'; };
+      el.innerHTML = node(T, true) + '<small>' + (n - 1) + ' dépendances (fictives)</small>';
+      var items = el.querySelectorAll('[aria-expanded]');
+      items.forEach(function (li) { li.querySelector('span').addEventListener('click', function () { li.setAttribute('aria-expanded', li.getAttribute('aria-expanded') !== 'true'); }); });
+      var all = function () { return [].filter.call(el.querySelectorAll('[role=treeitem] > span'), function (s) { return s.offsetParent; }); };
+      var first = all()[0]; if (first) first.tabIndex = 0;
+      el.addEventListener('keydown', function (e) { var A = all(), i = A.indexOf(document.activeElement); if (i < 0) return; var li = A[i].parentNode, mv = function (j) { if (A[j]) { A[i].tabIndex = -1; A[j].tabIndex = 0; A[j].focus(); } }; if (e.key === 'ArrowDown') { e.preventDefault(); mv(i + 1); } if (e.key === 'ArrowUp') { e.preventDefault(); mv(i - 1); } if (e.key === 'ArrowRight' && li.hasAttribute('aria-expanded')) li.setAttribute('aria-expanded', 'true'); if (e.key === 'ArrowLeft' && li.hasAttribute('aria-expanded')) li.setAttribute('aria-expanded', 'false'); });
+    }
+  });
 })(window.FX);
