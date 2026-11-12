@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="workspace-switcher" data-fx-items="Atelier Sel:#ff6a3d:12"></div>',
     '<div data-fx="workspace-switcher" style="color:var(--ink);margin-bottom:110px"></div>',
     { a11y: 'Bouton `aria-expanded`, liste `listbox` pilotable aux flèches, Échap pour fermer.' }),
+  E('rate-limit-gauge', 'État',
+    'Une jauge compte les requêtes de la dernière minute, et signale le dépassement de la limite.',
+    'Comprendre la limite avant de la heurter.',
+    '- `data-fx-limit` (60)',
+    'Consoles d\'API, documentation développeurs, tableaux de bord techniques.',
+    'De montrer une limite différente de celle appliquée par le serveur.',
+    '<div data-fx="rate-limit-gauge" data-fx-limit="60"></div>',
+    '<div data-fx="rate-limit-gauge" style="color:var(--ink)"></div>',
+    { a11y: 'Compte et erreur écrits et annoncés.' }),
 ];

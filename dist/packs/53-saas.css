@@ -171,3 +171,15 @@
 [data-fx="workspace-switcher"] li[aria-selected="true"]::after { content: '✓'; color: var(--fx-accent); font-weight: 900; }
 @keyframes fx-ws-open { from { opacity: 0; transform: scaleY(.85); } }
 @keyframes fx-ws-in { from { opacity: 0; transform: translateY(-5px); } }
+
+/* rate-limit-gauge : la limite de requêtes */
+[data-fx="rate-limit-gauge"] { display: grid; gap: 3px; justify-items: center; width: min(100%, var(--fx-w, 200px)); font-size: 10px; }
+[data-fx="rate-limit-gauge"] svg { width: 140px; }
+[data-fx="rate-limit-gauge"] .fx-rlg-b { fill: none; stroke: color-mix(in srgb, currentColor 12%, transparent); stroke-width: 9; stroke-linecap: round; }
+[data-fx="rate-limit-gauge"] .fx-rlg-v { fill: none; stroke: var(--fx-up, #2eaf63); stroke-width: 9; stroke-linecap: round; stroke-dasharray: var(--fx-q) 1; transition: stroke-dasharray .4s var(--fx-ease-out), stroke .3s; }
+[data-fx="rate-limit-gauge"][data-fx-state="warn"] .fx-rlg-v { stroke: var(--fx-warn, #e8930c); }
+[data-fx="rate-limit-gauge"][data-fx-state="over"] .fx-rlg-v { stroke: var(--fx-down, #d0261c); }
+[data-fx="rate-limit-gauge"][data-fx-state="over"] b { color: var(--fx-down, #d0261c); }
+[data-fx="rate-limit-gauge"] b { margin-top: -6px; text-align: center; }
+[data-fx="rate-limit-gauge"] button { padding: 4px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="rate-limit-gauge"] small { opacity: .55; font-size: 8px; }

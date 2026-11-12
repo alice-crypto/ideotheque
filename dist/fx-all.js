@@ -21575,6 +21575,19 @@
       draw();
     }
   });
+
+  // La limite de requêtes à la minute, en direct
+  FX.register('rate-limit-gauge', {
+    setup: function (el) {
+      var L = U.num(el, 'fxLimit', 60), T = [];
+      el.innerHTML = '<svg viewBox="0 0 100 56" aria-hidden="true"><path d="M8 50A42 42 0 0 1 92 50" class="fx-rlg-b"/><path d="M8 50A42 42 0 0 1 92 50" class="fx-rlg-v" pathLength="1"/></svg><b aria-live="polite"></b><button type="button">Envoyer 5 requêtes</button><small>Fenêtre glissante d\'une minute · simulation</small>';
+      var b = el.querySelector('b');
+      var draw = function () { var now = Date.now(); T = T.filter(function (t) { return now - t < 6e4; }); var q = Math.min(1, T.length / L); el.style.setProperty('--fx-q', q); el.dataset.fxState = T.length >= L ? 'over' : q >= .8 ? 'warn' : 'ok'; b.textContent = T.length + ' / ' + L + ' requêtes' + (T.length >= L ? ' · erreur 429, patientez' : ''); };
+      el.querySelector('button').addEventListener('click', function () { for (var i = 0; i < 5; i++) T.push(Date.now()); draw(); });
+      setInterval(draw, 1000);
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
