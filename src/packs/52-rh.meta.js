@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="salary-band" data-fx-min="38" data-fx-max="52" data-fx-value="46"></div>',
     '<div data-fx="salary-band" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Bornes et valeur écrites en texte.' }),
+  E('candidate-pipeline', 'Présentation',
+    'Des candidatures se rangent en colonnes par étape, et avancent d\'un toucher.',
+    'Un recrutement suivi d\'un coup d\'œil.',
+    '- `data-fx-items` : « initiales:étape 0-2 » séparés par `|`',
+    'Logiciels de recrutement, petites équipes, cabinets.',
+    'D\'y afficher des données personnelles sans contrôle d\'accès.',
+    '<div data-fx="candidate-pipeline" data-fx-items="A. M.:0|S. K.:1"></div>',
+    '<div data-fx="candidate-pipeline" style="color:var(--ink)"></div>',
+    { a11y: 'Cartes en boutons nommés avec leur étape, déplacement annoncé, focus conservé.' }),
 ];
