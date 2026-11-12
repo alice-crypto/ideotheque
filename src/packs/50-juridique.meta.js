@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="hearing-countdown" data-fx-days="21"></div>',
     '<div data-fx="hearing-countdown" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Jalons listés en texte avec leur échéance ; la frise est un doublon visuel.' }),
+  E('clause-builder', 'Micro-interaction',
+    'Des clauses types s\'ajoutent ou se retirent d\'un projet de contrat, numérotées automatiquement.',
+    'Un premier jet de contrat, monté en quelques clics.',
+    '- `data-fx-data` : JSON titre de clause vers texte',
+    'Assistants de rédaction, modèles de contrats, formations.',
+    'De livrer un contrat sans relecture par un professionnel.',
+    '<div data-fx="clause-builder"></div>',
+    '<div data-fx="clause-builder" style="color:var(--ink)"></div>',
+    { a11y: 'Clauses en boutons `aria-pressed`, projet en liste ordonnée annoncée.' }),
 ];
