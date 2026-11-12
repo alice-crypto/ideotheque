@@ -119,3 +119,18 @@
 [data-fx="gilded-frame"] .fx-gdf-o:nth-of-type(3) { right: -2px; bottom: -2px; }
 [data-fx="gilded-frame"] .fx-gdf-o:nth-of-type(4) { left: -2px; bottom: -2px; }
 [data-fx="gilded-frame"] img { display: block; max-width: 100%; }
+
+/* provenance-trail : la provenance d'une œuvre */
+[data-fx="provenance-trail"] { width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="provenance-trail"] ol { margin: 0; padding: 0; list-style: none; }
+[data-fx="provenance-trail"] li { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 8px; padding: 0 0 8px; opacity: 0; transform: translateY(-4px); transition: opacity .35s calc(var(--fx-i) * 150ms), transform .35s calc(var(--fx-i) * 150ms); }
+.fx-in[data-fx="provenance-trail"] li { opacity: 1; transform: none; }
+[data-fx="provenance-trail"] li::before { content: ''; position: absolute; left: 41px; top: 4px; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+[data-fx="provenance-trail"] li::after { content: ''; position: absolute; left: 44px; top: 12px; bottom: 0; border-left: 1.5px solid currentColor; opacity: .5; }
+[data-fx="provenance-trail"] li:last-child::after { display: none; }
+[data-fx="provenance-trail"] li span { padding-left: 14px; }
+[data-fx="provenance-trail"] time { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+[data-fx="provenance-trail"] .fx-gap { color: var(--fx-warn, #e8930c); font-style: italic; }
+[data-fx="provenance-trail"] .fx-gap::before { background: none; border: 1.5px dashed currentColor; width: 5px; height: 5px; }
+[data-fx="provenance-trail"] .fx-gap::after { border-left-style: dashed; }
+[data-fx="provenance-trail"] small { opacity: .55; font-size: 9px; }
