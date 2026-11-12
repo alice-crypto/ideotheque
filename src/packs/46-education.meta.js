@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="word-builder" data-fx-items="é-lé-phant|pa-pil-lon"></div>',
     '<div data-fx="word-builder" style="color:var(--ink)"></div>',
     { a11y: 'Syllabes en vrais boutons, résultat annoncé.' }),
+  E('clock-reading', 'Présentation',
+    'Une horloge à aiguilles avance de cinq en cinq minutes, et l\'heure s\'écrit comme on la dit.',
+    '« Il est neuf heures et quart » : l\'heure qui se lit enfin.',
+    '- `data-fx-minutes` : minutes depuis minuit (555 = 9 h 15)',
+    'Écoles, applis d\'éveil, FLE.',
+    'De mélanger 12 h et 24 h sans l\'expliquer : cette horloge parle en heures de l\'après-midi (« quinze heures »).',
+    '<div data-fx="clock-reading" data-fx-minutes="555"></div>',
+    '<div data-fx="clock-reading" style="color:var(--ink)"></div>',
+    { a11y: 'Heure écrite en toutes lettres et annoncée, boutons explicites.' }),
 ];

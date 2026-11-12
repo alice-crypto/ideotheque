@@ -11459,6 +11459,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-builder-win { 50% { transform: scale(1.12); } }
 @keyframes fx-builder-ko { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
+/* clock-reading : lire l'heure */
+[data-fx="clock-reading"] { display: grid; gap: 4px; justify-items: center; width: min(100%, var(--fx-w, 210px)); font-size: 12px; }
+[data-fx="clock-reading"] svg { width: 110px; }
+[data-fx="clock-reading"] svg > circle:first-child { fill: #fffdf5; stroke: currentColor; stroke-width: 2; }
+[data-fx="clock-reading"] line { stroke: #333; stroke-width: 1.5; }
+[data-fx="clock-reading"] .fx-clr-h, [data-fx="clock-reading"] .fx-clr-m { stroke-linecap: round; transition: transform .5s var(--fx-ease-spring); }
+[data-fx="clock-reading"] .fx-clr-h { stroke: #1b1b1b; stroke-width: 4; }
+[data-fx="clock-reading"] .fx-clr-m { stroke: var(--fx-accent); stroke-width: 2.5; }
+[data-fx="clock-reading"] .fx-clr-c { fill: #1b1b1b; }
+[data-fx="clock-reading"] p { margin: 0; font: 700 13px Georgia, serif; text-align: center; }
+[data-fx="clock-reading"] div { display: flex; gap: 4px; }
+[data-fx="clock-reading"] button { padding: 3px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: 11px system-ui, sans-serif; cursor: pointer; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

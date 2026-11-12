@@ -356,4 +356,26 @@
       load();
     }
   });
+
+  // Apprendre à lire l'heure, en toutes lettres
+  FX.register('clock-reading', {
+    setup: function (el) {
+      var t = U.num(el, 'fxMinutes', 9 * 60 + 15), N = ['minuit', 'une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'midi'], M = { 5: 'cinq', 10: 'dix', 15: 'et quart', 20: 'vingt', 25: 'vingt-cinq', 30: 'et demie', 35: 'moins vingt-cinq', 40: 'moins vingt', 45: 'moins le quart', 50: 'moins dix', 55: 'moins cinq' }, ticks = '';
+      for (var i = 0; i < 12; i++) ticks += '<line x1="0" y1="-44" x2="0" y2="' + (i % 3 ? -40 : -37) + '" transform="rotate(' + i * 30 + ')"/>';
+      el.innerHTML = '<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48"/>' + ticks + '<line class="fx-clr-h" x2="0" y2="-24"/><line class="fx-clr-m" x2="0" y2="-36"/><circle r="3" class="fx-clr-c"/></svg><p aria-live="polite"></p><div><button type="button" data-d="-5">− 5 min</button><button type="button" data-d="5">+ 5 min</button></div>';
+      var H = el.querySelector('.fx-clr-h'), Mi = el.querySelector('.fx-clr-m'), p = el.querySelector('p'), deg = t;
+      var name = function (h) { h = (h + 24) % 24; return h === 0 ? 'minuit' : h === 12 ? 'midi' : N[h % 12] + (h % 12 === 1 ? ' heure' : ' heures'); };
+      var upd = function () {
+        var h = Math.floor(t / 60) % 24, m = t % 60, s;
+        if (!m) s = name(h);
+        else if (m <= 30) s = name(h) + ' ' + M[m];
+        else s = name(h + 1) + ' ' + M[m];
+        if (/^(midi|minuit) et demie/.test(s)) s = s.replace('demie', 'demi');
+        H.style.transform = 'rotate(' + deg / 2 + 'deg)'; Mi.style.transform = 'rotate(' + deg * 6 + 'deg)';
+        p.textContent = 'Il est ' + s + '.';
+      };
+      el.querySelector('div').addEventListener('click', function (e) { var d = +e.target.dataset.d; if (!d) return; t = (t + d + 1440) % 1440; deg += d; upd(); });
+      upd();
+    }
+  });
 })(window.FX);
