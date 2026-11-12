@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="markdown-preview"></div>',
     '<div data-fx="markdown-preview" style="color:var(--ink)"></div>',
     { a11y: 'Champ nommé, aperçu annoncé ; tout HTML saisi est échappé.' }),
+  E('perf-race', 'Présentation',
+    'Deux approches font la course : leurs barres avancent à la vitesse de leurs durées mesurées.',
+    'Rendre une optimisation palpable.',
+    '- `data-fx-a`, `data-fx-ams` (840), `data-fx-b`, `data-fx-bms` (95)',
+    'Blogs techniques, revues de code, présentations.',
+    'De comparer des mesures prises dans des conditions différentes.',
+    '<div data-fx="perf-race" data-fx-ams="840" data-fx-bms="95"></div>',
+    '<div data-fx="perf-race" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Durées et facteur écrits en texte.' }),
 ];

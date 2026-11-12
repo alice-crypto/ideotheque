@@ -285,3 +285,14 @@
 [data-fx="markdown-preview"] .fx-mdp a { color: #1f5fbf; }
 [data-fx="markdown-preview"] .fx-mdp > * { animation: fx-md-in .2s; }
 @keyframes fx-md-in { from { opacity: .4; } }
+
+/* perf-race : une course de performances */
+[data-fx="perf-race"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="perf-race"] > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 6px; }
+[data-fx="perf-race"] > div i { grid-column: 1 / -1; position: relative; height: 12px; border-radius: 6px; background: color-mix(in srgb, currentColor 8%, transparent); overflow: hidden; }
+[data-fx="perf-race"] > div i::after { content: ''; position: absolute; inset: 0; right: 100%; border-radius: inherit; background: var(--fx-accent); }
+.fx-in[data-fx="perf-race"] > div i::after { animation: fx-race-run var(--fx-d) linear forwards; }
+[data-fx="perf-race"] > div:nth-child(2) i::after { background: var(--fx-up, #2eaf63); }
+[data-fx="perf-race"] > div b { grid-row: 1; grid-column: 2; font-variant-numeric: tabular-nums; }
+[data-fx="perf-race"] p { margin: 2px 0 0; }
+@keyframes fx-race-run { to { right: 0; } }

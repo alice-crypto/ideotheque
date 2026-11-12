@@ -22074,6 +22074,15 @@
       run();
     }
   });
+
+  // Deux approches qui font la course
+  FX.register('perf-race', {
+    entrance: true,
+    setup: function (el) {
+      var A = [el.dataset.fxA || 'Boucle naïve', U.num(el, 'fxAms', 840)], B = [el.dataset.fxB || 'Avec index', U.num(el, 'fxBms', 95)], M = Math.max(A[1], B[1]);
+      el.innerHTML = [A, B].map(function (x, i) { return '<div style="--fx-d:' + x[1] / M * 2 + 's"><span>' + x[0] + '</span><i></i><b>' + x[1] + ' ms</b></div>'; }).join('') + '<p>' + (A[1] > B[1] ? B[0] : A[0]) + ' est <b>' + (Math.max(A[1], B[1]) / Math.min(A[1], B[1])).toFixed(1).replace('.', ',') + ' fois plus rapide</b> · mesures fictives</p>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
