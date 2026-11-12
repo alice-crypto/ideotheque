@@ -21327,6 +21327,18 @@
       el.innerHTML = C.map(function (c, i) { var d = c[2] - c[1]; return '<div style="--fx-sv:' + (c[1] - 1) / 4 + ';--fx-tv:' + (c[2] - 1) / 4 + ';--fx-i:' + i + '"><span>' + c[0] + (Math.abs(d) >= 1 ? ' <em>' + (d > 0 ? 'vous vous sous-estimez' : 'écart à discuter') + '</em>' : '') + '</span><i><b class="fx-fbc-s" title="Vous : ' + c[1] + '"></b><b class="fx-fbc-t" title="Équipe : ' + c[2] + '"></b></i></div>'; }).join('') + '<p><b class="fx-fbc-s"></b> Vous <b class="fx-fbc-t"></b> Équipe (moyenne) · sur 5, fictif</p>';
     }
   });
+
+  // Une feuille de temps de la semaine
+  FX.register('timesheet-week', {
+    setup: function (el) {
+      var D = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'], H = (el.dataset.fxItems || '7.5|8|7|9|6').split('|').map(Number), base = U.num(el, 'fxContract', 35);
+      el.innerHTML = '<div class="fx-tsw">' + D.map(function (d, i) { return '<label><span>' + d + '</span><input type="number" min="0" max="12" step=".5" value="' + H[i] + '" aria-label="Heures du ' + d + '"><i></i></label>'; }).join('') + '</div><p aria-live="polite"></p>';
+      var I = el.querySelectorAll('input'), B = el.querySelectorAll('.fx-tsw i'), p = el.querySelector('p');
+      var run = function () { var t = 0; I.forEach(function (x, i) { var v = +x.value || 0; t += v; B[i].style.height = Math.min(1, v / 10) * 100 + '%'; B[i].classList.toggle('fx-long', v > 8); }); var d = t - base; p.innerHTML = 'Total : <b>' + String(t).replace('.', ',') + ' h</b> / ' + base + ' h' + (d > 0 ? ' · <span class="fx-ot">+' + String(d).replace('.', ',') + ' h supplémentaires</span>' : d < 0 ? ' · ' + String(-d).replace('.', ',') + ' h à compléter' : ' · pile !'); };
+      I.forEach(function (x) { x.addEventListener('input', run); });
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

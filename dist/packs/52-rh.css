@@ -252,3 +252,14 @@
 [data-fx="feedback-compare"] .fx-fbc-t { background: var(--fx-svccent-2, #2d6fd2); border-radius: 2px !important; }
 [data-fx="feedback-compare"] p { margin: 0; font-size: 9px; opacity: .75; }
 [data-fx="feedback-compare"] p b { display: inline-block; width: 8px; height: 8px; margin: 0 2px 0 6px; border-radius: 50%; vertical-align: -1px; }
+
+/* timesheet-week : une feuille de temps */
+[data-fx="timesheet-week"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="timesheet-week"] .fx-tsw { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+[data-fx="timesheet-week"] label { display: grid; grid-template-rows: auto 60px auto; gap: 2px; justify-items: center; }
+[data-fx="timesheet-week"] label span { font-weight: 700; order: 0; }
+[data-fx="timesheet-week"] label i { order: 1; align-self: end; width: 14px; height: 0; border-radius: 3px 3px 0 0; background: var(--fx-accent-2, #2d6fd2); transition: height .3s var(--fx-ease-out), background .3s; }
+[data-fx="timesheet-week"] label i.fx-long { background: var(--fx-warn, #e8930c); }
+[data-fx="timesheet-week"] label input { order: 2; width: 100%; padding: 2px; font: inherit; text-align: center; box-sizing: border-box; }
+[data-fx="timesheet-week"] p { margin: 0; }
+[data-fx="timesheet-week"] .fx-ot { color: var(--fx-warn, #e8930c); font-weight: 700; }

@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="feedback-compare" data-fx-items="Communication:3:4.2"></div>',
     '<div data-fx="feedback-compare" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Écarts notables écrits en mots, valeurs dans les info-bulles ; formes différentes pour les deux séries.' }),
+  E('timesheet-week', 'Micro-interaction',
+    'Une feuille de temps additionne les heures de la semaine, compare au contrat et signale les heures en plus.',
+    'Déclarer ses heures en trente secondes, le vendredi.',
+    '- `data-fx-items` : heures par jour séparées par `|`, `data-fx-contract` (35)',
+    'Logiciels de paie, agences, associations, freelances.',
+    'D\'en faire un outil de surveillance : c\'est une déclaration par la personne.',
+    '<div data-fx="timesheet-week" data-fx-items="7.5|8|7|9|6" data-fx-contract="35"></div>',
+    '<div data-fx="timesheet-week" style="color:var(--ink)"></div>',
+    { a11y: 'Champs nommés par jour, total annoncé.' }),
 ];
