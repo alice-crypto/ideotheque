@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="lang-detect"></div>',
     '<div data-fx="lang-detect" style="color:var(--ink)"></div>',
     { a11y: 'Champ nommé, résultats écrits en pourcentage et annoncés.' }),
+  E('sentiment-meter', 'Micro-interaction',
+    'Le ton d\'un avis se mesure en direct : une aiguille glisse entre négatif et positif, mots repérés à l\'appui.',
+    'Lire cent avis d\'un coup d\'œil.',
+    'Aucun réglage. Listes de mots simples, en français.',
+    'Avis clients, enquêtes, démonstrations d\'analyse de texte.',
+    'De juger un avis ironique ou nuancé sur cette seule mesure.',
+    '<div data-fx="sentiment-meter"></div>',
+    '<div data-fx="sentiment-meter" style="color:var(--ink)"></div>',
+    { a11y: 'Champ nommé, ton écrit en mots, mots repérés listés.' }),
 ];

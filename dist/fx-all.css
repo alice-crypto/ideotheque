@@ -14433,6 +14433,14 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="lang-detect"] .fx-lgd p { margin: 0; opacity: .6; }
 [data-fx="lang-detect"] small { opacity: .55; font-size: 8px; }
 
+/* sentiment-meter : le ton d'un avis */
+[data-fx="sentiment-meter"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="sentiment-meter"] textarea { height: 46px; padding: 5px; font: 11px/1.4 system-ui, sans-serif; resize: vertical; box-sizing: border-box; width: 100%; }
+[data-fx="sentiment-meter"] .fx-snm { position: relative; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #d0261c, #e8930c 35%, #c9b521 50%, #7cbf3a 65%, #2eaf63); }
+[data-fx="sentiment-meter"] .fx-snm i { position: absolute; top: -4px; left: calc(var(--fx-s) * 100%); width: 4px; height: 18px; margin-left: -2px; border-radius: 2px; background: currentColor; box-shadow: 0 0 0 2px var(--fx-bg, #fff); transition: left .5s var(--fx-ease-spring); }
+[data-fx="sentiment-meter"] p { display: grid; margin: 0; font-weight: 700; font-size: 12px; }
+[data-fx="sentiment-meter"] p small { font-weight: 400; font-size: 9px; opacity: .7; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
