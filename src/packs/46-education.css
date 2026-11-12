@@ -90,3 +90,16 @@
 [data-fx="dictation-check"] output b { font: 700 14px Georgia, serif; }
 @keyframes fx-dictation-ok { 50% { transform: scale(1.04); } }
 @keyframes fx-dictation-ko { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* fraction-pie : une fraction en parts */
+[data-fx="fraction-pie"] { display: grid; grid-template-columns: 100px auto; gap: 4px 12px; align-items: center; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="fraction-pie"] svg { width: 100px; }
+[data-fx="fraction-pie"] path, [data-fx="fraction-pie"] circle { fill: color-mix(in srgb, currentColor 10%, transparent); stroke: var(--fx-bg, #fff); stroke-width: 1.5; transition: fill .3s; animation: fx-fraction-in .3s var(--fx-ease-out) calc(var(--fx-i, 0) * 30ms) backwards; transform-origin: 0 0; }
+[data-fx="fraction-pie"] .fx-on { fill: var(--fx-accent); }
+[data-fx="fraction-pie"] .fx-frp { display: grid; justify-items: center; gap: 2px; }
+[data-fx="fraction-pie"] .fx-frp div { display: flex; align-items: center; gap: 4px; }
+[data-fx="fraction-pie"] .fx-frp b { min-width: 22px; font: 900 22px system-ui, sans-serif; text-align: center; }
+[data-fx="fraction-pie"] .fx-frp i { width: 34px; height: 3px; background: currentColor; }
+[data-fx="fraction-pie"] .fx-frp button { width: 20px; height: 20px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="fraction-pie"] output { grid-column: 1 / -1; font-weight: 700; }
+@keyframes fx-fraction-in { from { transform: scale(.85); } }
