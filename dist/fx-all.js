@@ -21286,6 +21286,18 @@
       go.addEventListener('click', function () { go.disabled = true; p.textContent = 'Demande envoyée à ' + cur[0] + '…'; setTimeout(function () { el.classList.add('fx-done'); var t = A[1]; A[1] = cur[1]; cur[1] = t; el.querySelector('.fx-shs-a b').textContent = A[1]; bb.querySelector('b').textContent = cur[1]; p.textContent = '✓ ' + cur[0] + ' a accepté (simulation). Planning mis à jour.'; }, U.reduced ? 100 : 1200); });
     }
   });
+
+  // Une cooptation suivie jusqu'à la prime
+  FX.register('referral-reward', {
+    setup: function (el) {
+      var S = ['Recommandation envoyée', 'Entretien', 'Embauche', 'Période d\'essai validée'], k = U.num(el, 'fxStep', 1), prime = el.dataset.fxReward || '800 €';
+      el.innerHTML = '<p>Vous avez recommandé <b>' + (el.dataset.fxName || 'Sacha') + '</b></p><ol></ol><div class="fx-rfr" aria-live="polite"></div>';
+      var ol = el.querySelector('ol'), r = el.querySelector('.fx-rfr');
+      el._fxSet = function (n) { k = Math.min(n, S.length); ol.innerHTML = S.map(function (s, i) { return '<li class="' + (i < k ? 'fx-done' : '') + '">' + s + '</li>'; }).join(''); el.style.setProperty('--fx-p', k / S.length); r.innerHTML = k >= S.length ? '🎁 Prime de cooptation : <b>' + prime + '</b> débloquée !' : 'Prime de <b>' + prime + '</b> après la période d\'essai'; el.classList.toggle('fx-won', k >= S.length); };
+      el._fxSet(k);
+    },
+    trigger: function (el) { el._fxSet(el.querySelectorAll('.fx-done').length + 1); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

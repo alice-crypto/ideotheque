@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="shift-swap"></div>',
     '<div data-fx="shift-swap" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, bouton désactivé tant que rien n\'est choisi, état annoncé.' }),
+  E('referral-reward', 'État',
+    'Une cooptation se suit étape par étape, jusqu\'à la prime qui se débloque.',
+    'Recommander quelqu\'un, et voir que ça compte.',
+    '- `data-fx-name`, `data-fx-step` (1), `data-fx-reward` (800 €)',
+    'Programmes de cooptation, parrainage, associations.',
+    'D\'afficher le détail de l\'entretien de la personne recommandée : seule l\'étape est partagée.',
+    '<div data-fx="referral-reward" data-fx-name="Sacha" data-fx-step="1"></div>',
+    '<div data-fx="referral-reward" style="color:var(--ink)"></div>',
+    { trigger: 'Étape suivante', a11y: 'Liste ordonnée, état de la prime annoncé.' }),
 ];

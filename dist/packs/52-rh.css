@@ -196,3 +196,17 @@
 [data-fx="shift-swap"] p { margin: 0; min-height: 1.2em; }
 @keyframes fx-swap-l { 50% { transform: translateX(30px) scale(.9); } }
 @keyframes fx-swap-r { 50% { transform: translateX(-30px) scale(.9); } }
+
+/* referral-reward : une cooptation */
+[data-fx="referral-reward"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="referral-reward"] p { margin: 0; font-size: 11px; }
+[data-fx="referral-reward"] ol { position: relative; display: grid; gap: 4px; margin: 0; padding: 0 0 0 20px; list-style: none; }
+[data-fx="referral-reward"] ol::before { content: ''; position: absolute; left: 6px; top: 5px; bottom: 5px; width: 2px; background: linear-gradient(var(--fx-up, #2eaf63) calc(var(--fx-p) * 100%), color-mix(in srgb, currentColor 18%, transparent) 0); transition: background .4s; }
+[data-fx="referral-reward"] li { position: relative; opacity: .6; }
+[data-fx="referral-reward"] li::before { content: ''; position: absolute; left: -19px; top: 1px; width: 10px; height: 10px; border: 2px solid currentColor; border-radius: 50%; background: var(--fx-bg, #fff); box-sizing: border-box; }
+[data-fx="referral-reward"] .fx-done { opacity: 1; font-weight: 700; }
+[data-fx="referral-reward"] .fx-done::before { border-color: var(--fx-up, #2eaf63); background: var(--fx-up, #2eaf63); animation: fx-referral-tick .35s var(--fx-ease-spring); }
+[data-fx="referral-reward"] .fx-rfr { padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, currentColor 6%, transparent); }
+[data-fx="referral-reward"].fx-won .fx-rfr { background: color-mix(in srgb, #ffd166 35%, transparent); animation: fx-referral-gift .6s var(--fx-ease-spring); }
+@keyframes fx-referral-tick { from { transform: scale(0); } }
+@keyframes fx-referral-gift { 30% { transform: scale(1.06) rotate(-2deg); } 60% { transform: scale(.98) rotate(1deg); } }

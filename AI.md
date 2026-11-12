@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1240<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1241<!-- /total --> effets.
 
 ## Règles
 
@@ -1260,6 +1260,7 @@ La bibliothèque contient <!-- total -->1240<!-- /total --> effets.
 | `okr-progress` | État | Un objectif affiche l'avancement moyen de ses résultats clés, chacun avec sa barre colorée |
 | `meeting-cost` | État | Un compteur affiche le coût d'une réunion qui tourne, à partir du nombre de participants et du coût horaire |
 | `leave-balance` | État | Un compteur de congés répartit jours pris, posés et restants, et simule une nouvelle demande |
+| `referral-reward` | État | Une cooptation se suit étape par étape, jusqu'à la prime qui se débloque |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)
