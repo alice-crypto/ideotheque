@@ -211,4 +211,14 @@
       el.innerHTML = '<ul>' + D.map(function (d, i) { return '<li style="--fx-q:' + d[1] / M + ';--fx-i:' + i + '"><span>' + d[0] + '</span><i></i><small>' + d[2] + '</small></li>'; }).join('') + '</ul><p>Durées fictives, à adapter à chaque traitement.</p>';
     }
   });
+
+  // Les jours avant l'audience, avec les échéances intermédiaires
+  FX.register('hearing-countdown', {
+    entrance: true,
+    setup: function (el) {
+      var d = U.num(el, 'fxDays', 21), M = (el.dataset.fxItems || 'Dépôt des conclusions:15|Envoi des pièces:8|Rendez-vous de préparation:2').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1]]; }), span = 30;
+      el.innerHTML = '<p><b>' + d + '</b> jours avant l\'audience</p><div class="fx-hrc"><i class="fx-hrc-n"></i>' + M.map(function (m, i) { return '<span class="' + (m[1] > d ? 'fx-past' : '') + '" style="--fx-x:' + (1 - m[1] / span) + ';--fx-i:' + i + '" title="' + m[0] + ' : J-' + m[1] + '"></span>'; }).join('') + '<em>Audience</em></div><ul>' + M.map(function (m) { return '<li class="' + (m[1] > d ? 'fx-past' : m[1] >= d - 7 ? 'fx-soon' : '') + '"><b>J-' + m[1] + '</b> ' + m[0] + (m[1] <= d ? ' · dans ' + (d - m[1]) + ' j' : ' · passé') + '</li>'; }).join('') + '</ul>';
+      el.style.setProperty('--fx-n', 1 - d / span);
+    }
+  });
 })(window.FX);

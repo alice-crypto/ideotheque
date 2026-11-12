@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="retention-timeline" data-fx-items="Factures:120:10 ans"></div>',
     '<div data-fx="retention-timeline" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Durée écrite en toutes lettres sous chaque barre.' }),
+  E('hearing-countdown', 'État',
+    'Les jours avant une audience se comptent, avec les échéances préparatoires placées sur une frise.',
+    'Préparer son dossier sans course de dernière minute.',
+    '- `data-fx-days` (21)\n- `data-fx-items` : « jalon:jours avant » séparés par `|`',
+    'Cabinets d\'avocats, services contentieux, justiciables, médiation.',
+    'De se fier à ces jalons sans vérifier le calendrier fixé par la juridiction.',
+    '<div data-fx="hearing-countdown" data-fx-days="21"></div>',
+    '<div data-fx="hearing-countdown" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Jalons listés en texte avec leur échéance ; la frise est un doublon visuel.' }),
 ];
