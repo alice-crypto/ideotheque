@@ -175,4 +175,13 @@
       draw();
     }
   });
+
+  // L'évolution des effectifs, équipe par équipe
+  FX.register('headcount-bars', {
+    entrance: true,
+    setup: function (el) {
+      var Y = JSON.parse(el.dataset.fxData || '[["2023",[6,4,2]],["2024",[8,5,3]],["2025",[10,7,3]],["2026",[12,8,5]]]'), T = ['Produit', 'Ventes', 'Support'], C = ['#2d6fd2', '#ff6a3d', '#2eaf63'], M = Math.max.apply(null, Y.map(function (y) { return y[1].reduce(function (a, b) { return a + b; }); }));
+      el.innerHTML = '<div class="fx-hcb">' + Y.map(function (y, i) { var t = y[1].reduce(function (a, b) { return a + b; }); return '<div style="--fx-i:' + i + '"><b>' + t + '</b><span style="height:' + t / M * 100 + '%">' + y[1].map(function (v, j) { return '<i style="flex:' + v + ';background:' + C[j] + '" title="' + T[j] + ' : ' + v + '"></i>'; }).join('') + '</span><small>' + y[0] + '</small></div>'; }).join('') + '</div><div class="fx-hcb-l">' + T.map(function (t, j) { return '<span><i style="background:' + C[j] + '"></i>' + t + '</span>'; }).join('') + '</div><small>Effectifs fictifs</small>';
+    }
+  });
 })(window.FX);

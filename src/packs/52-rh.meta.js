@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="training-path" data-fx-items="Bienvenue:1|Outils:0"></div>',
     '<div data-fx="training-path" style="color:var(--ink)"></div>',
     { a11y: 'Modules en boutons `aria-pressed`, modules verrouillés désactivés, avancement annoncé.' }),
+  E('headcount-bars', 'Présentation',
+    'Les effectifs montent en piles année après année, chaque équipe dans sa couleur, avec le total au-dessus.',
+    'Voir l\'entreprise grandir, équipe par équipe.',
+    '- `data-fx-data` : JSON `[[année, [effectifs par équipe]], …]`',
+    'Rapports sociaux, présentations d\'entreprise, pages carrières.',
+    'D\'afficher des effectifs si petits qu\'ils identifient des personnes.',
+    '<div data-fx="headcount-bars"></div>',
+    '<div data-fx="headcount-bars" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Totaux écrits, détail par équipe dans les info-bulles, légende en texte.' }),
 ];
