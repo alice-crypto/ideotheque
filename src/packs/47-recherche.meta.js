@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="abstract-toggle" data-fx-short="…" data-fx-long="…"></div>',
     '<div data-fx="abstract-toggle" style="color:var(--ink)"></div>',
     { a11y: 'Onglets avec `aria-selected`, contenu textuel.' }),
+  E('dataset-sort', 'Présentation',
+    'Un tableau de données se trie par colonne, ses lignes glissant jusqu\'à leur nouvelle place.',
+    'Explorer des données sans tableur.',
+    '- `data-fx-items` : lignes « station:valeur:valeur » séparées par `|`',
+    'Données ouvertes, rapports, classements.',
+    'Un tableau de mille lignes : paginez ou filtrez d\'abord.',
+    '<div data-fx="dataset-sort" data-fx-items="Nord:11.2:24|Port:13.5:31"></div>',
+    '<div data-fx="dataset-sort" style="color:var(--ink)"></div>',
+    { a11y: 'Vrai tableau, en-têtes en boutons avec `aria-sort`.' }),
 ];

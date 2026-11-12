@@ -41,4 +41,23 @@
       show(0);
     }
   });
+
+  // Un tableau de données qui se trie, lignes animées
+  FX.register('dataset-sort', {
+    setup: function (el) {
+      var H = ['Station', 'Temp. °C', 'Vent km/h'], D = (el.dataset.fxItems || 'Nord:11.2:24|Port:13.5:31|Colline:9.8:18|Phare:12.1:42|Marais:10.4:12').split('|').map(function (r) { return r.split(':'); }), col = -1, dir = 1;
+      el.innerHTML = '<table><caption>Relevés fictifs</caption><thead><tr>' + H.map(function (h, i) { return '<th aria-sort="none"><button type="button">' + h + '</button></th>'; }).join('') + '</tr></thead><tbody>' + D.map(function (r) { return '<tr>' + r.map(function (c, i) { return '<td>' + (i ? (+c).toLocaleString('fr-FR') : c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+      var tb = el.querySelector('tbody'), th = el.querySelectorAll('th');
+      th.forEach(function (t, i) {
+        t.querySelector('button').addEventListener('click', function () {
+          dir = col === i ? -dir : 1; col = i;
+          th.forEach(function (x, j) { x.setAttribute('aria-sort', j === i ? (dir > 0 ? 'ascending' : 'descending') : 'none'); });
+          var R = [].slice.call(tb.rows), first = R.map(function (r) { return r.getBoundingClientRect().top; });
+          var val = function (r) { var v = r.cells[i].textContent; return i ? parseFloat(v.replace(',', '.')) : v; };
+          R.slice().sort(function (a, b) { var x = val(a), y = val(b); return (x > y ? 1 : x < y ? -1 : 0) * dir; }).forEach(function (r) { tb.appendChild(r); });
+          if (!U.reduced) R.forEach(function (r, k) { var dy = first[k] - r.getBoundingClientRect().top; if (dy) r.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+        });
+      });
+    }
+  });
 })(window.FX);

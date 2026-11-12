@@ -11529,6 +11529,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="abstract-toggle"] p { margin: 0; line-height: 1.5; }
 [data-fx="abstract-toggle"] .fx-abt-s { font: 600 14px/1.4 Georgia, serif; }
 
+/* dataset-sort : un tableau trié */
+[data-fx="dataset-sort"] { width: min(100%, var(--fx-w, 230px)); font-size: 11px; }
+[data-fx="dataset-sort"] table { width: 100%; border-collapse: collapse; }
+[data-fx="dataset-sort"] caption { text-align: left; font-size: 9px; opacity: .6; padding-bottom: 3px; }
+[data-fx="dataset-sort"] th { padding: 0; border-bottom: 2px solid currentColor; text-align: left; }
+[data-fx="dataset-sort"] th button { width: 100%; padding: 4px 3px; border: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-align: inherit; cursor: pointer; }
+[data-fx="dataset-sort"] th button::after { content: '⇅'; margin-left: 3px; opacity: .35; }
+[data-fx="dataset-sort"] [aria-sort="ascending"] button::after { content: '↑'; opacity: 1; color: var(--fx-accent); }
+[data-fx="dataset-sort"] [aria-sort="descending"] button::after { content: '↓'; opacity: 1; color: var(--fx-accent); }
+[data-fx="dataset-sort"] td { padding: 4px 3px; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); font-variant-numeric: tabular-nums; }
+[data-fx="dataset-sort"] td:not(:first-child), [data-fx="dataset-sort"] th:not(:first-child) { text-align: right; }
+[data-fx="dataset-sort"] tr { position: relative; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
