@@ -254,4 +254,23 @@
     },
     trigger: function (el) { el._fxNext(); }
   });
+
+  // Le déroulé d'une séance, étape par étape
+  FX.register('lesson-segments', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Accueil:5|Notion:20|Exercice:15|Bilan:5').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1]]; }), tot = S.reduce(function (a, s) { return a + s[1]; }, 0), speed = U.num(el, 'fxSpeed', 60), t = 0, run = false, last = 0;
+      el.innerHTML = '<div class="fx-lsg">' + S.map(function (s) { return '<div style="flex:' + s[1] + '"><i></i><span>' + s[0] + '</span></div>'; }).join('') + '</div><div class="fx-lsg-c"><button type="button" aria-pressed="false">▶ Démarrer</button><p aria-live="polite"></p></div>';
+      var B = el.querySelectorAll('.fx-lsg > div'), b = el.querySelector('button'), p = el.querySelector('p'), cur = -1;
+      var draw = function () {
+        var acc = 0, now = -1;
+        S.forEach(function (s, i) { var q = Math.max(0, Math.min(1, (t - acc) / s[1])); B[i].style.setProperty('--fx-q', q); if (t >= acc && t < acc + s[1]) now = i; acc += s[1]; B[i].classList.toggle('fx-now', false); });
+        if (now >= 0) B[now].classList.add('fx-now');
+        if (now !== cur) { cur = now; p.textContent = now < 0 ? 'Séance terminée' : S[now][0] + ' · reste ' + Math.ceil(tot - t) + ' min'; }
+        else if (now >= 0) p.textContent = S[now][0] + ' · reste ' + Math.ceil(tot - t) + ' min';
+      };
+      b.addEventListener('click', function () { if (t >= tot) t = 0; run = !run; b.setAttribute('aria-pressed', run); b.textContent = run ? '❚❚ Pause' : '▶ Reprendre'; last = performance.now(); });
+      (function loop(n) { if (run) { t = Math.min(tot, t + (n - last) / 1000 * speed / 60); if (t >= tot) { run = false; b.setAttribute('aria-pressed', 'false'); b.textContent = '↺ Rejouer'; } draw(); } last = n; requestAnimationFrame(loop); })(performance.now());
+      draw();
+    }
+  });
 })(window.FX);
