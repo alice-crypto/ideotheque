@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="deadline-calc" data-fx-days="14"></div>',
     '<div data-fx="deadline-calc" style="color:var(--ink)"></div>',
     { a11y: 'Champs étiquetés, résultat annoncé, mention d\'avertissement visible.' }),
+  E('clause-diff', 'Texte',
+    'Deux versions d\'une clause se comparent mot à mot : les mots retirés se barrent, les ajoutés se surlignent.',
+    'Voir d\'un coup d\'œil ce que l\'autre partie a changé.',
+    '- `data-fx-before`, `data-fx-after`',
+    'Négociations de contrats, conditions générales, politiques internes.',
+    'De comparer de longs documents : au-delà de quelques phrases, utilisez un vrai outil de comparaison.',
+    '<div data-fx="clause-diff" data-fx-before="…" data-fx-after="…"></div>',
+    '<div data-fx="clause-diff" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Balises `del` et `ins` réelles, légende écrite.' }),
 ];

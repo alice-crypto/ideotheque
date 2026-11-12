@@ -12386,6 +12386,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="deadline-calc"] small { opacity: .6; font-size: 9px; }
 @keyframes fx-deadline-stamp { from { transform: scale(1.15) rotate(-2deg); opacity: .4; } }
 
+/* clause-diff : comparer deux versions */
+[data-fx="clause-diff"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); }
+[data-fx="clause-diff"] p { margin: 0; font: 13px/1.65 Georgia, serif; }
+[data-fx="clause-diff"] del, [data-fx="clause-diff"] ins { padding: 0 2px; border-radius: 2px; text-decoration: none; transition: background .3s calc(var(--fx-i, 0) * 120ms), color .3s calc(var(--fx-i, 0) * 120ms); }
+.fx-in[data-fx="clause-diff"] del { background: color-mix(in srgb, var(--fx-down, #d0261c) 22%, transparent); color: var(--fx-down, #d0261c); text-decoration: line-through; }
+.fx-in[data-fx="clause-diff"] ins { background: color-mix(in srgb, var(--fx-up, #2eaf63) 25%, transparent); }
+[data-fx="clause-diff"] small { font-size: 10px; opacity: .75; }
+[data-fx="clause-diff"] small del { background: color-mix(in srgb, var(--fx-down, #d0261c) 22%, transparent); color: var(--fx-down, #d0261c); text-decoration: line-through; }
+[data-fx="clause-diff"] small ins { background: color-mix(in srgb, var(--fx-up, #2eaf63) 25%, transparent); }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

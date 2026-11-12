@@ -20569,6 +20569,23 @@
       run();
     }
   });
+
+  // Comparer deux versions d'une clause, mot à mot
+  FX.register('clause-diff', {
+    entrance: true,
+    setup: function (el) {
+      var A = (el.dataset.fxBefore || 'Le Client règle la facture sous trente jours à compter de sa réception.').split(' '), B = (el.dataset.fxAfter || 'Le Client règle chaque facture sous quarante-cinq jours à compter de son émission.').split(' '), n = A.length, m = B.length, L = [];
+      for (var i = 0; i <= n; i++) { L.push(new Array(m + 1).fill(0)); }
+      for (i = n - 1; i >= 0; i--) for (var j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+      var out = [], k = 0; i = 0; j = 0;
+      while (i < n || j < m) {
+        if (i < n && j < m && A[i] === B[j]) { out.push(A[i]); i++; j++; }
+        else if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) { out.push('<ins style="--fx-i:' + (k++) + '">' + B[j] + '</ins>'); j++; }
+        else { out.push('<del style="--fx-i:' + (k++) + '">' + A[i] + '</del>'); i++; }
+      }
+      el.innerHTML = '<p>' + out.join(' ') + '</p><small>' + k + ' modification' + (k > 1 ? 's' : '') + ' · <del>retiré</del> · <ins>ajouté</ins></small>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
