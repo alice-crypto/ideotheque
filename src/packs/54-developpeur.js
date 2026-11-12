@@ -150,4 +150,17 @@
       run();
     }
   });
+
+  // Que veut dire ce code de réponse HTTP ?
+  FX.register('http-status', {
+    setup: function (el) {
+      var C = { 200: 'OK : la requête a réussi.', 201: 'Créé : la ressource a été créée.', 204: 'Pas de contenu : succès, sans corps de réponse.', 301: 'Déplacé définitivement.', 304: 'Non modifié : utilisez la version en cache.', 400: 'Requête incorrecte.', 401: 'Non authentifié.', 403: 'Interdit : authentifié, mais pas autorisé.', 404: 'Introuvable.', 409: 'Conflit avec l\'état actuel.', 429: 'Trop de requêtes : ralentissez.', 500: 'Erreur interne du serveur.', 502: 'Mauvaise passerelle.', 503: 'Service indisponible.' }, F = { 2: ['Succès', '#2eaf63'], 3: ['Redirection', '#2d6fd2'], 4: ['Erreur du client', '#e8930c'], 5: ['Erreur du serveur', '#d0261c'] };
+      el.innerHTML = '<input type="number" min="100" max="599" value="' + U.num(el, 'fxCode', 404) + '" aria-label="Code HTTP"><div class="fx-hts" aria-live="polite"></div><div class="fx-hts-q">' + [200, 301, 401, 403, 429, 503].map(function (c) { return '<button type="button">' + c + '</button>'; }).join('') + '</div>';
+      var i = el.querySelector('input'), d = el.querySelector('.fx-hts');
+      var run = function () { var c = +i.value, f = F[Math.floor(c / 100)]; d.style.setProperty('--fx-c', f ? f[1] : '#8a8f98'); d.innerHTML = f ? '<small>' + f[0] + '</small><b>' + c + '</b><p>' + (C[c] || 'Code peu courant de la famille ' + Math.floor(c / 100) + 'xx.') + '</p>' : '<b>' + c + '</b><p>Code hors des familles standard.</p>'; d.classList.remove('fx-go'); void d.offsetWidth; d.classList.add('fx-go'); };
+      i.addEventListener('input', run);
+      el.querySelectorAll('.fx-hts-q button').forEach(function (b) { b.addEventListener('click', function () { i.value = b.textContent; run(); }); });
+      run();
+    }
+  });
 })(window.FX);
