@@ -75,4 +75,23 @@
       el.innerHTML = node('réponse', D, true);
     }
   });
+
+  // Tester une expression régulière en direct
+  FX.register('regex-tester', {
+    setup: function (el) {
+      el.innerHTML = '<label>/<input aria-label="Expression régulière" value="' + (el.dataset.fxPattern || '\\b\\d{5}\\b') + '" spellcheck="false">/<input class="fx-rgx-f" aria-label="Options" value="g" maxlength="4" spellcheck="false"></label><textarea aria-label="Texte de test" spellcheck="false">' + (el.dataset.fxText || '44000 Nantes, 69001 Lyon, tél. 0240000000') + '</textarea><div class="fx-rgx-o" aria-live="polite"></div>';
+      var I = el.querySelectorAll('input'), t = el.querySelector('textarea'), o = el.querySelector('.fx-rgx-o');
+      var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+      var run = function () {
+        var re; try { re = new RegExp(I[0].value, I[1].value.indexOf('g') < 0 ? I[1].value + 'g' : I[1].value); } catch (e) { o.innerHTML = '<span class="fx-rgx-e">Expression invalide : ' + esc(e.message) + '</span>'; el.classList.add('fx-bad'); return; }
+        el.classList.remove('fx-bad');
+        var s = t.value, h = '', last = 0, n = 0, m;
+        if (!I[0].value) { o.textContent = 'Saisissez une expression'; return; }
+        while ((m = re.exec(s)) && n < 200) { if (!m[0].length) { re.lastIndex++; continue; } h += esc(s.slice(last, m.index)) + '<mark>' + esc(m[0]) + '</mark>'; last = m.index + m[0].length; n++; }
+        o.innerHTML = '<p>' + h + esc(s.slice(last)) + '</p><small>' + n + ' correspondance' + (n > 1 ? 's' : '') + '</small>';
+      };
+      I.forEach(function (x) { x.addEventListener('input', run); }); t.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);
