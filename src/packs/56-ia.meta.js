@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="blind-compare"></div>',
     '<div data-fx="blind-compare" style="color:var(--ink)"></div>',
     { a11y: 'Réponses en boutons, révélation annoncée.' }),
+  E('dataset-label', 'Micro-interaction',
+    'Des exemples s\'annotent un par un, au clic ou aux touches 1 à 3, avec une barre d\'avancement.',
+    'Annoter vite et bien, sans fatigue inutile.',
+    '- `data-fx-items` : exemples séparés par `|`',
+    'Préparation de données, recherche, contrôle qualité.',
+    'De faire annoter des données personnelles sans cadre ni consentement.',
+    '<div data-fx="dataset-label" data-fx-items="Livraison rapide|Colis abîmé"></div>',
+    '<div data-fx="dataset-label" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons avec raccourcis indiqués, exemple annoncé, zone focalisable pour le clavier.' }),
 ];

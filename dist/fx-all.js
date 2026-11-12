@@ -22691,6 +22691,21 @@
       B.forEach(function (b) { b.addEventListener('click', function () { B.forEach(function (x) { x.disabled = true; x.querySelector('em').hidden = false; x.classList.toggle('fx-pick', x === b); }); o.textContent = 'Vous avez préféré la ' + b.querySelector('b').textContent.toLowerCase() + ' : ' + b.querySelector('em').textContent.toLowerCase() + '.'; el.classList.add('fx-shown'); }); });
     }
   });
+
+  // Annoter des exemples un par un
+  FX.register('dataset-label', {
+    setup: function (el) {
+      var X = (el.dataset.fxItems || 'Livraison rapide, merci !|Le colis est arrivé abîmé.|Où en est ma commande ?|Produit conforme, rien à redire.').split('|'), L = [['Positif', '1'], ['Négatif', '2'], ['Question', '3']], k = 0, R = [];
+      el.innerHTML = '<div class="fx-dsl-b"><i></i></div><blockquote aria-live="polite"></blockquote><div class="fx-dsl">' + L.map(function (l) { return '<button type="button"><kbd>' + l[1] + '</kbd> ' + l[0] + '</button>'; }).join('') + '</div><small></small>';
+      var q = el.querySelector('blockquote'), s = el.querySelector('small'), B = el.querySelectorAll('.fx-dsl button');
+      var show = function () { el.style.setProperty('--fx-q', k / X.length); if (k >= X.length) { q.textContent = '✓ Lot terminé : ' + R.join(', ') + '.'; B.forEach(function (b) { b.disabled = true; }); s.textContent = ''; return; } q.textContent = '« ' + X[k] + ' »'; q.classList.remove('fx-go'); void q.offsetWidth; q.classList.add('fx-go'); s.textContent = 'Exemple ' + (k + 1) + ' / ' + X.length + ' · touches 1, 2, 3'; };
+      var pick = function (i) { if (k >= X.length) return; R.push(L[i][0].toLowerCase()); k++; show(); };
+      B.forEach(function (b, i) { b.addEventListener('click', function () { pick(i); }); });
+      el.tabIndex = 0;
+      el.addEventListener('keydown', function (e) { var i = '123'.indexOf(e.key); if (i >= 0) pick(i); });
+      show();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

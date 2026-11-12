@@ -14529,6 +14529,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="blind-compare"] output { min-height: 2.4em; }
 @keyframes fx-blind-reveal { from { opacity: 0; transform: rotateX(90deg); } }
 
+/* dataset-label : annoter des exemples */
+[data-fx="dataset-label"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; outline: none; }
+[data-fx="dataset-label"]:focus-visible { box-shadow: 0 0 0 2px var(--fx-accent); border-radius: 8px; }
+[data-fx="dataset-label"] .fx-dsl-b { height: 4px; border-radius: 2px; background: color-mix(in srgb, currentColor 10%, transparent); }
+[data-fx="dataset-label"] .fx-dsl-b i { display: block; height: 100%; width: calc(var(--fx-q) * 100%); border-radius: inherit; background: var(--fx-accent); transition: width .3s; }
+[data-fx="dataset-label"] blockquote { min-height: 2.8em; margin: 0; padding: 8px; border-radius: 8px; background: color-mix(in srgb, currentColor 7%, transparent); font-size: 12px; }
+[data-fx="dataset-label"] blockquote.fx-go { animation: fx-label-next .3s var(--fx-ease-out); }
+[data-fx="dataset-label"] .fx-dsl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+[data-fx="dataset-label"] .fx-dsl button { padding: 5px 2px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="dataset-label"] .fx-dsl button:disabled { opacity: .35; }
+[data-fx="dataset-label"] kbd { padding: 0 3px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 3px; font: 8px ui-monospace, monospace; }
+[data-fx="dataset-label"] small { opacity: .6; }
+@keyframes fx-label-next { from { opacity: 0; transform: translateX(16px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
