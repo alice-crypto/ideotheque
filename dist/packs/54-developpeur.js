@@ -328,4 +328,21 @@
       run();
     }
   });
+
+  // Écrire en Markdown et voir le résultat en direct
+  FX.register('markdown-preview', {
+    setup: function (el) {
+      el.innerHTML = '<textarea aria-label="Texte en Markdown" spellcheck="false"># Titre\nDu texte en **gras**, en *italique* et du `code`.\n\n- un point\n- un autre\n\n[Un lien](https://exemple.fr)</textarea><div class="fx-mdp" aria-live="polite"></div>';
+      var t = el.querySelector('textarea'), o = el.querySelector('.fx-mdp');
+      var inline = function (s) { return s.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>'); };
+      var run = function () {
+        var L = t.value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').split('\n'), h = '', inList = false;
+        L.forEach(function (l) { var m; if ((m = l.match(/^- (.*)/))) { if (!inList) { h += '<ul>'; inList = true; } h += '<li>' + inline(m[1]) + '</li>'; return; } if (inList) { h += '</ul>'; inList = false; } if ((m = l.match(/^(#{1,3}) (.*)/))) h += '<h' + (m[1].length + 3) + '>' + inline(m[2]) + '</h' + (m[1].length + 3) + '>'; else if (l.trim()) h += '<p>' + inline(l) + '</p>'; });
+        if (inList) h += '</ul>';
+        o.innerHTML = h;
+      };
+      t.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);

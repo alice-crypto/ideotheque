@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1298<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1299<!-- /total --> effets.
 
 ## Règles
 
@@ -211,6 +211,7 @@ La bibliothèque contient <!-- total -->1298<!-- /total --> effets.
 | `clause-diff` | Texte | Deux versions d'une clause se comparent mot à mot : les mots retirés se barrent, les ajoutés se surlignent |
 | `anonymize-toggle` | Texte | Un document s'anonymise d'un clic : une bande noire passe sur chaque nom et laisse une étiquette |
 | `code-highlight` | Texte | Un code s'explique étape par étape : les lignes concernées s'éclairent, les autres s'estompent |
+| `markdown-preview` | Texte | Un texte en Markdown simple se met en forme en direct, à côté du texte brut |
 | `water-title` | Texte | Un grand titre rendu sous l'eau : il apparaît par grains, ondule en continu et se trouble autour du curseur |
 | `film-sheen` | Texte | Un reflet de nacre qui tourne vers le curseur, sur un texte ou sur la bordure d'une carte |
 | `count-up` | Présentation | Mettre en scène un chiffre clé en le faisant défiler de 0 jusqu'à sa valeur |

@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="breakpoint-preview"></div>',
     '<div data-fx="breakpoint-preview" style="color:var(--ink)"></div>',
     { a11y: 'Curseur nommé, point de rupture et colonnes annoncés.' }),
+  E('markdown-preview', 'Texte',
+    'Un texte en Markdown simple se met en forme en direct, à côté du texte brut.',
+    'Écrire vite, voir juste.',
+    'Aucun réglage. Gère titres, gras, italique, code, listes et liens.',
+    'Éditeurs, commentaires, documentations, outils internes.',
+    'De le considérer comme un convertisseur complet : seule une syntaxe simple est prise en charge.',
+    '<div data-fx="markdown-preview"></div>',
+    '<div data-fx="markdown-preview" style="color:var(--ink)"></div>',
+    { a11y: 'Champ nommé, aperçu annoncé ; tout HTML saisi est échappé.' }),
 ];
