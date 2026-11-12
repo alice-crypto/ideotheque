@@ -19978,6 +19978,15 @@
       });
     }
   });
+
+  // L'affluence habituelle, heure par heure
+  FX.register('crowd-level', {
+    entrance: true,
+    setup: function (el) {
+      var V = (el.dataset.fxItems || '20|35|60|85|70|55|75|90|50').split('|').map(Number), h0 = U.num(el, 'fxOpen', 10), now = el.dataset.fxNow ? +el.dataset.fxNow : new Date().getHours(), best = V.indexOf(Math.min.apply(null, V.slice(1)));
+      el.innerHTML = '<div class="fx-cwl">' + V.map(function (v, i) { var h = h0 + i; return '<div class="' + (h === now ? 'fx-now' : '') + '" style="--fx-v:' + v / 100 + ';--fx-i:' + i + '" title="' + h + ' h : ' + (v < 40 ? 'calme' : v < 70 ? 'modéré' : 'chargé') + '"><i></i><span>' + h + '</span></div>'; }).join('') + '</div><p>Moment le plus calme : <b>' + (h0 + best) + ' h</b></p><small>Affluence habituelle, données fictives</small>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="ticket-slot" data-fx-items="10:00:12|11:00:0"></div>',
     '<div data-fx="ticket-slot" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, créneaux complets désactivés et écrits « Complet ».' }),
+  E('crowd-level', 'Présentation',
+    'L\'affluence habituelle d\'un lieu monte en barres heure par heure, avec l\'heure présente et le moment le plus calme.',
+    'Choisir l\'heure tranquille pour visiter.',
+    '- `data-fx-items` : niveaux (0 à 100) séparés par `|`\n- `data-fx-open` (10), `data-fx-now`',
+    'Musées, piscines, boutiques, administrations.',
+    'De présenter une moyenne comme une affluence en direct.',
+    '<div data-fx="crowd-level" data-fx-open="10"></div>',
+    '<div data-fx="crowd-level" data-fx-now="14" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Conseil écrit en clair, niveau de chaque heure dans l\'info-bulle.' }),
 ];
