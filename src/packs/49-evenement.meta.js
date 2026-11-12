@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="interest-match"></div>',
     '<div data-fx="interest-match" style="color:var(--ink)"></div>',
     { a11y: 'Groupe de boutons `aria-pressed`, résultat écrit et annoncé ; les bulles sont décoratives.' }),
+  E('shuttle-times', 'État',
+    'Un panneau affiche les prochaines navettes et leurs minutes d\'attente, la navette à quai clignotant.',
+    'Rentrer du festival sans courir après le bus.',
+    '- `data-fx-items` : « destination:minutes » séparés par `|`',
+    'Festivals, salons, aéroports, campus.',
+    'Des horaires simulés présentés comme réels : branchez les vrais départs.',
+    '<div data-fx="shuttle-times" data-fx-items="Gare:4|Centre:12"></div>',
+    '<div data-fx="shuttle-times"></div>',
+    { a11y: 'Liste textuelle, mention « À quai » écrite ; le clignotement est lent.' }),
 ];

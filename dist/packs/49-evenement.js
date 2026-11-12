@@ -241,4 +241,16 @@
       run();
     }
   });
+
+  // Les prochaines navettes, minute par minute
+  FX.register('shuttle-times', {
+    setup: function (el) {
+      var D = (el.dataset.fxItems || 'Gare:1|Parking Nord:6|Centre-ville:12|Gare:21').split('|').map(function (r) { var p = r.split(':'); return [p[0], Date.now() + +p[1] * 6e4]; });
+      el.innerHTML = '<b>Prochaines navettes</b><ul></ul><small>Horaires simulés</small>';
+      var ul = el.querySelector('ul');
+      var draw = function () { ul.innerHTML = D.map(function (d) { var m = Math.ceil((d[1] - Date.now()) / 6e4); return '<li class="' + (m <= 1 ? 'fx-now' : '') + '"><span>🚌 ' + d[0] + '</span><b>' + (m <= 0 ? 'Parti' : m <= 1 ? 'À quai' : m + ' min') + '</b></li>'; }).join(''); };
+      setInterval(draw, 15000);
+      draw();
+    }
+  });
 })(window.FX);

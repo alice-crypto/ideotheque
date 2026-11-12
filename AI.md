@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1172<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1173<!-- /total --> effets.
 
 ## Règles
 
@@ -1192,6 +1192,7 @@ La bibliothèque contient <!-- total -->1172<!-- /total --> effets.
 | `doors-open` | État | Un panneau compte les heures, minutes et secondes avant l'ouverture des portes, puis s'illumine |
 | `wristband-scan` | État | Un trait laser balaie le bracelet ; le premier passage est validé, le second signalé comme déjà scanné |
 | `waitlist-position` | État | Sa position sur la liste d'attente descend, la jauge avance, jusqu'à la place obtenue |
+| `shuttle-times` | État | Un panneau affiche les prochaines navettes et leurs minutes d'attente, la navette à quai clignotant |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)
