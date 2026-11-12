@@ -14091,6 +14091,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="vault-lock"] p { margin: 0; }
 [data-fx="vault-lock"] button { padding: 4px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 
+/* recovery-codes : des codes de secours */
+[data-fx="recovery-codes"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="recovery-codes"] ol { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin: 0; padding: 7px; border: 1.5px dashed color-mix(in srgb, currentColor 35%, transparent); border-radius: 8px; list-style: none; }
+[data-fx="recovery-codes"] li { animation: fx-recovery-in .35s var(--fx-ease-out) calc(var(--fx-i) * 70ms) backwards; }
+[data-fx="recovery-codes"] code { font: 700 11px ui-monospace, monospace; letter-spacing: .05em; }
+[data-fx="recovery-codes"] .fx-rcc { display: flex; gap: 3px; }
+[data-fx="recovery-codes"] .fx-rcc button { flex: 1; padding: 4px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="recovery-codes"] label { display: flex; gap: 5px; align-items: center; }
+[data-fx="recovery-codes"] input { accent-color: var(--fx-accent); }
+[data-fx="recovery-codes"] .fx-rcc-ok { padding: 5px; border: 0; border-radius: 6px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="recovery-codes"] .fx-rcc-ok:disabled { opacity: .4; cursor: default; }
+[data-fx="recovery-codes"] small { opacity: .7; }
+@keyframes fx-recovery-in { from { opacity: 0; transform: translateY(-6px); filter: blur(2px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

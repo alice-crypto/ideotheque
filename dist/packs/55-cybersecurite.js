@@ -139,4 +139,19 @@
       draw();
     }
   });
+
+  // Des codes de secours à garder précieusement
+  FX.register('recovery-codes', {
+    setup: function (el) {
+      var gen = function () { var c = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', a = new Uint8Array(8); crypto.getRandomValues(a); var s = [].map.call(a, function (x) { return c[x % c.length]; }).join(''); return s.slice(0, 4) + '-' + s.slice(4); }, C = [];
+      el.innerHTML = '<ol></ol><div class="fx-rcc"><button type="button" data-a="dl">Télécharger</button><button type="button" data-a="new">Régénérer</button></div><label><input type="checkbox"> J\'ai mis ces codes en lieu sûr</label><button type="button" class="fx-rcc-ok" disabled>Continuer</button><small aria-live="polite">Codes de démonstration, sans valeur</small>';
+      var ol = el.querySelector('ol'), cb = el.querySelector('label input'), go = el.querySelector('.fx-rcc-ok'), s = el.querySelector('small');
+      var make = function () { C = Array.from({ length: 6 }, gen); ol.innerHTML = C.map(function (c, i) { return '<li style="--fx-i:' + i + '"><code>' + c + '</code></li>'; }).join(''); cb.checked = false; go.disabled = true; };
+      el.querySelector('[data-a="dl"]').addEventListener('click', function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['Codes de secours (démonstration)\n\n' + C.join('\n')], { type: 'text/plain' })); a.download = 'codes-de-secours-demo.txt'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); s.textContent = 'Fichier téléchargé'; });
+      el.querySelector('[data-a="new"]').addEventListener('click', function () { make(); s.textContent = 'Nouveaux codes : les anciens ne fonctionnent plus.'; });
+      cb.addEventListener('change', function () { go.disabled = !cb.checked; });
+      go.addEventListener('click', function () { s.textContent = '✓ Double authentification activée (démonstration).'; el.classList.add('fx-done'); });
+      make();
+    }
+  });
 })(window.FX);

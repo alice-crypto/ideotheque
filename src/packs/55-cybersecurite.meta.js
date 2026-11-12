@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="vault-lock" data-fx-seconds="300"></div>',
     '<div data-fx="vault-lock" style="color:var(--ink)"></div>',
     { a11y: 'État et compte à rebours écrits, bouton explicite.' }),
+  E('recovery-codes', 'Micro-interaction',
+    'Des codes de secours se génèrent, se téléchargent, et l\'on confirme les avoir sauvegardés avant de continuer.',
+    'Ne jamais rester bloqué hors de son compte.',
+    'Aucun réglage. Six codes de démonstration.',
+    'Activation de la double authentification, comptes sensibles.',
+    'De générer les vrais codes dans la page : ils doivent venir du serveur.',
+    '<div data-fx="recovery-codes"></div>',
+    '<div data-fx="recovery-codes" style="color:var(--ink)"></div>',
+    { a11y: 'Bouton de confirmation désactivé tant que la case n\'est pas cochée, états annoncés.' }),
 ];
