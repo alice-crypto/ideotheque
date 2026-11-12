@@ -12337,6 +12337,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="stage-clock"] .fx-stc-b button + button { flex: 0 0 34px; }
 @keyframes fx-stageclock-over { 50% { background: #7a1414; } }
 
+/* sponsor-tiers : les partenaires */
+[data-fx="sponsor-tiers"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 230px)); text-align: center; }
+[data-fx="sponsor-tiers"] h4 { margin: 0 0 3px; font: 700 9px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .14em; opacity: .6; }
+[data-fx="sponsor-tiers"] section div { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+[data-fx="sponsor-tiers"] span { display: inline-flex; gap: 4px; align-items: center; padding: 4px 8px; border-radius: 6px; background: color-mix(in srgb, currentColor 7%, transparent); font-weight: 800; opacity: 0; transform: translateY(6px); transition: opacity .4s calc(var(--fx-i) * 80ms), transform .4s calc(var(--fx-i) * 80ms); }
+.fx-in[data-fx="sponsor-tiers"] span { opacity: 1; transform: none; }
+[data-fx="sponsor-tiers"] i { color: var(--fx-accent); font-style: normal; }
+[data-fx="sponsor-tiers"] .fx-spt-0 span { font-size: 12px; padding: 5px 10px; }
+[data-fx="sponsor-tiers"] .fx-spt-1 span { font-size: 10px; padding: 3px 7px; }
+[data-fx="sponsor-tiers"] .fx-spt-2 span { font-size: 9px; font-weight: 600; padding: 2px 6px; }
+[data-fx="sponsor-tiers"] small { font-size: 9px; opacity: .5; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

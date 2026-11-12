@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="stage-clock" data-fx-minutes="10"></div>',
     '<div data-fx="stage-clock" data-fx-minutes="1.5" style="color:var(--ink)"></div>',
     { a11y: 'Rôle `timer` avec un libellé en mots, boutons explicites.' }),
+  E('sponsor-tiers', 'Présentation',
+    'Les partenaires d\'un événement apparaissent par niveau, les plus importants en plus grand.',
+    'Remercier chacun à sa juste place.',
+    '- `data-fx-data` : JSON `[[niveau, [noms]], …]`',
+    'Événements, associations, clubs sportifs, festivals.',
+    'D\'afficher un logo sans l\'accord du partenaire ni la charte de sa marque.',
+    '<div data-fx="sponsor-tiers"></div>',
+    '<div data-fx="sponsor-tiers" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Niveaux en titres, noms en texte réel.' }),
 ];
