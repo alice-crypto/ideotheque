@@ -13998,6 +13998,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="phishing-spot"] output strong { color: var(--fx-up, #2eaf63); }
 @keyframes fx-phish-circle { from { box-shadow: 0 0 0 8px #d0261c00; } }
 
+/* active-sessions : les appareils connectés */
+[data-fx="active-sessions"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="active-sessions"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="active-sessions"] li { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: center; padding: 5px 7px; border-radius: 8px; background: color-mix(in srgb, currentColor 6%, transparent); transition: transform .3s, opacity .3s; }
+[data-fx="active-sessions"] li.fx-warn { box-shadow: inset 3px 0 0 var(--fx-warn, #e8930c); }
+[data-fx="active-sessions"] li.fx-out { transform: translateX(30px); opacity: 0; }
+[data-fx="active-sessions"] li i { font-size: 16px; font-style: normal; }
+[data-fx="active-sessions"] li span { display: grid; }
+[data-fx="active-sessions"] li small { opacity: .65; }
+[data-fx="active-sessions"] li button { padding: 2px 7px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="active-sessions"] .fx-acs-all { padding: 5px; border: 0; border-radius: 6px; background: var(--fx-down, #d0261c); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="active-sessions"] p { margin: 0; min-height: 1.2em; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

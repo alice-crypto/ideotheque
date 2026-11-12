@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="phishing-spot"></div>',
     '<div data-fx="phishing-spot" style="color:var(--ink)"></div>',
     { a11y: 'Indices en boutons, explication annoncée, score écrit.' }),
+  E('active-sessions', 'Micro-interaction',
+    'Les appareils connectés au compte se listent ; on déconnecte un appareil ou tous les autres d\'un clic.',
+    'Reprendre la main sur son compte en quelques secondes.',
+    '- `data-fx-items` : « icône:appareil · lieu:activité:1 si courant » séparés par `|`',
+    'Comptes en ligne, banques, messageries, logiciels en ligne.',
+    'D\'afficher une localisation trop précise : la ville suffit.',
+    '<div data-fx="active-sessions"></div>',
+    '<div data-fx="active-sessions" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons nommés, déconnexion annoncée, appareil courant écrit.' }),
 ];

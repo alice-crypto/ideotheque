@@ -22148,6 +22148,19 @@
       el.querySelectorAll('[data-k]').forEach(function (b) { b.addEventListener('click', function () { if (!b.classList.contains('fx-found')) { b.classList.add('fx-found'); n++; } o.innerHTML = '<b>' + n + ' / 4</b> · ' + C[b.dataset.k] + (n === 4 ? ' <strong>Bravo, tout est repéré !</strong>' : ''); }); });
     }
   });
+
+  // Les appareils connectés à son compte
+  FX.register('active-sessions', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || '💻:Ordinateur · Nantes:maintenant:1|📱:Téléphone · Nantes:il y a 2 h:0|🖥️:Ordinateur · ville inconnue:il y a 3 j:0').split('|').map(function (r) { return r.split(':'); });
+      el.innerHTML = '<ul></ul><button type="button" class="fx-acs-all">Déconnecter les autres appareils</button><p aria-live="polite"></p>';
+      var ul = el.querySelector('ul'), p = el.querySelector('p');
+      var draw = function () { ul.innerHTML = S.map(function (s, i) { return '<li class="' + (/inconnue/.test(s[1]) ? 'fx-warn' : '') + '"><i aria-hidden="true">' + s[0] + '</i><span><b>' + s[1] + '</b><small>' + (s[3] === '1' ? 'Cet appareil' : 'Actif ' + s[2]) + '</small></span>' + (s[3] === '1' ? '' : '<button type="button" data-i="' + i + '">Déconnecter</button>') + '</li>'; }).join(''); };
+      ul.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var li = b.closest('li'), s = S[+b.dataset.i]; li.classList.add('fx-out'); setTimeout(function () { S.splice(S.indexOf(s), 1); draw(); p.textContent = s[1] + ' déconnecté.'; }, U.reduced ? 0 : 300); });
+      el.querySelector('.fx-acs-all').addEventListener('click', function () { var n = S.length - 1; S = S.filter(function (s) { return s[3] === '1'; }); draw(); p.textContent = n + ' appareil(s) déconnecté(s) (démonstration).'; });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
