@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="test-runner" data-fx-items="calcule le total:1|refuse un code expiré:0"></div>',
     '<div data-fx="test-runner" style="color:var(--ink)"></div>',
     { a11y: 'Signes ✓ et ✕ écrits, bilan annoncé en région `status`.' }),
+  E('code-highlight', 'Texte',
+    'Un code s\'explique étape par étape : les lignes concernées s\'éclairent, les autres s\'estompent.',
+    'Un tutoriel qui pointe exactement la bonne ligne.',
+    '- `data-fx-code` : code, lignes séparées par des retours\n- `data-fx-data` : JSON `[[[début, fin], note], …]`',
+    'Tutoriels, documentations, cours de programmation.',
+    'Des étapes trop longues : une idée par étape.',
+    '<div data-fx="code-highlight"></div>',
+    '<div data-fx="code-highlight"></div>',
+    { trigger: 'Étape suivante', a11y: 'Boutons nommés, note de l\'étape annoncée ; le code reste entièrement lisible.' }),
 ];

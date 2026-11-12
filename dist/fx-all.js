@@ -21933,6 +21933,20 @@
       });
     }
   });
+
+  // Expliquer un code, étape par étape, en éclairant les lignes concernées
+  FX.register('code-highlight', {
+    setup: function (el) {
+      var C = (el.dataset.fxCode || 'const btn = document.querySelector("button");\nbtn.addEventListener("click", () => {\n  const n = Number(btn.dataset.n) + 1;\n  btn.dataset.n = n;\n  btn.textContent = n + " clics";\n});').split('\n'), S = JSON.parse(el.dataset.fxData || '[[[1],"On récupère le bouton."],[[2,6],"On écoute le clic."],[[3,4],"On incrémente le compteur."],[[5],"On met à jour le texte."]]'), k = 0;
+      el.innerHTML = '<pre>' + C.map(function (l, i) { return '<span><i>' + (i + 1) + '</i>' + l.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>'; }).join('') + '</pre><div class="fx-cdh"><button type="button" aria-label="Étape précédente">‹</button><p aria-live="polite"></p><button type="button" aria-label="Étape suivante">›</button></div>';
+      var L = el.querySelectorAll('pre span'), p = el.querySelector('.fx-cdh p'), B = el.querySelectorAll('.fx-cdh button');
+      var go = function (i) { k = (i + S.length) % S.length; var r = S[k][0], a = r[0], b = r[1] || r[0]; L.forEach(function (l, j) { l.classList.toggle('fx-on', j + 1 >= a && j + 1 <= b); }); el.classList.add('fx-focus'); p.innerHTML = '<b>' + (k + 1) + '/' + S.length + '</b> ' + S[k][1]; };
+      B[0].addEventListener('click', function () { go(k - 1); }); B[1].addEventListener('click', function () { go(k + 1); });
+      el._fxNext = function () { go(k + 1); };
+      go(0);
+    },
+    trigger: function (el) { el._fxNext(); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

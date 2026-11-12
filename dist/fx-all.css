@@ -13812,6 +13812,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-test-spin { to { transform: rotate(360deg); } }
 @keyframes fx-test-in { from { opacity: 0; } }
 
+/* code-highlight : expliquer un code */
+[data-fx="code-highlight"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 240px)); font-size: 10px; }
+[data-fx="code-highlight"] pre { margin: 0; padding: 6px 0; border-radius: 8px; background: #14141c; color: #e6e6e6; font: 9px/1.7 ui-monospace, monospace; overflow: auto; }
+[data-fx="code-highlight"] pre span { display: block; padding-right: 6px; white-space: pre; transition: opacity .3s, background .3s; }
+[data-fx="code-highlight"] pre i { display: inline-block; width: 20px; margin-right: 6px; color: #666; font-style: normal; text-align: right; }
+[data-fx="code-highlight"].fx-focus pre span { opacity: .3; }
+[data-fx="code-highlight"].fx-focus pre .fx-on { opacity: 1; background: color-mix(in srgb, var(--fx-accent) 18%, transparent); box-shadow: inset 3px 0 0 var(--fx-accent); }
+[data-fx="code-highlight"] .fx-cdh { display: grid; grid-template-columns: 24px 1fr 24px; gap: 5px; align-items: center; }
+[data-fx="code-highlight"] .fx-cdh button { height: 24px; padding: 0; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: 700 14px system-ui, sans-serif; cursor: pointer; }
+[data-fx="code-highlight"] .fx-cdh p { margin: 0; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
