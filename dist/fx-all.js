@@ -20674,6 +20674,20 @@
       run();
     }
   });
+
+  // Exercer ses droits sur ses données personnelles
+  FX.register('rights-request', {
+    setup: function (el) {
+      var R = { 'Accès': 'Obtenir une copie des données vous concernant.', 'Rectification': 'Corriger des données inexactes.', 'Effacement': 'Demander la suppression de vos données, sauf obligation de conservation.', 'Portabilité': 'Récupérer vos données dans un format réutilisable.', 'Opposition': 'Refuser certains traitements, comme la prospection.' };
+      el.innerHTML = '<div class="fx-rgr" role="radiogroup" aria-label="Droit à exercer"></div><div class="fx-rgr-d" aria-live="polite"></div><small>Délai général d\'un mois, prolongeable de deux mois si la demande est complexe.</small>';
+      var g = el.querySelector('.fx-rgr'), d = el.querySelector('.fx-rgr-d');
+      Object.keys(R).forEach(function (k, i) {
+        var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = k;
+        b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); var r = new Date(); r.setMonth(r.getMonth() + 1); d.innerHTML = '<b>Droit ' + (/^[AEIOU]/.test(k) ? 'd\'' : 'de ') + k.toLowerCase() + '</b><p>' + R[k] + '</p><span>Réponse attendue avant le <b>' + r.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '</b></span>'; d.classList.remove('fx-go'); void d.offsetWidth; d.classList.add('fx-go'); });
+        if (!i) b.click();
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

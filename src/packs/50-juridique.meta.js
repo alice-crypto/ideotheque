@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="argument-balance"></div>',
     '<div data-fx="argument-balance" style="color:var(--ink)"></div>',
     { a11y: 'Cases à cocher étiquetées avec leur camp et leur poids, conclusion écrite.' }),
+  E('rights-request', 'Micro-interaction',
+    'On choisit un droit sur ses données ; il s\'explique et la date de réponse attendue s\'affiche.',
+    'Savoir ce qu\'on peut demander, et quand on aura la réponse.',
+    'Aucun réglage. Droits et textes décrits dans le code.',
+    'Pages « vos données », services clients, administrations, associations.',
+    'D\'en faire le formulaire lui-même : il faut ensuite un vrai canal de demande vérifié.',
+    '<div data-fx="rights-request"></div>',
+    '<div data-fx="rights-request" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, explication et date annoncées.' }),
 ];
