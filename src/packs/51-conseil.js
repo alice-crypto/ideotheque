@@ -122,4 +122,21 @@
       el.innerHTML = '<svg viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true">' + D.map(function (d, i) { return '<rect x="' + (i / n * 100 + 2) + '" width="' + (100 / n - 4) + '" y="' + (60 - d[1] / M * 50) + '" height="' + d[1] / M * 50 + '" class="' + (i < k ? 'fx-key' : '') + '" style="--fx-i:' + i + '"/>'; }).join('') + '<line x1="0" x2="100" y1="' + (60 - .8 * 58) + '" y2="' + (60 - .8 * 58) + '"/><path d="M' + pts.join('L') + '" pathLength="1"/></svg><ol>' + D.map(function (d, i) { return '<li class="' + (i < k ? 'fx-key' : '') + '">' + d[0] + ' <b>' + Math.round(d[1] / T * 100) + ' %</b></li>'; }).join('') + '</ol><p>' + k + ' cause' + (k > 1 ? 's' : '') + ' sur ' + n + ' font environ 80 % des réclamations (données fictives).</p>';
     }
   });
+
+  // Un arbre de décision, question après question
+  FX.register('decision-tree', {
+    setup: function (el) {
+      var T = JSON.parse(el.dataset.fxData || '{"q":"Avez-vous plus de 10 salariés ?","o":{"Oui":{"q":"Avez-vous un service informatique ?","o":{"Oui":{"r":"Audit de sécurité approfondi"},"Non":{"r":"Accompagnement complet"}}},"Non":{"q":"Vendez-vous en ligne ?","o":{"Oui":{"r":"Pack boutique en ligne"},"Non":{"r":"Diagnostic express"}}}}}'), path = [];
+      var draw = function (n) {
+        var h = '<ol class="fx-dtr-p">' + path.map(function (p) { return '<li>' + p[0] + ' <b>' + p[1] + '</b></li>'; }).join('') + '</ol>';
+        if (n.r) h += '<div class="fx-dtr-r"><small>Recommandation</small><b>' + n.r + '</b><button type="button">Recommencer</button></div>';
+        else h += '<div class="fx-dtr-q"><p>' + n.q + '</p>' + Object.keys(n.o).map(function (k) { return '<button type="button" data-k="' + k + '">' + k + '</button>'; }).join('') + '</div>';
+        el.innerHTML = h;
+        el.querySelectorAll('[data-k]').forEach(function (b) { b.addEventListener('click', function () { path.push([n.q, b.dataset.k]); draw(n.o[b.dataset.k]); el.querySelector('button').focus(); }); });
+        var r = el.querySelector('.fx-dtr-r button'); if (r) r.addEventListener('click', function () { path = []; draw(T); });
+      };
+      el.setAttribute('aria-live', 'polite');
+      draw(T);
+    }
+  });
 })(window.FX);
