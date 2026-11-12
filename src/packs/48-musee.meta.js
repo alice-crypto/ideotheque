@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="era-timeline"></div>',
     '<div data-fx="era-timeline" style="color:var(--ink)"></div>',
     { a11y: 'Onglets `aria-selected`, dates écrites et annoncées.' }),
+  E('museum-map', 'Navigation',
+    'Un plan de musée éclaire les salles de la collection choisie, depuis le point « vous êtes ici ».',
+    'Ne plus se perdre entre deux ailes.',
+    'Aucun réglage. Le plan est décrit dans le code.',
+    'Musées, salons, campus, centres commerciaux.',
+    'Un plan sans version textuelle : les salles sont aussi listées en clair.',
+    '<div data-fx="museum-map"></div>',
+    '<div data-fx="museum-map" style="color:var(--ink)"></div>',
+    { a11y: 'Collections en boutons `aria-pressed`, salles annoncées en texte ; le plan est décoratif.' }),
 ];

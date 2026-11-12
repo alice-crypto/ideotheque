@@ -11837,6 +11837,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-era-in { from { transform: scaleY(0); } }
 @keyframes fx-era-text { from { opacity: 0; transform: translateX(-6px); } }
 
+/* museum-map : le plan d'un musée */
+[data-fx="museum-map"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="museum-map"] svg { width: 100%; }
+[data-fx="museum-map"] rect { fill: color-mix(in srgb, currentColor 8%, transparent); stroke: currentColor; stroke-width: .5; transition: fill .35s; }
+[data-fx="museum-map"] rect.fx-on { fill: color-mix(in srgb, var(--fx-accent) 55%, transparent); animation: fx-map-room .5s var(--fx-ease-out); }
+[data-fx="museum-map"] text { fill: currentColor; font: 3.6px system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
+[data-fx="museum-map"] .fx-mmp-me { fill: #2d6fd2; stroke: #fff; stroke-width: .8; animation: fx-map-here 1.6s infinite; transform-box: fill-box; transform-origin: center; }
+[data-fx="museum-map"] .fx-mmp { display: flex; flex-wrap: wrap; gap: 3px; }
+[data-fx="museum-map"] .fx-mmp button { padding: 2px 8px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="museum-map"] .fx-mmp [aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+[data-fx="museum-map"] p { margin: 0; font-weight: 700; }
+@keyframes fx-map-room { from { fill-opacity: .2; } }
+@keyframes fx-map-here { 50% { transform: scale(1.5); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

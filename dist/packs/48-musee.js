@@ -74,4 +74,22 @@
       U.make('small', '', el).textContent = 'Découpage conventionnel, en usage en France.';
     }
   });
+
+  // Le plan d'un musée, salle par salle
+  FX.register('museum-map', {
+    setup: function (el) {
+      var R = [[2, 2, 30, 26, 'Peinture'], [34, 2, 30, 26, 'Peinture'], [66, 2, 32, 40, 'Sculpture'], [2, 30, 30, 36, 'Arts décoratifs'], [34, 30, 30, 18, 'Accueil'], [34, 50, 30, 16, 'Photographie'], [66, 44, 32, 22, 'Sculpture']], C = ['Peinture', 'Sculpture', 'Arts décoratifs', 'Photographie'];
+      el.innerHTML = '<svg viewBox="0 0 100 68" aria-hidden="true">' + R.map(function (r, i) { return '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" rx="1.5" data-c="' + r[4] + '"/><text x="' + (r[0] + r[2] / 2) + '" y="' + (r[1] + r[3] / 2 + 1.5) + '">' + (r[4] === 'Accueil' ? 'Accueil' : 'Salle ' + (i + 1)) + '</text>'; }).join('') + '<circle cx="49" cy="44" r="2.2" class="fx-mmp-me"/></svg><div class="fx-mmp" role="group" aria-label="Collections"></div><p aria-live="polite">Vous êtes à l\'accueil.</p>';
+      var g = el.querySelector('.fx-mmp'), p = el.querySelector('p');
+      C.forEach(function (c) {
+        var b = U.make('button', '', g); b.type = 'button'; b.textContent = c;
+        b.addEventListener('click', function () {
+          g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+          var n = [];
+          el.querySelectorAll('rect').forEach(function (r, i) { var on = r.dataset.c === c; r.classList.toggle('fx-on', on); if (on) n.push(i + 1); });
+          p.textContent = c + ' : salle' + (n.length > 1 ? 's ' : ' ') + n.join(' et ') + '.';
+        });
+      });
+    }
+  });
 })(window.FX);
