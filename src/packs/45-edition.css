@@ -131,3 +131,13 @@
 [data-fx="isbn-barcode"].fx-ko input { outline: 2px solid var(--fx-down, #d0261c); animation: fx-isbn-shake .25s; }
 [data-fx="isbn-barcode"] output { font-size: 10px; }
 @keyframes fx-isbn-shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+
+/* reading-challenge : un défi de lecture */
+[data-fx="reading-challenge"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="reading-challenge"] .fx-rch { display: flex; flex-wrap: wrap; gap: 2px; align-items: flex-end; padding-bottom: 3px; border-bottom: 3px solid color-mix(in srgb, currentColor 40%, transparent); }
+[data-fx="reading-challenge"] .fx-rch i { width: 7px; height: 26px; border-radius: 1px; background: color-mix(in srgb, currentColor 12%, transparent); }
+[data-fx="reading-challenge"] .fx-rch i:nth-child(3n) { height: 22px; }
+[data-fx="reading-challenge"] .fx-rch i:nth-child(4n+1) { height: 29px; }
+[data-fx="reading-challenge"] .fx-rch .fx-on { background: var(--fx-c); animation: fx-challenge-in .4s var(--fx-ease-spring) calc(var(--fx-i) * 30ms) backwards; }
+[data-fx="reading-challenge"] p { margin: 0; }
+@keyframes fx-challenge-in { from { transform: translateY(-10px); opacity: 0; } }
