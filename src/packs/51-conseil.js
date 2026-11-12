@@ -204,4 +204,13 @@
       draw();
     }
   });
+
+  // Un chemin de mission jalonné de drapeaux
+  FX.register('milestone-path', {
+    entrance: true,
+    setup: function (el) {
+      var M = (el.dataset.fxItems || 'Lancement|Diagnostic|Ateliers|Plan d\'action|Bilan').split('|'), k = U.num(el, 'fxDone', 3), n = M.length, P = M.map(function (m, i) { return [10 + i * 80 / (n - 1), i % 2 ? 22 : 48]; }), d = 'M' + P.map(function (p) { return p.join(' '); }).join('L');
+      el.innerHTML = '<svg viewBox="0 0 100 64" aria-hidden="true"><path d="' + d + '" class="fx-mlp-b"/><path d="' + d + '" class="fx-mlp-f" pathLength="1" style="--fx-p:' + (k - 1) / (n - 1) + '"/>' + P.map(function (p, i) { return '<g class="' + (i < k ? 'fx-done' : '') + '" style="--fx-i:' + i + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="3"/>' + (i < k ? '<path d="M' + p[0] + ' ' + p[1] + 'v-11l6 3l-6 3" class="fx-mlp-fl"/>' : '') + '<text x="' + p[0] + '" y="' + (p[1] + 10) + '">' + M[i] + '</text></g>'; }).join('') + '</svg><p>' + k + ' jalon' + (k > 1 ? 's' : '') + ' franchi' + (k > 1 ? 's' : '') + ' sur ' + n + ' · prochain : ' + (M[k] || 'mission terminée') + '</p>';
+    }
+  });
 })(window.FX);
