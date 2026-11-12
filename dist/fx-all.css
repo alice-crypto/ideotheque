@@ -13361,6 +13361,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="integration-toggles"] > small { opacity: .55; font-size: 8px; }
 @keyframes fx-integ-wait { to { transform: translateX(7px); } }
 
+/* release-tags : des notes de version */
+[data-fx="release-tags"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="release-tags"] .fx-rlt { display: flex; flex-wrap: wrap; gap: 3px; }
+[data-fx="release-tags"] .fx-rlt button { padding: 2px 8px; border: 1px solid var(--fx-c, currentColor); border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="release-tags"] .fx-rlt [aria-pressed="true"] { background: var(--fx-c, var(--fx-accent)); border-color: transparent; color: #fff; }
+[data-fx="release-tags"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="release-tags"] li { display: flex; gap: 6px; align-items: baseline; animation: fx-release-in .3s var(--fx-ease-out) calc(var(--fx-i) * 60ms) backwards; }
+[data-fx="release-tags"] li em { flex: none; width: 54px; padding: 1px 0; border-radius: 3px; background: var(--fx-c); color: #fff; font-style: normal; font-size: 8px; font-weight: 800; text-align: center; text-transform: uppercase; }
+[data-fx="release-tags"] small { opacity: .55; font-size: 8px; }
+@keyframes fx-release-in { from { opacity: 0; transform: translateX(-6px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

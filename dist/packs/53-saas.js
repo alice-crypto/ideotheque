@@ -43,4 +43,16 @@
       el.querySelectorAll('li').forEach(function (li) { var b = li.querySelector('button'), s = li.querySelector('span small'); var lab = function () { s.textContent = b.getAttribute('aria-checked') === 'true' ? 'Connecté' : 'Non connecté'; }; b.addEventListener('click', function () { if (b.getAttribute('aria-checked') === 'true') { b.setAttribute('aria-checked', 'false'); lab(); return; } li.classList.add('fx-load'); s.textContent = 'Connexion…'; setTimeout(function () { li.classList.remove('fx-load'); b.setAttribute('aria-checked', 'true'); lab(); }, U.reduced ? 100 : 900); }); lab(); });
     }
   });
+
+  // Les notes de version, filtrées par type
+  FX.register('release-tags', {
+    setup: function (el) {
+      var N = (el.dataset.fxItems || 'Nouveau:Export en PDF des rapports|Corrigé:Le tri des colonnes respecte les accents|Amélioré:Recherche deux fois plus rapide|Nouveau:Mode sombre|Corrigé:Notification envoyée en double').split('|').map(function (r) { return r.split(':'); }), C = { Nouveau: '#2eaf63', 'Amélioré': '#2d6fd2', 'Corrigé': '#e8930c' };
+      el.innerHTML = '<div class="fx-rlt" role="group" aria-label="Type"><button type="button" aria-pressed="true">Tout</button>' + Object.keys(C).map(function (k) { return '<button type="button" aria-pressed="false" style="--fx-c:' + C[k] + '">' + k + '</button>'; }).join('') + '</div><ul aria-live="polite"></ul><small>Version 4.2 · notes fictives</small>';
+      var ul = el.querySelector('ul');
+      var draw = function (f) { ul.innerHTML = N.filter(function (n) { return f === 'Tout' || n[0] === f; }).map(function (n, i) { return '<li style="--fx-c:' + C[n[0]] + ';--fx-i:' + i + '"><em>' + n[0] + '</em>' + n[1] + '</li>'; }).join(''); };
+      el.querySelectorAll('.fx-rlt button').forEach(function (b) { b.addEventListener('click', function () { el.querySelectorAll('.fx-rlt button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); draw(b.textContent); }); });
+      draw('Tout');
+    }
+  });
 })(window.FX);

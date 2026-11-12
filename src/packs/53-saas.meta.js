@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="integration-toggles" data-fx-items="Agenda:#2d6fd2:1"></div>',
     '<div data-fx="integration-toggles" style="color:var(--ink)"></div>',
     { a11y: 'Interrupteurs `role="switch"` nommés, état écrit.' }),
+  E('release-tags', 'Navigation',
+    'Les notes de version se filtrent par type, chaque changement portant son étiquette colorée.',
+    'Voir d\'un coup d\'œil ce qui a changé pour soi.',
+    '- `data-fx-items` : « type:changement » séparés par `|` (Nouveau, Amélioré, Corrigé)',
+    'Logiciels en ligne, applications, documentation.',
+    'D\'oublier de mentionner les changements qui cassent un usage existant.',
+    '<div data-fx="release-tags" data-fx-items="Nouveau:Export PDF"></div>',
+    '<div data-fx="release-tags" style="color:var(--ink)"></div>',
+    { a11y: 'Filtres en boutons `aria-pressed`, type écrit en mot.' }),
 ];
