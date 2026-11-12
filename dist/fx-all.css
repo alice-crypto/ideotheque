@@ -13419,6 +13419,21 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="api-key-reveal"] small { opacity: .7; min-height: 1.2em; }
 @keyframes fx-apikey-scramble { 20% { filter: blur(2px); letter-spacing: 2px; } 60% { filter: blur(1px); } }
 
+/* webhook-log : un journal de webhooks */
+[data-fx="webhook-log"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="webhook-log"] .fx-whl-c { display: flex; gap: 3px; }
+[data-fx="webhook-log"] select { flex: 1; min-width: 0; padding: 3px; font: inherit; }
+[data-fx="webhook-log"] button { padding: 4px 8px; border: 0; border-radius: 6px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="webhook-log"] ol { display: grid; gap: 2px; min-height: 60px; margin: 0; padding: 6px; border-radius: 6px; background: #14141c; color: #ddd; font: 9px ui-monospace, monospace; list-style: none; }
+[data-fx="webhook-log"] li { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; animation: fx-webhook-in .3s var(--fx-ease-out); }
+[data-fx="webhook-log"] time { opacity: .55; }
+[data-fx="webhook-log"] li b { font-weight: 700; }
+[data-fx="webhook-log"] .fx-wait b { animation: fx-webhook-wait .8s infinite; }
+[data-fx="webhook-log"] .fx-ok b { color: #4dff9a; }
+[data-fx="webhook-log"] .fx-ko b { color: #ff7b7b; }
+@keyframes fx-webhook-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes fx-webhook-wait { 50% { opacity: .3; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

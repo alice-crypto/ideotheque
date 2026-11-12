@@ -21520,6 +21520,22 @@
       draw();
     }
   });
+
+  // Tester un webhook et lire son journal
+  FX.register('webhook-log', {
+    setup: function (el) {
+      var E = ['commande.créée', 'paiement.reçu', 'client.mis_à_jour'], n = 0;
+      el.innerHTML = '<div class="fx-whl-c"><select aria-label="Événement">' + E.map(function (e) { return '<option>' + e + '</option>'; }).join('') + '</select><button type="button">Envoyer un test</button></div><ol aria-live="polite"></ol>';
+      var sel = el.querySelector('select'), b = el.querySelector('button'), ol = el.querySelector('ol');
+      b.addEventListener('click', function () {
+        var li = document.createElement('li'), t = new Date().toLocaleTimeString('fr-FR');
+        li.className = 'fx-wait'; li.innerHTML = '<time>' + t + '</time><span>' + sel.value + '</span><b>…</b>';
+        ol.insertBefore(li, ol.firstChild); while (ol.children.length > 4) ol.lastChild.remove();
+        var ok = ++n % 3 !== 0, ms = Math.round(U.rand(80, 400));
+        setTimeout(function () { li.className = ok ? 'fx-ok' : 'fx-ko'; li.querySelector('b').textContent = (ok ? '200' : '500') + ' · ' + ms + ' ms'; }, U.reduced ? 50 : ms + 300);
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

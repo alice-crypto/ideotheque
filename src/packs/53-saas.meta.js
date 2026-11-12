@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="api-key-reveal"></div>',
     '<div data-fx="api-key-reveal" style="color:var(--ink)"></div>',
     { a11y: 'Boutons explicites, confirmation demandée avant renouvellement, état annoncé.' }),
+  E('webhook-log', 'État',
+    'On envoie un événement de test ; le journal affiche le code de réponse et la durée.',
+    'Brancher son intégration en confiance.',
+    'Aucun réglage. Les réponses sont simulées (un échec sur trois).',
+    'Consoles développeurs, documentation d\'API, outils d\'intégration.',
+    'De laisser croire à un vrai envoi : l\'exemple ne contacte aucun serveur.',
+    '<div data-fx="webhook-log"></div>',
+    '<div data-fx="webhook-log" style="color:var(--ink)"></div>',
+    { a11y: 'Journal annoncé, codes écrits en chiffres.' }),
 ];
