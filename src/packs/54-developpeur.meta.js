@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="terminal-session"></div>',
     '<div data-fx="terminal-session"></div>',
     { trigger: 'Rejouer', a11y: 'Image nommée avec l\'ensemble des commandes et sorties ; la frappe n\'est pas lue lettre à lettre.' }),
+  E('diff-lines', 'Présentation',
+    'Un correctif colore ses lignes retirées et ajoutées, avec le compte des changements.',
+    'Comprendre un changement de code en un coup d\'œil.',
+    '- `data-fx-text` : lignes préfixées par `+`, `-` ou une espace',
+    'Blogs techniques, documentations de migration, revues de code.',
+    'De dépendre de la seule couleur : chaque ligne garde son signe + ou −.',
+    '<div data-fx="diff-lines" data-fx-text="-ancien&#10;+nouveau"></div>',
+    '<div data-fx="diff-lines"></div>',
+    { trigger: 'Rejouer', a11y: 'Signes + et − écrits sur chaque ligne, total en texte.' }),
 ];

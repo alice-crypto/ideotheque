@@ -21781,6 +21781,16 @@
       next();
     }
   });
+
+  // Un correctif, ligne à ligne
+  FX.register('diff-lines', {
+    entrance: true,
+    setup: function (el) {
+      var L = (el.dataset.fxText || ' function total(panier) {\n-  let t = 0;\n-  for (const p of panier) t += p.prix;\n-  return t;\n+  return panier.reduce((t, p) => t + p.prix, 0);\n }').split('\n'), a = 0, r = 0;
+      el.innerHTML = '<p></p><pre>' + L.map(function (l, i) { var c = l[0] === '+' ? 'add' : l[0] === '-' ? 'del' : 'ctx'; if (c === 'add') a++; if (c === 'del') r++; return '<span class="fx-dfl-' + c + '" style="--fx-i:' + i + '"><i>' + (c === 'add' ? '+' : c === 'del' ? '−' : ' ') + '</i>' + l.slice(1).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>'; }).join('') + '</pre>';
+      el.querySelector('p').innerHTML = '<b class="fx-dfl-a">+' + a + '</b> <b class="fx-dfl-r">−' + r + '</b> lignes';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
