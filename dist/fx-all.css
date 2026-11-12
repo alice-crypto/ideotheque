@@ -11657,6 +11657,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="scatter-fit"] output { font-weight: 700; }
 @keyframes fx-scatter-pop { from { opacity: 0; transform: scale(0); } to { opacity: .85; transform: none; } }
 
+/* sample-size : la taille d'un échantillon */
+[data-fx="sample-size"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="sample-size"] label { display: flex; gap: 6px; align-items: center; }
+[data-fx="sample-size"] input { flex: 1; min-width: 0; accent-color: var(--fx-accent); }
+[data-fx="sample-size"] [role="radiogroup"] { display: flex; gap: 3px; }
+[data-fx="sample-size"] [role="radio"] { flex: 1; padding: 3px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="sample-size"] [aria-checked="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+[data-fx="sample-size"] p { margin: 0; }
+[data-fx="sample-size"] strong { font: 900 26px system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--fx-accent); }
+[data-fx="sample-size"] small { opacity: .6; font-size: 9px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

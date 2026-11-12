@@ -19687,6 +19687,24 @@
       draw();
     }
   });
+
+  // Combien de personnes interroger ?
+  FX.register('sample-size', {
+    setup: function (el) {
+      var Z = { '90 %': 1.645, '95 %': 1.96, '99 %': 2.576 };
+      el.innerHTML = '<label>Marge d\'erreur <input type="range" min="1" max="10" step=".5" value="3"> <b></b></label><div role="radiogroup" aria-label="Niveau de confiance"></div><p aria-live="polite"><strong>0</strong> réponses nécessaires</p><small>Proportion de 50 %, grande population.</small>';
+      var r = el.querySelector('input'), mb = el.querySelector('label b'), g = el.querySelector('[role=radiogroup]'), s = el.querySelector('strong'), z = 1.96, cur = 0;
+      var upd = function () {
+        var e = r.value / 100, n = Math.ceil(z * z * .25 / (e * e));
+        mb.textContent = '± ' + String(r.value).replace('.', ',') + ' pts';
+        var from = cur; cur = n;
+        U.tween(s, 400, function (p) { s.textContent = Math.round(from + (n - from) * U.easeOut(p)).toLocaleString('fr-FR'); });
+      };
+      Object.keys(Z).forEach(function (k) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = k; b.setAttribute('aria-checked', k === '95 %'); b.addEventListener('click', function () { z = Z[k]; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); upd(); }); });
+      r.addEventListener('input', upd);
+      upd();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
