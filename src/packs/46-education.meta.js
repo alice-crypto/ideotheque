@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="clock-reading" data-fx-minutes="555"></div>',
     '<div data-fx="clock-reading" style="color:var(--ink)"></div>',
     { a11y: 'Heure écrite en toutes lettres et annoncée, boutons explicites.' }),
+  E('reading-ruler', 'Texte',
+    'Une bande claire suit la ligne lue, au pointeur ou aux flèches, et atténue le reste du texte.',
+    'Ne plus sauter de ligne en lisant.',
+    'Aucun réglage. Activable et désactivable par son bouton.',
+    'Accessibilité, apprentissage de la lecture, longs textes.',
+    'De l\'imposer : c\'est une aide à activer, pas un style par défaut pour tous.',
+    '<div data-fx="reading-ruler"><p>…</p></div>',
+    '<div data-fx="reading-ruler" style="color:var(--ink)"><p>La règle suit la ligne que vous lisez. Passez la souris sur le texte, ou utilisez les flèches du clavier après avoir cliqué dans le paragraphe.</p></div>',
+    { a11y: 'Paragraphe focalisable, flèches haut et bas, bouton `aria-pressed` pour désactiver.' }),
 ];

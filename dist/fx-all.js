@@ -19420,6 +19420,24 @@
       upd();
     }
   });
+
+  // Une règle de lecture qui suit la ligne
+  FX.register('reading-ruler', {
+    setup: function (el) {
+      var txt = el.querySelector('p') || el.firstElementChild, band = U.make('div', 'fx-rrl', el), b = document.createElement('button'), k = 0;
+      U.ensurePositioned(el);
+      b.type = 'button'; b.className = 'fx-rrl-b'; b.setAttribute('aria-pressed', 'true'); b.textContent = 'Règle de lecture';
+      el.insertBefore(b, el.firstChild);
+      txt.tabIndex = 0;
+      var lh = function () { return parseFloat(getComputedStyle(txt).lineHeight) || 20; };
+      var go = function (i) { var n = Math.max(1, Math.round(txt.offsetHeight / lh())); k = Math.max(0, Math.min(n - 1, i)); band.style.top = txt.offsetTop + k * lh() + 'px'; band.style.height = lh() + 'px'; };
+      txt.addEventListener('mousemove', function (e) { go(Math.floor((e.clientY - txt.getBoundingClientRect().top) / lh())); });
+      txt.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); go(k + 1); } if (e.key === 'ArrowUp') { e.preventDefault(); go(k - 1); } });
+      b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); el.classList.toggle('fx-off', !on); });
+      U.onResize(function () { go(k); });
+      go(0);
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
