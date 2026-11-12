@@ -212,4 +212,15 @@
       Z.forEach(function (z, i) { setTimeout(function () { if (run === el._fxRun) pre.textContent += z + '\n'; if (i === Z.length - 1) pre.setAttribute('aria-live', 'polite'); }, U.reduced ? 0 : 500 + i * 450); });
     }
   });
+
+  // Des réponses rapides suggérées
+  FX.register('smart-replies', {
+    setup: function (el) {
+      var M = el.dataset.fxMessage || 'On se retrouve à 18 h au café du port ?', R = (el.dataset.fxItems || 'Parfait, à tout à l\'heure !|Je serai un peu en retard|On peut dire 18 h 30 ?').split('|');
+      el.innerHTML = '<p class="fx-smr-m">' + M + '</p><div class="fx-smr">' + R.map(function (r, i) { return '<button type="button" style="--fx-i:' + i + '">' + r + '</button>'; }).join('') + '</div><form><input aria-label="Votre réponse" placeholder="Écrire un message"><button aria-label="Envoyer">➤</button></form>';
+      var f = el.querySelector('form'), i = f.querySelector('input');
+      el.querySelectorAll('.fx-smr button').forEach(function (b) { b.addEventListener('click', function () { i.value = b.textContent; i.focus(); i.classList.remove('fx-go'); void i.offsetWidth; i.classList.add('fx-go'); }); });
+      f.addEventListener('submit', function (e) { e.preventDefault(); if (!i.value.trim()) return; var s = document.createElement('p'); s.className = 'fx-smr-s'; s.textContent = i.value; f.parentNode.insertBefore(s, f); i.value = ''; el.querySelector('.fx-smr').remove(); });
+    }
+  });
 })(window.FX);
