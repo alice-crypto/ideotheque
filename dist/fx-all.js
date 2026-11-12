@@ -22257,6 +22257,16 @@
       make();
     }
   });
+
+  // La gravité d'une vulnérabilité, de 0 à 10
+  FX.register('severity-badge', {
+    entrance: true,
+    setup: function (el) {
+      var s = U.num(el, 'fxScore', 7.8), L = s >= 9 ? ['Critique', '#7a0f1a'] : s >= 7 ? ['Élevée', '#d0261c'] : s >= 4 ? ['Moyenne', '#e8930c'] : s > 0 ? ['Faible', '#c9b521'] : ['Aucune', '#8a8f98'];
+      el.style.setProperty('--fx-c', L[1]); el.style.setProperty('--fx-q', s / 10);
+      el.innerHTML = '<b>' + String(s).replace('.', ',') + '</b><span>' + L[0] + '</span><div class="fx-svb"><i></i></div><p>' + (el.dataset.fxTitle || 'Injection dans le formulaire de recherche') + '</p><small>' + (el.dataset.fxAction || 'Corrigé dans la version 2.4.8 : mettez à jour.') + ' Bulletin fictif.</small>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

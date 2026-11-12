@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="recovery-codes"></div>',
     '<div data-fx="recovery-codes" style="color:var(--ink)"></div>',
     { a11y: 'Bouton de confirmation désactivé tant que la case n\'est pas cochée, états annoncés.' }),
+  E('severity-badge', 'Présentation',
+    'Un score de vulnérabilité se place sur l\'échelle de gravité, avec son niveau et l\'action à mener.',
+    'Savoir s\'il faut tout arrêter ou planifier la mise à jour.',
+    '- `data-fx-score` (7.8), `data-fx-title`, `data-fx-action`',
+    'Bulletins de sécurité, documentations, tableaux de bord techniques.',
+    'De publier le détail exploitable d\'une faille avant que le correctif soit disponible.',
+    '<div data-fx="severity-badge" data-fx-score="7.8"></div>',
+    '<div data-fx="severity-badge" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Score et niveau écrits en mots, action en texte.' }),
 ];
