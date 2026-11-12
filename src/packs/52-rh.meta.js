@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="timesheet-week" data-fx-items="7.5|8|7|9|6" data-fx-contract="35"></div>',
     '<div data-fx="timesheet-week" style="color:var(--ink)"></div>',
     { a11y: 'Champs nommés par jour, total annoncé.' }),
+  E('payslip-breakdown', 'Présentation',
+    'Le salaire brut se décompose en une barre : cotisations d\'un côté, net avant impôt de l\'autre.',
+    'Comprendre enfin la différence entre brut et net.',
+    '- `data-fx-gross` (2800), `data-fx-rate` : taux simplifié (22)',
+    'Pédagogie de la paie, offres d\'emploi, simulateurs, écoles.',
+    'De le présenter comme un calcul exact : le taux est volontairement simplifié.',
+    '<div data-fx="payslip-breakdown" data-fx-gross="2800"></div>',
+    '<div data-fx="payslip-breakdown" style="color:var(--ink)"></div>',
+    { a11y: 'Champ étiqueté, montants écrits, avertissement visible.' }),
 ];

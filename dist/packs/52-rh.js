@@ -205,4 +205,16 @@
       run();
     }
   });
+
+  // Du brut au net, en une barre
+  FX.register('payslip-breakdown', {
+    setup: function (el) {
+      var rate = U.num(el, 'fxRate', 22);
+      el.innerHTML = '<label>Salaire brut mensuel <input type="number" min="0" step="100" value="' + U.num(el, 'fxGross', 2800) + '"> €</label><div class="fx-psb"><i class="fx-psb-n"></i><i class="fx-psb-c"></i></div><dl></dl><small>Taux de cotisations simplifié et fictif (' + rate + ' %) : un vrai bulletin dépend de nombreux paramètres.</small>';
+      var i = el.querySelector('input'), N = el.querySelector('.fx-psb-n'), C = el.querySelector('.fx-psb-c'), dl = el.querySelector('dl'), f = function (v) { return Math.round(v).toLocaleString('fr-FR') + ' €'; };
+      var run = function () { var g = +i.value || 0, c = g * rate / 100; N.style.flex = 100 - rate; C.style.flex = rate; dl.innerHTML = '<div><dt>Cotisations</dt><dd>− ' + f(c) + '</dd></div><div class="fx-psb-net"><dt>Net avant impôt</dt><dd>' + f(g - c) + '</dd></div>'; dl.querySelector('.fx-psb-net dd').classList.add('fx-go'); };
+      i.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);
