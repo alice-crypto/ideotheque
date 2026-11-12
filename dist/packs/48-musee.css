@@ -242,3 +242,17 @@
 [data-fx="access-icons"] p { margin: 0; padding: 0 8px 7px 40px; animation: fx-access-open .3s var(--fx-ease-out); }
 [data-fx="access-icons"] small { opacity: .55; font-size: 9px; }
 @keyframes fx-access-open { from { opacity: 0; transform: translateY(-4px); } }
+
+/* patron-goal : une campagne de mécénat */
+[data-fx="patron-goal"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="patron-goal"] > b { font: 700 14px Georgia, serif; }
+[data-fx="patron-goal"] .fx-ptn { height: 12px; border-radius: 6px; background: color-mix(in srgb, currentColor 12%, transparent); overflow: hidden; }
+[data-fx="patron-goal"] .fx-ptn i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #b8862b, #f3d27a, #b8862b); background-size: 200% 100%; transition: width 1s var(--fx-ease-out); }
+.fx-in[data-fx="patron-goal"] .fx-ptn i { width: calc(var(--fx-q) * 100%); }
+[data-fx="patron-goal"] .fx-ptn .fx-go { animation: fx-patron-glint .8s; }
+[data-fx="patron-goal"].fx-full .fx-ptn i { background: var(--fx-up, #2eaf63); }
+[data-fx="patron-goal"] p { margin: 0; }
+[data-fx="patron-goal"] strong { font-size: 15px; }
+[data-fx="patron-goal"] button { justify-self: start; padding: 5px 12px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="patron-goal"] small { opacity: .55; font-size: 9px; }
+@keyframes fx-patron-glint { from { background-position: 100% 0; filter: brightness(1.4); } to { background-position: -100% 0; } }

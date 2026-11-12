@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="access-icons"></div>',
     '<div data-fx="access-icons" style="color:var(--ink)"></div>',
     { a11y: 'Boutons `aria-expanded` reliés à leur détail, pictogrammes masqués.' }),
+  E('patron-goal', 'État',
+    'Une campagne de mécénat remplit sa jauge vers l\'objectif de restauration, donateurs comptés.',
+    'Chacun sa pierre à l\'édifice.',
+    '- `data-fx-title`, `data-fx-goal` (25000), `data-fx-raised` (17350), `data-fx-donors` (412)',
+    'Musées, patrimoine, associations, financement participatif.',
+    'De brancher le bouton à un paiement sans page de paiement sécurisée et claire.',
+    '<div data-fx="patron-goal" data-fx-goal="25000" data-fx-raised="17350"></div>',
+    '<div data-fx="patron-goal" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Montants écrits et annoncés, mention de simulation visible.' }),
 ];

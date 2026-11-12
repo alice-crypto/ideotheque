@@ -298,4 +298,17 @@
       el.querySelectorAll('.fx-aci button').forEach(function (b) { b.addEventListener('click', function () { var p = b.nextElementSibling, o = p.hidden; p.hidden = !o; b.setAttribute('aria-expanded', o); }); });
     }
   });
+
+  // Une campagne de mécénat pour restaurer une œuvre
+  FX.register('patron-goal', {
+    entrance: true,
+    setup: function (el) {
+      var g = U.num(el, 'fxGoal', 25000), s = U.num(el, 'fxRaised', 17350), d = U.num(el, 'fxDonors', 412), f = function (v) { return v.toLocaleString('fr-FR') + ' €'; };
+      el.innerHTML = '<b>' + (el.dataset.fxTitle || 'Restaurer « Marée basse »') + '</b><div class="fx-ptn"><i></i></div><p aria-live="polite"></p><button type="button">Simuler un don de 20 €</button><small>Simulation, aucun paiement</small>';
+      var p = el.querySelector('p'), i = el.querySelector('.fx-ptn i');
+      var upd = function () { var q = Math.min(1, s / g); el.style.setProperty('--fx-q', q); p.innerHTML = '<strong>' + f(s) + '</strong> sur ' + f(g) + ' · ' + d + ' donateurs' + (q >= 1 ? ' · objectif atteint !' : ''); el.classList.toggle('fx-full', q >= 1); };
+      el.querySelector('button').addEventListener('click', function () { s += 20; d++; upd(); i.classList.remove('fx-go'); void i.offsetWidth; i.classList.add('fx-go'); });
+      upd();
+    }
+  });
 })(window.FX);
