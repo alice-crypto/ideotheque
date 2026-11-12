@@ -13849,6 +13849,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="dep-tree"] small { display: block; margin-top: 4px; font-family: system-ui, sans-serif; opacity: .6; }
 @keyframes fx-dep-open { from { opacity: 0; transform: translateY(-3px); } }
 
+/* timestamp-convert : un horodatage Unix */
+[data-fx="timestamp-convert"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="timestamp-convert"] label { display: grid; gap: 1px; }
+[data-fx="timestamp-convert"] input { padding: 4px; font: 11px ui-monospace, monospace; min-width: 0; }
+[data-fx="timestamp-convert"] p { display: grid; margin: 0; padding: 5px 7px; border-radius: 6px; background: color-mix(in srgb, currentColor 6%, transparent); }
+[data-fx="timestamp-convert"] code { font: 10px ui-monospace, monospace; }
+[data-fx="timestamp-convert"] p span { color: var(--fx-accent); font-weight: 700; }
+[data-fx="timestamp-convert"] button { justify-self: start; padding: 3px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

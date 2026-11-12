@@ -21973,6 +21973,20 @@
       el.addEventListener('keydown', function (e) { var A = all(), i = A.indexOf(document.activeElement); if (i < 0) return; var li = A[i].parentNode, mv = function (j) { if (A[j]) { A[i].tabIndex = -1; A[j].tabIndex = 0; A[j].focus(); } }; if (e.key === 'ArrowDown') { e.preventDefault(); mv(i + 1); } if (e.key === 'ArrowUp') { e.preventDefault(); mv(i - 1); } if (e.key === 'ArrowRight' && li.hasAttribute('aria-expanded')) li.setAttribute('aria-expanded', 'true'); if (e.key === 'ArrowLeft' && li.hasAttribute('aria-expanded')) li.setAttribute('aria-expanded', 'false'); });
     }
   });
+
+  // Convertir un horodatage Unix en date, et l'inverse
+  FX.register('timestamp-convert', {
+    setup: function (el) {
+      el.innerHTML = '<label>Horodatage (s) <input type="number" value="' + Math.floor(Date.now() / 1000) + '"></label><label>Date locale <input type="datetime-local" step="1"></label><p aria-live="polite"></p><button type="button">Maintenant</button>';
+      var I = el.querySelectorAll('input'), p = el.querySelector('p');
+      var fromTs = function () { var d = new Date(+I[0].value * 1000); if (isNaN(d)) return; var off = d.getTimezoneOffset() * 6e4; I[1].value = new Date(d - off).toISOString().slice(0, 19); show(d); };
+      var fromDate = function () { var d = new Date(I[1].value); if (isNaN(d)) return; I[0].value = Math.floor(d / 1000); show(d); };
+      var show = function (d) { var s = Math.round((d - Date.now()) / 1000), a = Math.abs(s), r = a < 60 ? a + ' s' : a < 3600 ? Math.round(a / 60) + ' min' : a < 86400 ? Math.round(a / 3600) + ' h' : Math.round(a / 86400) + ' j'; p.innerHTML = '<code>' + d.toISOString() + '</code><span>' + (Math.abs(s) < 2 ? 'maintenant' : s < 0 ? 'il y a ' + r : 'dans ' + r) + '</span>'; };
+      I[0].addEventListener('input', fromTs); I[1].addEventListener('input', fromDate);
+      el.querySelector('button').addEventListener('click', function () { I[0].value = Math.floor(Date.now() / 1000); fromTs(); });
+      fromTs();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

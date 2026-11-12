@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="dep-tree"></div>',
     '<div data-fx="dep-tree" style="color:var(--ink)"></div>',
     { a11y: 'Rôles `tree` et `treeitem`, navigation aux flèches, état `aria-expanded`.' }),
+  E('timestamp-convert', 'Micro-interaction',
+    'Un horodatage Unix se convertit en date locale et universelle, et inversement, avec la durée relative.',
+    'Lire un journal de serveur sans calculatrice.',
+    'Aucun réglage. Démarre à l\'instant présent.',
+    'Boîtes à outils développeurs, documentations d\'API, consoles.',
+    'D\'oublier le fuseau : la date universelle est toujours affichée.',
+    '<div data-fx="timestamp-convert"></div>',
+    '<div data-fx="timestamp-convert" style="color:var(--ink)"></div>',
+    { a11y: 'Champs étiquetés, résultat annoncé.' }),
 ];
