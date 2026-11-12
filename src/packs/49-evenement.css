@@ -233,3 +233,13 @@
 [data-fx="interest-match"] .fx-itm-p i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--fx-bg, #fff); animation: fx-match-run .4s var(--fx-ease-spring) calc(var(--fx-i) * 40ms) backwards; }
 [data-fx="interest-match"] p { margin: 0; font-weight: 700; }
 @keyframes fx-match-run { from { transform: translateX(-20px) scale(.3); opacity: 0; } }
+
+/* shuttle-times : les prochaines navettes */
+[data-fx="shuttle-times"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 215px)); padding: 8px; border-radius: 8px; background: #101a2b; color: #ffcf4d; font: 11px ui-monospace, monospace; box-sizing: border-box; }
+[data-fx="shuttle-times"] > b { color: #fff; font: 700 11px system-ui, sans-serif; }
+[data-fx="shuttle-times"] ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+[data-fx="shuttle-times"] li { display: flex; justify-content: space-between; padding: 3px 4px; border-bottom: 1px dashed #ffffff22; animation: fx-shuttle-in .4s var(--fx-ease-out); }
+[data-fx="shuttle-times"] .fx-now b { color: #4dff9a; animation: fx-shuttle-blink 1s steps(2) infinite; }
+[data-fx="shuttle-times"] small { color: #ffffff77; font-size: 9px; }
+@keyframes fx-shuttle-in { from { opacity: 0; transform: translateY(-3px); } }
+@keyframes fx-shuttle-blink { 50% { opacity: .35; } }
