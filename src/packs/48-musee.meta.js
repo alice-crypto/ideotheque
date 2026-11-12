@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="palette-extract" data-fx-items="#2c4656|#c86b52"></div>',
     '<div data-fx="palette-extract" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Chaque couleur est un bouton nommé avec son code, copie annoncée.' }),
+  E('vase-turntable', 'Image',
+    'Un vase tourne lentement sur lui-même, et se fait tourner à la main en glissant.',
+    'Faire le tour de la vitrine sans bouger.',
+    'Aucun réglage. Le décor est un motif fictif.',
+    'Arts décoratifs, céramique, boutiques d\'artisans.',
+    'De le substituer à de vraies vues photographiques d\'un objet réel.',
+    '<div data-fx="vase-turntable"></div>',
+    '<div data-fx="vase-turntable" style="color:var(--ink)"></div>',
+    { a11y: 'Image nommée ; la rotation automatique s\'arrête si l\'animation est réduite.' }),
 ];

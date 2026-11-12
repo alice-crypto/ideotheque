@@ -165,4 +165,19 @@
       el.querySelectorAll('.fx-plx button').forEach(function (b, i) { b.addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(C[i]).catch(function () {}); o.textContent = C[i] + ' copié'; b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); }); });
     }
   });
+
+  // Un vase qui tourne sur son socle, à la main ou tout seul
+  FX.register('vase-turntable', {
+    setup: function (el) {
+      var off = 0, drag = null;
+      el.innerHTML = '<svg viewBox="0 0 100 130" role="img" aria-label="Vase fictif à décor de vagues, en rotation"><defs><clipPath id="fxvt-c"><path d="M38 8h24v8c0 6 18 14 18 40s-10 44-16 54H36C30 100 20 82 20 56S38 22 38 16Z"/></clipPath><linearGradient id="fxvt-s"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient><pattern id="fxvt-p" width="40" height="130" patternUnits="userSpaceOnUse"><rect width="40" height="130" fill="#1f4e79"/><path d="M0 60q10-12 20 0t20 0" fill="none" stroke="#f3e9d2" stroke-width="3"/><circle cx="20" cy="88" r="5" fill="#c9a227"/><path d="M0 30h40M0 108h40" stroke="#f3e9d2" stroke-width="1.5"/></pattern></defs><g clip-path="url(#fxvt-c)"><rect class="fx-vtt" x="-40" width="180" height="130" fill="url(#fxvt-p)"/><rect width="100" height="130" fill="url(#fxvt-s)"/></g><ellipse cx="50" cy="122" rx="20" ry="3" fill="#0003"/></svg><small>Glissez pour faire tourner</small>';
+      var svg = el.querySelector('svg'), r = el.querySelector('.fx-vtt');
+      var put = function () { r.setAttribute('x', -40 + ((off % 40) + 40) % 40); };
+      svg.addEventListener('pointerdown', function (e) { drag = [e.clientX, off]; svg.setPointerCapture(e.pointerId); });
+      svg.addEventListener('pointermove', function (e) { if (drag) { off = drag[1] + (e.clientX - drag[0]) * .5; put(); } });
+      svg.addEventListener('pointerup', function () { drag = null; });
+      el._fxTurn = function (dt) { if (!drag && !U.reduced) { off += dt * .012; put(); } };
+    },
+    tick: function (el, dt) { if (el._fxTurn) el._fxTurn(dt); }
+  });
 })(window.FX);

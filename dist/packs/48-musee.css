@@ -145,3 +145,9 @@
 [data-fx="palette-extract"] .fx-plx .fx-go { animation: fx-palette-copy .35s var(--fx-ease-spring); }
 [data-fx="palette-extract"] output { min-height: 1.3em; }
 @keyframes fx-palette-copy { 50% { transform: scale(1.1); } }
+
+/* vase-turntable : un vase qui tourne */
+[data-fx="vase-turntable"] { display: grid; justify-items: center; gap: 2px; font-size: 10px; }
+[data-fx="vase-turntable"] svg { width: 110px; cursor: grab; touch-action: none; }
+[data-fx="vase-turntable"] svg:active { cursor: grabbing; }
+[data-fx="vase-turntable"] small { opacity: .6; }
