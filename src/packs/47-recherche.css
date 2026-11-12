@@ -126,3 +126,13 @@
 [data-fx="spectrum-slider"] input { width: 100%; margin: 0; accent-color: currentColor; }
 [data-fx="spectrum-slider"] .fx-spc-o { display: flex; gap: 10px; align-items: center; justify-content: center; }
 [data-fx="spectrum-slider"] .fx-spc-o i { width: 28px; height: 28px; border-radius: 50%; transition: background .15s, box-shadow .15s; }
+
+/* histogram-bins : un histogramme */
+[data-fx="histogram-bins"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="histogram-bins"] .fx-hgb { display: flex; align-items: flex-end; gap: 1px; height: 90px; border-bottom: 1.5px solid currentColor; }
+[data-fx="histogram-bins"] .fx-hgb i { flex: 1; background: var(--fx-accent); border-radius: 2px 2px 0 0; transition: height .3s var(--fx-ease-out); animation: fx-histo-grow .35s var(--fx-ease-out); transform-origin: bottom; }
+[data-fx="histogram-bins"] .fx-hgb-x { display: flex; justify-content: space-between; opacity: .65; }
+[data-fx="histogram-bins"] label { display: flex; gap: 6px; align-items: center; }
+[data-fx="histogram-bins"] input { flex: 1; accent-color: var(--fx-accent); }
+[data-fx="histogram-bins"] small { opacity: .55; }
+@keyframes fx-histo-grow { from { transform: scaleY(.6); } }
