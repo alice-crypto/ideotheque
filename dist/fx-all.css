@@ -11804,6 +11804,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="gallery-wall"] .fx-glw-c { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 [data-fx="gallery-wall"] .fx-glw-c button { padding: 2px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 
+/* audio-guide : un audioguide */
+[data-fx="audio-guide"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 190px)); font-size: 11px; }
+[data-fx="audio-guide"] .fx-adg-d { position: relative; display: grid; place-items: center; height: 40px; border-radius: 8px; background: #1c2230; color: #9fe8c3; font: 700 22px ui-monospace, monospace; overflow: hidden; }
+[data-fx="audio-guide"].fx-play .fx-adg-d::after { content: ''; position: absolute; right: 10px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #9fe8c3; animation: fx-guide-wave 1s infinite; }
+[data-fx="audio-guide"].fx-ko .fx-adg-d { animation: fx-guide-ko .3s; }
+[data-fx="audio-guide"] .fx-adg-k { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+[data-fx="audio-guide"] .fx-adg-k button { height: 28px; border: 0; border-radius: 6px; background: color-mix(in srgb, currentColor 10%, transparent); color: inherit; font: 700 14px system-ui, sans-serif; cursor: pointer; }
+[data-fx="audio-guide"] .fx-adg-k button:active { transform: scale(.94); }
+[data-fx="audio-guide"] .fx-adg-k [data-k="▶"] { background: var(--fx-accent); color: #fff; }
+[data-fx="audio-guide"] p { margin: 0; min-height: 2.6em; line-height: 1.35; }
+@keyframes fx-guide-wave { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes fx-guide-ko { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

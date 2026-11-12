@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="gallery-wall"></div>',
     '<div data-fx="gallery-wall" style="color:var(--ink)"></div>',
     { a11y: 'Chaque tableau est un bouton nommé, retour par bouton ou Échap.' }),
+  E('audio-guide', 'Micro-interaction',
+    'Un pavé numérique d\'audioguide retrouve le commentaire d\'une œuvre et le fait lire.',
+    'L\'audioguide du musée, sans appareil à rendre.',
+    '- `data-fx-data` : JSON numéro vers commentaire',
+    'Musées, monuments, parcours touristiques.',
+    'De dépendre de la synthèse vocale seule : le texte reste toujours affiché.',
+    '<div data-fx="audio-guide" data-fx-data=\'{"12":"Commentaire…"}\'></div>',
+    '<div data-fx="audio-guide" style="color:var(--ink)"></div>',
+    { a11y: 'Touches en boutons nommés, numéro et commentaire annoncés.' }),
 ];
