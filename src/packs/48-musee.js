@@ -289,4 +289,13 @@
       });
     }
   });
+
+  // Les services d'accessibilité d'un lieu, détaillés
+  FX.register('access-icons', {
+    setup: function (el) {
+      var A = JSON.parse(el.dataset.fxData || '[["♿","Mobilité réduite","Tout le parcours est de plain-pied ; ascenseur vers l\'étage."],["🦻","Boucle magnétique","À l\'accueil et dans l\'auditorium."],["👐","Langue des signes","Visites guidées en LSF le premier samedi du mois."],["🎧","Audiodescription","Parcours audiodécrit disponible à l\'accueil."]]');
+      el.innerHTML = A.map(function (a, i) { return '<div class="fx-aci"><button type="button" aria-expanded="false" aria-controls="fxac' + i + '"><span aria-hidden="true">' + a[0] + '</span>' + a[1] + '</button><p id="fxac' + i + '" hidden>' + a[2] + '</p></div>'; }).join('') + '<small>Informations fictives</small>';
+      el.querySelectorAll('.fx-aci button').forEach(function (b) { b.addEventListener('click', function () { var p = b.nextElementSibling, o = p.hidden; p.hidden = !o; b.setAttribute('aria-expanded', o); }); });
+    }
+  });
 })(window.FX);
