@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="qna-upvote" data-fx-items="Question ?:12"></div>',
     '<div data-fx="qna-upvote" style="color:var(--ink)"></div>',
     { a11y: 'Votes en boutons `aria-pressed` nommés avec la question, champ nommé.' }),
+  E('ticket-tiers', 'Micro-interaction',
+    'On choisit son tarif et le nombre de billets ; le total, frais compris, se recalcule.',
+    'Savoir combien on paie, sans surprise à la dernière étape.',
+    '- `data-fx-items` : « tarif:prix:places restantes » séparés par `|`',
+    'Billetteries, ateliers, conférences, spectacles.',
+    'D\'ajouter des frais à l\'étape suivante : le total affiché doit être le total payé.',
+    '<div data-fx="ticket-tiers" data-fx-items="Lève-tôt:19:0|Normal:29:120"></div>',
+    '<div data-fx="ticket-tiers" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, tarifs épuisés désactivés, quantité et total annoncés.' }),
 ];

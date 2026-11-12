@@ -12242,6 +12242,23 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="qna-upvote"] input { flex: 1; min-width: 0; padding: 4px; font: inherit; }
 [data-fx="qna-upvote"] form button { padding: 4px 9px; border: 0; border-radius: 5px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 
+/* ticket-tiers : choisir son tarif */
+[data-fx="ticket-tiers"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="ticket-tiers"] .fx-tkt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+[data-fx="ticket-tiers"] [role="radio"] { display: grid; gap: 1px; padding: 6px 3px; border: 1.5px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; transition: transform .25s var(--fx-ease-spring), border-color .25s; }
+[data-fx="ticket-tiers"] [role="radio"] b { font-size: 15px; }
+[data-fx="ticket-tiers"] [role="radio"]:disabled { opacity: .4; cursor: not-allowed; }
+[data-fx="ticket-tiers"] [role="radio"]:disabled b { text-decoration: line-through; }
+[data-fx="ticket-tiers"] [aria-checked="true"] { border-color: var(--fx-accent); background: color-mix(in srgb, var(--fx-accent) 15%, transparent); transform: translateY(-3px); }
+[data-fx="ticket-tiers"] .fx-tkt-q { display: flex; gap: 8px; align-items: center; justify-content: center; }
+[data-fx="ticket-tiers"] .fx-tkt-q button { width: 26px; height: 26px; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; font: 700 14px system-ui, sans-serif; cursor: pointer; }
+[data-fx="ticket-tiers"] .fx-tkt-q span { min-width: 60px; text-align: center; font-weight: 700; font-size: 12px; }
+[data-fx="ticket-tiers"] p { margin: 0; text-align: center; font-size: 12px; }
+[data-fx="ticket-tiers"] p b { font-size: 17px; }
+[data-fx="ticket-tiers"] p small { display: block; opacity: .6; font-size: 9px; }
+[data-fx="ticket-tiers"] p.fx-go b { display: inline-block; animation: fx-tier-bump .3s var(--fx-ease-spring); }
+@keyframes fx-tier-bump { 50% { transform: scale(1.15); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

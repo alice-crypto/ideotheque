@@ -197,4 +197,18 @@
       draw();
     }
   });
+
+  // Choisir son tarif et le nombre de billets
+  FX.register('ticket-tiers', {
+    setup: function (el) {
+      var T = (el.dataset.fxItems || 'Lève-tôt:19:0|Normal:29:120|Soutien:45:30').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], +p[2]]; }), k = 1, q = 1;
+      el.innerHTML = '<div class="fx-tkt" role="radiogroup" aria-label="Tarif"></div><div class="fx-tkt-q"><button type="button" aria-label="Un billet de moins">−</button><span aria-live="polite"></span><button type="button" aria-label="Un billet de plus">+</button></div><p aria-live="polite"></p>';
+      var g = el.querySelector('.fx-tkt'), Bq = el.querySelectorAll('.fx-tkt-q button'), sq = el.querySelector('.fx-tkt-q span'), p = el.querySelector('p');
+      var draw = function () { g.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-checked', i === k); }); q = Math.min(q, T[k][2], 8); sq.textContent = q + ' billet' + (q > 1 ? 's' : ''); p.innerHTML = 'Total : <b>' + (q * T[k][1]).toLocaleString('fr-FR') + ' €</b> <small>frais inclus, tarifs fictifs</small>'; p.classList.remove('fx-go'); void p.offsetWidth; p.classList.add('fx-go'); };
+      T.forEach(function (t, i) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'radio'); b.disabled = !t[2]; b.innerHTML = '<span>' + t[0] + '</span><b>' + t[1] + ' €</b><small>' + (t[2] ? (t[2] < 40 ? 'Plus que ' + t[2] : 'Disponible') : 'Épuisé') + '</small>'; b.addEventListener('click', function () { k = i; draw(); }); });
+      Bq[0].addEventListener('click', function () { q = Math.max(1, q - 1); draw(); });
+      Bq[1].addEventListener('click', function () { q = Math.min(8, q + 1); draw(); });
+      draw();
+    }
+  });
 })(window.FX);
