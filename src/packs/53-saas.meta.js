@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="billing-history" data-fx-items="Nov. 2026:59:payée"></div>',
     '<div data-fx="billing-history" style="color:var(--ink)"></div>',
     { a11y: 'Vrai tableau, statut écrit en mot, filtre étiqueté.' }),
+  E('cancel-flow', 'Micro-interaction',
+    'Un parcours de résiliation demande le motif, propose une alternative, et résilie sans obstacle.',
+    'Partir aussi facilement qu\'on est arrivé.',
+    'Aucun réglage. Motifs et alternatives décrits dans le code.',
+    'Logiciels en ligne, abonnements, applications.',
+    'De cacher le bouton de résiliation ou d\'exiger un appel : la résiliation doit rester simple.',
+    '<div data-fx="cancel-flow"></div>',
+    '<div data-fx="cancel-flow" style="color:var(--ink)"></div>',
+    { a11y: 'Motif facultatif en groupe radio, confirmation en région `status`.' }),
 ];

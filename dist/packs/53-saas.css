@@ -239,3 +239,18 @@
 [data-fx="billing-history"] a { color: inherit; font-weight: 700; }
 [data-fx="billing-history"] small { opacity: .55; font-size: 8px; }
 @keyframes fx-billing-in { from { opacity: 0; transform: translateY(-4px); } }
+
+/* cancel-flow : résilier sans piège */
+[data-fx="cancel-flow"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="cancel-flow"] p { margin: 0; font-weight: 700; }
+[data-fx="cancel-flow"] p small { font-weight: 400; opacity: .6; }
+[data-fx="cancel-flow"] .fx-ccf { display: grid; gap: 2px; }
+[data-fx="cancel-flow"] [role="radio"] { padding: 4px 7px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+[data-fx="cancel-flow"] [aria-checked="true"] { border-color: var(--fx-accent); background: color-mix(in srgb, var(--fx-accent) 15%, transparent); }
+[data-fx="cancel-flow"] .fx-ccf-a { min-height: 1.2em; }
+[data-fx="cancel-flow"] .fx-ccf-a:not(:empty) { animation: fx-cancel-alt .35s var(--fx-ease-out); }
+[data-fx="cancel-flow"] .fx-ccf-a button { padding: 0; border: 0; background: none; color: var(--fx-accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+[data-fx="cancel-flow"] .fx-ccf-go { padding: 6px; border: 1.5px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+[data-fx="cancel-flow"].fx-done .fx-ccf-go { opacity: .4; }
+[data-fx="cancel-flow"] output { font-weight: 700; color: var(--fx-up, #2eaf63); }
+@keyframes fx-cancel-alt { from { opacity: 0; transform: translateY(-4px); } }

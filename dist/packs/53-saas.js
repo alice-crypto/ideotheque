@@ -218,4 +218,15 @@
       draw();
     }
   });
+
+  // Résilier en deux étapes, sans piège
+  FX.register('cancel-flow', {
+    setup: function (el) {
+      var M = { 'Trop cher': 'Passer à l\'offre Solo à 9 €/mois', 'Plus besoin pour l\'instant': 'Mettre en pause trois mois, gratuitement', 'Il manque une fonction': 'Nous dire laquelle', 'Autre raison': '' };
+      el.innerHTML = '<p>Pourquoi partez-vous ? <small>(facultatif)</small></p><div class="fx-ccf" role="radiogroup" aria-label="Motif"></div><div class="fx-ccf-a" aria-live="polite"></div><button type="button" class="fx-ccf-go">Résilier mon abonnement</button><output role="status"></output>';
+      var g = el.querySelector('.fx-ccf'), a = el.querySelector('.fx-ccf-a'), go = el.querySelector('.fx-ccf-go'), o = el.querySelector('output');
+      Object.keys(M).forEach(function (k) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = k; b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); a.innerHTML = M[k] ? 'Une alternative : <button type="button">' + M[k] + '</button>' : ''; }); });
+      go.addEventListener('click', function () { el.classList.add('fx-done'); o.textContent = 'Abonnement résilié. Vous gardez l\'accès jusqu\'à la fin de la période payée (démonstration).'; go.disabled = true; });
+    }
+  });
 })(window.FX);
