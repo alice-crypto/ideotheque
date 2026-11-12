@@ -188,4 +188,16 @@
       all.addEventListener('click', function () { var on = all.getAttribute('aria-pressed') !== 'true'; all.setAttribute('aria-pressed', on); all.textContent = on ? 'Mode discret activé' : 'Mode discret désactivé'; B.forEach(function (b, i) { set(b, !on, i); }); });
     }
   });
+
+  // Comparer deux empreintes de clé, groupe par groupe
+  FX.register('key-fingerprint', {
+    setup: function (el) {
+      el.innerHTML = '<label>Votre clé <input value="cle-publique-de-demonstration-lou"></label><label>Clé reçue <input value="cle-publique-de-demonstration-lou"></label><div class="fx-kfp"></div><p aria-live="polite"></p>';
+      var I = el.querySelectorAll('input'), box = el.querySelector('.fx-kfp'), p = el.querySelector('p');
+      var hash = function (s) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) { return [].map.call(new Uint8Array(b).slice(0, 12), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').toUpperCase().match(/.{4}/g); }); };
+      var run = function () { if (!(window.crypto && crypto.subtle)) { p.textContent = 'Calcul indisponible ici.'; return; } Promise.all([hash(I[0].value), hash(I[1].value)]).then(function (H) { var same = 0; box.innerHTML = H[0].map(function (g, i) { var ok = g === H[1][i]; if (ok) same++; return '<span class="' + (ok ? 'fx-ok' : 'fx-ko') + '" style="--fx-i:' + i + '"><b>' + g + '</b><b>' + H[1][i] + '</b></span>'; }).join(''); p.textContent = same === H[0].length ? '✓ Empreintes identiques : la clé est la bonne.' : '✕ ' + (H[0].length - same) + ' groupe(s) différent(s) : n\'utilisez pas cette clé.'; el.classList.toggle('fx-bad', same < H[0].length); }); };
+      I.forEach(function (x) { x.addEventListener('input', run); });
+      run();
+    }
+  });
 })(window.FX);
