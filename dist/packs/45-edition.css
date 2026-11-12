@@ -209,3 +209,16 @@
 [data-fx="ebook-pages"] nav { display: flex; align-items: center; justify-content: space-between; }
 [data-fx="ebook-pages"] nav button { width: 28px; height: 24px; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font: 700 15px system-ui, sans-serif; cursor: pointer; }
 [data-fx="ebook-pages"] nav button:disabled { opacity: .3; cursor: default; }
+
+/* cover-maker : composer une couverture */
+[data-fx="cover-maker"] { display: grid; grid-template-columns: 88px 1fr; gap: 8px; width: min(100%, var(--fx-w, 240px)); font-size: 11px; perspective: 600px; }
+[data-fx="cover-maker"] .fx-cvm { display: grid; align-content: space-between; height: 128px; padding: 10px 8px; box-sizing: border-box; color: #fff; box-shadow: inset 4px 0 0 #0003, 0 4px 10px #0004; overflow-wrap: anywhere; }
+[data-fx="cover-maker"] .fx-cvm.fx-go { animation: fx-cover-turn .45s var(--fx-ease-out); }
+[data-fx="cover-maker"] .fx-cvm b { font: 800 14px/1.1 Georgia, serif; }
+[data-fx="cover-maker"] .fx-cvm small { font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+[data-fx="cover-maker"] .fx-cvm-f { display: grid; gap: 4px; align-content: start; }
+[data-fx="cover-maker"] input { min-width: 0; padding: 4px; font: inherit; }
+[data-fx="cover-maker"] [role="group"] { display: flex; flex-wrap: wrap; gap: 3px; }
+[data-fx="cover-maker"] [role="group"] button { padding: 2px 7px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="cover-maker"] [role="group"] [aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+@keyframes fx-cover-turn { from { transform: rotateY(-25deg); } }

@@ -18965,6 +18965,28 @@
       lay();
     }
   });
+
+  // Composer une couverture en direct
+  FX.register('cover-maker', {
+    setup: function (el) {
+      var S = { Vagues: ['#1f4e79', 'radial-gradient(circle at 50% 120%, #ffffff33 30%, transparent 31%) 0 0 / 30px 18px'], Rayures: ['#8c2f39', 'repeating-linear-gradient(-45deg, #ffffff22 0 6px, transparent 6px 14px)'], Soleil: ['#c28b2c', 'radial-gradient(circle at 70% 30%, #fff6 0 18%, transparent 19%)'] };
+      el.innerHTML = '<div class="fx-cvm"><b></b><small></small></div><div class="fx-cvm-f"><input aria-label="Titre" value="' + (el.dataset.fxTitle || 'Les Marées lentes') + '"><input aria-label="Auteur" value="' + (el.dataset.fxAuthor || 'Camille Orsel') + '"><div role="group" aria-label="Style"></div></div>';
+      var cv = el.querySelector('.fx-cvm'), I = el.querySelectorAll('input'), g = el.querySelector('[role=group]');
+      var txt = function () { cv.querySelector('b').textContent = I[0].value || 'Sans titre'; cv.querySelector('small').textContent = I[1].value; };
+      Object.keys(S).forEach(function (k, i) {
+        var b = U.make('button', '', g);
+        b.type = 'button'; b.textContent = k;
+        b.addEventListener('click', function () {
+          g.querySelectorAll('button').forEach(function (y) { y.setAttribute('aria-pressed', y === b); });
+          cv.style.background = S[k][1] + ', ' + S[k][0];
+          cv.classList.remove('fx-go'); void cv.offsetWidth; cv.classList.add('fx-go');
+        });
+        if (!i) b.click();
+      });
+      I.forEach(function (x) { x.addEventListener('input', txt); });
+      txt();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

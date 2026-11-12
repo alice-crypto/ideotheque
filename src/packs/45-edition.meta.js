@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="ebook-pages"><p>…</p><p>…</p></div>',
     '<div data-fx="ebook-pages" style="color:var(--ink)"><p>Il pleuvait sur le port depuis trois jours, et personne ne savait plus très bien à quoi ressemblait le soleil.</p><p>Marin regardait les mâts se balancer. Le bateau du soir partirait-il quand même ? Au café, on pariait que non.</p><p>À six heures, pourtant, la cloche sonna, et le bateau quitta le quai sous les applaudissements.</p></div>',
     { a11y: 'Boutons nommés, flèches du clavier, numéro de page annoncé.' }),
+  E('cover-maker', 'Micro-interaction',
+    'Une couverture se compose en direct, avec le titre, l\'auteur et un style de fond.',
+    'Voir son livre prendre forme.',
+    '- `data-fx-title`, `data-fx-author`',
+    'Auto-édition, ateliers d\'écriture, concours.',
+    'De la livrer à l\'imprimeur : c\'est une maquette, pas un fichier d\'impression.',
+    '<div data-fx="cover-maker" data-fx-title="Mon livre"></div>',
+    '<div data-fx="cover-maker" style="color:var(--ink)"></div>',
+    { a11y: 'Champs nommés, boutons de style `aria-pressed` dans un groupe nommé.' }),
 ];
