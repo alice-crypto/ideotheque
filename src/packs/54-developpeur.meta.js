@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="git-graph"></div>',
     '<div data-fx="git-graph" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Commits listés en texte dans l\'ordre, chaque point porte son titre.' }),
+  E('cron-explain', 'Micro-interaction',
+    'Une expression de planification à cinq champs se traduit en phrase française, à chaque frappe.',
+    'Savoir enfin quand la tâche va vraiment tourner.',
+    '- `data-fx-value` (30 7 * * 1-5)',
+    'Documentations, consoles d\'hébergement, outils d\'administration.',
+    'D\'en faire un validateur complet : les syntaxes étendues ne sont pas gérées.',
+    '<div data-fx="cron-explain" data-fx-value="0 9 1 * *"></div>',
+    '<div data-fx="cron-explain" style="color:var(--ink)"></div>',
+    { a11y: 'Champ nommé, traduction annoncée, exemples en boutons.' }),
 ];

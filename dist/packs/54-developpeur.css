@@ -88,3 +88,15 @@
 [data-fx="git-graph"] text { fill: currentColor; font: 7px ui-monospace, monospace; opacity: .7; }
 [data-fx="git-graph"] ol { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0; padding-left: 14px; }
 [data-fx="git-graph"] ol small { opacity: .6; }
+
+/* cron-explain : une planification en français */
+[data-fx="cron-explain"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="cron-explain"] input { padding: 6px; border: 1.5px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 6px; background: none; color: inherit; font: 15px ui-monospace, monospace; letter-spacing: .1em; text-align: center; }
+[data-fx="cron-explain"].fx-bad input { border-color: var(--fx-down, #d0261c); }
+[data-fx="cron-explain"] .fx-crn { display: grid; grid-template-columns: repeat(5, 1fr); font-size: 7px; text-align: center; opacity: .6; }
+[data-fx="cron-explain"] p { margin: 0; padding: 6px 8px; border-left: 3px solid var(--fx-accent); background: color-mix(in srgb, currentColor 6%, transparent); font-size: 12px; }
+[data-fx="cron-explain"] p.fx-go { animation: fx-cron-say .3s var(--fx-ease-out); }
+[data-fx="cron-explain"].fx-bad p { border-color: var(--fx-down, #d0261c); }
+[data-fx="cron-explain"] .fx-crn-x { display: flex; flex-wrap: wrap; gap: 3px; }
+[data-fx="cron-explain"] .fx-crn-x button { padding: 1px 6px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 4px; background: none; color: inherit; font: 9px ui-monospace, monospace; cursor: pointer; }
+@keyframes fx-cron-say { from { opacity: 0; transform: translateX(-4px); } }

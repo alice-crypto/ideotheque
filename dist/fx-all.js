@@ -21833,6 +21833,35 @@
       el.innerHTML = h + '<text x="' + X(0) + '" y="8">main</text><text x="' + X(2) + '" y="66">fonction/formulaire</text></svg><ol>' + C.map(function (c) { return '<li>' + c[2] + (c[1] ? ' <small>(branche)</small>' : '') + '</li>'; }).join('') + '</ol>';
     }
   });
+
+  // Traduire une expression de planification en français
+  FX.register('cron-explain', {
+    setup: function (el) {
+      var J = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], M = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+      el.innerHTML = '<input aria-label="Expression de planification" value="' + (el.dataset.fxValue || '30 7 * * 1-5') + '" spellcheck="false"><div class="fx-crn">' + ['minute', 'heure', 'jour', 'mois', 'jour sem.'].map(function (f) { return '<span>' + f + '</span>'; }).join('') + '</div><p aria-live="polite"></p><div class="fx-crn-x">' + ['0 * * * *', '*/15 * * * *', '0 9 1 * *', '30 7 * * 1-5'].map(function (x) { return '<button type="button">' + x + '</button>'; }).join('') + '</div>';
+      var i = el.querySelector('input'), p = el.querySelector('p');
+      var list = function (v, f) { return v.split(',').map(function (x) { var r = x.split('-'); return r.length === 2 ? 'de ' + f(r[0]) + ' à ' + f(r[1]) : f(x); }).join(', '); };
+      var run = function () {
+        var F = i.value.trim().split(/\s+/);
+        if (F.length !== 5 || !F.every(function (f) { return /^(\*|\*\/\d+|\d+(-\d+)?(,\d+(-\d+)?)*)$/.test(f); })) { p.textContent = 'Il faut cinq champs : minute, heure, jour, mois, jour de la semaine.'; el.classList.add('fx-bad'); return; }
+        el.classList.remove('fx-bad');
+        var mi = F[0], h = F[1], s;
+        if (/^\*\/\d+$/.test(mi) && h === '*') s = 'Toutes les ' + mi.slice(2) + ' minutes';
+        else if (mi === '*' && h === '*') s = 'Chaque minute';
+        else if (h === '*') s = 'À la minute ' + list(mi, Number) + ' de chaque heure';
+        else if (/^\d+$/.test(mi) && /^\d+$/.test(h)) s = 'À ' + h + ' h ' + String(mi).padStart(2, '0');
+        else s = 'À la minute ' + list(mi, Number) + ', heure ' + list(h, Number);
+        if (F[2] !== '*') s += ', le ' + list(F[2], function (x) { return x === '1' ? '1er' : x; }) + ' du mois';
+        if (F[3] !== '*') s += ', en ' + list(F[3], function (x) { return M[+x] || x; });
+        if (F[4] !== '*') s += ', ' + list(F[4], function (x) { return J[+x % 7] || x; });
+        p.textContent = s + '.';
+        p.classList.remove('fx-go'); void p.offsetWidth; p.classList.add('fx-go');
+      };
+      i.addEventListener('input', run);
+      el.querySelectorAll('.fx-crn-x button').forEach(function (b) { b.addEventListener('click', function () { i.value = b.textContent; run(); }); });
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
