@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="agent-steps"></div>',
     '<div data-fx="agent-steps" style="color:var(--ink)"></div>',
     { a11y: 'Étapes en liste ordonnée, état écrit, bouton explicite.' }),
+  E('uncertain-spans', 'Texte',
+    'Les passages peu sûrs d\'une réponse portent un soulignement ondulé, qui explique son doute au toucher.',
+    'Savoir où vérifier avant de recopier.',
+    'Aucun réglage. Exemple rédigé à l\'avance.',
+    'Assistants documentaires, rédaction assistée, outils de veille.',
+    'De signaler des doutes inventés : ils doivent venir d\'une vraie vérification.',
+    '<div data-fx="uncertain-spans"></div>',
+    '<div data-fx="uncertain-spans" style="color:var(--ink)"></div>',
+    { a11y: 'Passages en boutons, explication annoncée, affichage désactivable.' }),
 ];
