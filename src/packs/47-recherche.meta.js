@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="petri-growth"></div>',
     '<div data-fx="petri-growth" style="color:var(--ink)"></div>',
     { a11y: 'Vrais boutons, population et génération annoncées.' }),
+  E('word-frequency', 'Présentation',
+    'Les mots les plus fréquents d\'un texte s\'alignent en barres, et se recalculent en direct.',
+    'Lire un texte par ses obsessions.',
+    '- `data-fx-text` : texte de départ',
+    'Sciences humaines, ateliers d\'écriture, analyse de discours.',
+    'D\'en tirer des conclusions sur un texte court : il faut du volume.',
+    '<div data-fx="word-frequency" data-fx-text="…"></div>',
+    '<div data-fx="word-frequency" style="color:var(--ink)"></div>',
+    { a11y: 'Champ nommé, classement en liste annoncée.' }),
 ];

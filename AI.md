@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1125<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1126<!-- /total --> effets.
 
 ## Règles
 
@@ -397,6 +397,7 @@ La bibliothèque contient <!-- total -->1125<!-- /total --> effets.
 | `scatter-fit` | Présentation | Un nuage de points se dessine, puis sa droite de tendance et son coefficient de corrélation |
 | `half-life` | Présentation | Cent noyaux se désintègrent au hasard, la moitié environ à chaque demi-vie, comparés à l'attendu |
 | `petri-growth` | Présentation | Une population double à chaque génération dans une boîte de Petri, jusqu'à la remplir |
+| `word-frequency` | Présentation | Les mots les plus fréquents d'un texte s'alignent en barres, et se recalculent en direct |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |

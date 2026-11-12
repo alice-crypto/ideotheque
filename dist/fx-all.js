@@ -19783,6 +19783,23 @@
       draw();
     }
   });
+
+  // Les mots les plus fréquents d'un texte
+  FX.register('word-frequency', {
+    setup: function (el) {
+      var stop = ' le la les de des du un une et en à au aux que qui ne pas pour par sur dans ce cette ces il elle ils elles on nous vous je tu se sa son ses leur leurs est sont a ont plus mais ou où avec comme tout tous '.split(' ');
+      el.innerHTML = '<textarea aria-label="Texte à analyser">' + (el.dataset.fxText || 'La mer monte. La mer descend. Sur la plage, le vent souffle et la mer emporte le sable. Le vent revient, la plage change, la mer reste.') + '</textarea><ol aria-live="polite"></ol>';
+      var t = el.querySelector('textarea'), ol = el.querySelector('ol');
+      var run = function () {
+        var C = {};
+        (t.value.toLowerCase().match(/[\p{L}'’-]+/gu) || []).forEach(function (w) { w = w.replace(/^[a-z]['’]/, ''); if (w.length > 1 && stop.indexOf(' ' + w + ' ') < 0 && stop.indexOf(w) < 0) C[w] = (C[w] || 0) + 1; });
+        var T = Object.keys(C).map(function (k) { return [k, C[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 5), m = T.length ? T[0][1] : 1;
+        ol.innerHTML = T.map(function (x, i) { return '<li style="--fx-q:' + x[1] / m + ';--fx-i:' + i + '"><span>' + x[0] + '</span><b>' + x[1] + '</b></li>'; }).join('');
+      };
+      t.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
