@@ -282,4 +282,14 @@
       el.innerHTML = C.map(function (c, i) { return '<div tabindex="0" style="grid-area:' + A[i] + ';--fx-i:' + i + '"><b>' + c[0] + '</b><span>' + c[1] + '</span></div>'; }).join('');
     }
   });
+
+  // Une chaîne de valeur, maillon par maillon
+  FX.register('value-chain', {
+    setup: function (el) {
+      var V = JSON.parse(el.dataset.fxData || '[["Achats","Graines bio de producteurs voisins."],["Production","Torréfaction en petites séries."],["Logistique","Livraison à vélo en ville."],["Vente","Boutique et abonnement en ligne."],["Service","Conseil et ateliers de dégustation."]]');
+      el.innerHTML = '<div class="fx-vlc" role="tablist" aria-label="Maillons"></div><p role="tabpanel" aria-live="polite"></p>';
+      var g = el.querySelector('.fx-vlc'), p = el.querySelector('p');
+      V.forEach(function (v, i) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = v[0]; b.style.setProperty('--fx-i', i); b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x, j) { x.setAttribute('aria-selected', x === b); x.classList.toggle('fx-before', j < i); }); p.innerHTML = '<b>' + v[0] + '</b> · ' + v[1]; p.classList.remove('fx-go'); void p.offsetWidth; p.classList.add('fx-go'); }); if (!i) b.click(); });
+    }
+  });
 })(window.FX);

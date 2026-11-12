@@ -219,4 +219,13 @@ module.exports = [
     '<div data-fx="lean-canvas"></div>',
     '<div data-fx="lean-canvas" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Cases focalisables, titre et contenu en texte, dans l\'ordre logique.' }),
+  E('value-chain', 'Navigation',
+    'Une chaîne de valeur s\'emboîte en chevrons, et chaque maillon choisi livre son détail.',
+    'Comprendre où se crée la valeur, du début à la fin.',
+    '- `data-fx-data` : JSON `[[maillon, description], …]`',
+    'Analyse stratégique, présentation d\'entreprise, formations.',
+    'Plus de six maillons sur mobile : les libellés deviennent illisibles.',
+    '<div data-fx="value-chain"></div>',
+    '<div data-fx="value-chain" style="color:var(--ink)"></div>',
+    { a11y: 'Onglets `aria-selected`, détail annoncé.' }),
 ];
