@@ -21707,6 +21707,24 @@
       draw();
     }
   });
+
+  // Des filtres à facettes, avec le nombre de résultats en direct
+  FX.register('facet-filters', {
+    setup: function (el) {
+      var D = [['Projet', 'Actif', 'Lou'], ['Projet', 'Archivé', 'Noé'], ['Tâche', 'Actif', 'Lou'], ['Tâche', 'Actif', 'Sami'], ['Document', 'Actif', 'Noé'], ['Document', 'Archivé', 'Lou'], ['Tâche', 'Archivé', 'Sami']], F = ['Type', 'État', 'Auteur'];
+      el.innerHTML = F.map(function (f, j) { var V = D.map(function (d) { return d[j]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }); return '<fieldset><legend>' + f + '</legend>' + V.map(function (v) { return '<label><input type="checkbox" data-j="' + j + '" value="' + v + '"> ' + v + ' <span></span></label>'; }).join('') + '</fieldset>'; }).join('') + '<p aria-live="polite"></p>';
+      var I = el.querySelectorAll('input'), p = el.querySelector('p');
+      var run = function () {
+        var sel = F.map(function (f, j) { return [].filter.call(I, function (x) { return +x.dataset.j === j && x.checked; }).map(function (x) { return x.value; }); });
+        var ok = function (d, skip) { return sel.every(function (s, j) { return j === skip || !s.length || s.indexOf(d[j]) >= 0; }); };
+        I.forEach(function (x) { var j = +x.dataset.j, n = D.filter(function (d) { return ok(d, j) && d[j] === x.value; }).length; x.parentNode.querySelector('span').textContent = '(' + n + ')'; x.parentNode.classList.toggle('fx-zero', !n && !x.checked); });
+        var n = D.filter(function (d) { return ok(d, -1); }).length;
+        p.innerHTML = '<b>' + n + '</b> résultat' + (n > 1 ? 's' : ''); p.classList.remove('fx-go'); void p.offsetWidth; p.classList.add('fx-go');
+      };
+      I.forEach(function (x) { x.addEventListener('change', run); });
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

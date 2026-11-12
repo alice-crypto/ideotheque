@@ -219,4 +219,13 @@ module.exports = [
     '<div data-fx="audit-log"></div>',
     '<div data-fx="audit-log" style="color:var(--ink)"></div>',
     { a11y: 'Menu de filtre nommé, liste ordonnée annoncée, type écrit en mot.' }),
+  E('facet-filters', 'Navigation',
+    'Des facettes se combinent et chaque option affiche en direct le nombre de résultats qu\'elle donnerait.',
+    'Affiner sa recherche sans jamais tomber sur zéro résultat.',
+    'Aucun réglage. Données décrites dans le code.',
+    'Catalogues, bases de données, logiciels en ligne, annuaires.',
+    'Trop de facettes ouvertes à la fois : repliez les moins utiles.',
+    '<div data-fx="facet-filters"></div>',
+    '<div data-fx="facet-filters" style="color:var(--ink)"></div>',
+    { a11y: 'Facettes groupées par `fieldset` et `legend`, cases étiquetées avec leur compte, total annoncé.' }),
 ];
