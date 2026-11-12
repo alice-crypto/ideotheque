@@ -330,4 +330,13 @@
       upd();
     }
   });
+
+  // Un certificat de réussite, avec son sceau
+  FX.register('certificate-seal', {
+    entrance: true,
+    setup: function (el) {
+      var n = el.dataset.fxName || 'Alex Martin', c = el.dataset.fxCourse || 'Initiation à la typographie', d = el.dataset.fxDate || new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      el.innerHTML = '<small>Certificat de réussite</small><b>' + n + '</b><span>a suivi avec succès la formation</span><em>' + c + '</em><small>' + d + ' · exemple fictif</small><i aria-hidden="true">✓</i>';
+    }
+  });
 })(window.FX);
