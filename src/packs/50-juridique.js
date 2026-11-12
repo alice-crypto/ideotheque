@@ -221,4 +221,16 @@
       el.style.setProperty('--fx-n', 1 - d / span);
     }
   });
+
+  // Composer un contrat en ajoutant des clauses types
+  FX.register('clause-builder', {
+    setup: function (el) {
+      var C = JSON.parse(el.dataset.fxData || '{"Objet":"Le présent contrat a pour objet la réalisation d\'un site web.","Prix":"Le prix est fixé à 3 000 € hors taxes.","Délais":"La livraison intervient dans un délai de six semaines.","Confidentialité":"Les parties gardent confidentielles les informations échangées.","Résiliation":"Chaque partie peut résilier avec un préavis de quinze jours."}'), on = ['Objet', 'Prix'];
+      el.innerHTML = '<div class="fx-clb" role="group" aria-label="Clauses disponibles"></div><ol class="fx-clb-d" aria-live="polite"></ol><small>Clauses d\'exemple, non contractuelles</small>';
+      var g = el.querySelector('.fx-clb'), d = el.querySelector('.fx-clb-d');
+      var draw = function (nw) { d.innerHTML = Object.keys(C).filter(function (k) { return on.indexOf(k) >= 0; }).map(function (k, i) { return '<li' + (k === nw ? ' class="fx-new"' : '') + '><b>Article ' + (i + 1) + ' · ' + k + '</b><p>' + C[k] + '</p></li>'; }).join(''); g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', on.indexOf(b.textContent) >= 0); }); };
+      Object.keys(C).forEach(function (k) { var b = U.make('button', '', g); b.type = 'button'; b.textContent = k; b.addEventListener('click', function () { var i = on.indexOf(k); if (i >= 0) { on.splice(i, 1); draw(); } else { on.push(k); draw(k); } }); });
+      draw();
+    }
+  });
 })(window.FX);
