@@ -26,3 +26,16 @@
 [data-fx="salary-band"] .fx-slb-v span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding: 1px 5px; border-radius: 4px; background: var(--fx-accent); color: #fff; font-size: 10px; white-space: nowrap; }
 [data-fx="salary-band"] .fx-slb-l { display: flex; justify-content: space-between; padding: 0 calc((1 - var(--fx-b)) * 100%) 0 calc(var(--fx-a) * 100%); font-weight: 700; }
 [data-fx="salary-band"] small { opacity: .55; font-size: 9px; }
+
+/* candidate-pipeline : le suivi des candidatures */
+[data-fx="candidate-pipeline"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="candidate-pipeline"] .fx-cdp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+[data-fx="candidate-pipeline"] section { display: grid; gap: 3px; align-content: start; min-height: 110px; padding: 4px; border-radius: 6px; background: color-mix(in srgb, currentColor 6%, transparent); }
+[data-fx="candidate-pipeline"] h4 { margin: 0; font-size: 9px; text-transform: uppercase; }
+[data-fx="candidate-pipeline"] h4 span { padding: 0 5px; border-radius: 99px; background: var(--fx-accent); color: #fff; }
+[data-fx="candidate-pipeline"] section button { display: flex; align-items: center; gap: 4px; padding: 4px; border: 0; border-radius: 5px; background: var(--fx-bg, #fff); color: #222; font: inherit; font-weight: 700; box-shadow: 0 1px 3px #0003; cursor: pointer; }
+[data-fx="candidate-pipeline"] section button::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--fx-accent-2, #2d6fd2); }
+[data-fx="candidate-pipeline"] section[data-s="2"] button::before { background: var(--fx-up, #2eaf63); }
+[data-fx="candidate-pipeline"] .fx-mv { animation: fx-pipeline-hop .4s var(--fx-ease-spring); }
+[data-fx="candidate-pipeline"] small { opacity: .65; font-size: 9px; }
+@keyframes fx-pipeline-hop { from { transform: translateX(-24px) rotate(-6deg); opacity: .3; } }
