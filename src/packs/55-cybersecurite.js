@@ -70,4 +70,18 @@
       count();
     }
   });
+
+  // Chiffrer et déchiffrer un message, pour de vrai, dans le navigateur
+  FX.register('encrypt-demo', {
+    setup: function (el) {
+      el.innerHTML = '<label>Message <input value="Rendez-vous au phare à 18 h"></label><label>Phrase secrète <input value="marée haute" type="password"></label><div class="fx-enc-b"><button type="button" data-a="e">🔒 Chiffrer</button><button type="button" data-a="d">🔓 Déchiffrer</button></div><code aria-live="polite"></code><small>Démonstration pédagogique : ne protégez pas de vrais secrets ainsi.</small>';
+      var I = el.querySelectorAll('input'), out = el.querySelector('code'), ok = !!(window.crypto && crypto.subtle), last = null;
+      if (!ok) { out.textContent = 'Chiffrement indisponible ici (page non sécurisée).'; return; }
+      var key = function () { return crypto.subtle.importKey('raw', new TextEncoder().encode(I[1].value), 'PBKDF2', false, ['deriveKey']).then(function (k) { return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: new TextEncoder().encode('ideotheque-demo'), iterations: 100000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }); };
+      var b64 = function (u) { var s = ''; new Uint8Array(u).forEach(function (x) { s += String.fromCharCode(x); }); return btoa(s); };
+      var anim = function (t) { out.classList.remove('fx-go'); void out.offsetWidth; out.classList.add('fx-go'); out.textContent = t; };
+      el.querySelector('[data-a="e"]').addEventListener('click', function () { var iv = crypto.getRandomValues(new Uint8Array(12)); key().then(function (k) { return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, k, new TextEncoder().encode(I[0].value)); }).then(function (c) { last = [iv, c]; anim(b64(c)); }); });
+      el.querySelector('[data-a="d"]').addEventListener('click', function () { if (!last) { anim('Chiffrez d\'abord un message.'); return; } key().then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: last[0] }, k, last[1]); }).then(function (p) { anim('« ' + new TextDecoder().decode(p) + ' »'); }, function () { anim('Échec : la phrase secrète ne correspond pas.'); }); });
+    }
+  });
 })(window.FX);
