@@ -117,4 +117,14 @@
       B.forEach(function (b) { if (b.disabled) return; b.addEventListener('click', function () { var a = A[b.dataset.i], top = a.indexOf(Math.max.apply(null, a)); B.forEach(function (x, j) { x.style.setProperty('--fx-w', a[j]); x.classList.toggle('fx-src', x === b); }); el.classList.add('fx-on'); o.innerHTML = '« <b>' + W[b.dataset.i] + '</b> » regarde surtout « <b>' + W[top] + '</b> »'; }); });
     }
   });
+
+  // Dire si une réponse était utile
+  FX.register('answer-feedback', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-afb"><span>Cette réponse vous a-t-elle aidé ?</span><button type="button" aria-pressed="false" aria-label="Utile">👍</button><button type="button" aria-pressed="false" aria-label="Pas utile">👎</button></div><div class="fx-afb-r" hidden><span>Pourquoi ?</span>' + ['Inexact', 'Incomplet', 'Hors sujet', 'Trop long'].map(function (r) { return '<button type="button">' + r + '</button>'; }).join('') + '</div><output aria-live="polite"></output>';
+      var B = el.querySelectorAll('.fx-afb button'), R = el.querySelector('.fx-afb-r'), o = el.querySelector('output');
+      B.forEach(function (b, i) { b.addEventListener('click', function () { B.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); R.hidden = i === 0; o.textContent = i ? '' : 'Merci pour votre retour !'; }); });
+      R.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { R.hidden = true; o.textContent = 'Merci : « ' + b.textContent.toLowerCase() + ' » est noté.'; el.dispatchEvent(new CustomEvent('fx:feedback', { bubbles: true, detail: b.textContent })); }); });
+    }
+  });
 })(window.FX);
