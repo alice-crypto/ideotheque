@@ -96,4 +96,21 @@
       run();
     }
   });
+
+  // Des paquets filtrés par un pare-feu
+  FX.register('firewall-flow', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-fwf"><span class="fx-fwf-w" aria-hidden="true">🛡️</span></div><p aria-live="off"><b class="fx-fwf-a">0</b> autorisés · <b class="fx-fwf-r">0</b> bloqués</p>';
+      var box = el.querySelector('.fx-fwf'), A = el.querySelector('.fx-fwf-a'), R = el.querySelector('.fx-fwf-r'), a = 0, r = 0;
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Illustration : un pare-feu laisse passer certains paquets et en bloque d\'autres');
+      var spawn = function () {
+        if (U.reduced || !el.isConnected) return;
+        var ok = Math.random() > .3, d = U.make('i', ok ? 'fx-pk-ok' : 'fx-pk-ko', box);
+        d.style.top = U.rand(10, 80) + '%';
+        d.addEventListener('animationend', function () { d.remove(); });
+        setTimeout(function () { if (ok) A.textContent = ++a; else R.textContent = ++r; }, 900);
+      };
+      setInterval(spawn, 450);
+    }
+  });
 })(window.FX);
