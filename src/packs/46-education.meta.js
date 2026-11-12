@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="dictation-check" data-fx-items="éléphant|parapluie"></div>',
     '<div data-fx="dictation-check" style="color:var(--ink)"></div>',
     { a11y: 'Champ nommé, correction annoncée ; le mot est écrit si la synthèse vocale manque.' }),
+  E('fraction-pie', 'Présentation',
+    'Une fraction se manipule en parts de tarte, avec sa valeur décimale.',
+    'Comprendre les fractions avec les yeux.',
+    '- `data-fx-num` (3), `data-fx-den` (8, jusqu\'à 12)',
+    'Cours de mathématiques, soutien scolaire, recettes à proportions.',
+    'Des dénominateurs trop grands : au-delà de 12, les parts deviennent illisibles.',
+    '<div data-fx="fraction-pie" data-fx-num="3" data-fx-den="8"></div>',
+    '<div data-fx="fraction-pie" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons nommés, valeur écrite et annoncée.' }),
 ];

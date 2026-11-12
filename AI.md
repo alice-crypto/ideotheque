@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1089<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1090<!-- /total --> effets.
 
 ## Règles
 
@@ -375,6 +375,7 @@ La bibliothèque contient <!-- total -->1089<!-- /total --> effets.
 | `excerpt-reveal` | Présentation | Un bouton déplie un extrait du livre sur une page crème, et le replie |
 | `grade-scale` | Présentation | Une note sur 20 se compte et glisse sur son échelle, puis sa mention apparaît |
 | `timetable-week` | Présentation | Un emploi du temps de la semaine met en évidence le jour et le cours en cours |
+| `fraction-pie` | Présentation | Une fraction se manipule en parts de tarte, avec sa valeur décimale |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |

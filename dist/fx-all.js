@@ -19164,6 +19164,32 @@
       });
     }
   });
+
+  // Une fraction en parts de tarte, à manipuler
+  FX.register('fraction-pie', {
+    setup: function (el) {
+      var n = U.num(el, 'fxNum', 3), d = U.num(el, 'fxDen', 8);
+      el.innerHTML = '<svg viewBox="-52 -52 104 104" aria-hidden="true"></svg><div class="fx-frp"><div><button type="button" data-a="n+" aria-label="Plus au numérateur">+</button><b></b><button type="button" data-a="n-" aria-label="Moins au numérateur">−</button></div><i></i><div><button type="button" data-a="d+" aria-label="Plus au dénominateur">+</button><b></b><button type="button" data-a="d-" aria-label="Moins au dénominateur">−</button></div></div><output aria-live="polite"></output>';
+      var svg = el.querySelector('svg'), B = el.querySelectorAll('.fx-frp b'), o = el.querySelector('output');
+      var draw = function () {
+        var h = '';
+        for (var i = 0; i < d; i++) {
+          var a0 = i / d * 2 * Math.PI - Math.PI / 2, a1 = (i + 1) / d * 2 * Math.PI - Math.PI / 2;
+          h += d === 1 ? '<circle r="48" class="' + (i < n ? 'fx-on' : '') + '"/>' : '<path class="' + (i < n ? 'fx-on' : '') + '" style="--fx-i:' + i + '" d="M0 0L' + (48 * Math.cos(a0)).toFixed(2) + ' ' + (48 * Math.sin(a0)).toFixed(2) + 'A48 48 0 0 1 ' + (48 * Math.cos(a1)).toFixed(2) + ' ' + (48 * Math.sin(a1)).toFixed(2) + 'Z"/>';
+        }
+        svg.innerHTML = h;
+        B[0].textContent = n; B[1].textContent = d;
+        o.textContent = n + '/' + d + ' = ' + (n / d).toLocaleString('fr-FR', { maximumFractionDigits: 3 }) + (n === d ? ' (un entier)' : '');
+      };
+      el.querySelector('.fx-frp').addEventListener('click', function (e) {
+        var a = e.target.dataset.a;
+        if (a === 'n+') n = Math.min(d, n + 1); if (a === 'n-') n = Math.max(0, n - 1);
+        if (a === 'd+') d = Math.min(12, d + 1); if (a === 'd-') { d = Math.max(1, d - 1); n = Math.min(n, d); }
+        if (a) draw();
+      });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
