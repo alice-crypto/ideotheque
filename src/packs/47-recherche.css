@@ -34,3 +34,12 @@
 [data-fx="dataset-sort"] td { padding: 4px 3px; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); font-variant-numeric: tabular-nums; }
 [data-fx="dataset-sort"] td:not(:first-child), [data-fx="dataset-sort"] th:not(:first-child) { text-align: right; }
 [data-fx="dataset-sort"] tr { position: relative; }
+
+/* molecule-spin : une molécule en 3D */
+[data-fx="molecule-spin"] { display: grid; gap: 4px; justify-items: center; width: min(100%, var(--fx-w, 200px)); font-size: 11px; }
+[data-fx="molecule-spin"] svg { width: 140px; cursor: grab; touch-action: none; }
+[data-fx="molecule-spin"] svg:active { cursor: grabbing; }
+[data-fx="molecule-spin"] line { stroke: #9a9a9a; stroke-width: 4; stroke-linecap: round; }
+[data-fx="molecule-spin"] circle { stroke: #0004; stroke-width: 1; filter: drop-shadow(0 2px 2px #0005); }
+[data-fx="molecule-spin"] text { font: 800 8px system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
+[data-fx="molecule-spin"] select { padding: 2px 4px; font: inherit; }
