@@ -121,4 +121,14 @@
       add();
     }
   });
+
+  // Le calendrier d'un projet de recherche
+  FX.register('research-gantt', {
+    entrance: true,
+    setup: function (el) {
+      var M = U.num(el, 'fxMonths', 12), now = U.num(el, 'fxNow', 5), T = (el.dataset.fxItems || 'Revue de littérature:0:3|Terrain:2:5|Analyse:6:4|Rédaction:9:3').split('|').map(function (r) { return r.split(':'); });
+      el.style.setProperty('--fx-m', M);
+      el.innerHTML = '<div class="fx-rgt">' + T.map(function (t, i) { var done = Math.max(0, Math.min(1, (now - t[1]) / t[2])); return '<span>' + t[0] + '</span><div><i style="--fx-s:' + t[1] + ';--fx-l:' + t[2] + ';--fx-d:' + done + ';--fx-i:' + i + '" title="Mois ' + (+t[1] + 1) + ' à ' + (+t[1] + +t[2]) + '"></i></div>'; }).join('') + '<b style="--fx-n:' + now + '" aria-hidden="true"></b></div><small>Mois ' + (now + 1) + ' sur ' + M + ' · calendrier fictif</small>';
+    }
+  });
 })(window.FX);

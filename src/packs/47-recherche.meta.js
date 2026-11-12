@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="equation-steps" data-fx-items="2x + 3 = 11:|2x = 8:on retire 3|x = 4:on divise par 2"></div>',
     '<div data-fx="equation-steps" style="color:var(--ink)"></div>',
     { a11y: 'Étapes en liste ordonnée annoncée, justification écrite.' }),
+  E('research-gantt', 'Présentation',
+    'Le calendrier d\'un projet place ses tâches sur les mois, remplies selon leur avancement, avec la ligne du jour.',
+    'Où en est le projet, en un regard.',
+    '- `data-fx-items` : « tâche:mois de début:durée » séparés par `|`\n- `data-fx-months` (12), `data-fx-now` (5)',
+    'Projets de recherche, appels à projets, rapports d\'étape.',
+    'Plus de six tâches : au-delà, un vrai outil de planification s\'impose.',
+    '<div data-fx="research-gantt" data-fx-items="Terrain:2:5|Analyse:6:4"></div>',
+    '<div data-fx="research-gantt" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Tâches écrites, période dans l\'info-bulle, mois en cours écrit sous le graphique.' }),
 ];

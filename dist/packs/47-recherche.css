@@ -80,3 +80,14 @@
 [data-fx="equation-steps"] button { justify-self: start; padding: 4px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 @keyframes fx-eqstep-in { from { opacity: 0; transform: translateY(-6px); } }
 @keyframes fx-eqstep-box { from { transform: scale(.85); } }
+
+/* research-gantt : le calendrier d'un projet */
+[data-fx="research-gantt"] { width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="research-gantt"] .fx-rgt { position: relative; display: grid; grid-template-columns: 70px 1fr; gap: 4px 6px; align-items: center; }
+[data-fx="research-gantt"] .fx-rgt span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-fx="research-gantt"] .fx-rgt > div { position: relative; height: 14px; background: repeating-linear-gradient(90deg, color-mix(in srgb, currentColor 10%, transparent) 0 1px, transparent 1px calc(100% / var(--fx-m))); }
+[data-fx="research-gantt"] i { position: absolute; top: 2px; bottom: 2px; left: calc(var(--fx-s) / var(--fx-m) * 100%); width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--fx-accent) calc(var(--fx-d) * 100%), color-mix(in srgb, var(--fx-accent) 35%, transparent) 0); transition: width .6s var(--fx-ease-out) calc(var(--fx-i) * 150ms); }
+.fx-in[data-fx="research-gantt"] i { width: calc(var(--fx-l) / var(--fx-m) * 100%); }
+[data-fx="research-gantt"] .fx-rgt > b { position: absolute; top: -3px; bottom: -3px; left: calc(76px + (100% - 76px) * (var(--fx-n) + .5) / var(--fx-m)); width: 2px; background: var(--fx-down, #d0261c); transform: scaleY(0); transform-origin: top; transition: transform .5s .8s; }
+.fx-in[data-fx="research-gantt"] .fx-rgt > b { transform: none; }
+[data-fx="research-gantt"] small { display: block; margin-top: 5px; opacity: .65; }
