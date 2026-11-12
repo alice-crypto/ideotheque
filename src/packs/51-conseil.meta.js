@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="kpi-delta" data-fx-items="Délai moyen:4.2:5.1: j:-1"></div>',
     '<div data-fx="kpi-delta" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Valeurs et évolutions écrites ; flèche et couleur doublées par le signe.' }),
+  E('org-chart', 'Navigation',
+    'Un organigramme fait pousser ses branches depuis la direction, et déplie chaque équipe à la demande.',
+    'Comprendre qui fait quoi, sans tableur.',
+    '- `data-fx-data` : JSON `[racine, [[service, [équipes]], …]]`',
+    'Pages équipe, diagnostics, onboarding, intranets.',
+    'D\'y afficher des noms de personnes sans leur accord.',
+    '<div data-fx="org-chart"></div>',
+    '<div data-fx="org-chart" style="color:var(--ink)"></div>',
+    { a11y: 'Services en boutons `aria-expanded`, équipes en listes imbriquées.' }),
 ];
