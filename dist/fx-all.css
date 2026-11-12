@@ -11492,6 +11492,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="syllable-split"] .fx-go span { animation: fx-syllable-gap .9s var(--fx-ease-out); }
 @keyframes fx-syllable-gap { 30%, 70% { margin: 0 5px; } }
 
+/* abacus : un boulier */
+[data-fx="abacus"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 230px)); font-size: 12px; }
+[data-fx="abacus"] .fx-abc { display: grid; gap: 6px; padding: 8px; border: 6px solid #8a5a32; border-radius: 6px; background: #f6ead6; }
+[data-fx="abacus"] .fx-abc-r { position: relative; display: flex; justify-content: flex-end; gap: 1px; }
+[data-fx="abacus"] .fx-abc-r::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #7b5a3c; }
+[data-fx="abacus"] .fx-abc-r button { position: relative; width: 16px; height: 18px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; transition: transform .35s var(--fx-ease-spring); }
+[data-fx="abacus"] .fx-abc-r:nth-child(1) button { background: radial-gradient(circle at 35% 35%, #ff8a80, #c62828); }
+[data-fx="abacus"] .fx-abc-r:nth-child(2) button { background: radial-gradient(circle at 35% 35%, #90caf9, #1565c0); }
+[data-fx="abacus"] .fx-abc-r:nth-child(3) button { background: radial-gradient(circle at 35% 35%, #fff59d, #f9a825); }
+[data-fx="abacus"] .fx-abc-r .fx-on { transform: translateX(calc(-1 * (100% + 1px) * 0 - 50px)); }
+[data-fx="abacus"] output { text-align: center; }
+[data-fx="abacus"] output b { font: 900 22px system-ui, sans-serif; color: var(--fx-accent); }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

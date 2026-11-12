@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="syllable-split" data-fx-items="pa-pil-lon|cho-co-lat"></div>',
     '<div data-fx="syllable-split" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Chaque mot est un bouton nommé avec son nombre de syllabes.' }),
+  E('abacus', 'Micro-interaction',
+    'Un boulier à trois tiges forme un nombre en centaines, dizaines et unités.',
+    'Compter avec les mains, même sur un écran.',
+    '- `data-fx-value` : nombre de départ (247, jusqu\'à 999)',
+    'Écoles, soutien scolaire, musées des sciences.',
+    'Trop de tiges : trois suffisent pour comprendre la numération de position.',
+    '<div data-fx="abacus" data-fx-value="247"></div>',
+    '<div data-fx="abacus" style="color:var(--ink)"></div>',
+    { a11y: 'Chaque boule est un bouton nommé dans un groupe par rang, nombre décomposé et annoncé.' }),
 ];

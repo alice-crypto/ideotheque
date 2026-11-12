@@ -406,4 +406,22 @@
       el.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); if (ok) { var u = new SpeechSynthesisUtterance(b.textContent); u.lang = 'fr-FR'; u.rate = .75; speechSynthesis.cancel(); speechSynthesis.speak(u); } }); });
     }
   });
+
+  // Un boulier : unités, dizaines, centaines
+  FX.register('abacus', {
+    setup: function (el) {
+      var R = ['centaines', 'dizaines', 'unités'], V = (el.dataset.fxValue || '247').padStart(3, '0').slice(-3).split('').map(Number), box = U.make('div', 'fx-abc', el), o = U.make('output', '', el);
+      o.setAttribute('aria-live', 'polite');
+      var upd = function () {
+        box.querySelectorAll('.fx-abc-r').forEach(function (r, j) { r.querySelectorAll('button').forEach(function (b, i) { b.classList.toggle('fx-on', i < V[j]); b.setAttribute('aria-pressed', i < V[j]); }); });
+        o.innerHTML = '<b>' + (V[0] * 100 + V[1] * 10 + V[2]) + '</b> = ' + V[0] + ' c + ' + V[1] + ' d + ' + V[2] + ' u';
+      };
+      R.forEach(function (n, j) {
+        var r = U.make('div', 'fx-abc-r', box);
+        r.setAttribute('role', 'group'); r.setAttribute('aria-label', n);
+        for (var i = 0; i < 9; i++) (function (i) { var b = U.make('button', '', r); b.type = 'button'; b.setAttribute('aria-label', (i + 1) + ' ' + n); b.style.setProperty('--fx-i', i); b.addEventListener('click', function () { V[j] = V[j] === i + 1 ? i : i + 1; upd(); }); })(i);
+      });
+      upd();
+    }
+  });
 })(window.FX);
