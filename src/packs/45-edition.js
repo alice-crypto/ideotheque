@@ -278,4 +278,22 @@
       upd();
     }
   });
+
+  // Un prêt de bibliothèque : date de retour et prolongation
+  FX.register('library-due', {
+    setup: function (el) {
+      var t = el.dataset.fxTitle || 'Les Marées lentes', days = U.num(el, 'fxDays', 3), max = U.num(el, 'fxRenew', 2), used = 0, due = new Date(Date.now() + days * 864e5);
+      el.innerHTML = '<b>' + t + '</b><div class="fx-ldu"><i></i></div><p aria-live="polite"></p><button type="button">Prolonger de 14 jours</button>';
+      var p = el.querySelector('p'), b = el.querySelector('button');
+      var upd = function () {
+        var d = Math.ceil((due - Date.now()) / 864e5);
+        el.dataset.fxState = d < 0 ? 'late' : d <= 3 ? 'soon' : 'ok';
+        el.style.setProperty('--fx-q', Math.max(0, Math.min(1, d / 28)));
+        p.textContent = (d < 0 ? 'En retard de ' + -d + ' jour' + (d < -1 ? 's' : '') : 'À rendre le ' + due.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' (dans ' + d + ' jour' + (d > 1 ? 's' : '') + ')') + ' · prolongations : ' + used + '/' + max;
+        b.disabled = used >= max || d < 0;
+      };
+      b.addEventListener('click', function () { used++; due = new Date(+due + 14 * 864e5); upd(); });
+      upd();
+    }
+  });
 })(window.FX);
