@@ -266,3 +266,12 @@
 [data-fx="clock-reading"] p { margin: 0; font: 700 13px Georgia, serif; text-align: center; }
 [data-fx="clock-reading"] div { display: flex; gap: 4px; }
 [data-fx="clock-reading"] button { padding: 3px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: 11px system-ui, sans-serif; cursor: pointer; }
+
+/* reading-ruler : une règle de lecture */
+[data-fx="reading-ruler"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); overflow: hidden; }
+[data-fx="reading-ruler"] p { margin: 0; font: 13px/22px Georgia, serif; outline: none; position: relative; z-index: 1; }
+[data-fx="reading-ruler"] .fx-rrl { position: absolute; left: 0; right: 0; top: 0; border-radius: 3px; background: color-mix(in srgb, #ffd24c 35%, transparent); box-shadow: 0 0 0 999px color-mix(in srgb, var(--fx-bg, #fff) 55%, transparent); pointer-events: none; z-index: 2; mix-blend-mode: normal; transition: top .15s var(--fx-ease-out); }
+[data-fx="reading-ruler"] p:focus-visible { box-shadow: 0 0 0 2px var(--fx-accent); }
+[data-fx="reading-ruler"].fx-off .fx-rrl { opacity: 0; }
+[data-fx="reading-ruler"] .fx-rrl-b { justify-self: start; position: relative; z-index: 3; padding: 2px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: 10px system-ui, sans-serif; cursor: pointer; }
+[data-fx="reading-ruler"] .fx-rrl-b[aria-pressed="true"]::before { content: '✓ '; }
