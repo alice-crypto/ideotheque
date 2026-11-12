@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="scam-quiz"></div>',
     '<div data-fx="scam-quiz" style="color:var(--ink)"></div>',
     { a11y: 'Boutons explicites, explication annoncée, focus remis sur la question suivante.' }),
+  E('mfa-methods', 'Micro-interaction',
+    'Les méthodes de double authentification se comparent sur la sécurité et la simplicité.',
+    'Choisir sa protection en connaissance de cause.',
+    'Aucun réglage. Méthodes et notes décrites dans le code.',
+    'Paramètres de compte, pages d\'aide, formations à la sécurité.',
+    'De décourager le SMS : mieux vaut une double authentification simple que rien.',
+    '<div data-fx="mfa-methods"></div>',
+    '<div data-fx="mfa-methods" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, notes lues « n sur 5 », explication annoncée.' }),
 ];

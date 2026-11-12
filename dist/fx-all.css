@@ -14260,6 +14260,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-scam-ko { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 @keyframes fx-scam-in { from { opacity: 0; transform: translateY(-4px); } }
 
+/* mfa-methods : choisir sa double authentification */
+[data-fx="mfa-methods"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="mfa-methods"] [role="radiogroup"] { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+[data-fx="mfa-methods"] [role="radio"] { display: flex; gap: 5px; align-items: center; padding: 5px 6px; border: 1.5px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+[data-fx="mfa-methods"] [role="radio"] i { font-style: normal; font-size: 14px; }
+[data-fx="mfa-methods"] [aria-checked="true"] { border-color: var(--fx-accent); background: color-mix(in srgb, var(--fx-accent) 15%, transparent); }
+[data-fx="mfa-methods"] dl { display: grid; gap: 2px; margin: 0; padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, currentColor 6%, transparent); }
+[data-fx="mfa-methods"] dl div { display: flex; justify-content: space-between; }
+[data-fx="mfa-methods"] dd { margin: 0; color: var(--fx-up, #2eaf63); letter-spacing: 2px; }
+[data-fx="mfa-methods"] dd s { text-decoration: none; opacity: .2; color: currentColor; }
+[data-fx="mfa-methods"] dl p { margin: 2px 0 0; }
+[data-fx="mfa-methods"] dl.fx-go dd span { display: inline-block; animation: fx-mfa-fill .4s var(--fx-ease-out); }
+@keyframes fx-mfa-fill { from { clip-path: inset(0 100% 0 0); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -22398,6 +22398,17 @@
       show();
     }
   });
+
+  // Choisir sa méthode de double authentification
+  FX.register('mfa-methods', {
+    setup: function (el) {
+      var M = [['🔑', 'Clé d\'accès', 5, 5, 'Résiste à l\'hameçonnage.'], ['📱', 'Application d\'authentification', 4, 4, 'Codes générés hors ligne.'], ['💬', 'SMS', 2, 5, 'Simple, mais détournable.'], ['📧', 'Courriel', 2, 4, 'Dépend de la sécurité de la boîte mail.']];
+      el.innerHTML = '<div role="radiogroup" aria-label="Méthode">' + M.map(function (m, i) { return '<button type="button" role="radio" aria-checked="false" data-i="' + i + '"><i aria-hidden="true">' + m[0] + '</i>' + m[1] + '</button>'; }).join('') + '</div><dl aria-live="polite"></dl>';
+      var dl = el.querySelector('dl');
+      var dots = function (n) { return '<span aria-label="' + n + ' sur 5">' + '●'.repeat(n) + '<s>' + '●'.repeat(5 - n) + '</s></span>'; };
+      el.querySelectorAll('[role=radio]').forEach(function (b, i) { b.addEventListener('click', function () { el.querySelectorAll('[role=radio]').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); var m = M[i]; dl.innerHTML = '<div><dt>Sécurité</dt><dd>' + dots(m[2]) + '</dd></div><div><dt>Simplicité</dt><dd>' + dots(m[3]) + '</dd></div><p>' + m[4] + '</p>'; dl.classList.remove('fx-go'); void dl.offsetWidth; dl.classList.add('fx-go'); }); if (!i) b.click(); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
