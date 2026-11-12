@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="tone-rewrite"></div>',
     '<div data-fx="tone-rewrite" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, nouvelle version annoncée.' }),
+  E('class-confidence', 'Présentation',
+    'Les probabilités d\'une classification s\'alignent en barres, la plus probable en couleur, avec un avertissement en cas de doute.',
+    'Comprendre que la machine hésite, elle aussi.',
+    '- `data-fx-items` : « étiquette:probabilité » séparés par `|`',
+    'Démonstrations d\'IA, outils de tri, vulgarisation.',
+    'De présenter une probabilité comme une certitude.',
+    '<div data-fx="class-confidence" data-fx-items="Chat:0.62|Renard:0.27"></div>',
+    '<div data-fx="class-confidence" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Pourcentages et avertissement écrits.' }),
 ];

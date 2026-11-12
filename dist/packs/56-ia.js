@@ -28,4 +28,13 @@
       Object.keys(T).forEach(function (k, i) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = k; b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); p.innerHTML = T[k] + ' <em>' + T[k].split(/\s+/).length + ' mots</em>'; p.classList.remove('fx-go'); void p.offsetWidth; p.classList.add('fx-go'); }); if (!i) b.click(); });
     }
   });
+
+  // Ce que le modèle pense voir, avec ses probabilités
+  FX.register('class-confidence', {
+    entrance: true,
+    setup: function (el) {
+      var C = (el.dataset.fxItems || 'Chat:0.62|Renard:0.27|Chien:0.08|Lapin:0.03').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1]]; }).sort(function (a, b) { return b[1] - a[1]; }), doubt = C[0][1] < .7;
+      el.innerHTML = '<ul>' + C.map(function (c, i) { return '<li style="--fx-q:' + c[1] + ';--fx-i:' + i + '" class="' + (i ? '' : 'fx-top') + '"><span>' + c[0] + '</span><i></i><b>' + Math.round(c[1] * 100) + ' %</b></li>'; }).join('') + '</ul><p>' + (doubt ? '⚠ Confiance modérée : une vérification humaine est conseillée.' : 'Résultat net.') + '</p><small>Résultat d\'exemple</small>';
+    }
+  });
 })(window.FX);

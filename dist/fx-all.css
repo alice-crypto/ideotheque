@@ -14296,6 +14296,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="tone-rewrite"] small { opacity: .55; font-size: 8px; }
 @keyframes fx-tone-in { from { opacity: 0; filter: blur(3px); } }
 
+/* class-confidence : des probabilités */
+[data-fx="class-confidence"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="class-confidence"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="class-confidence"] li { display: grid; grid-template-columns: 50px 1fr 34px; gap: 5px; align-items: center; }
+[data-fx="class-confidence"] li i { height: 10px; border-radius: 5px; background: color-mix(in srgb, currentColor 8%, transparent); }
+[data-fx="class-confidence"] li i::before { content: ''; display: block; height: 100%; width: 0; border-radius: inherit; background: color-mix(in srgb, currentColor 35%, transparent); transition: width .6s var(--fx-ease-out) calc(var(--fx-i) * 100ms); }
+.fx-in[data-fx="class-confidence"] li i::before { width: calc(var(--fx-q) * 100%); }
+[data-fx="class-confidence"] .fx-top { font-weight: 800; }
+[data-fx="class-confidence"] .fx-top i::before { background: var(--fx-accent); }
+[data-fx="class-confidence"] li b { text-align: right; font-variant-numeric: tabular-nums; }
+[data-fx="class-confidence"] p { margin: 0; }
+[data-fx="class-confidence"] small { opacity: .55; font-size: 8px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
