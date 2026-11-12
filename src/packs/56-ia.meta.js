@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="embedding-map"></div>',
     '<div data-fx="embedding-map" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Mots en boutons, voisins écrits et annoncés.' }),
+  E('attention-weights', 'Texte',
+    'Un mot choisi éclaire les autres mots de la phrase selon l\'attention qu\'il leur porte.',
+    'Voir comment « elle » retrouve « la souris ».',
+    'Aucun réglage. Poids d\'exemple, simplifiés.',
+    'Vulgarisation de l\'IA, cours, présentations.',
+    'D\'en tirer une explication définitive du raisonnement d\'un modèle.',
+    '<div data-fx="attention-weights"></div>',
+    '<div data-fx="attention-weights" style="color:var(--ink)"></div>',
+    { a11y: 'Mots cliquables en boutons, conclusion écrite et annoncée.' }),
 ];

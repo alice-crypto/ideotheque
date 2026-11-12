@@ -14365,6 +14365,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="embedding-map"] p { margin: 0; font-size: 10px; }
 @keyframes fx-embed-line { to { stroke-dashoffset: 0; } }
 
+/* attention-weights : les poids d'attention */
+[data-fx="attention-weights"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="attention-weights"] p { margin: 0; line-height: 2; }
+[data-fx="attention-weights"] p button { padding: 1px 3px; border: 0; border-radius: 4px; background: color-mix(in srgb, var(--fx-accent) calc(var(--fx-w, 0) * 100%), transparent); color: inherit; font: 14px Georgia, serif; cursor: pointer; transition: background .4s; }
+[data-fx="attention-weights"] p button:disabled { cursor: default; }
+[data-fx="attention-weights"] p button:not(:disabled) { text-decoration: underline dotted; }
+[data-fx="attention-weights"] p .fx-src { outline: 2px solid currentColor; }
+[data-fx="attention-weights"] output { min-height: 1.3em; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

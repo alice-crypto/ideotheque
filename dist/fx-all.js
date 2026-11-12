@@ -22520,6 +22520,16 @@
       el.querySelectorAll('.fx-emb button').forEach(function (b, i) { b.addEventListener('click', function () { var d = W.map(function (w, j) { return [j, Math.hypot(w[1] - W[i][1], w[2] - W[i][2])]; }).filter(function (x) { return x[0] !== i; }).sort(function (a, c) { return a[1] - c[1]; }).slice(0, 2); svg.innerHTML = d.map(function (x) { return '<line x1="' + W[i][1] + '" y1="' + W[i][2] + '" x2="' + W[x[0]][1] + '" y2="' + W[x[0]][2] + '" pathLength="1"/>'; }).join(''); p.innerHTML = 'Voisins de <b>' + W[i][0] + '</b> : ' + d.map(function (x) { return W[x[0]][0]; }).join(', '); el.querySelectorAll('.fx-emb button').forEach(function (x, j) { x.classList.toggle('fx-on', j === i || d.some(function (y) { return y[0] === j; })); }); }); });
     }
   });
+
+  // Sur quels mots le modèle s'appuie-t-il ?
+  FX.register('attention-weights', {
+    setup: function (el) {
+      var W = 'Le chat a mangé la souris car elle était lente'.split(' '), A = { 7: [0, .05, .05, .1, .05, .6, .05, 0, .05, .05], 1: [.2, 0, .1, .4, 0, .2, 0, 0, 0, .1], 3: [0, .45, .05, 0, .05, .4, 0, .02, 0, .03] };
+      el.innerHTML = '<p>' + W.map(function (w, i) { return '<button type="button" data-i="' + i + '"' + (A[i] ? '' : ' disabled') + '>' + w + '</button>'; }).join(' ') + '</p><output aria-live="polite">Touchez « chat », « mangé » ou « elle » · poids d\'exemple</output>';
+      var B = el.querySelectorAll('p button'), o = el.querySelector('output');
+      B.forEach(function (b) { if (b.disabled) return; b.addEventListener('click', function () { var a = A[b.dataset.i], top = a.indexOf(Math.max.apply(null, a)); B.forEach(function (x, j) { x.style.setProperty('--fx-w', a[j]); x.classList.toggle('fx-src', x === b); }); el.classList.add('fx-on'); o.innerHTML = '« <b>' + W[b.dataset.i] + '</b> » regarde surtout « <b>' + W[top] + '</b> »'; }); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
