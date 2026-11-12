@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="nps-gauge" data-fx-items="4|6|12|9|14|22|18|35|60|70|55"></div>',
     '<div data-fx="nps-gauge" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Score et répartition écrits en texte.' }),
+  E('market-bubbles', 'Présentation',
+    'Des marchés se placent selon leur part et leur croissance, en bulles à la taille de leur chiffre d\'affaires.',
+    'Voir où investir, d\'un regard.',
+    '- `data-fx-items` : « marché:part %:croissance %:CA » séparés par `|`',
+    'Études stratégiques, plans d\'affaires, comités de direction.',
+    'Des bulles qui se chevauchent trop : limitez-vous à six marchés.',
+    '<div data-fx="market-bubbles" data-fx-items="Particuliers:20:12:40"></div>',
+    '<div data-fx="market-bubbles" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Chaque bulle est un bouton nommé avec ses trois valeurs.' }),
 ];

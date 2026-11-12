@@ -250,4 +250,15 @@
       el.innerHTML = '<svg viewBox="0 0 100 56" aria-hidden="true"><path d="M8 50A42 42 0 0 1 92 50" class="fx-npg-b"/><path d="M8 50A42 42 0 0 1 92 50" class="fx-npg-v" pathLength="1"/><line x1="50" y1="50" x2="50" y2="14" class="fx-npg-n"/></svg><b>' + (s > 0 ? '+' : '') + s + '</b><div class="fx-npg-l"><span style="--fx-c:var(--fx-up,#2eaf63)">Promoteurs ' + Math.round(P / T * 100) + ' %</span><span style="--fx-c:#8a8f98">Passifs ' + Math.round((T - P - D) / T * 100) + ' %</span><span style="--fx-c:var(--fx-down,#d0261c)">Détracteurs ' + Math.round(D / T * 100) + ' %</span></div><small>' + T + ' réponses fictives</small>';
     }
   });
+
+  // Une carte des marchés en bulles
+  FX.register('market-bubbles', {
+    entrance: true,
+    setup: function (el) {
+      var M = (el.dataset.fxItems || 'Particuliers:20:12:40|Entreprises:45:6:70|Export:10:18:25|Collectivités:30:3:30').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], +p[2], +p[3]]; }), C = ['#ff6a3d', '#2d6fd2', '#2eaf63', '#6b4fa0'];
+      el.innerHTML = '<div class="fx-mkb"><span class="fx-mkb-y">Croissance</span><span class="fx-mkb-x">Part de marché</span>' + M.map(function (m, i) { return '<button type="button" style="--fx-x:' + m[1] / 50 + ';--fx-y:' + m[2] / 20 + ';--fx-r:' + Math.sqrt(m[3]) * 5 + 'px;--fx-c:' + C[i % 4] + ';--fx-i:' + i + '" aria-label="' + m[0] + ' : part ' + m[1] + ' %, croissance ' + m[2] + ' %, chiffre d\'affaires ' + m[3] + ' k€">' + m[0] + '</button>'; }).join('') + '</div><output aria-live="polite">Touchez une bulle · données fictives</output>';
+      var o = el.querySelector('output');
+      el.querySelectorAll('.fx-mkb button').forEach(function (b, i) { b.addEventListener('click', function () { var m = M[i]; o.innerHTML = '<b>' + m[0] + '</b> · part ' + m[1] + ' % · croissance ' + m[2] + ' % · ' + m[3] + ' k€'; }); });
+    }
+  });
 })(window.FX);

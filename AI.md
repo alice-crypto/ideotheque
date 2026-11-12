@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1222<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1223<!-- /total --> effets.
 
 ## Règles
 
@@ -432,6 +432,7 @@ La bibliothèque contient <!-- total -->1222<!-- /total --> effets.
 | `milestone-path` | Présentation | Un chemin de mission se trace jusqu'au jalon en cours, des drapeaux plantés sur les étapes franchies |
 | `scenario-toggle` | Présentation | Trois scénarios se comparent : la courbe choisie se transforme, les autres restent en filigrane |
 | `nps-gauge` | Présentation | Le score de recommandation se calcule à partir des notes de 0 à 10, et l'aiguille se cale sur la jauge |
+| `market-bubbles` | Présentation | Des marchés se placent selon leur part et leur croissance, en bulles à la taille de leur chiffre d'affaires |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |
