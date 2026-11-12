@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="sticky-cluster" data-fx-items="Prix:Trop cher|Délai:Livraison lente"></div>',
     '<div data-fx="sticky-cluster" style="color:var(--ink)"></div>',
     { a11y: 'Bouton `aria-pressed` ; les idées restent du texte lisible dans l\'ordre.' }),
+  E('benchmark-bars', 'Présentation',
+    'Chaque critère se compare à la moyenne du secteur, avec l\'écart en points.',
+    'Savoir où l\'on excelle, et où l\'on décroche.',
+    '- `data-fx-items` : « critère:score:moyenne » séparés par `|`',
+    'Diagnostics, études de marché, rapports d\'audit.',
+    'De comparer à une moyenne dont la source et l\'échantillon ne sont pas cités.',
+    '<div data-fx="benchmark-bars" data-fx-items="Satisfaction:82:74"></div>',
+    '<div data-fx="benchmark-bars" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Critères et écarts écrits, avec le signe.' }),
 ];

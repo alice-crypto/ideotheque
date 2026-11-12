@@ -20995,6 +20995,15 @@
       lay();
     }
   });
+
+  // Se comparer à la moyenne de son secteur
+  FX.register('benchmark-bars', {
+    entrance: true,
+    setup: function (el) {
+      var D = (el.dataset.fxItems || 'Satisfaction client:82:74|Délai de réponse:65:78|Part du numérique:40:55|Fidélisation:71:66').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], +p[2]]; });
+      el.innerHTML = D.map(function (d, i) { var e = d[1] - d[2]; return '<div style="--fx-v:' + d[1] / 100 + ';--fx-m:' + d[2] / 100 + ';--fx-i:' + i + '" class="' + (e >= 0 ? 'fx-up' : 'fx-dn') + '"><span>' + d[0] + '</span><i><b></b></i><em>' + (e >= 0 ? '+' : '') + e + '</em></div>'; }).join('') + '<small><b>|</b> moyenne du secteur · données fictives</small>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

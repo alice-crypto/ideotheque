@@ -12809,6 +12809,21 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="sticky-cluster"] .fx-stk p { position: absolute; left: 0; top: 0; width: 66px; margin: 0; padding: 4px 5px; color: #333; font: 10px/1.2 "Segoe Print", "Comic Sans MS", cursive; box-shadow: 0 2px 4px #0003; transition: transform .7s var(--fx-ease-out); }
 [data-fx="sticky-cluster"] button { justify-self: start; padding: 4px 11px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: 11px system-ui, sans-serif; font-weight: 700; cursor: pointer; }
 
+/* benchmark-bars : se comparer au secteur */
+[data-fx="benchmark-bars"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="benchmark-bars"] > div { display: grid; grid-template-columns: 1fr 30px; gap: 1px 6px; }
+[data-fx="benchmark-bars"] > div span { grid-column: 1 / -1; }
+[data-fx="benchmark-bars"] i { position: relative; height: 10px; border-radius: 5px; background: color-mix(in srgb, currentColor 10%, transparent); }
+[data-fx="benchmark-bars"] i::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; transition: width .6s var(--fx-ease-out) calc(var(--fx-i) * 110ms); }
+.fx-in[data-fx="benchmark-bars"] i::before { width: calc(var(--fx-v) * 100%); }
+[data-fx="benchmark-bars"] .fx-up i::before { background: var(--fx-up, #2eaf63); }
+[data-fx="benchmark-bars"] .fx-dn i::before { background: var(--fx-warn, #e8930c); }
+[data-fx="benchmark-bars"] i b { position: absolute; top: -3px; bottom: -3px; left: calc(var(--fx-m) * 100%); width: 2px; background: currentColor; }
+[data-fx="benchmark-bars"] em { align-self: center; font-style: normal; font-weight: 800; text-align: right; }
+[data-fx="benchmark-bars"] .fx-up em { color: var(--fx-up, #2eaf63); }
+[data-fx="benchmark-bars"] .fx-dn em { color: var(--fx-warn, #e8930c); }
+[data-fx="benchmark-bars"] small { opacity: .6; font-size: 9px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
