@@ -223,4 +223,16 @@
       run();
     }
   });
+
+  // Le parc d'appareils : qui est à jour ?
+  FX.register('patch-status', {
+    setup: function (el) {
+      var D = (el.dataset.fxItems || 'Poste accueil:1|Portable Lou:1|Portable Noé:0|Serveur fichiers:0|Tablette atelier:1|Poste compta:1').split('|').map(function (r) { var p = r.split(':'); return [p[0], p[1] === '1']; });
+      el.innerHTML = '<div class="fx-pts"><b></b><span></span></div><ul></ul><button type="button">Mettre à jour les retardataires</button>';
+      var b = el.querySelector('.fx-pts b'), s = el.querySelector('.fx-pts span'), ul = el.querySelector('ul'), btn = el.querySelector('button');
+      var draw = function () { var n = D.filter(function (d) { return d[1]; }).length, q = n / D.length; b.textContent = Math.round(q * 100) + ' %'; s.textContent = n + ' / ' + D.length + ' appareils à jour'; el.style.setProperty('--fx-q', q); ul.innerHTML = D.map(function (d) { return '<li class="' + (d[1] ? 'fx-ok' : 'fx-late') + '">' + (d[1] ? '✓' : '⚠') + ' ' + d[0] + '</li>'; }).join(''); btn.disabled = n === D.length; };
+      btn.addEventListener('click', function () { btn.disabled = true; D.forEach(function (d, i) { if (!d[1]) setTimeout(function () { d[1] = true; draw(); }, U.reduced ? 0 : 500 + i * 300); }); });
+      draw();
+    }
+  });
 })(window.FX);

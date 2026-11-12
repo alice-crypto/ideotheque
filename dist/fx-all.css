@@ -14181,6 +14181,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="hash-avalanche"] p { margin: 0; }
 @keyframes fx-hash-flip { from { color: #fff; } }
 
+/* patch-status : un parc à jour */
+[data-fx="patch-status"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="patch-status"] .fx-pts { display: grid; gap: 2px; padding: 6px 8px; border-radius: 8px; background: linear-gradient(90deg, color-mix(in srgb, var(--fx-up, #2eaf63) 30%, transparent) calc(var(--fx-q) * 100%), color-mix(in srgb, currentColor 6%, transparent) 0); transition: background .4s; }
+[data-fx="patch-status"] .fx-pts b { font: 900 20px system-ui, sans-serif; }
+[data-fx="patch-status"] ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; margin: 0; padding: 0; list-style: none; }
+[data-fx="patch-status"] .fx-late { color: var(--fx-warn, #e8930c); font-weight: 700; }
+[data-fx="patch-status"] .fx-ok { animation: fx-patch-ok .4s; }
+[data-fx="patch-status"] button { padding: 5px; border: 0; border-radius: 6px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="patch-status"] button:disabled { opacity: .4; cursor: default; }
+@keyframes fx-patch-ok { from { color: var(--fx-up, #2eaf63); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
