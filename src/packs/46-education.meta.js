@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="grade-scale" data-fx-grade="14.5"></div>',
     '<div data-fx="grade-scale" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'La note et la mention sont du texte ; les couleurs ne portent pas seules l\'information.' }),
+  E('timetable-week', 'Présentation',
+    'Un emploi du temps de la semaine met en évidence le jour et le cours en cours.',
+    'Savoir d\'un regard où l\'on doit être.',
+    '- `data-fx-data` : JSON d\'un tableau par jour, un cours par créneau',
+    'Espaces numériques de travail, centres de formation, clubs.',
+    'Plus de cinq créneaux par jour sur mobile : passez à une vue par jour.',
+    '<div data-fx="timetable-week" data-fx-data=\'[["Maths","Français","Histoire","Sport"]]\'></div>',
+    '<div data-fx="timetable-week" style="color:var(--ink)"></div>',
+    { a11y: 'Vrai tableau avec légende et en-têtes, jour courant `aria-current`.' }),
 ];

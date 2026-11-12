@@ -50,3 +50,17 @@
 [data-fx="grade-scale"] strong { font-size: 13px; opacity: 0; transition: opacity .4s 1s; }
 .fx-in[data-fx="grade-scale"] strong { opacity: 1; }
 [data-fx="grade-scale"] > small { opacity: .55; font-size: 9px; }
+
+/* timetable-week : un emploi du temps */
+[data-fx="timetable-week"] { width: min(100%, var(--fx-w, 240px)); font-size: 9px; }
+[data-fx="timetable-week"] table { width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; }
+[data-fx="timetable-week"] caption { text-align: left; font-size: 9px; opacity: .6; padding-bottom: 2px; }
+[data-fx="timetable-week"] th { font-weight: 800; padding: 2px 0; }
+[data-fx="timetable-week"] tr > th:first-child { width: 26px; text-align: right; padding-right: 3px; opacity: .7; }
+[data-fx="timetable-week"] td { height: 22px; padding: 0 2px; border-radius: 4px; background: color-mix(in srgb, currentColor 8%, transparent); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; animation: fx-timetable-in .3s var(--fx-ease-out) calc(var(--fx-i) * 18ms) backwards; }
+[data-fx="timetable-week"] td:empty { background: none; }
+[data-fx="timetable-week"] .fx-today { background: color-mix(in srgb, var(--fx-accent) 18%, transparent); }
+[data-fx="timetable-week"] th.fx-today { border-radius: 4px; color: var(--fx-accent); }
+[data-fx="timetable-week"] .fx-now { background: var(--fx-accent); color: #fff; font-weight: 800; animation: fx-timetable-now 1.8s infinite; }
+@keyframes fx-timetable-in { from { opacity: 0; transform: scale(.8); } }
+@keyframes fx-timetable-now { 50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--fx-accent) 35%, transparent); } }

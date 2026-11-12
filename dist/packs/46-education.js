@@ -79,4 +79,14 @@
       U.tween(el, 1100, function (p) { var v = n * U.easeOut(p); b.parentNode.firstChild.textContent = Math.floor(v); b.nextSibling.textContent = ',' + Math.round((v % 1) * 10) % 10; });
     }
   });
+
+  // Un emploi du temps qui montre le cours en cours
+  FX.register('timetable-week', {
+    setup: function (el) {
+      var D = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'], H = ['8 h', '10 h', '13 h', '15 h'], C = JSON.parse(el.dataset.fxData || '[["Maths","Français","Histoire","Sport"],["Anglais","Sciences","Maths","Arts"],["Français","Musique","",""],["Histoire","Maths","Anglais","Sciences"],["Sciences","Français","Sport","Maths"]]'), now = new Date(), d = (now.getDay() + 6) % 7, hh = now.getHours(), s = hh < 10 ? 0 : hh < 12 ? 1 : hh < 15 ? 2 : 3;
+      var h = '<table><caption>Emploi du temps (fictif)</caption><tr><th></th>' + D.map(function (x, i) { return '<th' + (i === d ? ' class="fx-today" aria-current="date"' : '') + '>' + x + '</th>'; }).join('') + '</tr>';
+      H.forEach(function (t, j) { h += '<tr><th>' + t + '</th>' + D.map(function (x, i) { var c = C[i][j]; return '<td class="' + (i === d ? 'fx-today' : '') + (i === d && j === s && c ? ' fx-now' : '') + '" style="--fx-i:' + (i * 4 + j) + '">' + (c || '') + '</td>'; }).join('') + '</tr>'; });
+      el.innerHTML = h + '</table>';
+    }
+  });
 })(window.FX);
