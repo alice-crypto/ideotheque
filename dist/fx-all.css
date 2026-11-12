@@ -13016,6 +13016,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="interview-picker"].fx-done p { background: color-mix(in srgb, var(--fx-up, #2eaf63) 18%, transparent); }
 @keyframes fx-interview-drop { from { opacity: 0; transform: translateY(-6px); } }
 
+/* skills-match : la correspondance des compétences */
+[data-fx="skills-match"] { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="skills-match"] .fx-skl { position: relative; display: grid; place-items: center; }
+[data-fx="skills-match"] svg { width: 64px; transform: rotate(-90deg); }
+[data-fx="skills-match"] circle { fill: none; stroke: color-mix(in srgb, currentColor 12%, transparent); stroke-width: 4; }
+[data-fx="skills-match"] circle + circle { stroke: var(--fx-warn, #e8930c); stroke-linecap: round; stroke-dasharray: calc(var(--fx-q) * 100) 100; transition: stroke-dasharray .5s var(--fx-ease-out), stroke .3s; }
+[data-fx="skills-match"][data-fx-level="high"] circle + circle { stroke: var(--fx-up, #2eaf63); }
+[data-fx="skills-match"][data-fx-level="low"] circle + circle { stroke: color-mix(in srgb, currentColor 50%, transparent); }
+[data-fx="skills-match"] .fx-skl b { position: absolute; font-size: 14px; }
+[data-fx="skills-match"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="skills-match"] label { display: flex; gap: 5px; align-items: center; cursor: pointer; }
+[data-fx="skills-match"] input { accent-color: var(--fx-up, #2eaf63); }
+[data-fx="skills-match"] input:not(:checked) + * { opacity: .6; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

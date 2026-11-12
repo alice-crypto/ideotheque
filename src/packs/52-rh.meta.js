@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="interview-picker"></div>',
     '<div data-fx="interview-picker" style="color:var(--ink)"></div>',
     { a11y: 'Deux groupes radio nommés, jours complets désactivés, récapitulatif annoncé.' }),
+  E('skills-match', 'Présentation',
+    'Les compétences demandées se cochent selon le profil, et un anneau calcule la correspondance.',
+    'Postuler en sachant où l\'on se situe.',
+    '- `data-fx-items` : « compétence:0 ou 1 » séparés par `|`',
+    'Sites carrières, mobilité interne, bilans de compétences.',
+    'D\'en faire un filtre éliminatoire : une compétence manquante s\'apprend.',
+    '<div data-fx="skills-match" data-fx-items="JavaScript:1|Anglais:0"></div>',
+    '<div data-fx="skills-match" style="color:var(--ink)"></div>',
+    { a11y: 'Cases à cocher étiquetées, taux annoncé.' }),
 ];

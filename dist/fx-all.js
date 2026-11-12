@@ -21182,6 +21182,18 @@
       });
     }
   });
+
+  // Les compétences demandées, et celles que l'on a
+  FX.register('skills-match', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Accessibilité:1|JavaScript:1|Gestion de projet:0|Animation d\'ateliers:1|Anglais professionnel:0').split('|').map(function (r) { var p = r.split(':'); return [p[0], p[1] === '1']; });
+      el.innerHTML = '<div class="fx-skl"><svg viewBox="0 0 36 36" aria-hidden="true"><circle r="15" cx="18" cy="18"/><circle r="15" cx="18" cy="18" pathLength="100"/></svg><b aria-live="polite"></b></div><ul>' + S.map(function (s, i) { return '<li><label><input type="checkbox"' + (s[1] ? ' checked' : '') + '> ' + s[0] + '</label></li>'; }).join('') + '</ul>';
+      var I = el.querySelectorAll('input'), b = el.querySelector('.fx-skl b');
+      var run = function () { var n = [].filter.call(I, function (x) { return x.checked; }).length, q = n / I.length; el.style.setProperty('--fx-q', q); b.textContent = Math.round(q * 100) + ' %'; el.dataset.fxLevel = q >= .8 ? 'high' : q >= .5 ? 'mid' : 'low'; };
+      I.forEach(function (x) { x.addEventListener('change', run); });
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
