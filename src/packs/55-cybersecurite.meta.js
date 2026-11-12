@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="incident-playbook"></div>',
     '<div data-fx="incident-playbook" style="color:var(--ink)"></div>',
     { a11y: 'Étapes en boutons `aria-expanded`, actions en cases à cocher étiquetées.' }),
+  E('login-heatmap', 'Présentation',
+    'Une carte de chaleur montre les connexions par jour et par heure, et entoure la connexion inhabituelle.',
+    'Voir l\'anomalie qui saute aux yeux.',
+    'Aucun réglage. Données simulées.',
+    'Consoles de sécurité, rapports d\'audit, sensibilisation.',
+    'De surveiller les horaires de travail des personnes : l\'objectif est de repérer les intrusions.',
+    '<div data-fx="login-heatmap"></div>',
+    '<div data-fx="login-heatmap" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Conclusion écrite en texte, chaque case porte son créneau en info-bulle.' }),
 ];

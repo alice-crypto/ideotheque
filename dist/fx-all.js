@@ -22352,6 +22352,16 @@
       });
     }
   });
+
+  // À quelles heures se connecte-t-on ?
+  FX.register('login-heatmap', {
+    entrance: true,
+    setup: function (el) {
+      var J = ['L', 'M', 'M', 'J', 'V', 'S', 'D'], H = [0, 3, 6, 9, 12, 15, 18, 21], seed = 5, rnd = function () { seed = seed * 16807 % 2147483647; return seed / 2147483647; }, odd = [[2, 1]], h = '<span></span>' + H.map(function (x) { return '<span>' + x + 'h</span>'; }).join('');
+      J.forEach(function (j, d) { h += '<span>' + j + '</span>'; H.forEach(function (x, k) { var w = d > 4 ? .3 : 1, v = x >= 9 && x <= 18 ? rnd() * w : rnd() * .1, o = odd.some(function (q) { return q[0] === d && q[1] === k; }); if (o) v = .5; h += '<i class="' + (o ? 'fx-odd' : '') + '" style="--fx-v:' + v.toFixed(2) + ';--fx-i:' + (d * 8 + k) + '" title="' + j + ' ' + x + ' h' + (o ? ' : connexion inhabituelle' : '') + '"></i>'; }); });
+      el.innerHTML = '<div class="fx-lhm">' + h + '</div><p>⚠ Connexion inhabituelle mercredi vers 3 h · données fictives</p>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
