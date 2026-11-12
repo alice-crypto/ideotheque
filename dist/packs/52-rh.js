@@ -217,4 +217,17 @@
       run();
     }
   });
+
+  // Créer une alerte emploi selon ses critères
+  FX.register('job-alerts', {
+    setup: function (el) {
+      var G = { 'Métier': ['Design', 'Développement', 'Marketing'], 'Lieu': ['Nantes', 'Lyon', 'Télétravail'], 'Contrat': ['CDI', 'Alternance'] };
+      el.innerHTML = Object.keys(G).map(function (k) { return '<fieldset><legend>' + k + '</legend>' + G[k].map(function (v) { return '<button type="button" aria-pressed="false">' + v + '</button>'; }).join('') + '</fieldset>'; }).join('') + '<p aria-live="polite"></p><button type="button" class="fx-jba-s">Créer l\'alerte</button>';
+      var p = el.querySelector('p'), s = el.querySelector('.fx-jba-s');
+      var run = function () { var on = [].map.call(el.querySelectorAll('fieldset [aria-pressed="true"]'), function (b) { return b.textContent; }); var n = on.length ? Math.max(1, Math.round(48 / Math.pow(1.8, on.length))) : 0; p.innerHTML = on.length ? '≈ <b>' + n + '</b> offre' + (n > 1 ? 's' : '') + ' par semaine : ' + on.join(' · ') + ' <small>(estimation fictive)</small>' : 'Choisissez au moins un critère'; s.disabled = !on.length; };
+      el.querySelectorAll('fieldset button').forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); run(); }); });
+      s.addEventListener('click', function () { s.textContent = '🔔 Alerte créée'; s.classList.add('fx-go'); el.dispatchEvent(new CustomEvent('fx:alert', { bubbles: true })); });
+      run();
+    }
+  });
 })(window.FX);

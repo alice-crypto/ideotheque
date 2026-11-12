@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="payslip-breakdown" data-fx-gross="2800"></div>',
     '<div data-fx="payslip-breakdown" style="color:var(--ink)"></div>',
     { a11y: 'Champ étiqueté, montants écrits, avertissement visible.' }),
+  E('job-alerts', 'Micro-interaction',
+    'On choisit métier, lieu et contrat ; l\'alerte estime le volume d\'offres, puis se crée d\'un clic.',
+    'Recevoir les bonnes offres, sans les chercher chaque jour.',
+    'Aucun réglage. Critères décrits dans le code.',
+    'Sites carrières, jobboards, écoles, collectivités.',
+    'D\'envoyer des alertes sans désinscription en un clic.',
+    '<div data-fx="job-alerts"></div>',
+    '<div data-fx="job-alerts" style="color:var(--ink)"></div>',
+    { a11y: 'Critères groupés par `fieldset` et `legend`, boutons `aria-pressed`, estimation annoncée.' }),
 ];
