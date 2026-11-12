@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="times-table" data-fx-size="9"></div>',
     '<div data-fx="times-table" style="color:var(--ink)"></div>',
     { a11y: 'Chaque produit est un bouton nommé (« 7 fois 8 »), l\'opération est annoncée.' }),
+  E('element-tile', 'Présentation',
+    'Une case d\'élément chimique affiche ses données, et se retourne pour une anecdote.',
+    'Le tableau périodique, case par case.',
+    'Aucun réglage. Cinq éléments sont proposés.',
+    'Cours de sciences, musées, jeux éducatifs.',
+    'D\'arrondir les masses sans le dire : indiquez la précision utilisée.',
+    '<div data-fx="element-tile"></div>',
+    '<div data-fx="element-tile" style="color:var(--ink)"></div>',
+    { a11y: 'La case est un bouton nommé ; le choix d\'élément est un groupe `aria-pressed`.' }),
 ];
