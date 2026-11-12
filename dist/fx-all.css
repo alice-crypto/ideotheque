@@ -12305,6 +12305,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="volunteer-shifts"] small { opacity: .6; }
 @keyframes fx-volunteer-pop { from { transform: scale(2); } }
 
+/* session-clash : les chevauchements */
+[data-fx="session-clash"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="session-clash"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="session-clash"] li { border-radius: 6px; border: 1.5px solid transparent; transition: border-color .3s, background .3s; }
+[data-fx="session-clash"] label { display: flex; gap: 6px; align-items: center; padding: 3px 6px; cursor: pointer; }
+[data-fx="session-clash"] input { accent-color: var(--fx-accent); }
+[data-fx="session-clash"] span { display: flex; flex: 1; justify-content: space-between; gap: 6px; }
+[data-fx="session-clash"] small { opacity: .65; white-space: nowrap; }
+[data-fx="session-clash"] .fx-clash { border-color: var(--fx-warn, #e8930c); background: color-mix(in srgb, var(--fx-warn, #e8930c) 12%, transparent); animation: fx-clash-buzz .35s; }
+[data-fx="session-clash"] p { margin: 0; font-weight: 800; color: var(--fx-up, #2eaf63); }
+[data-fx="session-clash"].fx-bad p { color: var(--fx-warn, #e8930c); }
+@keyframes fx-clash-buzz { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="volunteer-shifts" data-fx-items="Accueil 9 h-12 h:4:3"></div>',
     '<div data-fx="volunteer-shifts" style="color:var(--ink)"></div>',
     { a11y: 'Boutons `aria-pressed` nommés avec le créneau et les places restantes.' }),
+  E('session-clash', 'État',
+    'On coche ses sessions ; celles qui se chevauchent se signalent en orange, avec le compte.',
+    'Un programme personnel sans mauvaise surprise.',
+    '- `data-fx-items` : « session:début:fin » séparés par `|` (heures décimales)',
+    'Conférences, festivals, emplois du temps, agendas d\'équipe.',
+    'D\'empêcher de cocher : le conflit est signalé, la personne décide.',
+    '<div data-fx="session-clash" data-fx-items="Ouverture:9:10|Atelier:9.5:11"></div>',
+    '<div data-fx="session-clash" style="color:var(--ink)"></div>',
+    { a11y: 'Cases à cocher étiquetées, conflit écrit et annoncé.' }),
 ];
