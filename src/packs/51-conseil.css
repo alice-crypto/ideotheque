@@ -273,3 +273,13 @@
 [data-fx="nps-gauge"] .fx-npg-l { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 8px; }
 [data-fx="nps-gauge"] .fx-npg-l span::before { content: '●'; margin-right: 3px; color: var(--fx-c); }
 [data-fx="nps-gauge"] small { opacity: .55; }
+
+/* market-bubbles : une carte des marchés */
+[data-fx="market-bubbles"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 8px; }
+[data-fx="market-bubbles"] .fx-mkb { position: relative; height: 130px; margin: 0 0 0 12px; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
+[data-fx="market-bubbles"] .fx-mkb-y { position: absolute; left: -14px; top: 30%; writing-mode: vertical-rl; transform: rotate(180deg); opacity: .6; }
+[data-fx="market-bubbles"] .fx-mkb-x { position: absolute; right: 0; bottom: -12px; opacity: .6; }
+[data-fx="market-bubbles"] .fx-mkb button { position: absolute; left: calc(var(--fx-x) * 90% + 5%); bottom: calc(var(--fx-y) * 80% + 5%); width: var(--fx-r); height: var(--fx-r); margin: 0 0 calc(var(--fx-r) / -2) calc(var(--fx-r) / -2); padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--fx-c) 70%, transparent); color: #fff; font: 700 8px system-ui, sans-serif; cursor: pointer; transform: scale(0); transition: transform .5s var(--fx-ease-spring) calc(var(--fx-i) * 120ms); }
+.fx-in[data-fx="market-bubbles"] .fx-mkb button { transform: none; }
+[data-fx="market-bubbles"] .fx-mkb button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+[data-fx="market-bubbles"] output { margin-top: 8px; font-size: 10px; }
