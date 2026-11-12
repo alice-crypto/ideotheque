@@ -145,4 +145,17 @@
     },
     trigger: function (el) { el._fxNext(); }
   });
+
+  // Les articles qui en citent un autre, en étoile
+  FX.register('citation-graph', {
+    entrance: true,
+    setup: function (el) {
+      var C = (el.dataset.fxItems || 'Dunes et vent:2024|Érosion côtière:2025|Oyats et sable:2025|Tempêtes d\'hiver:2026|Plages du Nord:2026|Modèle des marées:2026').split('|').map(function (r) { return r.split(':'); }), n = C.length, h = '<svg viewBox="-60 -50 120 100" aria-hidden="true">';
+      C.forEach(function (c, i) { var a = i / n * 2 * Math.PI - Math.PI / 2, x = (Math.cos(a) * 42).toFixed(1), y = (Math.sin(a) * 36).toFixed(1); h += '<line x2="' + x + '" y2="' + y + '" style="--fx-i:' + i + '" pathLength="1"/><circle cx="' + x + '" cy="' + y + '" r="' + (4 + (+c[1] - 2023)) + '" style="--fx-i:' + i + '"/>'; });
+      h += '<circle r="10" class="fx-ctg-c"/></svg>';
+      el.innerHTML = h + '<div class="fx-ctg-l"></div><output aria-live="polite">Article central cité ' + n + ' fois (fictif)</output>';
+      var L = el.querySelector('.fx-ctg-l'), o = el.querySelector('output');
+      C.forEach(function (c, i) { var b = U.make('button', '', L); b.type = 'button'; b.textContent = c[1]; b.addEventListener('click', function () { el.querySelectorAll('svg circle:not(.fx-ctg-c)').forEach(function (x, j) { x.classList.toggle('fx-sel', j === i); }); o.innerHTML = '<b>' + c[0] + '</b> (' + c[1] + ') cite l\'article central'; }); });
+    }
+  });
 })(window.FX);
