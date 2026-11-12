@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="stand-finder" data-fx-items="A1:Atelier Bois Clair|A2:Café Torréfié"></div>',
     '<div data-fx="stand-finder" style="color:var(--ink)"></div>',
     { a11y: 'Champ de recherche nommé, résultats annoncés en liste ; accents ignorés dans la recherche.' }),
+  E('qna-upvote', 'Micro-interaction',
+    'Les questions du public se votent et se reclassent en glissant, la plus demandée en haut.',
+    'Le public choisit les questions, pas le micro le plus rapide.',
+    '- `data-fx-items` : « question:votes » séparés par `|`',
+    'Conférences, assemblées, webinaires, réunions d\'équipe.',
+    'De publier les questions sans modération lors d\'un événement public.',
+    '<div data-fx="qna-upvote" data-fx-items="Question ?:12"></div>',
+    '<div data-fx="qna-upvote" style="color:var(--ink)"></div>',
+    { a11y: 'Votes en boutons `aria-pressed` nommés avec la question, champ nommé.' }),
 ];

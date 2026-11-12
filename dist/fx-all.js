@@ -20373,6 +20373,23 @@
       i.addEventListener('input', run);
     }
   });
+
+  // Les questions du public, classées par votes
+  FX.register('qna-upvote', {
+    setup: function (el) {
+      var Q = (el.dataset.fxItems || 'Comment mesurez-vous le recul des dunes ?:12|Les données sont-elles ouvertes ?:9|Quel coût pour une commune ?:5').split('|').map(function (r) { var i = r.lastIndexOf(':'); return { t: r.slice(0, i), v: +r.slice(i + 1), me: false }; });
+      el.innerHTML = '<ol></ol><form><input aria-label="Votre question" placeholder="Posez une question…"><button>Envoyer</button></form>';
+      var ol = el.querySelector('ol'), f = el.querySelector('form');
+      var draw = function () {
+        var first = {}; ol.querySelectorAll('li').forEach(function (li) { first[li.dataset.t] = li.getBoundingClientRect().top; });
+        Q.sort(function (a, b) { return b.v - a.v; });
+        ol.innerHTML = Q.map(function (q) { return '<li data-t="' + q.t.replace(/"/g, '&quot;') + '"><button type="button" aria-pressed="' + q.me + '" aria-label="Voter pour : ' + q.t.replace(/"/g, '&quot;') + '">▲<b>' + q.v + '</b></button><span>' + q.t + '</span></li>'; }).join('');
+        ol.querySelectorAll('li').forEach(function (li, i) { var y = first[li.dataset.t]; if (y !== undefined && !U.reduced) { var d = y - li.getBoundingClientRect().top; if (d) li.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.2,.8,.2,1)' }); } li.querySelector('button').addEventListener('click', function () { var q = Q.filter(function (x) { return x.t === li.dataset.t; })[0]; q.me = !q.me; q.v += q.me ? 1 : -1; draw(); }); });
+      };
+      f.addEventListener('submit', function (e) { e.preventDefault(); var t = f.querySelector('input').value.trim(); if (!t) return; Q.push({ t: t, v: 0, me: false }); f.reset(); draw(); });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
