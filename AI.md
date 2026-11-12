@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1231<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1232<!-- /total --> effets.
 
 ## Règles
 
@@ -1042,6 +1042,7 @@ La bibliothèque contient <!-- total -->1231<!-- /total --> effets.
 | `org-chart` | Navigation | Un organigramme fait pousser ses branches depuis la direction, et déplie chaque équipe à la demande |
 | `decision-tree` | Navigation | Des questions oui/non s'enchaînent jusqu'à une recommandation, le chemin parcouru restant visible |
 | `value-chain` | Navigation | Une chaîne de valeur s'emboîte en chevrons, et chaque maillon choisi livre son détail |
+| `first-week` | Navigation | La première semaine d'une recrue se parcourt jour par jour, chaque jour avec ses activités |
 | `scanlines` | Ambiance | Des lignes d'écran cathodique et un balayage lumineux passent sur un visuel, avec un léger scintillement |
 | `dot-grid` | Ambiance | Une trame de points recouvre le fond ; autour du curseur, les points grossissent et prennent la couleur d'accent |
 | `grain` | Ambiance | Un grain de pellicule animé recouvre le contenu, comme un film argentique |

@@ -60,4 +60,14 @@
       run();
     }
   });
+
+  // La première semaine d'une nouvelle recrue, jour par jour
+  FX.register('first-week', {
+    setup: function (el) {
+      var W = JSON.parse(el.dataset.fxData || '[["Lun","Accueil, café d\'équipe, remise du matériel"],["Mar","Présentation des projets, déjeuner avec le binôme"],["Mer","Formation aux outils"],["Jeu","Première mission accompagnée"],["Ven","Point d\'étonnement avec la manager"]]'), k = U.num(el, 'fxDay', 0);
+      el.innerHTML = '<div class="fx-fwk" role="tablist" aria-label="Jours"></div><div class="fx-fwk-p" role="tabpanel" aria-live="polite"></div>';
+      var g = el.querySelector('.fx-fwk'), p = el.querySelector('.fx-fwk-p');
+      W.forEach(function (w, i) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = w[0]; b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x, j) { x.setAttribute('aria-selected', x === b); x.classList.toggle('fx-past', j < i); }); p.innerHTML = '<b>Jour ' + (i + 1) + '</b><ul>' + w[1].split(', ').map(function (a, j) { return '<li style="--fx-i:' + j + '">' + a + '</li>'; }).join('') + '</ul>'; }); if (i === k) b.click(); });
+    }
+  });
 })(window.FX);

@@ -13030,6 +13030,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="skills-match"] input { accent-color: var(--fx-up, #2eaf63); }
 [data-fx="skills-match"] input:not(:checked) + * { opacity: .6; }
 
+/* first-week : la première semaine */
+[data-fx="first-week"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="first-week"] .fx-fwk { display: flex; justify-content: space-between; position: relative; }
+[data-fx="first-week"] .fx-fwk::before { content: ''; position: absolute; left: 14px; right: 14px; top: 50%; height: 2px; background: color-mix(in srgb, currentColor 18%, transparent); }
+[data-fx="first-week"] [role="tab"] { position: relative; width: 32px; height: 32px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: var(--fx-bg, #fff); color: #222; font: 800 9px system-ui, sans-serif; cursor: pointer; transition: transform .25s var(--fx-ease-spring), background .25s; }
+[data-fx="first-week"] .fx-past { background: color-mix(in srgb, var(--fx-accent) 35%, var(--fx-bg, #fff)); border-color: var(--fx-accent); }
+[data-fx="first-week"] [aria-selected="true"] { background: var(--fx-accent); border-color: var(--fx-accent); color: #fff; transform: scale(1.15); }
+[data-fx="first-week"] .fx-fwk-p { padding: 7px 9px; border-radius: 8px; background: color-mix(in srgb, currentColor 6%, transparent); }
+[data-fx="first-week"] .fx-fwk-p ul { margin: 3px 0 0; padding-left: 14px; }
+[data-fx="first-week"] .fx-fwk-p li { animation: fx-week-in .3s var(--fx-ease-out) calc(var(--fx-i) * 80ms) backwards; }
+@keyframes fx-week-in { from { opacity: 0; transform: translateX(-6px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

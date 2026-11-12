@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="skills-match" data-fx-items="JavaScript:1|Anglais:0"></div>',
     '<div data-fx="skills-match" style="color:var(--ink)"></div>',
     { a11y: 'Cases à cocher étiquetées, taux annoncé.' }),
+  E('first-week', 'Navigation',
+    'La première semaine d\'une recrue se parcourt jour par jour, chaque jour avec ses activités.',
+    'Arriver le lundi en sachant ce qui nous attend.',
+    '- `data-fx-data` : JSON `[[jour, "activité, activité"], …]`\n- `data-fx-day` : jour affiché au départ (0)',
+    'Onboarding, livrets d\'accueil, intranets, écoles.',
+    'De surcharger la semaine : laissez du temps pour souffler.',
+    '<div data-fx="first-week"></div>',
+    '<div data-fx="first-week" style="color:var(--ink)"></div>',
+    { a11y: 'Onglets `aria-selected`, activités en liste annoncée.' }),
 ];
