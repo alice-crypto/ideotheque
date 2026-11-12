@@ -92,4 +92,15 @@
       el.querySelectorAll('.fx-rkm-g button').forEach(function (b, i) { b.addEventListener('click', function () { var r = R[i], s = r[2] * r[3]; o.innerHTML = '<b>' + r[0] + '</b> ' + r[1] + ' · criticité ' + s + ' (' + (s >= 15 ? 'élevée' : s >= 8 ? 'moyenne' : 'faible') + ')'; }); });
     }
   });
+
+  // Une carte des parties prenantes : influence × intérêt
+  FX.register('stakeholder-map', {
+    setup: function (el) {
+      var Q = [['Surveiller', 'faible influence, faible intérêt'], ['Informer', 'faible influence, fort intérêt'], ['Satisfaire', 'forte influence, faible intérêt'], ['Impliquer', 'forte influence, fort intérêt']], S = (el.dataset.fxItems || 'Élus:3|Riverains:1|Commerçants:3|Presse:2|Agents:1').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1]]; });
+      el.innerHTML = '<div class="fx-skm">' + [2, 3, 0, 1].map(function (q) { return '<div data-q="' + q + '"><b>' + Q[q][0] + '</b></div>'; }).join('') + '</div><p aria-live="polite">Touchez une partie prenante pour la déplacer</p>';
+      var p = el.querySelector('p');
+      var place = function (s, b) { el.querySelector('[data-q="' + s[1] + '"]').appendChild(b); b.setAttribute('aria-label', s[0] + ' : ' + Q[s[1]][0].toLowerCase() + ' (' + Q[s[1]][1] + ')'); };
+      S.forEach(function (s) { var b = document.createElement('button'); b.type = 'button'; b.textContent = s[0]; place(s, b); b.addEventListener('click', function () { s[1] = (s[1] + 1) % 4; b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); place(s, b); b.focus(); p.innerHTML = '<b>' + s[0] + '</b> → ' + Q[s[1]][0] + ' (' + Q[s[1]][1] + ')'; }); });
+    }
+  });
 })(window.FX);
