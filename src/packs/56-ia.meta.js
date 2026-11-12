@@ -57,4 +57,13 @@ module.exports = [
     '<span data-fx="ai-disclosure" data-fx-level="mixte"></span>',
     '<span data-fx="ai-disclosure" style="color:var(--ink)"></span>',
     { a11y: 'Bouton `aria-expanded` relié à son explication.' }),
+  E('answer-citations', 'Texte',
+    'Chaque affirmation d\'une réponse porte un renvoi numéroté qui allume sa source au survol.',
+    'Vérifier d\'où vient l\'information, d\'un geste.',
+    '- `data-fx-items` : sources séparées par `|`',
+    'Moteurs de réponse, assistants documentaires, articles de vulgarisation.',
+    'D\'afficher des renvois vers des sources qui ne disent pas ce qui est affirmé.',
+    '<div data-fx="answer-citations"></div>',
+    '<div data-fx="answer-citations" style="color:var(--ink)"></div>',
+    { a11y: 'Renvois en boutons qui déplacent le focus vers la source.' }),
 ];

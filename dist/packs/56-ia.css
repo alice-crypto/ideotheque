@@ -61,3 +61,13 @@
 [data-fx="ai-disclosure"] p { margin: 0; padding: 6px 8px; border-left: 3px solid var(--fx-c); background: color-mix(in srgb, currentColor 5%, transparent); animation: fx-disclose-open .3s var(--fx-ease-out); }
 @keyframes fx-disclose-twinkle { 50% { transform: rotate(90deg) scale(1.4); } }
 @keyframes fx-disclose-open { from { opacity: 0; transform: translateY(-4px); } }
+
+/* answer-citations : une réponse sourcée */
+[data-fx="answer-citations"] { width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="answer-citations"] p { margin: 0 0 6px; line-height: 1.55; }
+[data-fx="answer-citations"] sup button { min-width: 15px; height: 15px; padding: 0 3px; border: 0; border-radius: 4px; background: color-mix(in srgb, var(--fx-accent) 25%, transparent); color: inherit; font: 700 9px system-ui, sans-serif; cursor: pointer; transition: background .2s; }
+[data-fx="answer-citations"] sup .fx-on { background: var(--fx-accent); color: #fff; }
+[data-fx="answer-citations"] ol { display: grid; gap: 2px; margin: 0; padding-left: 16px; font-size: 10px; }
+[data-fx="answer-citations"] ol li { padding: 2px 4px; border-radius: 4px; outline: none; transition: background .2s; }
+[data-fx="answer-citations"] ol .fx-on, [data-fx="answer-citations"] ol li:focus { background: color-mix(in srgb, var(--fx-accent) 20%, transparent); }
+[data-fx="answer-citations"] ol a { color: inherit; }

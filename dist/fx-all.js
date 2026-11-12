@@ -22485,6 +22485,16 @@
       b.addEventListener('click', function () { var o = p.hidden; p.hidden = !o; b.setAttribute('aria-expanded', o); });
     }
   });
+
+  // Une réponse dont chaque phrase renvoie à sa source
+  FX.register('answer-citations', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Guide du jardinier (fictif)|Fiche horticole régionale (fictive)').split('|');
+      el.innerHTML = '<p>Le basilic aime la chaleur <sup><button type="button" data-s="0">1</button></sup> et craint le gel dès 5 °C <sup><button type="button" data-s="1">2</button></sup>. Pincer les fleurs prolonge la récolte <sup><button type="button" data-s="0">1</button></sup>.</p><ol>' + S.map(function (s, i) { return '<li data-s="' + i + '" tabindex="-1"><a href="#">' + s + '</a></li>'; }).join('') + '</ol>';
+      var L = el.querySelectorAll('ol li');
+      el.querySelectorAll('sup button').forEach(function (b) { var on = function (v) { L[+b.dataset.s].classList.toggle('fx-on', v); b.classList.toggle('fx-on', v); }; b.addEventListener('mouseenter', function () { on(true); }); b.addEventListener('mouseleave', function () { on(false); }); b.addEventListener('focus', function () { on(true); }); b.addEventListener('blur', function () { on(false); }); b.addEventListener('click', function () { L[+b.dataset.s].focus(); }); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
