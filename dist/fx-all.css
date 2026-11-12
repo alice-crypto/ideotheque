@@ -14117,6 +14117,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="severity-badge"] p { font-weight: 700; font-size: 11px; }
 [data-fx="severity-badge"] small { opacity: .7; }
 
+/* backup-rule : la règle 3-2-1 */
+[data-fx="backup-rule"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="backup-rule"] ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+[data-fx="backup-rule"] label { display: flex; gap: 5px; align-items: center; cursor: pointer; }
+[data-fx="backup-rule"] input { accent-color: var(--fx-accent); }
+[data-fx="backup-rule"] .fx-bkr2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
+[data-fx="backup-rule"] .fx-bkr2 li { display: grid; justify-items: center; padding: 5px 2px; border-radius: 8px; background: color-mix(in srgb, currentColor 7%, transparent); opacity: .5; transition: opacity .3s, background .3s; }
+[data-fx="backup-rule"] .fx-bkr2 b { font: 900 22px system-ui, sans-serif; }
+[data-fx="backup-rule"] .fx-bkr2 .fx-ok { opacity: 1; background: color-mix(in srgb, var(--fx-up, #2eaf63) 22%, transparent); animation: fx-backup-on .4s var(--fx-ease-spring); }
+[data-fx="backup-rule"] p { margin: 0; font-weight: 700; }
+[data-fx="backup-rule"].fx-all p { color: var(--fx-up, #2eaf63); }
+@keyframes fx-backup-on { 50% { transform: scale(1.1); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

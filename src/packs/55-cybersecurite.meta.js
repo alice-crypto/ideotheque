@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="severity-badge" data-fx-score="7.8"></div>',
     '<div data-fx="severity-badge" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Score et niveau écrits en mots, action en texte.' }),
+  E('backup-rule', 'Présentation',
+    'On coche ses sauvegardes ; les trois chiffres de la règle 3-2-1 s\'allument quand elle est respectée.',
+    'Dormir tranquille, même si le disque lâche.',
+    'Aucun réglage. Supports décrits dans le code.',
+    'Sensibilisation, petites entreprises, associations, particuliers.',
+    'D\'oublier de tester la restauration : une sauvegarde jamais testée n\'en est pas une.',
+    '<div data-fx="backup-rule"></div>',
+    '<div data-fx="backup-rule" style="color:var(--ink)"></div>',
+    { a11y: 'Cases étiquetées, conditions manquantes écrites et annoncées.' }),
 ];

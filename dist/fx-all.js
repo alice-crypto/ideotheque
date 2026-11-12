@@ -22267,6 +22267,18 @@
       el.innerHTML = '<b>' + String(s).replace('.', ',') + '</b><span>' + L[0] + '</span><div class="fx-svb"><i></i></div><p>' + (el.dataset.fxTitle || 'Injection dans le formulaire de recherche') + '</p><small>' + (el.dataset.fxAction || 'Corrigé dans la version 2.4.8 : mettez à jour.') + ' Bulletin fictif.</small>';
     }
   });
+
+  // La règle 3-2-1 des sauvegardes, vérifiée
+  FX.register('backup-rule', {
+    setup: function (el) {
+      var B = [['Ordinateur', 'disque', 0, 1], ['Disque externe', 'externe', 0, 1], ['Nuage', 'nuage', 1, 0], ['Clé USB au bureau', 'clé', 1, 0]];
+      el.innerHTML = '<ul>' + B.map(function (b, i) { return '<li><label><input type="checkbox"' + (b[3] ? ' checked' : '') + ' data-i="' + i + '"> ' + b[0] + '</label></li>'; }).join('') + '</ul><ol class="fx-bkr2"><li data-r="3"><b>3</b> copies</li><li data-r="2"><b>2</b> supports</li><li data-r="1"><b>1</b> hors site</li></ol><p aria-live="polite"></p>';
+      var I = el.querySelectorAll('input'), R = el.querySelectorAll('.fx-bkr2 li'), p = el.querySelector('p');
+      var run = function () { var on = [].filter.call(I, function (x) { return x.checked; }).map(function (x) { return B[+x.dataset.i]; }), ok = [on.length >= 3, on.map(function (b) { return b[1]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).length >= 2, on.some(function (b) { return b[2]; })]; R.forEach(function (r, i) { r.classList.toggle('fx-ok', ok[i]); }); var all = ok.every(Boolean); p.textContent = all ? '✓ Règle 3-2-1 respectée.' : 'Il manque : ' + ['trois copies', 'deux supports différents', 'une copie hors site'].filter(function (t, i) { return !ok[i]; }).join(', ') + '.'; el.classList.toggle('fx-all', all); };
+      I.forEach(function (x) { x.addEventListener('change', run); });
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
