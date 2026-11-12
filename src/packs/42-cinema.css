@@ -74,13 +74,13 @@
 /* film-leader : une amorce de pellicule */
 [data-fx="film-leader"] { position: relative; display: grid; width: var(--fx-w, 200px); height: 130px; overflow: hidden; }
 [data-fx="film-leader"] .fx-fl2 { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(transparent 49.5%, #0007 49.5% 50.5%, transparent 50.5%), linear-gradient(90deg, transparent 49.5%, #0007 49.5% 50.5%, transparent 50.5%), radial-gradient(circle, transparent 38%, #0008 38% 39%, transparent 39% 45%, #0008 45% 46%, transparent 46%), #a59e8d; filter: sepia(.4); z-index: 1; transition: opacity .3s; }
-[data-fx="film-leader"] .fx-fl2 i { position: absolute; inset: 0; background: conic-gradient(#0005 0 var(--fx-a, 0deg), transparent 0); }
+[data-fx="film-leader"] .fx-fl2 i { position: absolute; inset: 0; background: conic-gradient(#0005 0 var(--fx-leader-a, 0deg), transparent 0); }
 [data-fx="film-leader"] .fx-go i { animation: fx-leader-sweep .52s linear; }
 [data-fx="film-leader"] b { position: relative; font: 800 64px Georgia, serif; color: #1b1b1b; }
 [data-fx="film-leader"].fx-done .fx-fl2 { opacity: 0; pointer-events: none; }
 [data-fx="film-leader"] .fx-fl2-c { display: grid; place-items: center; font-weight: 800; }
-@property --fx-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes fx-leader-sweep { from { --fx-a: 0deg; } to { --fx-a: 360deg; } }
+@property --fx-leader-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes fx-leader-sweep { from { --fx-leader-a: 0deg; } to { --fx-leader-a: 360deg; } }
 
 /* popcorn-pop : un cornet de pop-corn */
 [data-fx="popcorn-pop"] { display: grid; gap: 5px; justify-items: center; font-size: 12px; }
