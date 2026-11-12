@@ -12598,6 +12598,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="notice-period"] small { opacity: .55; font-size: 9px; }
 @keyframes fx-notice-turn { from { transform: perspective(400px) rotateX(-60deg); opacity: .3; } }
 
+/* privacy-label : une étiquette de confidentialité */
+[data-fx="privacy-label"] { display: grid; width: min(100%, var(--fx-w, 220px)); padding: 6px 8px; border: 2px solid currentColor; font-size: 10px; box-sizing: border-box; }
+[data-fx="privacy-label"] .fx-pvl-h { padding-bottom: 3px; border-bottom: 6px solid currentColor; font: 900 16px/1.1 system-ui, sans-serif; }
+[data-fx="privacy-label"] div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px solid currentColor; opacity: 0; transition: opacity .3s calc(var(--fx-i) * 100ms + 150ms); }
+.fx-in[data-fx="privacy-label"] div { opacity: 1; }
+[data-fx="privacy-label"] dt { font-weight: 800; }
+[data-fx="privacy-label"] dd { margin: 0; text-align: right; }
+[data-fx="privacy-label"] small { padding-top: 3px; opacity: .6; font-size: 8px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

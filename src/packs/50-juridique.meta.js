@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="notice-period"></div>',
     '<div data-fx="notice-period" style="color:var(--ink)"></div>',
     { a11y: 'Champ date étiqueté, groupe radio nommé, résultat annoncé.' }),
+  E('privacy-label', 'Présentation',
+    'Une étiquette résume les données collectées, leurs usages, leur partage et leur conservation.',
+    'Lire une politique de confidentialité comme une étiquette d\'emballage.',
+    '- `data-fx-data` : JSON `[[rubrique, contenu], …]`',
+    'Applications, boutiques en ligne, services publics, associations.',
+    'D\'en faire l\'unique information : la politique complète doit rester accessible.',
+    '<div data-fx="privacy-label"></div>',
+    '<div data-fx="privacy-label" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Région nommée, rubriques en paires terme-définition.' }),
 ];

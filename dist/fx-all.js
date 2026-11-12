@@ -20788,6 +20788,16 @@
       run();
     }
   });
+
+  // Une étiquette de confidentialité, comme sur un emballage
+  FX.register('privacy-label', {
+    entrance: true,
+    setup: function (el) {
+      var R = JSON.parse(el.dataset.fxData || '[["Collectées","E-mail, commandes"],["Utilisées pour","Livraison, service client"],["Vendues","Jamais"],["Conservées","3 ans"]]');
+      el.innerHTML = '<b class="fx-pvl-h">Vos données en bref</b>' + R.map(function (r, i) { return '<div style="--fx-i:' + i + '"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '<small>Étiquette fictive</small>';
+      el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Vos données en bref');
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
