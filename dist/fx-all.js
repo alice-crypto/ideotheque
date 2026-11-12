@@ -20895,6 +20895,20 @@
       el.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { var u = b.nextElementSibling, o = u.hidden; u.hidden = !o; b.setAttribute('aria-expanded', o); }); });
     }
   });
+
+  // Une matrice des responsabilités, vérifiée en direct
+  FX.register('raci-matrix', {
+    setup: function (el) {
+      var P = ['Lou', 'Noé', 'Sami'], T = JSON.parse(el.dataset.fxData || '[["Cadrage","ARC"],["Maquettes","CRI"],["Développement","IAR"],["Recette","AC "]]'), R = ['', 'R', 'A', 'C', 'I'], N = { R: 'Réalise', A: 'Approuve', C: 'Consulté', I: 'Informé', '': 'aucun rôle' };
+      var h = '<table><thead><tr><th></th>' + P.map(function (p) { return '<th>' + p + '</th>'; }).join('') + '</tr></thead><tbody>';
+      T.forEach(function (t, i) { h += '<tr><th>' + t[0] + '</th>' + P.map(function (p, j) { var v = (t[1][j] || '').trim(); return '<td><button type="button" data-v="' + v + '" aria-label="' + t[0] + ', ' + p + ' : ' + N[v] + '">' + v + '</button></td>'; }).join('') + '</tr>'; });
+      el.innerHTML = h + '</tbody></table><p aria-live="polite"></p>';
+      var p = el.querySelector('p');
+      var check = function () { var bad = []; el.querySelectorAll('tbody tr').forEach(function (tr) { var a = tr.querySelectorAll('[data-v="A"]').length; tr.classList.toggle('fx-bad', a !== 1); if (a !== 1) bad.push(tr.firstChild.textContent); }); p.textContent = bad.length ? '⚠ Un seul « A » par tâche : ' + bad.join(', ') : '✓ Chaque tâche a un seul responsable final.'; el.classList.toggle('fx-err', !!bad.length); };
+      el.querySelectorAll('td button').forEach(function (b) { b.addEventListener('click', function () { var v = R[(R.indexOf(b.dataset.v) + 1) % R.length], tr = b.closest('tr'), j = [].indexOf.call(tr.querySelectorAll('button'), b); b.dataset.v = v; b.textContent = v; b.setAttribute('aria-label', tr.firstChild.textContent + ', ' + P[j] + ' : ' + N[v]); b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); check(); }); });
+      check();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="org-chart"></div>',
     '<div data-fx="org-chart" style="color:var(--ink)"></div>',
     { a11y: 'Services en boutons `aria-expanded`, équipes en listes imbriquées.' }),
+  E('raci-matrix', 'Micro-interaction',
+    'Une matrice des responsabilités se remplit au clic, et vérifie qu\'il y a un seul responsable final par tâche.',
+    'Plus jamais « je croyais que c\'était toi ».',
+    '- `data-fx-data` : JSON `[[tâche, "rôles par personne"], …]`',
+    'Gestion de projet, conseil en organisation, ateliers de cadrage.',
+    'D\'en faire un outil de reproche : c\'est un outil de clarification.',
+    '<div data-fx="raci-matrix"></div>',
+    '<div data-fx="raci-matrix" style="color:var(--ink)"></div>',
+    { a11y: 'Vrai tableau, chaque case est un bouton nommé avec la tâche, la personne et le rôle en mots.' }),
 ];
