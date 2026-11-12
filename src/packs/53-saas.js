@@ -146,4 +146,18 @@
       b.addEventListener('click', function () { p.textContent = L.length + ' invitation' + (L.length > 1 ? 's' : '') + ' envoyée' + (L.length > 1 ? 's' : '') + ' en tant que « ' + sel.value + ' » (démonstration).'; L = []; draw(); });
     }
   });
+
+  // Passer d'un espace de travail à l'autre
+  FX.register('workspace-switcher', {
+    setup: function (el) {
+      var W = (el.dataset.fxItems || 'Atelier Sel:#ff6a3d:12|Club Voile:#2d6fd2:4|Perso:#2eaf63:1').split('|').map(function (r) { return r.split(':'); }), k = 0, id = 'fxws' + Math.floor(U.rand(1e5, 1e6));
+      el.innerHTML = '<button type="button" class="fx-wss" aria-haspopup="listbox" aria-expanded="false" aria-controls="' + id + '"></button><ul role="listbox" id="' + id + '" hidden></ul>';
+      var b = el.querySelector('.fx-wss'), ul = el.querySelector('ul');
+      var item = function (w) { return '<i style="background:' + w[1] + '">' + w[0][0] + '</i><span><b>' + w[0] + '</b><small>' + w[2] + ' membre' + (w[2] > 1 ? 's' : '') + '</small></span>'; };
+      var open = function (o) { ul.hidden = !o; b.setAttribute('aria-expanded', o); if (o) ul.querySelector('[aria-selected="true"]').focus(); };
+      var draw = function () { b.innerHTML = item(W[k]) + '<em aria-hidden="true">⌄</em>'; ul.innerHTML = W.map(function (w, i) { return '<li role="option" tabindex="-1" aria-selected="' + (i === k) + '">' + item(w) + '</li>'; }).join(''); ul.querySelectorAll('li').forEach(function (li, i) { li.addEventListener('click', function () { k = i; draw(); open(false); b.focus(); b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); }); li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.click(); } if (e.key === 'ArrowDown' && li.nextSibling) li.nextSibling.focus(); if (e.key === 'ArrowUp' && li.previousSibling) li.previousSibling.focus(); if (e.key === 'Escape') { open(false); b.focus(); } }); }); };
+      b.addEventListener('click', function () { open(ul.hidden); });
+      draw();
+    }
+  });
 })(window.FX);
