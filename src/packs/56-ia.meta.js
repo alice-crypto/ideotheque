@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="ocr-scan" data-fx-items="TOTAL 3,60 €"></div>',
     '<div data-fx="ocr-scan" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Le texte extrait est annoncé une fois complet ; le ticket reste lisible.' }),
+  E('smart-replies', 'Micro-interaction',
+    'Des réponses rapides éclosent sous le message reçu ; un toucher les insère dans le champ, à relire avant envoi.',
+    'Répondre vite, sans perdre sa voix.',
+    '- `data-fx-message`, `data-fx-items` : suggestions séparées par `|`',
+    'Messageries, service client, applications d\'équipe.',
+    'D\'envoyer une suggestion sans laisser la personne la relire.',
+    '<div data-fx="smart-replies" data-fx-message="On se retrouve à 18 h ?"></div>',
+    '<div data-fx="smart-replies" style="color:var(--ink)"></div>',
+    { a11y: 'Suggestions en boutons, champ et bouton d\'envoi nommés.' }),
 ];
