@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="crowd-level" data-fx-open="10"></div>',
     '<div data-fx="crowd-level" data-fx-now="14" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Conseil écrit en clair, niveau de chaque heure dans l\'info-bulle.' }),
+  E('zoom-detail', 'Image',
+    'Une œuvre s\'agrandit au curseur ou à la molette, et se parcourt en la faisant glisser.',
+    'Approcher son nez de la toile, sans alarme qui sonne.',
+    'Aucun réglage. Utilise l\'image de l\'élément, ou une composition fictive.',
+    'Collections numérisées, archives, cartes anciennes, catalogues.',
+    'D\'agrandir une image basse définition : le flou ruine l\'expérience.',
+    '<div data-fx="zoom-detail"><img src="…" alt="…"></div>',
+    '<div data-fx="zoom-detail"><img src="assets/wave.svg" alt="Des vagues au lever du jour"></div>',
+    { a11y: 'Curseur de zoom nommé, vue focalisable et déplaçable aux flèches ; l\'image garde son texte alternatif.' }),
 ];

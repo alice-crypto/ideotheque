@@ -19987,6 +19987,24 @@
       el.innerHTML = '<div class="fx-cwl">' + V.map(function (v, i) { var h = h0 + i; return '<div class="' + (h === now ? 'fx-now' : '') + '" style="--fx-v:' + v / 100 + ';--fx-i:' + i + '" title="' + h + ' h : ' + (v < 40 ? 'calme' : v < 70 ? 'modéré' : 'chargé') + '"><i></i><span>' + h + '</span></div>'; }).join('') + '</div><p>Moment le plus calme : <b>' + (h0 + best) + ' h</b></p><small>Affluence habituelle, données fictives</small>';
     }
   });
+
+  // Zoomer dans une œuvre et s'y promener
+  FX.register('zoom-detail', {
+    setup: function (el) {
+      var v = U.make('div', 'fx-zmd-v', el), img = el.querySelector('img') || U.make('div', 'fx-zmd-a', el), r = document.createElement('input'), z = 1, x = 0, y = 0, drag = null;
+      v.appendChild(img); v.tabIndex = 0; v.setAttribute('aria-label', 'Vue agrandissable, flèches pour se déplacer');
+      r.type = 'range'; r.min = 1; r.max = 4; r.step = .1; r.value = 1; r.setAttribute('aria-label', 'Zoom');
+      el.appendChild(r);
+      var put = function () { var m = (z - 1) / (2 * z) * 100; x = U.clamp(x, -m, m); y = U.clamp(y, -m, m); img.style.transform = 'scale(' + z + ') translate(' + x + '%,' + y + '%)'; v.style.cursor = z > 1 ? 'grab' : 'zoom-in'; };
+      r.addEventListener('input', function () { z = +r.value; put(); });
+      v.addEventListener('wheel', function (e) { e.preventDefault(); z = U.clamp(z - e.deltaY * .002, 1, 4); r.value = z; put(); }, { passive: false });
+      v.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY, x, y]; v.setPointerCapture(e.pointerId); });
+      v.addEventListener('pointermove', function (e) { if (!drag) return; var R = v.getBoundingClientRect(); x = drag[2] + (e.clientX - drag[0]) / R.width * 100 / z; y = drag[3] + (e.clientY - drag[1]) / R.height * 100 / z; put(); });
+      v.addEventListener('pointerup', function () { drag = null; });
+      v.addEventListener('keydown', function (e) { var d = { ArrowLeft: [5, 0], ArrowRight: [-5, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key]; if (d) { e.preventDefault(); x += d[0] / z; y += d[1] / z; put(); } });
+      put();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
