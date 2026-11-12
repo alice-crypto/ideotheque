@@ -145,4 +145,13 @@
       el.innerHTML = '<div class="fx-gdf-i">' + c + '</div>' + [0, 1, 2, 3].map(function (i) { return '<i class="fx-gdf-o" style="--fx-i:' + i + '" aria-hidden="true"></i>'; }).join('');
     }
   });
+
+  // La provenance d'une œuvre, avec ses lacunes assumées
+  FX.register('provenance-trail', {
+    entrance: true,
+    setup: function (el) {
+      var P = (el.dataset.fxItems || '1890:Atelier de l\'artiste|1902:Collection privée, Lyon|?:Lacune documentaire|1951:Vente publique, Paris|1978:Acquisition par le musée').split('|').map(function (r) { var i = r.indexOf(':'); return [r.slice(0, i), r.slice(i + 1)]; });
+      el.innerHTML = '<ol>' + P.map(function (p, i) { return '<li class="' + (p[0] === '?' ? 'fx-gap' : '') + '" style="--fx-i:' + i + '"><time>' + (p[0] === '?' ? '?' : p[0]) + '</time><span>' + p[1] + '</span></li>'; }).join('') + '</ol><small>Historique fictif</small>';
+    }
+  });
 })(window.FX);
