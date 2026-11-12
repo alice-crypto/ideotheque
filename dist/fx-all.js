@@ -21298,6 +21298,17 @@
     },
     trigger: function (el) { el._fxSet(el.querySelectorAll('.fx-done').length + 1); }
   });
+
+  // Un parcours de formation, module après module
+  FX.register('training-path', {
+    setup: function (el) {
+      var M = (el.dataset.fxItems || 'Bienvenue:1|Sécurité:1|Outils:0|Relation client:0|Cas pratique:0').split('|').map(function (r) { var p = r.split(':'); return [p[0], p[1] === '1']; });
+      el.innerHTML = '<ol></ol><p aria-live="polite"></p>';
+      var ol = el.querySelector('ol'), p = el.querySelector('p');
+      var draw = function () { var n = M.filter(function (m) { return m[1]; }).length, nx = M.findIndex(function (m) { return !m[1]; }); ol.innerHTML = M.map(function (m, i) { return '<li class="' + (m[1] ? 'fx-done' : i === nx ? 'fx-next' : '') + '"><button type="button"' + (i > nx && nx >= 0 ? ' disabled' : '') + ' aria-pressed="' + m[1] + '"><i aria-hidden="true">' + (m[1] ? '✓' : i + 1) + '</i>' + m[0] + '</button></li>'; }).join(''); p.innerHTML = n === M.length ? '🏅 Badge « Prêt·e à démarrer » obtenu !' : n + ' module' + (n > 1 ? 's' : '') + ' sur ' + M.length + ' · prochain : <b>' + M[nx][0] + '</b>'; ol.querySelectorAll('button').forEach(function (b, i) { b.addEventListener('click', function () { M[i][1] = !M[i][1]; if (!M[i][1]) for (var j = i + 1; j < M.length; j++) M[j][1] = false; draw(); }); }); };
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -210,3 +210,16 @@
 [data-fx="referral-reward"].fx-won .fx-rfr { background: color-mix(in srgb, #ffd166 35%, transparent); animation: fx-referral-gift .6s var(--fx-ease-spring); }
 @keyframes fx-referral-tick { from { transform: scale(0); } }
 @keyframes fx-referral-gift { 30% { transform: scale(1.06) rotate(-2deg); } 60% { transform: scale(.98) rotate(1deg); } }
+
+/* training-path : un parcours de formation */
+[data-fx="training-path"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 210px)); font-size: 10px; }
+[data-fx="training-path"] ol { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="training-path"] li:nth-child(even) { padding-left: 34px; }
+[data-fx="training-path"] li button { display: flex; gap: 6px; align-items: center; padding: 2px 8px 2px 2px; border: 0; border-radius: 99px; background: color-mix(in srgb, currentColor 7%, transparent); color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="training-path"] li i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, currentColor 18%, transparent); font-style: normal; font-weight: 900; }
+[data-fx="training-path"] .fx-done i { background: var(--fx-up, #2eaf63); color: #fff; }
+[data-fx="training-path"] .fx-next i { background: var(--fx-accent); color: #fff; animation: fx-training-next 1.5s infinite; }
+[data-fx="training-path"] li button:disabled { opacity: .45; cursor: not-allowed; }
+[data-fx="training-path"] li button:disabled i::after { content: '🔒'; position: absolute; font-size: 7px; transform: translate(9px, 8px); }
+[data-fx="training-path"] p { margin: 0; }
+@keyframes fx-training-next { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--fx-accent) 30%, transparent); } }

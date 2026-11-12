@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="referral-reward" data-fx-name="Sacha" data-fx-step="1"></div>',
     '<div data-fx="referral-reward" style="color:var(--ink)"></div>',
     { trigger: 'Étape suivante', a11y: 'Liste ordonnée, état de la prime annoncé.' }),
+  E('training-path', 'Navigation',
+    'Un parcours de formation en zigzag marque les modules terminés, fait pulser le prochain et délivre un badge à la fin.',
+    'Progresser à son rythme, étape par étape.',
+    '- `data-fx-items` : « module:0 ou 1 » séparés par `|`',
+    'Formation interne, onboarding, écoles, associations.',
+    'De bloquer tous les modules : certains peuvent être suivis dans le désordre.',
+    '<div data-fx="training-path" data-fx-items="Bienvenue:1|Outils:0"></div>',
+    '<div data-fx="training-path" style="color:var(--ink)"></div>',
+    { a11y: 'Modules en boutons `aria-pressed`, modules verrouillés désactivés, avancement annoncé.' }),
 ];
