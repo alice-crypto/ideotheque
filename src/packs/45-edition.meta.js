@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="dedication-ink" data-fx-text="Pour Lou,|en souvenir du phare.|Camille"></div>',
     '<div data-fx="dedication-ink"></div>',
     { trigger: 'Rejouer', a11y: 'Image nommée avec le texte complet de la dédicace.' }),
+  E('book-stack', 'Entrée',
+    'Des livres tombent l\'un après l\'autre pour former une pile de nouveautés.',
+    'La table des nouveautés à l\'entrée de la librairie.',
+    '- `data-fx-items` : « titre:couleur » séparés par `|`',
+    'Librairies, éditeurs, sélections de lecture.',
+    'Une pile trop haute : au-delà de six ou sept livres, la pile devient illisible.',
+    '<div data-fx="book-stack" data-fx-items="Titre:#1f4e79|Titre:#8c2f39"></div>',
+    '<div data-fx="book-stack"></div>',
+    { trigger: 'Rejouer', a11y: 'Liste nommée ; les titres sont du vrai texte.' }),
 ];
