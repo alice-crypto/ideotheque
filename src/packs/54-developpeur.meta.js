@@ -219,4 +219,13 @@ module.exports = [
     '<div data-fx="perf-race" data-fx-ams="840" data-fx-bms="95"></div>',
     '<div data-fx="perf-race" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Durées et facteur écrits en texte.' }),
+  E('env-vars', 'Micro-interaction',
+    'Des variables d\'environnement se listent et s\'éditent, les secrets masqués, avec le fichier généré.',
+    'Configurer un déploiement sans exposer une clé par erreur.',
+    'Aucun réglage. Valeurs fictives.',
+    'Consoles d\'hébergement, documentations de déploiement, outils internes.',
+    'D\'y saisir de vrais secrets : ils restent dans la page.',
+    '<div data-fx="env-vars"></div>',
+    '<div data-fx="env-vars" style="color:var(--ink)"></div>',
+    { a11y: 'Champs nommés, bascule « secret » en bouton `aria-pressed`.' }),
 ];

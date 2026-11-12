@@ -296,3 +296,15 @@
 [data-fx="perf-race"] > div b { grid-row: 1; grid-column: 2; font-variant-numeric: tabular-nums; }
 [data-fx="perf-race"] p { margin: 2px 0 0; }
 @keyframes fx-race-run { to { right: 0; } }
+
+/* env-vars : des variables d'environnement */
+[data-fx="env-vars"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="env-vars"] ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+[data-fx="env-vars"] li { display: grid; grid-template-columns: 1fr 1fr 22px; gap: 2px; animation: fx-env-in .3s var(--fx-ease-out); }
+[data-fx="env-vars"] input { min-width: 0; padding: 3px; font: 9px ui-monospace, monospace; }
+[data-fx="env-vars"] li button { padding: 0; border: 0; border-radius: 4px; background: none; font-size: 11px; cursor: pointer; opacity: .35; }
+[data-fx="env-vars"] li [aria-pressed="true"] { opacity: 1; background: color-mix(in srgb, var(--fx-warn, #e8930c) 25%, transparent); }
+[data-fx="env-vars"] .fx-env-a { display: flex; gap: 3px; }
+[data-fx="env-vars"] .fx-env-a button { padding: 2px 8px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="env-vars"] pre { margin: 0; padding: 6px; border-radius: 6px; background: #14141c; color: #9fe8c3; font: 9px/1.5 ui-monospace, monospace; animation: fx-env-in .3s var(--fx-ease-out); }
+@keyframes fx-env-in { from { opacity: 0; transform: translateY(-4px); } }

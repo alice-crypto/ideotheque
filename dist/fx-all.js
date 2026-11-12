@@ -22083,6 +22083,22 @@
       el.innerHTML = [A, B].map(function (x, i) { return '<div style="--fx-d:' + x[1] / M * 2 + 's"><span>' + x[0] + '</span><i></i><b>' + x[1] + ' ms</b></div>'; }).join('') + '<p>' + (A[1] > B[1] ? B[0] : A[0]) + ' est <b>' + (Math.max(A[1], B[1]) / Math.min(A[1], B[1])).toFixed(1).replace('.', ',') + ' fois plus rapide</b> · mesures fictives</p>';
     }
   });
+
+  // Des variables d'environnement, secrets masqués
+  FX.register('env-vars', {
+    setup: function (el) {
+      var V = [['NODE_ENV', 'production', false], ['API_URL', 'https://api.exemple.fr', false], ['API_KEY', 'demo_k3y_fictive_123', true]];
+      el.innerHTML = '<ul></ul><div class="fx-env-a"><button type="button" data-a="add">+ Variable</button><button type="button" data-a="exp">Voir le fichier</button></div><pre hidden></pre>';
+      var ul = el.querySelector('ul'), pre = el.querySelector('pre');
+      var draw = function () { ul.innerHTML = V.map(function (v, i) { return '<li><input aria-label="Nom" value="' + v[0] + '" data-i="' + i + '" data-k="0"><input aria-label="Valeur de ' + v[0] + '" type="' + (v[2] ? 'password' : 'text') + '" value="' + v[1] + '" data-i="' + i + '" data-k="1"><button type="button" data-i="' + i + '" aria-pressed="' + v[2] + '" aria-label="Secret">🔒</button></li>'; }).join(''); exp(); };
+      var exp = function () { pre.textContent = V.map(function (v) { return v[0] + '=' + (v[2] ? '••••••••' : v[1]); }).join('\n'); };
+      ul.addEventListener('input', function (e) { var t = e.target; V[+t.dataset.i][+t.dataset.k] = t.dataset.k === '0' ? t.value.toUpperCase().replace(/[^A-Z0-9_]/g, '_') : t.value; if (t.dataset.k === '0') t.value = V[+t.dataset.i][0]; exp(); });
+      ul.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; V[+b.dataset.i][2] = !V[+b.dataset.i][2]; draw(); });
+      el.querySelector('[data-a="add"]').addEventListener('click', function () { V.push(['NOUVELLE_VARIABLE', '', false]); draw(); ul.lastChild.querySelector('input').focus(); });
+      el.querySelector('[data-a="exp"]').addEventListener('click', function (e) { pre.hidden = !pre.hidden; e.target.textContent = pre.hidden ? 'Voir le fichier' : 'Masquer le fichier'; });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
