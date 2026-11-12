@@ -20256,6 +20256,14 @@
       el.querySelectorAll('.fx-agt-g button').forEach(function (x) { x.addEventListener('click', function () { x.setAttribute('aria-pressed', x.getAttribute('aria-pressed') !== 'true'); }); });
     }
   });
+
+  // La grille des intervenants, bio au survol
+  FX.register('speaker-grid', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Inès Faure:Climat côtier:Suit le recul des dunes depuis dix ans.|Noé Variel:Données ouvertes:Cartographe des marées.|Lou Berthe:Design:Dessine des outils pour les élus.|Sacha Ivel:Énergie:Ingénieure en éolien en mer.').split('|').map(function (r) { return r.split(':'); }), C = ['#ff6a3d', '#2d6fd2', '#2eaf63', '#6b4fa0'];
+      el.innerHTML = S.map(function (s, i) { var ini = s[0].split(' ').map(function (w) { return w[0]; }).join(''); return '<div class="fx-spg" tabindex="0" style="--fx-c:' + C[i % 4] + ';--fx-i:' + i + '"><i aria-hidden="true">' + ini + '</i><b>' + s[0] + '</b><small>' + s[1] + '</small><p>' + s[2] + '</p></div>'; }).join('') + '<em>Intervenants fictifs</em>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

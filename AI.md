@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1158<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1159<!-- /total --> effets.
 
 ## Règles
 
@@ -407,6 +407,7 @@ La bibliothèque contient <!-- total -->1158<!-- /total --> effets.
 | `provenance-trail` | Présentation | La provenance d'une œuvre se déroule, propriétaire après propriétaire, lacunes comprises |
 | `scale-compare` | Présentation | Une œuvre et une silhouette humaine se mettent à la même échelle, pour sentir sa taille réelle |
 | `pigment-cards` | Présentation | Des cartes de pigments donnent leur origine, et se retournent sur une anecdote |
+| `speaker-grid` | Présentation | Une grille d'intervenants dévoile la biographie de chacun au survol ou au focus |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |

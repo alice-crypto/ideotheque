@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="agenda-tracks" data-fx-now="11"></div>',
     '<div data-fx="agenda-tracks" style="color:var(--ink)"></div>',
     { a11y: 'Sessions en boutons `aria-pressed` pour les favoris, titres écrits.' }),
+  E('speaker-grid', 'Présentation',
+    'Une grille d\'intervenants dévoile la biographie de chacun au survol ou au focus.',
+    'Découvrir qui parlera, avant de choisir ses sessions.',
+    '- `data-fx-items` : « nom:thème:bio » séparés par `|`',
+    'Conférences, salons, podcasts, meetups.',
+    'D\'afficher une personne sans son accord, ni une photo sans ses droits.',
+    '<div data-fx="speaker-grid" data-fx-items="Inès Faure:Climat:Bio…"></div>',
+    '<div data-fx="speaker-grid" style="color:var(--ink)"></div>',
+    { a11y: 'Vignettes focalisables, biographie présente dans le texte de la page.' }),
 ];
