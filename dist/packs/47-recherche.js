@@ -109,4 +109,16 @@
       el.querySelectorAll('[data-f]').forEach(function (n) { ['mouseenter', 'focus'].forEach(function (ev) { n.addEventListener(ev, function () { on(n.dataset.f.split(' ')); }); }); ['mouseleave', 'blur'].forEach(function (ev) { n.addEventListener(ev, function () { on(null); }); }); });
     }
   });
+
+  // Une équation résolue pas à pas
+  FX.register('equation-steps', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || '2x + 3 = 11:|2x = 8:on retire 3 des deux côtés|x = 4:on divise les deux côtés par 2').split('|').map(function (r) { var i = r.indexOf(':'); return [r.slice(0, i), r.slice(i + 1)]; }), k = 0;
+      el.innerHTML = '<ol aria-live="polite"></ol><button type="button"></button>';
+      var ol = el.querySelector('ol'), b = el.querySelector('button');
+      var add = function () { var s = S[k], li = U.make('li', k === S.length - 1 ? 'fx-last' : '', ol); li.innerHTML = (s[1] ? '<small>' + s[1] + '</small>' : '') + '<b>' + s[0].replace(/([a-z])/g, '<i>$1</i>') + '</b>'; k++; b.textContent = k < S.length ? 'Étape suivante' : 'Recommencer'; };
+      b.addEventListener('click', function () { if (k >= S.length) { ol.innerHTML = ''; k = 0; } add(); });
+      add();
+    }
+  });
 })(window.FX);

@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="author-affil" data-fx-items="C. Orsel:1,2|N. Variel:2" data-fx-affil="Institut A|Université B"></div>',
     '<div data-fx="author-affil" style="color:var(--ink)"></div>',
     { a11y: 'Auteurs en boutons, affiliations focalisables ; le lien est aussi écrit en exposant.' }),
+  E('equation-steps', 'Texte',
+    'Une équation se résout ligne à ligne, chaque étape annonçant l\'opération qui y mène.',
+    'Comprendre le raisonnement, pas seulement le résultat.',
+    '- `data-fx-items` : « ligne:justification » séparés par `|`',
+    'Cours de mathématiques, physique, soutien scolaire.',
+    'D\'y mettre des formules complexes : pour cela, utilisez un vrai moteur de rendu mathématique.',
+    '<div data-fx="equation-steps" data-fx-items="2x + 3 = 11:|2x = 8:on retire 3|x = 4:on divise par 2"></div>',
+    '<div data-fx="equation-steps" style="color:var(--ink)"></div>',
+    { a11y: 'Étapes en liste ordonnée annoncée, justification écrite.' }),
 ];
