@@ -202,3 +202,17 @@
 [data-fx="human-review"] .fx-hrv-b button { flex: 1; padding: 4px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
 [data-fx="human-review"] output { min-height: 1.2em; }
 @keyframes fx-review-ok { 50% { transform: scale(1.02); } }
+
+/* context-gauge : la mémoire de conversation */
+[data-fx="context-gauge"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="context-gauge"] .fx-ctx { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: color-mix(in srgb, currentColor 8%, transparent); }
+[data-fx="context-gauge"] .fx-ctx i { transition: flex .4s var(--fx-ease-out); }
+[data-fx="context-gauge"] .fx-ctx .fx-ctx-f { background: none; }
+[data-fx="context-gauge"][data-fx-state="warn"] .fx-ctx { animation: fx-ctx-warn 1.4s infinite; }
+[data-fx="context-gauge"][data-fx-state="full"] .fx-ctx { box-shadow: 0 0 0 2px var(--fx-down, #d0261c); }
+[data-fx="context-gauge"] p { margin: 0; font-weight: 700; }
+[data-fx="context-gauge"][data-fx-state="warn"] p { color: var(--fx-warn, #e8930c); }
+[data-fx="context-gauge"][data-fx-state="full"] p { color: var(--fx-down, #d0261c); }
+[data-fx="context-gauge"] button { justify-self: start; padding: 3px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="context-gauge"] small { opacity: .55; font-size: 8px; }
+@keyframes fx-ctx-warn { 50% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--fx-warn, #e8930c) 60%, transparent); } }

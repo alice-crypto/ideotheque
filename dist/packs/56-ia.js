@@ -236,4 +236,16 @@
       set('draft');
     }
   });
+
+  // La mémoire de la conversation, qui se remplit
+  FX.register('context-gauge', {
+    setup: function (el) {
+      var max = U.num(el, 'fxMax', 100), used = U.num(el, 'fxUsed', 62), P = [['Consignes', 8, '#6b4fa0'], ['Documents', 30, '#2d6fd2'], ['Échanges', used - 38, '#ff6a3d']];
+      el.innerHTML = '<div class="fx-ctx"></div><p aria-live="polite"></p><button type="button">Ajouter un message</button><small>Unités indicatives</small>';
+      var box = el.querySelector('.fx-ctx'), p = el.querySelector('p');
+      var draw = function () { var t = P.reduce(function (a, x) { return a + x[1]; }, 0); box.innerHTML = P.map(function (x) { return '<i style="flex:' + x[1] + ';background:' + x[2] + '" title="' + x[0] + ' : ' + x[1] + '"></i>'; }).join('') + '<i style="flex:' + Math.max(0, max - t) + '" class="fx-ctx-f"></i>'; var q = t / max; el.dataset.fxState = q >= 1 ? 'full' : q >= .85 ? 'warn' : 'ok'; p.textContent = Math.round(q * 100) + ' % utilisés' + (q >= 1 ? ' · les premiers échanges seront résumés' : q >= .85 ? ' · bientôt plein' : ''); };
+      el.querySelector('button').addEventListener('click', function () { P[2][1] += 7; draw(); });
+      draw();
+    }
+  });
 })(window.FX);

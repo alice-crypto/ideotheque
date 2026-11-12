@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1344<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1345<!-- /total --> effets.
 
 ## Règles
 
@@ -1364,6 +1364,7 @@ La bibliothèque contient <!-- total -->1344<!-- /total --> effets.
 | `patch-status` | État | Un parc d'appareils affiche sa part à jour, liste les retardataires et les met à jour un à un |
 | `secure-wipe` | État | Un effacement sécurisé écrase les blocs passe après passe, après confirmation, jusqu'à les éteindre |
 | `human-review` | État | Un brouillon généré passe par la relecture humaine : correction possible, puis validation visible |
+| `context-gauge` | État | La mémoire d'une conversation se remplit par segments (consignes, documents, échanges) et prévient avant d'être pleine |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)

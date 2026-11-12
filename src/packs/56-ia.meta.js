@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="human-review"></div>',
     '<div data-fx="human-review" style="color:var(--ink)"></div>',
     { a11y: 'Zone modifiable nommée, statut écrit, validation annoncée.' }),
+  E('context-gauge', 'État',
+    'La mémoire d\'une conversation se remplit par segments (consignes, documents, échanges) et prévient avant d\'être pleine.',
+    'Comprendre pourquoi l\'assistant « oublie » le début.',
+    '- `data-fx-max` (100), `data-fx-used` (62)',
+    'Assistants, outils d\'IA, documentations.',
+    'D\'effacer des échanges sans prévenir.',
+    '<div data-fx="context-gauge"></div>',
+    '<div data-fx="context-gauge" style="color:var(--ink)"></div>',
+    { a11y: 'État écrit et annoncé, détail des segments en info-bulle.' }),
 ];
