@@ -20,4 +20,21 @@
       el.innerHTML = '<div class="fx-mts">' + S.map(function (s, i) { return '<div class="' + (i < k ? 'fx-on' : '') + (i === k - 1 ? ' fx-cur' : '') + '" style="--fx-i:' + i + ';--fx-h:' + (i + 1) * 18 + 'px"><span>' + s + '</span></div>'; }).join('') + '</div><p>Niveau <b>' + k + ' / ' + S.length + '</b> · prochaine marche : ' + N[k - 1] + '</p>';
     }
   });
+
+  // Combien rapporte un investissement, et en combien de temps ?
+  FX.register('roi-calc', {
+    setup: function (el) {
+      el.innerHTML = '<label>Investissement <input type="number" min="0" step="500" value="' + U.num(el, 'fxCost', 12000) + '"> €</label><label>Gain mensuel <input type="number" min="0" step="100" value="' + U.num(el, 'fxGain', 1500) + '"> €</label><div class="fx-roi"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="20" x2="100" y2="20"/><path/></svg></div><p aria-live="polite"></p>';
+      var I = el.querySelectorAll('input'), path = el.querySelector('svg path'), p = el.querySelector('p');
+      var run = function () {
+        var c = +I[0].value, g = +I[1].value, m = g ? c / g : Infinity, y = g * 12 - c, roi = c ? y / c * 100 : 0, H = 24, pts = [];
+        for (var i = 0; i <= H; i++) pts.push((i / H * 100).toFixed(1) + ' ' + (20 - U.clamp((g * i - c) / Math.max(c, 1) * 18, -19, 19)).toFixed(1));
+        path.setAttribute('d', 'M' + pts.join('L'));
+        p.innerHTML = isFinite(m) ? 'Rentabilisé en <b>' + Math.ceil(m) + ' mois</b> · retour sur un an : <b>' + Math.round(roi) + ' %</b>' : 'Sans gain, pas de retour.';
+        el.classList.toggle('fx-neg', roi < 0);
+      };
+      I.forEach(function (x) { x.addEventListener('input', run); });
+      run();
+    }
+  });
 })(window.FX);
