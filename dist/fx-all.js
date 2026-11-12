@@ -21987,6 +21987,19 @@
       fromTs();
     }
   });
+
+  // Générer des identifiants uniques
+  FX.register('uuid-gen', {
+    setup: function (el) {
+      var gen = function () { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); var b = new Uint8Array(16); crypto.getRandomValues(b); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; var h = [].map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20); };
+      el.innerHTML = '<ol aria-live="polite"></ol><div><button type="button" class="fx-uid-g">Générer</button><label><input type="number" min="1" max="5" value="3"> identifiants</label></div><small></small>';
+      var ol = el.querySelector('ol'), n = el.querySelector('input'), s = el.querySelector('small');
+      var run = function () { ol.innerHTML = ''; for (var i = 0; i < Math.min(5, +n.value || 1); i++) { var li = U.make('li', '', ol), v = gen(); li.style.setProperty('--fx-i', i); li.innerHTML = '<code>' + v + '</code><button type="button" aria-label="Copier ' + v + '">⧉</button>'; } };
+      ol.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var v = b.previousSibling.textContent; if (navigator.clipboard) navigator.clipboard.writeText(v).catch(function () {}); s.textContent = 'Copié : ' + v.slice(0, 8) + '…'; b.textContent = '✓'; setTimeout(function () { b.textContent = '⧉'; }, 1200); });
+      el.querySelector('.fx-uid-g').addEventListener('click', run);
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

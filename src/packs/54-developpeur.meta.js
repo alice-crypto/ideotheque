@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="timestamp-convert"></div>',
     '<div data-fx="timestamp-convert" style="color:var(--ink)"></div>',
     { a11y: 'Champs étiquetés, résultat annoncé.' }),
+  E('uuid-gen', 'Micro-interaction',
+    'Des identifiants uniques aléatoires se génèrent et se copient d\'un clic.',
+    'L\'identifiant dont on a besoin, tout de suite.',
+    'Aucun réglage. Jusqu\'à cinq identifiants à la fois.',
+    'Boîtes à outils développeurs, documentations, tests.',
+    'De s\'en servir comme secret : un identifiant n\'est pas un mot de passe.',
+    '<div data-fx="uuid-gen"></div>',
+    '<div data-fx="uuid-gen" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons de copie nommés avec la valeur, copie annoncée.' }),
 ];
