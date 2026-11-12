@@ -20724,6 +20724,15 @@
     },
     trigger: function (el) { el._fxSign(); }
   });
+
+  // Combien de temps chaque donnée est-elle conservée ?
+  FX.register('retention-timeline', {
+    entrance: true,
+    setup: function (el) {
+      var D = (el.dataset.fxItems || 'Données de compte:36:jusqu\'à 3 ans après la dernière connexion|Factures:120:10 ans|Statistiques de visite:13:13 mois|Messages au support:24:2 ans').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], p.slice(2).join(':')]; }), M = Math.max.apply(null, D.map(function (d) { return d[1]; }));
+      el.innerHTML = '<ul>' + D.map(function (d, i) { return '<li style="--fx-q:' + d[1] / M + ';--fx-i:' + i + '"><span>' + d[0] + '</span><i></i><small>' + d[2] + '</small></li>'; }).join('') + '</ul><p>Durées fictives, à adapter à chaque traitement.</p>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="signature-status" data-fx-items="Camille Orsel:signé:12 mars|Noé Variel:en attente:"></div>',
     '<div data-fx="signature-status" style="color:var(--ink)"></div>',
     { trigger: 'Signature suivante', a11y: 'États écrits en toutes lettres, boutons nommés, avancement annoncé.' }),
+  E('retention-timeline', 'Présentation',
+    'Les durées de conservation de chaque catégorie de données s\'allongent sur une même échelle.',
+    'Voir combien de temps on garde nos traces.',
+    '- `data-fx-items` : « catégorie:mois:libellé » séparés par `|`',
+    'Politiques de confidentialité, registres de traitements, intranets.',
+    'D\'afficher une durée sans base légale ou justification.',
+    '<div data-fx="retention-timeline" data-fx-items="Factures:120:10 ans"></div>',
+    '<div data-fx="retention-timeline" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Durée écrite en toutes lettres sous chaque barre.' }),
 ];
