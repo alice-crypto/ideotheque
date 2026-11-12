@@ -270,4 +270,24 @@
       });
     }
   });
+
+  // Repérer les sessions qui se chevauchent dans son programme
+  FX.register('session-clash', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Ouverture:9:10|Littoral et climat:10:11.5|Atelier données:10.5:11.5|Table ronde:11.5:12.5|Cartographie:12:13').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], +p[2]]; });
+      var hm = function (h) { return Math.floor(h) + ' h' + (h % 1 ? ' ' + Math.round(h % 1 * 60) : ''); };
+      el.innerHTML = '<ul>' + S.map(function (s, i) { return '<li><label><input type="checkbox"' + (i < 3 ? ' checked' : '') + '><span><b>' + s[0] + '</b><small>' + hm(s[1]) + ' – ' + hm(s[2]) + '</small></span></label></li>'; }).join('') + '</ul><p aria-live="polite"></p>';
+      var L = el.querySelectorAll('li'), p = el.querySelector('p');
+      var run = function () {
+        var on = [], c = {}; L.forEach(function (li, i) { if (li.querySelector('input').checked) on.push(i); });
+        on.forEach(function (a) { on.forEach(function (b) { if (a < b && S[a][1] < S[b][2] && S[b][1] < S[a][2]) { c[a] = c[b] = 1; } }); });
+        L.forEach(function (li, i) { li.classList.toggle('fx-clash', !!c[i]); });
+        var n = Object.keys(c).length;
+        p.textContent = n ? '⚠ ' + n + ' sessions se chevauchent' : on.length ? '✓ Aucun chevauchement' : 'Cochez vos sessions';
+        el.classList.toggle('fx-bad', !!n);
+      };
+      el.querySelectorAll('input').forEach(function (i) { i.addEventListener('change', run); });
+      run();
+    }
+  });
 })(window.FX);
