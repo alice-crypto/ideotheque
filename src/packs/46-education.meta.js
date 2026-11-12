@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="hint-ladder" data-fx-question="…" data-fx-items="Indice 1|Indice 2" data-fx-answer="29"></div>',
     '<div data-fx="hint-ladder" style="color:var(--ink)"></div>',
     { a11y: 'Indices annoncés à leur apparition, bouton qui dit l\'étape.' }),
+  E('raise-hand', 'Micro-interaction',
+    'On lève la main dans une classe virtuelle, on voit sa place dans la file, et la file avance.',
+    'Prendre la parole sans couper personne.',
+    '- `data-fx-items` : personnes déjà dans la file, séparées par `|`',
+    'Classes virtuelles, webinaires, réunions.',
+    'D\'oublier de vider la file en fin de séance.',
+    '<div data-fx="raise-hand" data-fx-items="Noa|Sami"></div>',
+    '<div data-fx="raise-hand" style="color:var(--ink)"></div>',
+    { trigger: 'Donner la parole', a11y: 'Bouton `aria-pressed`, liste ordonnée nommée, position annoncée.' }),
 ];

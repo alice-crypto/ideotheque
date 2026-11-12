@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1095<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1096<!-- /total --> effets.
 
 ## Règles
 
@@ -705,6 +705,7 @@ La bibliothèque contient <!-- total -->1095<!-- /total --> effets.
 | `dictation-check` | Micro-interaction | Un mot est lu à voix haute, on l'écrit, et la correction montre l'orthographe juste |
 | `number-line` | Micro-interaction | On place un nombre sur une droite graduée, et la réponse dit s'il faut aller à gauche ou à droite |
 | `hint-ladder` | Micro-interaction | Des indices se révèlent un par un, puis la réponse, pour chercher sans rester bloqué |
+| `raise-hand` | Micro-interaction | On lève la main dans une classe virtuelle, on voit sa place dans la file, et la file avance |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |
