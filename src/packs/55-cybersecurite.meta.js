@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="login-heatmap"></div>',
     '<div data-fx="login-heatmap" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Conclusion écrite en texte, chaque case porte son créneau en info-bulle.' }),
+  E('passkey-flow', 'Présentation',
+    'Les étapes d\'une connexion par clé d\'accès s\'allument une à une, du défi à la validation.',
+    'Comprendre pourquoi on peut enfin oublier ses mots de passe.',
+    'Aucun réglage.',
+    'Vulgarisation, pages d\'aide, formations à la sécurité.',
+    'De la présenter comme une vraie connexion : c\'est une explication animée.',
+    '<div data-fx="passkey-flow"></div>',
+    '<div data-fx="passkey-flow" style="color:var(--ink)"></div>',
+    { trigger: 'Simuler', a11y: 'Étapes en liste ordonnée lisible en entier, bouton explicite.' }),
 ];

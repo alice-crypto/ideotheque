@@ -22362,6 +22362,18 @@
       el.innerHTML = '<div class="fx-lhm">' + h + '</div><p>⚠ Connexion inhabituelle mercredi vers 3 h · données fictives</p>';
     }
   });
+
+  // Se connecter sans mot de passe, étape par étape
+  FX.register('passkey-flow', {
+    setup: function (el) {
+      var S = [['🌐', 'Le site envoie un défi'], ['📱', 'Votre appareil vous reconnaît (empreinte, visage ou code)'], ['🔑', 'La clé privée signe le défi, sans jamais quitter l\'appareil'], ['✅', 'Le site vérifie avec la clé publique : vous êtes connecté']], k = -1;
+      el.innerHTML = '<ol>' + S.map(function (s) { return '<li><i aria-hidden="true">' + s[0] + '</i><span>' + s[1] + '</span></li>'; }).join('') + '</ol><button type="button">Simuler une connexion</button>';
+      var L = el.querySelectorAll('li'), b = el.querySelector('button');
+      el._fxPlay = function () { b.disabled = true; L.forEach(function (l) { l.className = ''; }); k = 0; (function step() { L[k].className = 'fx-on'; if (k > 0) L[k - 1].className = 'fx-done'; if (++k < S.length) setTimeout(step, U.reduced ? 100 : 900); else setTimeout(function () { L[k - 1].className = 'fx-done'; b.disabled = false; }, 900); })(); };
+      b.addEventListener('click', el._fxPlay);
+    },
+    trigger: function (el) { el._fxPlay(); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
