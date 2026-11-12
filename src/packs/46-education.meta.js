@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="timetable-week" data-fx-data=\'[["Maths","Français","Histoire","Sport"]]\'></div>',
     '<div data-fx="timetable-week" style="color:var(--ink)"></div>',
     { a11y: 'Vrai tableau avec légende et en-têtes, jour courant `aria-current`.' }),
+  E('homework-check', 'État',
+    'Un cahier de textes trie les devoirs par échéance, et raye ceux qui sont faits.',
+    'La liste du soir, cochée petit à petit.',
+    '- `data-fx-items` : « matière:consigne:jours » séparés par `|`',
+    'Espaces numériques de travail, soutien scolaire, applis familiales.',
+    'De présenter un retard en rouge vif : l\'échéance proche suffit à guider.',
+    '<div data-fx="homework-check" data-fx-items="Maths:Exercices p. 52:1"></div>',
+    '<div data-fx="homework-check" style="color:var(--ink)"></div>',
+    { a11y: 'Cases à cocher étiquetées, reste à faire annoncé.' }),
 ];

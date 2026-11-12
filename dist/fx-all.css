@@ -11270,6 +11270,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-timetable-in { from { opacity: 0; transform: scale(.8); } }
 @keyframes fx-timetable-now { 50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--fx-accent) 35%, transparent); } }
 
+/* homework-check : un cahier de textes */
+[data-fx="homework-check"] { width: min(100%, var(--fx-w, 215px)); font-size: 11px; }
+[data-fx="homework-check"] ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; background: repeating-linear-gradient(transparent 0 25px, color-mix(in srgb, #2d6fd2 30%, transparent) 25px 26px); }
+[data-fx="homework-check"] label { display: flex; gap: 6px; align-items: center; height: 24px; cursor: pointer; }
+[data-fx="homework-check"] input { accent-color: var(--fx-accent); }
+[data-fx="homework-check"] span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px; transition: background-size .35s, opacity .35s; }
+[data-fx="homework-check"] input:checked + span { background-size: 100% 1.5px; opacity: .5; }
+[data-fx="homework-check"] em { font-style: normal; font-size: 9px; opacity: .7; }
+[data-fx="homework-check"] .fx-soon em { opacity: 1; color: var(--fx-accent); font-weight: 800; }
+[data-fx="homework-check"] p { margin: 6px 0 0; font-weight: 700; }
+[data-fx="homework-check"].fx-all p { color: var(--fx-up, #2eaf63); animation: fx-homework-done .5s var(--fx-ease-spring); }
+@keyframes fx-homework-done { from { transform: scale(.8); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

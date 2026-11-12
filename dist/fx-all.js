@@ -19131,6 +19131,21 @@
       el.innerHTML = h + '</table>';
     }
   });
+
+  // Un cahier de textes : les devoirs à faire, cochés au fil de la semaine
+  FX.register('homework-check', {
+    setup: function (el) {
+      var W = (el.dataset.fxItems || 'Maths:Exercices 4 à 7 p. 52:1|Français:Lire le chapitre 3:2|Anglais:Vocabulaire, unité 3:1|Histoire:Fiche sur 1789:4').split('|').map(function (r) { return r.split(':'); }).sort(function (a, b) { return a[2] - b[2]; }), ul = U.make('ul', '', el), p = U.make('p', '', el);
+      p.setAttribute('aria-live', 'polite');
+      var upd = function () { var n = ul.querySelectorAll('input:not(:checked)').length; p.textContent = n ? n + ' devoir' + (n > 1 ? 's' : '') + ' à faire' : 'Tout est fait, bravo !'; el.classList.toggle('fx-all', !n); };
+      W.forEach(function (w) {
+        var li = U.make('li', +w[2] <= 1 ? 'fx-soon' : '', ul);
+        li.innerHTML = '<label><input type="checkbox"><span><b>' + w[0] + '</b> ' + w[1] + '</span><em>' + (+w[2] <= 1 ? 'demain' : 'dans ' + w[2] + ' j') + '</em></label>';
+        li.querySelector('input').addEventListener('change', upd);
+      });
+      upd();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
