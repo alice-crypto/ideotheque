@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="bookmark-ribbon" data-fx-page="128"><p>…</p></div>',
     '<div data-fx="bookmark-ribbon"><p>Le bateau du soir partit à l\'heure, malgré la pluie.</p></div>',
     { trigger: 'Marquer', a11y: 'Bouton nommé `aria-pressed`, état annoncé.' }),
+  E('proof-marks', 'Texte',
+    'Des corrections d\'épreuves se posent au stylo rouge, puis s\'appliquent d\'un clic.',
+    'Le travail invisible du correcteur, rendu visible.',
+    '- `data-fx-text` : texte avec `[faute|correction]` (correction vide pour une suppression)',
+    'Éditeurs, outils de relecture, cours d\'orthographe.',
+    'Des marques trop nombreuses : au-delà de quelques corrections par phrase, la lecture devient pénible.',
+    '<div data-fx="proof-marks" data-fx-text="Le bateau [partis|partit] à l\'heure."></div>',
+    '<div data-fx="proof-marks" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Balises `del` et `ins` réelles ; le bouton dit ce qu\'il fait.' }),
 ];

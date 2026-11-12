@@ -310,4 +310,16 @@
     },
     trigger: function (el) { el._fxMark(); }
   });
+
+  // Des corrections d'épreuves, appliquées d'un clic
+  FX.register('proof-marks', {
+    entrance: true,
+    setup: function (el) {
+      var t = el.dataset.fxText || 'Le bateau [partis|partit] à l\'heure, malgré la pluie [qui tombait|] et le vent [du nort|du nord].', n = 0;
+      var h = t.replace(/\[([^|\]]*)\|([^\]]*)\]/g, function (m, a, b) { n++; return '<span class="fx-prm" style="--fx-i:' + n + '"><del>' + a + '</del><ins>' + (b || '') + '</ins></span>'; });
+      el.innerHTML = '<p>' + h + '</p><button type="button" aria-pressed="false">Appliquer les ' + n + ' corrections</button>';
+      var b = el.querySelector('button');
+      b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); el.classList.toggle('fx-done', on); b.textContent = on ? 'Revoir les corrections' : 'Appliquer les ' + n + ' corrections'; });
+    }
+  });
 })(window.FX);

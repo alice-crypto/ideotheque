@@ -11124,6 +11124,21 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="bookmark-ribbon"] .fx-bkr[aria-pressed="true"] { height: 56px; }
 [data-fx="bookmark-ribbon"] .fx-bkr:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
+/* proof-marks : des corrections d'épreuves */
+[data-fx="proof-marks"] { display: grid; gap: 8px; width: min(100%, var(--fx-w, 225px)); }
+[data-fx="proof-marks"] p { margin: 0; padding-top: 10px; font: 13px/2 Georgia, serif; }
+[data-fx="proof-marks"] .fx-prm { position: relative; }
+[data-fx="proof-marks"] del { text-decoration: none; background: linear-gradient(#d0261c, #d0261c) no-repeat 0 55% / 0 1.5px; transition: background-size .4s calc(var(--fx-i) * 250ms); }
+.fx-in[data-fx="proof-marks"] del { background-size: 100% 1.5px; }
+[data-fx="proof-marks"] ins { position: absolute; left: 0; bottom: 1.1em; color: #d0261c; font: italic 11px/1 "Segoe Print", "Comic Sans MS", cursive; text-decoration: none; white-space: nowrap; opacity: 0; transition: opacity .3s calc(var(--fx-i) * 250ms + 200ms); }
+[data-fx="proof-marks"] ins:empty::before { content: 'ℓ'; font-weight: 700; }
+.fx-in[data-fx="proof-marks"] ins { opacity: 1; }
+[data-fx="proof-marks"].fx-done del { display: none; }
+[data-fx="proof-marks"].fx-done ins { position: static; color: inherit; font: inherit; animation: fx-proof-clean .5s var(--fx-ease-out); }
+[data-fx="proof-marks"].fx-done ins:empty::before { content: none; }
+[data-fx="proof-marks"] button { justify-self: start; padding: 4px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: 11px system-ui, sans-serif; cursor: pointer; }
+@keyframes fx-proof-clean { from { background: color-mix(in srgb, var(--fx-up, #2eaf63) 40%, transparent); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
