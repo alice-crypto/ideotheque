@@ -21014,6 +21014,20 @@
       el.innerHTML = '<div class="fx-okr-h"><svg viewBox="0 0 36 36" aria-hidden="true"><circle r="15" cx="18" cy="18"/><circle r="15" cx="18" cy="18" pathLength="100"/></svg><b>' + Math.round(avg * 100) + ' %</b><p>' + O + '</p></div><ul>' + K.map(function (k, i) { return '<li style="--fx-q:' + k[1] + ';--fx-i:' + i + '" class="' + (k[1] >= .7 ? 'fx-ok' : k[1] >= .4 ? 'fx-mid' : 'fx-low') + '"><span>' + k[0] + '</span><i></i><em>' + Math.round(k[1] * 100) + ' %</em></li>'; }).join('') + '</ul>';
     }
   });
+
+  // Une étude de cas : avant et après
+  FX.register('case-study', {
+    setup: function (el) {
+      var M = (el.dataset.fxItems || 'Délai de traitement:12 j:4 j|Taux d\'erreur:9 %:2 %|Satisfaction:68 %:91 %').split('|').map(function (r) { return r.split(':'); }), after = false;
+      el.innerHTML = '<small>' + (el.dataset.fxClient || 'Mutuelle régionale (fictive)') + '</small><p>' + (el.dataset.fxContext || 'Refonte du circuit de remboursement en six semaines.') + '</p><div class="fx-cst" role="group" aria-label="Période"><button type="button" aria-pressed="true">Avant</button><button type="button" aria-pressed="false">Après</button></div><dl></dl>';
+      var B = el.querySelectorAll('.fx-cst button'), dl = el.querySelector('dl');
+      var draw = function () { dl.innerHTML = M.map(function (m, i) { return '<div style="--fx-i:' + i + '"><dt>' + m[0] + '</dt><dd>' + (after ? m[2] : m[1]) + '</dd></div>'; }).join(''); el.classList.toggle('fx-after', after); B.forEach(function (b, i) { b.setAttribute('aria-pressed', i === +after); }); };
+      B.forEach(function (b, i) { b.addEventListener('click', function () { after = !!i; draw(); }); });
+      el._fxSwap = function () { after = !after; draw(); };
+      draw();
+    },
+    trigger: function (el) { el._fxSwap(); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

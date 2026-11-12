@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="okr-progress" data-fx-objective="…" data-fx-items="Résultat:0.8"></div>',
     '<div data-fx="okr-progress" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Avancements écrits en pourcentage.' }),
+  E('case-study', 'Présentation',
+    'Une étude de cas bascule entre les chiffres avant et après la mission, un à un.',
+    'La preuve par l\'exemple, sans exagération.',
+    '- `data-fx-client`, `data-fx-context`, `data-fx-items` : « métrique:avant:après » séparés par `|`',
+    'Cabinets de conseil, agences, éditeurs de logiciels.',
+    'De publier des chiffres sans l\'accord du client.',
+    '<div data-fx="case-study" data-fx-items="Délai:12 j:4 j"></div>',
+    '<div data-fx="case-study" style="color:var(--ink)"></div>',
+    { trigger: 'Avant / après', a11y: 'Boutons `aria-pressed`, métriques en liste de définitions.' }),
 ];

@@ -12844,6 +12844,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="okr-progress"] .fx-mid { --fx-c: var(--fx-warn, #e8930c); }
 [data-fx="okr-progress"] .fx-low { --fx-c: color-mix(in srgb, currentColor 45%, transparent); }
 
+/* case-study : une étude de cas */
+[data-fx="case-study"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="case-study"] > small { text-transform: uppercase; letter-spacing: .1em; opacity: .65; font-size: 8px; }
+[data-fx="case-study"] > p { margin: 0; font: 600 12px/1.35 Georgia, serif; }
+[data-fx="case-study"] .fx-cst { display: inline-flex; justify-self: start; padding: 2px; border-radius: 99px; background: color-mix(in srgb, currentColor 10%, transparent); }
+[data-fx="case-study"] .fx-cst button { padding: 3px 12px; border: 0; border-radius: 99px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="case-study"] .fx-cst [aria-pressed="true"] { background: var(--fx-accent); color: #fff; }
+[data-fx="case-study"] dl { display: grid; gap: 3px; margin: 0; }
+[data-fx="case-study"] dl div { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 7px; border-radius: 6px; background: color-mix(in srgb, currentColor 6%, transparent); transition: background .4s; }
+[data-fx="case-study"].fx-after dl div { background: color-mix(in srgb, var(--fx-up, #2eaf63) 15%, transparent); }
+[data-fx="case-study"] dd { margin: 0; font: 900 16px system-ui, sans-serif; animation: fx-case-flip .4s var(--fx-ease-out) calc(var(--fx-i) * 90ms) backwards; }
+@keyframes fx-case-flip { from { transform: rotateX(90deg); opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
