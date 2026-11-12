@@ -223,3 +223,17 @@
 [data-fx="angle-gauge"] text { fill: currentColor; font: 800 9px system-ui, sans-serif; text-anchor: middle; }
 [data-fx="angle-gauge"] input { accent-color: var(--fx-accent); }
 [data-fx="angle-gauge"] output { font-weight: 800; text-align: center; }
+
+/* certificate-seal : un certificat */
+[data-fx="certificate-seal"] { position: relative; display: grid; gap: 3px; justify-items: center; width: min(100%, var(--fx-w, 225px)); padding: 14px 12px 18px; border: 6px double #b89a4d; background: #fffaf0; color: #3a2f1a; font-size: 10px; text-align: center; box-sizing: border-box; }
+[data-fx="certificate-seal"] > * { opacity: 0; transform: translateY(4px); transition: opacity .4s, transform .4s; }
+.fx-in[data-fx="certificate-seal"] > * { opacity: 1; transform: none; }
+.fx-in[data-fx="certificate-seal"] > :nth-child(2) { transition-delay: .2s; }
+.fx-in[data-fx="certificate-seal"] > :nth-child(3) { transition-delay: .35s; }
+.fx-in[data-fx="certificate-seal"] > :nth-child(4) { transition-delay: .5s; }
+.fx-in[data-fx="certificate-seal"] > :nth-child(5) { transition-delay: .65s; }
+[data-fx="certificate-seal"] > small:first-child { text-transform: uppercase; letter-spacing: .14em; color: #8a6d24; }
+[data-fx="certificate-seal"] b { font: 700 20px Georgia, serif; }
+[data-fx="certificate-seal"] em { font: italic 700 13px Georgia, serif; }
+[data-fx="certificate-seal"] i { position: absolute; right: 6px; top: 6px; display: grid; place-items: center; width: 28px; height: 28px; font-size: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d3343a, #8e1418); color: #fff; font-style: normal; font-weight: 900; box-shadow: 0 0 0 3px #b0242a55; transform: scale(2.5) rotate(-20deg); }
+.fx-in[data-fx="certificate-seal"] i { transform: rotate(-12deg); transition: opacity .2s .9s, transform .35s cubic-bezier(.5, 0, .7, 1.5) .9s; }
