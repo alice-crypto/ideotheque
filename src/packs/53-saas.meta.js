@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="data-export"></div>',
     '<div data-fx="data-export" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, étapes annoncées en région `status`, lien de téléchargement explicite.' }),
+  E('role-permissions', 'Micro-interaction',
+    'Une matrice active ou retire chaque droit par rôle, les droits indispensables étant verrouillés.',
+    'Donner à chacun les bons accès, ni plus ni moins.',
+    '- `data-fx-data` : JSON `[[droit, "codes par rôle"], …]` (`L` verrouillé, `1` accordé, `0` refusé)',
+    'Logiciels en ligne, intranets, outils d\'administration.',
+    'De permettre de retirer à l\'administration ses propres droits essentiels.',
+    '<div data-fx="role-permissions"></div>',
+    '<div data-fx="role-permissions" style="color:var(--ink)"></div>',
+    { a11y: 'Cases nommées par droit et rôle, changements annoncés.' }),
 ];
