@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="zoom-detail"><img src="…" alt="…"></div>',
     '<div data-fx="zoom-detail"><img src="assets/wave.svg" alt="Des vagues au lever du jour"></div>',
     { a11y: 'Curseur de zoom nommé, vue focalisable et déplaçable aux flèches ; l\'image garde son texte alternatif.' }),
+  E('gilded-frame', 'Entrée',
+    'Un cadre doré se dessine autour d\'une œuvre, ses ornements éclosent aux angles, puis l\'œuvre apparaît.',
+    'Le faste d\'une grande salle de peinture.',
+    'Aucun réglage. Le contenu de l\'élément est encadré.',
+    'Musées, galeries, œuvre du mois, faire-part artistiques.',
+    'De l\'utiliser sur tout un catalogue : réservez-le à une mise en avant.',
+    '<div data-fx="gilded-frame"><img src="…" alt="…"></div>',
+    '<div data-fx="gilded-frame"><img src="assets/wave.svg" alt="Des vagues au lever du jour" style="width:170px"></div>',
+    { trigger: 'Rejouer', a11y: 'Le contenu garde sa sémantique ; ornements masqués.' }),
 ];

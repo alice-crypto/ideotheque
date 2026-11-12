@@ -20005,6 +20005,15 @@
       put();
     }
   });
+
+  // Un cadre doré qui se dessine autour d'une œuvre
+  FX.register('gilded-frame', {
+    entrance: true,
+    setup: function (el) {
+      var c = el.innerHTML;
+      el.innerHTML = '<div class="fx-gdf-i">' + c + '</div>' + [0, 1, 2, 3].map(function (i) { return '<i class="fx-gdf-o" style="--fx-i:' + i + '" aria-hidden="true"></i>'; }).join('');
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
