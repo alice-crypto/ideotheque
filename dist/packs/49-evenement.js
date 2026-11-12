@@ -224,4 +224,21 @@
       });
     }
   });
+
+  // Trouver des participants qui partagent ses centres d'intérêt
+  FX.register('interest-match', {
+    setup: function (el) {
+      var I = ['Climat', 'Données', 'Design', 'Énergie', 'Mer'], P = [], C = ['#ff6a3d', '#2d6fd2', '#2eaf63', '#6b4fa0', '#e8930c'];
+      for (var i = 0; i < 40; i++) P.push(I.filter(function () { return Math.random() < .35; }));
+      el.innerHTML = '<div class="fx-itm" role="group" aria-label="Vos intérêts"></div><div class="fx-itm-p" aria-hidden="true"></div><p aria-live="polite"></p>';
+      var g = el.querySelector('.fx-itm'), box = el.querySelector('.fx-itm-p'), p = el.querySelector('p');
+      var run = function () {
+        var S = [].slice.call(g.querySelectorAll('[aria-pressed="true"]')).map(function (b) { return b.textContent; }), M = S.length ? P.filter(function (x) { return S.every(function (s) { return x.indexOf(s) >= 0; }); }) : [];
+        box.innerHTML = M.slice(0, 12).map(function (m, i) { return '<i style="background:' + C[i % 5] + ';--fx-i:' + i + '"></i>'; }).join('');
+        p.textContent = S.length ? M.length + ' participant' + (M.length > 1 ? 's' : '') + ' partage' + (M.length > 1 ? 'nt' : '') + ' ' + (S.length > 1 ? 'tous ces intérêts' : 'cet intérêt') + ' (simulation)' : 'Choisissez un ou plusieurs intérêts';
+      };
+      I.forEach(function (x) { var b = U.make('button', '', g); b.type = 'button'; b.textContent = x; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); run(); }); });
+      run();
+    }
+  });
 })(window.FX);

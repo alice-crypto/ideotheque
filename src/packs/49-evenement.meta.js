@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="save-the-date" data-fx-title="Fête du Port" data-fx-date="2027-07-03T18:00"></div>',
     '<div data-fx="save-the-date"></div>',
     { a11y: 'Date en texte réel, bouton explicite ; le fichier d\'agenda est au format standard.' }),
+  E('interest-match', 'Micro-interaction',
+    'On coche ses intérêts ; les participants qui les partagent accourent, et leur nombre s\'affiche.',
+    'Trouver les bonnes personnes à qui parler, dans la foule.',
+    'Aucun réglage. Participants simulés.',
+    'Salons, conférences, réseaux professionnels, associations.',
+    'D\'afficher l\'identité de participants sans leur consentement explicite.',
+    '<div data-fx="interest-match"></div>',
+    '<div data-fx="interest-match" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe de boutons `aria-pressed`, résultat écrit et annoncé ; les bulles sont décoratives.' }),
 ];

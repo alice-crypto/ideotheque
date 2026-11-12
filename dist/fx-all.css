@@ -12270,6 +12270,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="save-the-date"] button { margin-top: 4px; padding: 5px 12px; border: 0; border-radius: 99px; background: #c94d27; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 @keyframes fx-savedate-open { from { transform: perspective(500px) rotateX(-70deg); opacity: 0; } }
 
+/* interest-match : des intérêts communs */
+[data-fx="interest-match"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="interest-match"] .fx-itm { display: flex; flex-wrap: wrap; gap: 3px; }
+[data-fx="interest-match"] .fx-itm button { padding: 3px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="interest-match"] .fx-itm [aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+[data-fx="interest-match"] .fx-itm-p { display: flex; flex-wrap: wrap; gap: 3px; min-height: 26px; }
+[data-fx="interest-match"] .fx-itm-p i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--fx-bg, #fff); animation: fx-match-run .4s var(--fx-ease-spring) calc(var(--fx-i) * 40ms) backwards; }
+[data-fx="interest-match"] p { margin: 0; font-weight: 700; }
+@keyframes fx-match-run { from { transform: translateX(-20px) scale(.3); opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
