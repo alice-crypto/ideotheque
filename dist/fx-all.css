@@ -12008,6 +12008,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="label-languages"] p.fx-go { animation: fx-lang-turn .45s var(--fx-ease-out); }
 @keyframes fx-lang-turn { from { transform: rotateY(-70deg); opacity: 0; } }
 
+/* access-icons : les services d'accessibilité */
+[data-fx="access-icons"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="access-icons"] .fx-aci { border-radius: 8px; background: color-mix(in srgb, currentColor 6%, transparent); overflow: hidden; }
+[data-fx="access-icons"] button { display: flex; gap: 8px; align-items: center; width: 100%; padding: 6px 8px; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+[data-fx="access-icons"] button span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #1f5fbf; font-size: 13px; transition: transform .3s var(--fx-ease-spring); }
+[data-fx="access-icons"] [aria-expanded="true"] span { transform: scale(1.15); }
+[data-fx="access-icons"] button::after { content: '+'; margin-left: auto; transition: transform .25s; }
+[data-fx="access-icons"] [aria-expanded="true"]::after { transform: rotate(45deg); }
+[data-fx="access-icons"] p { margin: 0; padding: 0 8px 7px 40px; animation: fx-access-open .3s var(--fx-ease-out); }
+[data-fx="access-icons"] small { opacity: .55; font-size: 9px; }
+@keyframes fx-access-open { from { opacity: 0; transform: translateY(-4px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

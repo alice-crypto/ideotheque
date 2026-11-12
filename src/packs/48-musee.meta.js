@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="label-languages" data-fx-data=\'{"fr":["Français","…"],"en":["English","…"]}\'></div>',
     '<div data-fx="label-languages" style="color:var(--ink)"></div>',
     { a11y: 'Boutons nommés dans leur langue, attribut `lang` mis à jour sur le texte.' }),
+  E('access-icons', 'Navigation',
+    'Les services d\'accessibilité d\'un lieu s\'affichent en pastilles qui se déplient sur leur détail.',
+    'Savoir avant de venir que tout est prévu.',
+    '- `data-fx-data` : JSON `[[pictogramme, service, détail], …]`',
+    'Musées, salles de spectacle, mairies, commerces.',
+    'D\'annoncer un service qui n\'existe pas ou qui est en panne.',
+    '<div data-fx="access-icons"></div>',
+    '<div data-fx="access-icons" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons `aria-expanded` reliés à leur détail, pictogrammes masqués.' }),
 ];
