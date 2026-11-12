@@ -121,4 +121,14 @@
       });
     }
   });
+
+  // Passer à l'offre supérieure, en connaissant le surcoût exact
+  FX.register('plan-upgrade', {
+    setup: function (el) {
+      var A = ['Équipe', 29, ['10 projets', '5 Go']], B = ['Pro', 59, ['Projets illimités', '100 Go', 'Support prioritaire']], d = new Date(), days = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(), left = days - d.getDate() + 1, pr = (B[1] - A[1]) * left / days;
+      el.innerHTML = '<div class="fx-pup"><div><small>Actuelle</small><b>' + A[0] + '</b><span>' + A[1] + ' €/mois</span><ul>' + A[2].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><i aria-hidden="true">→</i><div class="fx-pup-n"><small>Nouvelle</small><b>' + B[0] + '</b><span>' + B[1] + ' €/mois</span><ul>' + B[2].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div><p>À payer aujourd\'hui : <b>' + pr.toFixed(2).replace('.', ',') + ' €</b> <small>(' + left + ' jours restants ce mois-ci)</small></p><button type="button">Passer à ' + B[0] + '</button><small aria-live="polite">Tarifs fictifs</small>';
+      var b = el.querySelector('button'), s = el.querySelectorAll('small');
+      b.addEventListener('click', function () { el.classList.add('fx-done'); b.disabled = true; b.textContent = '✓ Offre ' + B[0] + ' activée'; s[s.length - 1].textContent = 'Changement simulé, aucun paiement.'; });
+    }
+  });
 })(window.FX);
