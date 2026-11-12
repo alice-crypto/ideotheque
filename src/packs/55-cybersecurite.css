@@ -247,3 +247,13 @@
 [data-fx="incident-playbook"] label { display: flex; gap: 4px; align-items: flex-start; cursor: pointer; }
 [data-fx="incident-playbook"] input { accent-color: var(--fx-up, #2eaf63); margin-top: 1px; }
 @keyframes fx-play-open { from { opacity: 0; transform: translateY(-4px); } }
+
+/* login-heatmap : les horaires de connexion */
+[data-fx="login-heatmap"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 8px; }
+[data-fx="login-heatmap"] .fx-lhm { display: grid; grid-template-columns: 12px repeat(8, 1fr); gap: 2px; }
+[data-fx="login-heatmap"] .fx-lhm span { opacity: .6; text-align: center; }
+[data-fx="login-heatmap"] .fx-lhm i { aspect-ratio: 1.4; border-radius: 2px; background: color-mix(in srgb, var(--fx-accent-2, #2d6fd2) calc(10% + var(--fx-v) * 90%), transparent); opacity: 0; transition: opacity .3s calc(var(--fx-i) * 12ms); }
+.fx-in[data-fx="login-heatmap"] .fx-lhm i { opacity: 1; }
+[data-fx="login-heatmap"] .fx-lhm .fx-odd { box-shadow: 0 0 0 2px var(--fx-warn, #e8930c); animation: fx-heat-odd 1.6s infinite 1s; }
+[data-fx="login-heatmap"] p { margin: 0; font-size: 10px; color: var(--fx-warn, #e8930c); font-weight: 700; }
+@keyframes fx-heat-odd { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--fx-warn, #e8930c) 40%, transparent); } }
