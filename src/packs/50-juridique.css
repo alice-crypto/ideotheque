@@ -72,3 +72,18 @@
 [data-fx="legal-tldr"] .fx-warn i { background: var(--fx-warn, #e8930c); }
 [data-fx="legal-tldr"] li a { color: inherit; font-size: 9px; opacity: .7; white-space: nowrap; }
 [data-fx="legal-tldr"] small { opacity: .6; font-size: 9px; }
+
+/* case-timeline : les étapes d'une procédure */
+[data-fx="case-timeline"] { width: min(100%, var(--fx-w, 215px)); font-size: 11px; }
+[data-fx="case-timeline"] ol { position: relative; display: grid; gap: 4px; margin: 0; padding: 0 0 0 20px; list-style: none; }
+[data-fx="case-timeline"] ol::before { content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: color-mix(in srgb, currentColor 20%, transparent); }
+[data-fx="case-timeline"] li { position: relative; }
+[data-fx="case-timeline"] li::before { content: ''; position: absolute; left: -19px; top: 4px; width: 8px; height: 8px; border: 2px solid currentColor; border-radius: 50%; background: var(--fx-bg, #fff); opacity: .45; }
+[data-fx="case-timeline"] .fx-done::before { opacity: 1; background: currentColor; }
+[data-fx="case-timeline"] .fx-now::before { opacity: 1; border-color: var(--fx-accent); background: var(--fx-accent); animation: fx-case-now 1.6s infinite; }
+[data-fx="case-timeline"] li button { padding: 1px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="case-timeline"] li:not(.fx-done):not(.fx-now) button { opacity: .6; }
+[data-fx="case-timeline"] li p { margin: 1px 0 3px; opacity: .8; animation: fx-case-open .3s var(--fx-ease-out); }
+[data-fx="case-timeline"] small { display: block; margin-top: 5px; opacity: .55; font-size: 9px; }
+@keyframes fx-case-now { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--fx-accent) 30%, transparent); } }
+@keyframes fx-case-open { from { opacity: 0; transform: translateY(-3px); } }
