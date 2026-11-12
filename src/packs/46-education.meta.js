@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="lesson-segments" data-fx-items="Accueil:5|Notion:20|Exercice:15"></div>',
     '<div data-fx="lesson-segments" data-fx-speed="600" style="color:var(--ink)"></div>',
     { a11y: 'Bouton `aria-pressed`, étape et temps restant écrits.' }),
+  E('match-pairs', 'Micro-interaction',
+    'On associe chaque mot à sa définition ; les bonnes paires prennent la même couleur.',
+    'Relier les idées, comme au tableau.',
+    '- `data-fx-items` : « mot:définition » séparés par `|`',
+    'Cours en ligne, langues, vocabulaire technique.',
+    'Plus de cinq paires : au-delà, l\'exercice devient une recherche fastidieuse.',
+    '<div data-fx="match-pairs" data-fx-items="Delta:Embouchure en éventail|Méandre:Courbe"></div>',
+    '<div data-fx="match-pairs" style="color:var(--ink)"></div>',
+    { a11y: 'Vrais boutons, sélection `aria-pressed`, résultat annoncé ; une paire trouvée garde une coche implicite (bouton désactivé).' }),
 ];

@@ -273,4 +273,22 @@
       draw();
     }
   });
+
+  // Associer chaque mot à sa définition
+  FX.register('match-pairs', {
+    setup: function (el) {
+      var P = (el.dataset.fxItems || 'Delta:Embouchure en éventail|Estuaire:Embouchure évasée|Méandre:Courbe d\'un cours d\'eau').split('|').map(function (r) { return r.split(':'); }), R = P.map(function (p, i) { return i; }).sort(function () { return Math.random() - .5; }), sel = null, tries = 0, done = 0;
+      el.innerHTML = '<div class="fx-mtp"><div></div><div></div></div><output aria-live="polite">Touchez un mot, puis sa définition.</output>';
+      var C = el.querySelectorAll('.fx-mtp > div'), o = el.querySelector('output');
+      P.forEach(function (p, i) { var b = U.make('button', '', C[0]); b.type = 'button'; b.textContent = p[0]; b.dataset.i = i; });
+      R.forEach(function (i) { var b = U.make('button', '', C[1]); b.type = 'button'; b.textContent = P[i][1]; b.dataset.i = i; });
+      C[0].addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) return; C[0].querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); sel = b; });
+      C[1].addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b || b.disabled || !sel) return;
+        tries++;
+        if (b.dataset.i === sel.dataset.i) { [b, sel].forEach(function (x) { x.disabled = true; x.classList.add('fx-ok'); x.style.setProperty('--fx-k', done); x.removeAttribute('aria-pressed'); }); done++; sel = null; o.textContent = done === P.length ? 'Tout est associé, en ' + tries + ' essais.' : 'Bonne paire !'; }
+        else { b.classList.remove('fx-ko'); void b.offsetWidth; b.classList.add('fx-ko'); o.textContent = 'Ce n\'est pas cette définition.'; }
+      });
+    }
+  });
 })(window.FX);

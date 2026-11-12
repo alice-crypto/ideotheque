@@ -187,3 +187,16 @@
 [data-fx="lesson-segments"] .fx-lsg-c { display: flex; gap: 8px; align-items: center; }
 [data-fx="lesson-segments"] button { padding: 4px 10px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 [data-fx="lesson-segments"] p { margin: 0; font-weight: 700; }
+
+/* match-pairs : associer des paires */
+[data-fx="match-pairs"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="match-pairs"] .fx-mtp { display: grid; grid-template-columns: 70px 1fr; gap: 6px; }
+[data-fx="match-pairs"] .fx-mtp > div { display: grid; gap: 4px; }
+[data-fx="match-pairs"] button { min-height: 30px; padding: 4px 6px; border: 1.5px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background .3s, border-color .3s; }
+[data-fx="match-pairs"] .fx-mtp > div:first-child button { font-weight: 800; }
+[data-fx="match-pairs"] [aria-pressed="true"] { background: var(--fx-accent); border-color: var(--fx-accent); color: #fff; }
+[data-fx="match-pairs"] .fx-ok { --fx-pc: hsl(calc(140 + var(--fx-k) * 70) 55% 45%); border-color: var(--fx-pc); background: color-mix(in srgb, var(--fx-pc) 22%, transparent); cursor: default; animation: fx-match-ok .35s var(--fx-ease-spring); }
+[data-fx="match-pairs"] .fx-ko { animation: fx-match-ko .3s; }
+[data-fx="match-pairs"] output { font-weight: 700; }
+@keyframes fx-match-ok { 50% { transform: scale(1.05); } }
+@keyframes fx-match-ko { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
