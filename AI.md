@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1326<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1327<!-- /total --> effets.
 
 ## Règles
 
@@ -864,6 +864,7 @@ La bibliothèque contient <!-- total -->1326<!-- /total --> effets.
 | `privacy-blur` | Micro-interaction | Les informations sensibles restent floutées, et se révèlent une à une ou toutes ensemble |
 | `scam-quiz` | Micro-interaction | Un message s'affiche ; on décide s'il s'agit d'une arnaque, puis l'explication tombe |
 | `mfa-methods` | Micro-interaction | Les méthodes de double authentification se comparent sur la sécurité et la simplicité |
+| `tone-rewrite` | Micro-interaction | Un message se reformule selon le ton choisi : courtois, direct ou chaleureux |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |

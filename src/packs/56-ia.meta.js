@@ -12,4 +12,13 @@ module.exports = [
     '<div data-fx="chat-stream" data-fx-question="…" data-fx-answer="…"></div>',
     '<div data-fx="chat-stream" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'La réponse n\'est annoncée qu\'une fois complète, pas fragment par fragment ; bouton d\'arrêt.' }),
+  E('tone-rewrite', 'Micro-interaction',
+    'Un message se reformule selon le ton choisi : courtois, direct ou chaleureux.',
+    'Trouver le bon ton avant d\'appuyer sur « envoyer ».',
+    '- `data-fx-data` : JSON ton vers texte',
+    'Messageries, outils d\'écriture, formations à la communication.',
+    'De reformuler sans laisser la personne relire et choisir.',
+    '<div data-fx="tone-rewrite"></div>',
+    '<div data-fx="tone-rewrite" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, nouvelle version annoncée.' }),
 ];

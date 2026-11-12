@@ -22431,6 +22431,16 @@
     },
     trigger: function (el) { el._fxRun(); }
   });
+
+  // Reformuler un message selon le ton voulu
+  FX.register('tone-rewrite', {
+    setup: function (el) {
+      var T = JSON.parse(el.dataset.fxData || '{"Original":"Le dossier n\'est toujours pas arrivé, c\'est pénible.","Courtois":"Je me permets de revenir vers vous : le dossier ne nous est pas encore parvenu.","Direct":"Le dossier n\'est pas arrivé. Pouvez-vous l\'envoyer aujourd\'hui ?","Chaleureux":"Petit coucou ! Le dossier ne semble pas encore arrivé, tout va bien de votre côté ?"}');
+      el.innerHTML = '<div role="radiogroup" aria-label="Ton"></div><p aria-live="polite"></p><small>Versions d\'exemple, rédigées à l\'avance</small>';
+      var g = el.querySelector('[role=radiogroup]'), p = el.querySelector('p');
+      Object.keys(T).forEach(function (k, i) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = k; b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); p.innerHTML = T[k] + ' <em>' + T[k].split(/\s+/).length + ' mots</em>'; p.classList.remove('fx-go'); void p.offsetWidth; p.classList.add('fx-go'); }); if (!i) b.click(); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

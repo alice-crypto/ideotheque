@@ -14285,6 +14285,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="chat-stream"] small { opacity: .55; font-size: 9px; }
 @keyframes fx-stream-dot { 50% { opacity: .2; transform: scale(.6); } }
 
+/* tone-rewrite : reformuler selon le ton */
+[data-fx="tone-rewrite"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="tone-rewrite"] [role="radiogroup"] { display: flex; flex-wrap: wrap; gap: 3px; }
+[data-fx="tone-rewrite"] [role="radio"] { padding: 2px 8px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="tone-rewrite"] [aria-checked="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+[data-fx="tone-rewrite"] p { min-height: 3.6em; margin: 0; padding: 7px 9px; border-radius: 8px; background: color-mix(in srgb, currentColor 7%, transparent); font-size: 12px; line-height: 1.4; }
+[data-fx="tone-rewrite"] p.fx-go { animation: fx-tone-in .45s var(--fx-ease-out); }
+[data-fx="tone-rewrite"] p em { display: block; margin-top: 3px; font-size: 9px; font-style: normal; opacity: .55; }
+[data-fx="tone-rewrite"] small { opacity: .55; font-size: 8px; }
+@keyframes fx-tone-in { from { opacity: 0; filter: blur(3px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
