@@ -19007,6 +19007,16 @@
       el.innerHTML = '<ul aria-label="Nouveautés">' + B.map(function (b, i) { return '<li style="--fx-c:' + b[1] + ';--fx-i:' + (n - 1 - i) + ';--fx-r:' + U.rand(-4, 4).toFixed(1) + 'deg;--fx-x:' + U.rand(-10, 10).toFixed(0) + 'px;width:' + U.rand(130, 170).toFixed(0) + 'px">' + b[0] + '</li>'; }).join('') + '</ul>';
     }
   });
+
+  // La parution d'un livre : jours restants et alerte
+  FX.register('release-date', {
+    setup: function (el) {
+      var at = el.dataset.fxDate ? new Date(el.dataset.fxDate) : new Date(Date.now() + U.num(el, 'fxDays', 40) * 864e5), t = el.dataset.fxTitle || 'La Haute Mer', d = Math.max(0, Math.ceil((at - Date.now()) / 864e5));
+      el.innerHTML = '<div class="fx-rld"><b>' + d + '</b><small>jour' + (d > 1 ? 's' : '') + '</small></div><div><strong>' + t + '</strong><span>Parution le ' + at.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + ' (fictive)</span><button type="button" aria-pressed="false">M\'avertir à la sortie</button></div>';
+      var b = el.querySelector('button');
+      b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Alerte activée ✓' : 'M\'avertir à la sortie'; el.dispatchEvent(new CustomEvent('fx:notify', { bubbles: true, detail: { title: t, on: on } })); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

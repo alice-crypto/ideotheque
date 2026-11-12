@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="book-stack" data-fx-items="Titre:#1f4e79|Titre:#8c2f39"></div>',
     '<div data-fx="book-stack"></div>',
     { trigger: 'Rejouer', a11y: 'Liste nommée ; les titres sont du vrai texte.' }),
+  E('release-date', 'État',
+    'Une annonce de parution compte les jours restants et propose une alerte à la sortie.',
+    'L\'impatience d\'un livre attendu.',
+    '- `data-fx-date` ou `data-fx-days` (40)\n- `data-fx-title`\n- événement `fx:notify`',
+    'Éditeurs, librairies, auteurs, studios.',
+    'De promettre une date non confirmée : écrivez « date prévue » le cas échéant.',
+    '<div data-fx="release-date" data-fx-date="2027-03-12" data-fx-title="La Haute Mer"></div>',
+    '<div data-fx="release-date" style="color:var(--ink)"></div>',
+    { a11y: 'Date écrite en toutes lettres, bouton `aria-pressed`.' }),
 ];
