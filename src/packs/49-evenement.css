@@ -44,3 +44,17 @@
 [data-fx="attendee-badge"] input, [data-fx="attendee-badge"] select { padding: 4px; font: inherit; min-width: 0; }
 @keyframes fx-badge-sway { 50% { transform: rotate(2deg); } }
 @keyframes fx-badge-swing { 20% { transform: rotate(-10deg); } 45% { transform: rotate(7deg); } 70% { transform: rotate(-3deg); } }
+
+/* agenda-tracks : un programme multi-salles */
+[data-fx="agenda-tracks"] { width: min(100%, var(--fx-w, 230px)); font-size: 9px; }
+[data-fx="agenda-tracks"] .fx-agt-h { display: grid; grid-template-columns: 1fr 1fr; margin-left: 28px; text-align: center; font-size: 10px; }
+[data-fx="agenda-tracks"] .fx-agt-g { position: relative; overflow: hidden; margin-top: 3px; }
+[data-fx="agenda-tracks"] .fx-agt-g span { position: absolute; left: 0; width: 100%; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); opacity: .7; }
+[data-fx="agenda-tracks"] .fx-agt-g button { position: absolute; width: calc((100% - 28px) / 2 - 3px); padding: 2px 4px; border: 0; border-left: 3px solid var(--fx-accent-2, #2d6fd2); border-radius: 4px; background: color-mix(in srgb, var(--fx-accent-2, #2d6fd2) 18%, transparent); color: inherit; font: inherit; font-weight: 700; text-align: left; overflow: hidden; cursor: pointer; animation: fx-agenda-in .35s var(--fx-ease-out) calc(var(--fx-i) * 60ms) backwards; }
+[data-fx="agenda-tracks"] .fx-agt-g [aria-pressed="true"] { border-color: var(--fx-accent); background: color-mix(in srgb, var(--fx-accent) 25%, transparent); }
+[data-fx="agenda-tracks"] .fx-agt-g [aria-pressed="true"]::after { content: ' ★'; color: var(--fx-accent); }
+[data-fx="agenda-tracks"] .fx-agt-g .fx-live { box-shadow: 0 0 0 1.5px var(--fx-down, #d0261c); }
+[data-fx="agenda-tracks"] .fx-agt-g > i { position: absolute; left: 24px; right: 0; height: 2px; background: var(--fx-down, #d0261c); z-index: 1; }
+[data-fx="agenda-tracks"] .fx-agt-g > i::before { content: ''; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: inherit; }
+[data-fx="agenda-tracks"] small { display: block; margin-top: 4px; opacity: .6; }
+@keyframes fx-agenda-in { from { opacity: 0; transform: translateY(-4px); } }
