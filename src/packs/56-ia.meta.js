@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="speech-transcript" data-fx-text="Nous parlons du port~porc"></div>',
     '<div data-fx="speech-transcript" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Le texte complet est annoncé une fois terminé, pas mot à mot.' }),
+  E('summary-length', 'Micro-interaction',
+    'Un curseur règle le niveau de détail d\'un résumé, du très court au détaillé.',
+    'Lire juste ce qu\'il faut, quand on a le temps qu\'on a.',
+    'Aucun réglage. Résumés rédigés à l\'avance.',
+    'Médias, rapports, documentations, outils de veille.',
+    'De perdre une information essentielle dans la version la plus courte.',
+    '<div data-fx="summary-length"></div>',
+    '<div data-fx="summary-length" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur nommé avec une valeur en mots, résumé annoncé.' }),
 ];

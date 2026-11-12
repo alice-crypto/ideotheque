@@ -14412,6 +14412,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-transcript-rec { 50% { opacity: .3; } }
 @keyframes fx-transcript-word { from { opacity: 0; } }
 
+/* summary-length : un résumé réglable */
+[data-fx="summary-length"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="summary-length"] label { display: flex; gap: 6px; align-items: center; }
+[data-fx="summary-length"] input { flex: 1; accent-color: var(--fx-accent); }
+[data-fx="summary-length"] p { margin: 0; padding: 7px 9px; border-left: 3px solid var(--fx-accent); background: color-mix(in srgb, currentColor 6%, transparent); font-size: 12px; line-height: 1.45; }
+[data-fx="summary-length"] p.fx-go { animation: fx-summary-in .35s var(--fx-ease-out); }
+[data-fx="summary-length"] small { opacity: .6; font-size: 9px; }
+@keyframes fx-summary-in { from { opacity: 0; clip-path: inset(0 0 100% 0); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

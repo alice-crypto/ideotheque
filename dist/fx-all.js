@@ -22572,6 +22572,18 @@
       })();
     }
   });
+
+  // Un résumé à la longueur voulue
+  FX.register('summary-length', {
+    setup: function (el) {
+      var S = ['La mairie rénove le port.', 'La mairie rénove le port pour 4 M€ : quais refaits et nouveaux pontons d\'ici l\'été.', 'La mairie engage 4 M€ pour rénover le port. Les quais seront refaits, de nouveaux pontons accueilleront les voiliers d\'ici l\'été, et la circulation sera réduite pendant les travaux.'], full = 420;
+      el.innerHTML = '<label>Longueur <input type="range" min="0" max="2" value="1" aria-valuetext="moyen"></label><p aria-live="polite"></p><small></small>';
+      var r = el.querySelector('input'), p = el.querySelector('p'), s = el.querySelector('small'), N = ['très court', 'moyen', 'détaillé'];
+      var run = function () { var k = +r.value, w = S[k].split(/\s+/).length; r.setAttribute('aria-valuetext', N[k]); p.textContent = S[k]; p.classList.remove('fx-go'); void p.offsetWidth; p.classList.add('fx-go'); s.textContent = w + ' mots au lieu de ' + full + ' · résumé d\'exemple'; };
+      r.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
