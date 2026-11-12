@@ -12,4 +12,13 @@ module.exports = [
     '<div data-fx="doors-open" data-fx-date="2027-06-21T19:00"></div>',
     '<div data-fx="doors-open"></div>',
     { a11y: 'Rôle `timer` avec un libellé en toutes lettres, état final écrit.' }),
+  E('arena-zones', 'Micro-interaction',
+    'Un plan de salle montre les zones et leurs prix ; la zone choisie s\'allume, les complètes sont barrées.',
+    'Savoir où l\'on sera assis avant de payer.',
+    'Aucun réglage. Zones et prix décrits dans le code.',
+    'Billetteries, théâtres, stades, salles de concert.',
+    'D\'afficher des prix sans les frais : le total doit être connu avant le paiement.',
+    '<div data-fx="arena-zones"></div>',
+    '<div data-fx="arena-zones" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, zones complètes désactivées et écrites ; le plan est un doublon visuel.' }),
 ];

@@ -12,3 +12,19 @@
 [data-fx="doors-open"].fx-open .fx-dop { font-size: 22px; }
 @keyframes fx-doors-flip { from { transform: rotateX(80deg); opacity: .3; } }
 @keyframes fx-doors-open { from { transform: scale(.9); } }
+
+/* arena-zones : le plan d'une salle */
+[data-fx="arena-zones"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="arena-zones"] svg { width: 150px; justify-self: center; }
+[data-fx="arena-zones"] .fx-azn-s { fill: #222; }
+[data-fx="arena-zones"] text { fill: #fff; font: 700 5px system-ui, sans-serif; text-anchor: middle; }
+[data-fx="arena-zones"] path { fill: color-mix(in srgb, currentColor 18%, transparent); stroke: currentColor; stroke-width: .5; cursor: pointer; transition: fill .3s; }
+[data-fx="arena-zones"] path:hover { fill: color-mix(in srgb, var(--fx-accent) 35%, transparent); }
+[data-fx="arena-zones"] path.fx-on { fill: var(--fx-accent); animation: fx-arena-on .4s var(--fx-ease-out); }
+[data-fx="arena-zones"] path.fx-off { fill: url(#none) color-mix(in srgb, currentColor 6%, transparent); stroke-dasharray: 2 1.5; cursor: not-allowed; }
+[data-fx="arena-zones"] .fx-azn { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+[data-fx="arena-zones"] [role="radio"] { display: flex; justify-content: space-between; padding: 4px 6px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="arena-zones"] [role="radio"]:disabled { opacity: .45; text-decoration: line-through; cursor: not-allowed; }
+[data-fx="arena-zones"] [aria-checked="true"] { border-color: var(--fx-accent); background: color-mix(in srgb, var(--fx-accent) 18%, transparent); }
+[data-fx="arena-zones"] p { margin: 0; }
+@keyframes fx-arena-on { from { fill-opacity: .3; } }
