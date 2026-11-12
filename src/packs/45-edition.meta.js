@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="chapter-list" data-fx-items="Le départ:12|La traversée:18"></div>',
     '<div data-fx="chapter-list" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Vraies cases à cocher étiquetées, résumé annoncé.' }),
+  E('highlight-note', 'Micro-interaction',
+    'On sélectionne un passage et on le surligne dans une couleur, d\'un coup de feutre.',
+    'Annoter un livre sans l\'abîmer.',
+    'Aucun réglage. Le texte surlignable est le premier paragraphe.',
+    'Liseuses, éditions annotées, supports de cours.',
+    'De promettre une sauvegarde : les surlignages disparaissent au rechargement.',
+    '<div data-fx="highlight-note"><p>…</p></div>',
+    '<div data-fx="highlight-note" style="color:var(--ink)"><p>Sélectionnez quelques mots de cette phrase, puis choisissez une couleur pour les surligner.</p></div>',
+    { a11y: 'Couleurs nommées, résultat annoncé ; les surlignages sont de vraies balises `mark`.' }),
 ];
