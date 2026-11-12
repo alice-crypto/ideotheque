@@ -14543,6 +14543,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="dataset-label"] small { opacity: .6; }
 @keyframes fx-label-next { from { opacity: 0; transform: translateX(16px); } }
 
+/* prompt-template : un modèle de consigne */
+[data-fx="prompt-template"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 235px)); font-size: 9px; }
+[data-fx="prompt-template"] .fx-ptp { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+[data-fx="prompt-template"] label { display: grid; gap: 1px; font-weight: 700; opacity: .85; }
+[data-fx="prompt-template"] input { min-width: 0; padding: 3px; font: 10px system-ui, sans-serif; }
+[data-fx="prompt-template"] pre { margin: 0; padding: 7px; border-radius: 6px; background: color-mix(in srgb, currentColor 7%, transparent); font: 11px/1.5 system-ui, sans-serif; white-space: pre-wrap; }
+[data-fx="prompt-template"] mark { padding: 0 2px; border-radius: 3px; background: color-mix(in srgb, var(--fx-accent) 30%, transparent); color: inherit; animation: fx-template-in .3s; }
+[data-fx="prompt-template"] button { justify-self: start; padding: 3px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+@keyframes fx-template-in { from { background: var(--fx-accent); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

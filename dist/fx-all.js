@@ -22706,6 +22706,20 @@
       show();
     }
   });
+
+  // Un modèle de consigne à compléter
+  FX.register('prompt-template', {
+    setup: function (el) {
+      var T = el.dataset.fxTemplate || 'Rédige un {format} de {longueur} pour annoncer {sujet} à {public}, sur un ton {ton}.', V = { format: 'courriel', longueur: '5 lignes', sujet: 'la fermeture estivale', public: 'nos clients', ton: 'chaleureux' };
+      var keys = (T.match(/\{(\w+)\}/g) || []).map(function (k) { return k.slice(1, -1); });
+      el.innerHTML = '<div class="fx-ptp">' + keys.map(function (k) { return '<label>' + k + ' <input data-k="' + k + '" value="' + (V[k] || '') + '"></label>'; }).join('') + '</div><pre aria-live="polite"></pre><button type="button">Copier</button>';
+      var pre = el.querySelector('pre');
+      var run = function () { pre.innerHTML = T.replace(/\{(\w+)\}/g, function (m, k) { var v = el.querySelector('[data-k="' + k + '"]').value.replace(/&/g, '&amp;').replace(/</g, '&lt;'); return '<mark>' + (v || '…') + '</mark>'; }); };
+      el.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', run); });
+      el.querySelector('button').addEventListener('click', function (e) { if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).catch(function () {}); e.target.textContent = 'Copié ✓'; setTimeout(function () { e.target.textContent = 'Copier'; }, 1500); });
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -219,4 +219,13 @@ module.exports = [
     '<div data-fx="dataset-label" data-fx-items="Livraison rapide|Colis abîmé"></div>',
     '<div data-fx="dataset-label" style="color:var(--ink)"></div>',
     { a11y: 'Boutons avec raccourcis indiqués, exemple annoncé, zone focalisable pour le clavier.' }),
+  E('prompt-template', 'Micro-interaction',
+    'Un modèle de consigne se complète variable par variable, et la consigne finale s\'affiche prête à copier.',
+    'Des consignes efficaces, sans repartir de zéro.',
+    '- `data-fx-template` : texte avec des `{variables}`',
+    'Outils d\'IA, bibliothèques de consignes, formations.',
+    'D\'inclure des données personnelles dans les consignes partagées.',
+    '<div data-fx="prompt-template" data-fx-template="Rédige un {format} pour {public}."></div>',
+    '<div data-fx="prompt-template" style="color:var(--ink)"></div>',
+    { a11y: 'Champs étiquetés par variable, consigne annoncée, bouton de copie.' }),
 ];
