@@ -14230,6 +14230,21 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="passkey-flow"] button { justify-self: start; padding: 4px 12px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 [data-fx="passkey-flow"] button:disabled { opacity: .5; }
 
+/* secure-wipe : un effacement sécurisé */
+[data-fx="secure-wipe"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="secure-wipe"] .fx-swp { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; padding: 5px; border-radius: 6px; background: #14141c; }
+[data-fx="secure-wipe"] .fx-swp i { aspect-ratio: 1; border-radius: 1px; transition: background .2s; }
+[data-fx="secure-wipe"] .fx-d1 { background: #2d6fd2; }
+[data-fx="secure-wipe"] .fx-d2 { background: #6b4fa0; }
+[data-fx="secure-wipe"] .fx-hit { animation: fx-wipe-hit .25s; }
+[data-fx="secure-wipe"] .fx-zero { background: #2a2a33; }
+[data-fx="secure-wipe"] button { padding: 5px; border: 0; border-radius: 6px; background: var(--fx-down, #d0261c); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="secure-wipe"] button[data-sure] { background: #7a0f1a; }
+[data-fx="secure-wipe"] button:disabled { opacity: .5; }
+[data-fx="secure-wipe"] p { margin: 0; }
+[data-fx="secure-wipe"].fx-done p { color: var(--fx-up, #2eaf63); font-weight: 700; }
+@keyframes fx-wipe-hit { from { background: #fff; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

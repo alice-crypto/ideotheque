@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="passkey-flow"></div>',
     '<div data-fx="passkey-flow" style="color:var(--ink)"></div>',
     { trigger: 'Simuler', a11y: 'Étapes en liste ordonnée lisible en entier, bouton explicite.' }),
+  E('secure-wipe', 'État',
+    'Un effacement sécurisé écrase les blocs passe après passe, après confirmation, jusqu\'à les éteindre.',
+    'S\'assurer que rien ne pourra être récupéré.',
+    '- `data-fx-passes` (3)',
+    'Vulgarisation, revente d\'appareils, documentations, formations.',
+    'De faire croire que supprimer un fichier suffit : c\'est justement ce que l\'effet explique.',
+    '<div data-fx="secure-wipe"></div>',
+    '<div data-fx="secure-wipe" style="color:var(--ink)"></div>',
+    { a11y: 'Confirmation demandée avant l\'action, avancement annoncé en région `status`.' }),
 ];
