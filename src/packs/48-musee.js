@@ -180,4 +180,15 @@
     },
     tick: function (el, dt) { if (el._fxTurn) el._fxTurn(dt); }
   });
+
+  // Une exposition temporaire : où en est-on, combien de jours reste-t-il ?
+  FX.register('exhibit-dates', {
+    entrance: true,
+    setup: function (el) {
+      var now = Date.now(), a = el.dataset.fxStart ? new Date(el.dataset.fxStart) : new Date(now - 60 * 864e5), b = el.dataset.fxEnd ? new Date(el.dataset.fxEnd) : new Date(now + 12 * 864e5), q = U.clamp((now - a) / (b - a), 0, 1), left = Math.ceil((b - now) / 864e5), f = function (d) { return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }); };
+      el.dataset.fxState = now < a ? 'soon' : left < 0 ? 'over' : left <= 14 ? 'last' : 'on';
+      el.style.setProperty('--fx-q', q);
+      el.innerHTML = '<b>' + (el.dataset.fxTitle || 'Lumières du littoral') + '</b><div class="fx-exd"><i></i></div><div class="fx-exd-l"><span>' + f(a) + '</span><span>' + f(b) + '</span></div><p>' + (now < a ? 'Ouverture dans ' + Math.ceil((a - now) / 864e5) + ' jours' : left < 0 ? 'Exposition terminée' : left <= 14 ? 'Derniers jours : plus que ' + left + ' jour' + (left > 1 ? 's' : '') : 'Encore ' + left + ' jours') + '</p>';
+    }
+  });
 })(window.FX);
