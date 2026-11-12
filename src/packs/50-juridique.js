@@ -85,4 +85,13 @@
       el.innerHTML = '<b>Ce qu\'il faut retenir</b><ul>' + P.map(function (p, i) { return '<li class="' + (p[0] === '!' ? 'fx-warn' : '') + '" style="--fx-i:' + i + '"><i aria-hidden="true">' + p[0] + '</i><span>' + p[1] + '</span><a href="#">' + p[2] + '</a></li>'; }).join('') + '</ul><small>Résumé indicatif : seul le texte complet fait foi.</small>';
     }
   });
+
+  // Les étapes d'une procédure, expliquées simplement
+  FX.register('case-timeline', {
+    setup: function (el) {
+      var S = JSON.parse(el.dataset.fxData || '[["Saisine","Le tribunal a reçu la demande."],["Échanges","Chaque partie présente ses arguments par écrit."],["Audience","Les parties sont entendues."],["Délibéré","Le juge prend le temps de décider."],["Décision","Le jugement est rendu et notifié."]]'), k = U.num(el, 'fxStep', 2);
+      el.innerHTML = '<ol>' + S.map(function (s, i) { return '<li class="' + (i < k ? 'fx-done' : i === k ? 'fx-now' : '') + '"' + (i === k ? ' aria-current="step"' : '') + '><button type="button" aria-expanded="' + (i === k) + '">' + s[0] + '</button><p' + (i === k ? '' : ' hidden') + '>' + s[1] + '</p></li>'; }).join('') + '</ol><small>Exemple simplifié, procédure fictive</small>';
+      el.querySelectorAll('li button').forEach(function (b) { b.addEventListener('click', function () { var p = b.nextElementSibling, o = p.hidden; p.hidden = !o; b.setAttribute('aria-expanded', o); }); });
+    }
+  });
 })(window.FX);
