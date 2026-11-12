@@ -21904,6 +21904,18 @@
       draw();
     }
   });
+
+  // Encoder ou décoder en base 64
+  FX.register('base64-convert', {
+    setup: function (el) {
+      el.innerHTML = '<textarea aria-label="Texte" spellcheck="false">Élan, café, été ☀</textarea><div class="fx-b64"><button type="button" data-d="e">Encoder ↓</button><button type="button" data-d="d">↑ Décoder</button></div><textarea aria-label="Base 64" spellcheck="false"></textarea><small aria-live="polite"></small>';
+      var T = el.querySelectorAll('textarea'), s = el.querySelector('small');
+      var enc = function () { var b = new TextEncoder().encode(T[0].value), bin = ''; b.forEach(function (x) { bin += String.fromCharCode(x); }); T[1].value = btoa(bin); s.textContent = b.length + ' octets encodés'; T[1].classList.remove('fx-go'); void T[1].offsetWidth; T[1].classList.add('fx-go'); };
+      var dec = function () { try { var bin = atob(T[1].value.trim()), b = Uint8Array.from(bin, function (c) { return c.charCodeAt(0); }); T[0].value = new TextDecoder('utf-8', { fatal: true }).decode(b); s.textContent = 'Décodé'; T[0].classList.remove('fx-go'); void T[0].offsetWidth; T[0].classList.add('fx-go'); } catch (e) { s.textContent = 'Base 64 invalide'; } };
+      el.querySelector('[data-d="e"]').addEventListener('click', enc); el.querySelector('[data-d="d"]').addEventListener('click', dec);
+      enc();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

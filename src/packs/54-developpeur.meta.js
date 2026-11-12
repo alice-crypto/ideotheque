@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="semver-bump" data-fx-version="2.4.7"></div>',
     '<div data-fx="semver-bump" style="color:var(--ink)"></div>',
     { a11y: 'Boutons décrits, version annoncée.' }),
+  E('base64-convert', 'Micro-interaction',
+    'Un texte s\'encode en base 64, accents et symboles compris, ou se décode dans l\'autre sens.',
+    'La boîte à outils toujours sous la main.',
+    'Aucun réglage.',
+    'Boîtes à outils développeurs, documentations, cours.',
+    'De confondre encodage et chiffrement : la base 64 ne protège rien.',
+    '<div data-fx="base64-convert"></div>',
+    '<div data-fx="base64-convert" style="color:var(--ink)"></div>',
+    { a11y: 'Champs nommés, boutons explicites, résultat annoncé.' }),
 ];
