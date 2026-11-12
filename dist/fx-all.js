@@ -21823,6 +21823,16 @@
       run();
     }
   });
+
+  // Un graphe de branches : on crée une branche, puis on fusionne
+  FX.register('git-graph', {
+    entrance: true,
+    setup: function (el) {
+      var C = [[0, 0, 'Init'], [1, 0, 'Page d\'accueil'], [2, 1, 'Formulaire'], [3, 1, 'Validation'], [4, 0, 'Correctif'], [5, 0, 'Fusion']], X = function (i) { return 12 + i * 34; }, Y = function (b) { return b ? 52 : 18; }, h = '<svg viewBox="0 0 200 70" aria-hidden="true"><path class="fx-ggr-m" d="M' + X(0) + ' 18H' + X(5) + '" pathLength="1"/><path class="fx-ggr-b" d="M' + X(1) + ' 18C' + X(2) + ' 18 ' + X(1) + ' 52 ' + X(2) + ' 52H' + X(3) + 'C' + X(5) + ' 52 ' + X(4) + ' 18 ' + X(5) + ' 18" pathLength="1"/>';
+      C.forEach(function (c, i) { h += '<circle cx="' + X(c[0]) + '" cy="' + Y(c[1]) + '" r="' + (i === 5 ? 6 : 4.5) + '" class="fx-ggr-' + (c[1] ? 'f' : 'p') + '" style="--fx-i:' + i + '"><title>' + c[2] + '</title></circle>'; });
+      el.innerHTML = h + '<text x="' + X(0) + '" y="8">main</text><text x="' + X(2) + '" y="66">fonction/formulaire</text></svg><ol>' + C.map(function (c) { return '<li>' + c[2] + (c[1] ? ' <small>(branche)</small>' : '') + '</li>'; }).join('') + '</ol>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

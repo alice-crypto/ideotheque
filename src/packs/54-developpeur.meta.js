@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="regex-tester" data-fx-pattern="\\d+"></div>',
     '<div data-fx="regex-tester" style="color:var(--ink)"></div>',
     { a11y: 'Champs nommés, résultat et erreurs annoncés.' }),
+  E('git-graph', 'Présentation',
+    'Un graphe trace la branche principale, une branche de fonction qui s\'en écarte, puis la fusion.',
+    'Comprendre les branches sans lire trois pages d\'explication.',
+    'Aucun réglage. Historique décrit dans le code.',
+    'Tutoriels Git, formations, documentation d\'équipe.',
+    'Des graphes trop touffus : trois branches au maximum pour un schéma pédagogique.',
+    '<div data-fx="git-graph"></div>',
+    '<div data-fx="git-graph" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Commits listés en texte dans l\'ordre, chaque point porte son titre.' }),
 ];
