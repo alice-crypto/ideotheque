@@ -23,4 +23,15 @@
       el.innerHTML = '<p>' + (el.dataset.fxTitle || 'Chargé·e de projet, niveau 2') + '</p><div class="fx-slb"><i class="fx-slb-r"></i><i class="fx-slb-m"></i><b class="fx-slb-v"><span>' + v + ' k€</span></b></div><div class="fx-slb-l"><span>' + lo + ' k€</span><span>' + hi + ' k€</span></div><small>Brut annuel · grille fictive</small>';
     }
   });
+
+  // Le suivi des candidatures, colonne par colonne
+  FX.register('candidate-pipeline', {
+    setup: function (el) {
+      var S = ['Reçues', 'Entretien', 'Offre'], C = (el.dataset.fxItems || 'A. M.:0|L. D.:0|S. K.:1|N. R.:0|T. B.:2').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1]]; });
+      el.innerHTML = '<div class="fx-cdp">' + S.map(function (s, i) { return '<section data-s="' + i + '"><h4>' + s + ' <span></span></h4></section>'; }).join('') + '</div><small aria-live="polite">Touchez une candidature pour la faire avancer · initiales fictives</small>';
+      var o = el.querySelector('small');
+      var draw = function (moved) { el.querySelectorAll('.fx-cdp button').forEach(function (b) { b.remove(); }); C.forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = c[0]; b.setAttribute('aria-label', c[0] + ', étape ' + S[c[1]]); if (i === moved) b.className = 'fx-mv'; b.addEventListener('click', function () { c[1] = (c[1] + 1) % S.length; o.textContent = c[0] + ' → ' + S[c[1]]; draw(i); el.querySelectorAll('.fx-cdp button')[i].focus(); }); el.querySelector('[data-s="' + c[1] + '"]').appendChild(b); }); el.querySelectorAll('.fx-cdp section').forEach(function (s, i) { s.querySelector('span').textContent = C.filter(function (c) { return c[1] === i; }).length; }); };
+      draw();
+    }
+  });
 })(window.FX);
