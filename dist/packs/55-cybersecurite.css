@@ -11,3 +11,18 @@
 [data-fx="otp-input"] p { margin: 0; }
 @keyframes fx-otp-ok { 50% { transform: scale(1.1); } }
 @keyframes fx-otp-ko { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* password-meter : la solidité d'un mot de passe */
+[data-fx="password-meter"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="password-meter"] .fx-pwm { display: flex; gap: 2px; }
+[data-fx="password-meter"] .fx-pwm input { flex: 1; min-width: 0; padding: 5px; font: inherit; }
+[data-fx="password-meter"] .fx-pwm button { padding: 0 6px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 4px; background: none; cursor: pointer; }
+[data-fx="password-meter"] .fx-pwm [aria-pressed="true"] { background: color-mix(in srgb, var(--fx-accent) 25%, transparent); }
+[data-fx="password-meter"] .fx-pwm-b { height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 12%, transparent); }
+[data-fx="password-meter"] .fx-pwm-b i { display: block; height: 100%; width: calc(var(--fx-q) * 100%); border-radius: inherit; background: var(--fx-down, #d0261c); transition: width .35s var(--fx-ease-out), background .35s; }
+[data-fx="password-meter"][data-fx-level="3"] .fx-pwm-b i { background: var(--fx-warn, #e8930c); }
+[data-fx="password-meter"][data-fx-level="4"] .fx-pwm-b i, [data-fx="password-meter"][data-fx-level="5"] .fx-pwm-b i { background: var(--fx-up, #2eaf63); }
+[data-fx="password-meter"] p { margin: 0; font-weight: 700; }
+[data-fx="password-meter"] ul { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+[data-fx="password-meter"] li { opacity: .6; transition: opacity .2s, color .2s; }
+[data-fx="password-meter"] li.fx-ok { opacity: 1; color: var(--fx-up, #2eaf63); }

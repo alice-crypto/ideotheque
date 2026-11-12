@@ -17,4 +17,22 @@
       });
     }
   });
+
+  // La solidité d'un mot de passe, critère par critère
+  FX.register('password-meter', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-pwm"><input type="password" aria-label="Mot de passe (démonstration, rien n\'est envoyé)" placeholder="Essayez une phrase de passe"><button type="button" aria-pressed="false" aria-label="Afficher le mot de passe">👁</button></div><div class="fx-pwm-b"><i></i></div><p aria-live="polite"></p><ul></ul>';
+      var i = el.querySelector('input'), b = el.querySelector('button'), p = el.querySelector('p'), ul = el.querySelector('ul');
+      var run = function () {
+        var v = i.value, C = [[v.length >= 12, '12 caractères ou plus'], [/[a-z]/.test(v) && /[A-Z]/.test(v), 'Minuscules et majuscules'], [/\d/.test(v), 'Au moins un chiffre'], [/[^\w\s]|\s/.test(v), 'Un symbole ou une espace'], [v && !/(123|azerty|qwerty|motdepasse|password|(.)\2\2)/i.test(v), 'Pas de suite trop connue']];
+        var s = C.filter(function (c) { return c[0]; }).length + (v.length >= 20 ? 1 : 0), L = ['Très faible', 'Très faible', 'Faible', 'Moyen', 'Bon', 'Solide', 'Excellent'][s];
+        el.dataset.fxLevel = Math.min(s, 5); el.style.setProperty('--fx-q', v ? Math.min(1, s / 6) : 0);
+        p.textContent = v ? 'Solidité : ' + L : 'Rien n\'est envoyé : tout reste dans la page.';
+        ul.innerHTML = C.map(function (c) { return '<li class="' + (c[0] ? 'fx-ok' : '') + '">' + (c[0] ? '✓' : '○') + ' ' + c[1] + '</li>'; }).join('');
+      };
+      i.addEventListener('input', run);
+      b.addEventListener('click', function () { var s = i.type === 'password'; i.type = s ? 'text' : 'password'; b.setAttribute('aria-pressed', s); });
+      run();
+    }
+  });
 })(window.FX);

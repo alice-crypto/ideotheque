@@ -12,4 +12,13 @@ module.exports = [
     '<div data-fx="otp-input"></div>',
     '<div data-fx="otp-input" style="color:var(--ink)"></div>',
     { a11y: 'Groupe nommé, chaque case annonce sa position, collage accepté, saisie automatique du code proposée.' }),
+  E('password-meter', 'Micro-interaction',
+    'Une jauge estime la solidité d\'un mot de passe, et chaque critère se coche en direct.',
+    'Choisir un mot de passe solide, en comprenant pourquoi.',
+    'Aucun réglage. Rien n\'est envoyé ni stocké.',
+    'Inscriptions, changements de mot de passe, pédagogie de la sécurité.',
+    'D\'imposer des règles absurdes : une longue phrase de passe vaut mieux qu\'un mot court compliqué.',
+    '<div data-fx="password-meter"></div>',
+    '<div data-fx="password-meter" style="color:var(--ink)"></div>',
+    { a11y: 'Champ nommé, bouton d\'affichage `aria-pressed`, niveau annoncé, critères écrits.' }),
 ];
