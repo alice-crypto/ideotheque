@@ -1,0 +1,14 @@
+/* Pack 52 — Ressources humaines */
+
+/* job-offer : une offre d'emploi */
+[data-fx="job-offer"] { display: grid; gap: 4px; justify-items: start; width: min(100%, var(--fx-w, 225px)); padding: 10px; border-radius: 10px; background: color-mix(in srgb, currentColor 6%, transparent); font-size: 10px; box-sizing: border-box; }
+[data-fx="job-offer"] small { opacity: .65; }
+[data-fx="job-offer"] > b { font-size: 14px; line-height: 1.2; }
+[data-fx="job-offer"] .fx-job { display: flex; flex-wrap: wrap; gap: 3px; }
+[data-fx="job-offer"] .fx-job span { padding: 2px 7px; border-radius: 99px; background: color-mix(in srgb, var(--fx-accent-2, #2d6fd2) 20%, transparent); opacity: 0; transform: scale(.8); transition: opacity .3s calc(var(--fx-i) * 90ms), transform .3s var(--fx-ease-spring) calc(var(--fx-i) * 90ms); }
+.fx-in[data-fx="job-offer"] .fx-job span { opacity: 1; transform: none; }
+[data-fx="job-offer"] strong { font-size: 15px; color: var(--fx-up, #2eaf63); }
+[data-fx="job-offer"] button { padding: 0; border: 0; border-bottom: 1px solid currentColor; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="job-offer"] ul { margin: 0; padding-left: 14px; animation: fx-job-open .3s var(--fx-ease-out); }
+[data-fx="job-offer"] a { padding: 5px 14px; border-radius: 99px; background: var(--fx-accent); color: #fff; font-weight: 800; text-decoration: none; }
+@keyframes fx-job-open { from { opacity: 0; transform: translateY(-4px); } }
