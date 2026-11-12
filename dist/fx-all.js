@@ -21684,6 +21684,17 @@
       el.querySelectorAll('[role=radio]').forEach(function (b, i) { b.addEventListener('click', function () { el.querySelectorAll('[role=radio]').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); var d = (100 - V[i]) / 100; dl.innerHTML = '<div><dt>Par mois</dt><dd>' + fmt(d * 30 * 24 * 60) + '</dd></div><div><dt>Par an</dt><dd>' + fmt(d * 365 * 24 * 60) + '</dd></div>'; dl.classList.remove('fx-go'); void dl.offsetWidth; dl.classList.add('fx-go'); }); if (i === 2) b.click(); });
     }
   });
+
+  // L'espace de stockage, réparti par type de fichier
+  FX.register('storage-donut', {
+    entrance: true,
+    setup: function (el) {
+      var D = (el.dataset.fxItems || 'Vidéos:1.9:#ff6a3d|Images:0.8:#2d6fd2|Documents:0.3:#2eaf63|Autres:0.1:#8a8f98').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], p[2]]; }), cap = U.num(el, 'fxCapacity', 5), used = D.reduce(function (a, d) { return a + d[1]; }, 0), acc = 0;
+      el.innerHTML = '<div class="fx-sdn"><svg viewBox="0 0 42 42" aria-hidden="true"><circle r="15.9" cx="21" cy="21" class="fx-sdn-b"/>' + D.map(function (d, i) { var s = '<circle r="15.9" cx="21" cy="21" pathLength="100" stroke="' + d[2] + '" style="--fx-l:' + d[1] / cap * 100 + ';--fx-o:' + -acc + ';--fx-i:' + i + '" data-i="' + i + '"/>'; acc += d[1] / cap * 100; return s; }).join('') + '</svg><b>' + String(used.toFixed(1)).replace('.', ',') + ' Go<small>sur ' + cap + ' Go</small></b></div><ul>' + D.map(function (d, i) { return '<li data-i="' + i + '" tabindex="0"><i style="background:' + d[2] + '"></i>' + d[0] + ' <span>' + String(d[1]).replace('.', ',') + ' Go</span></li>'; }).join('') + '</ul>';
+      var hl = function (i) { el.querySelectorAll('[data-i]').forEach(function (x) { x.classList.toggle('fx-dim', i !== null && x.dataset.i !== i); }); };
+      el.querySelectorAll('li').forEach(function (li) { ['mouseenter', 'focus'].forEach(function (e) { li.addEventListener(e, function () { hl(li.dataset.i); }); }); ['mouseleave', 'blur'].forEach(function (e) { li.addEventListener(e, function () { hl(null); }); }); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

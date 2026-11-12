@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="sla-calc"></div>',
     '<div data-fx="sla-calc" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, durées écrites et annoncées.' }),
+  E('storage-donut', 'Présentation',
+    'L\'espace de stockage se répartit en anneau par type de fichier ; survoler la légende isole une part.',
+    'Savoir quoi trier pour faire de la place.',
+    '- `data-fx-items` : « type:Go:couleur » séparés par `|`, `data-fx-capacity` (5)',
+    'Logiciels en ligne, sauvegarde, téléphones, hébergement.',
+    'D\'ajouter trop de parts : au-delà de cinq, regroupez en « Autres ».',
+    '<div data-fx="storage-donut" data-fx-items="Vidéos:1.9:#ff6a3d" data-fx-capacity="5"></div>',
+    '<div data-fx="storage-donut" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Valeurs écrites dans la légende, focalisable ; l\'anneau est décoratif.' }),
 ];

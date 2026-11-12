@@ -13604,6 +13604,21 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="sla-calc"] dl.fx-go dd { animation: fx-sla-drop .35s var(--fx-ease-out); }
 @keyframes fx-sla-drop { from { opacity: 0; transform: translateY(-6px); } }
 
+/* storage-donut : l'espace de stockage */
+[data-fx="storage-donut"] { display: grid; grid-template-columns: 100px 1fr; gap: 10px; align-items: center; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="storage-donut"] .fx-sdn { position: relative; display: grid; place-items: center; }
+[data-fx="storage-donut"] svg { width: 100px; transform: rotate(-90deg); }
+[data-fx="storage-donut"] circle { fill: none; stroke-width: 5; stroke-dasharray: 0 100; stroke-dashoffset: var(--fx-o); transition: stroke-dasharray .6s var(--fx-ease-out) calc(var(--fx-i) * 150ms), opacity .2s; }
+.fx-in[data-fx="storage-donut"] circle[data-i] { stroke-dasharray: var(--fx-l) 100; }
+[data-fx="storage-donut"] .fx-sdn-b { stroke: color-mix(in srgb, currentColor 10%, transparent); stroke-dasharray: none; }
+[data-fx="storage-donut"] .fx-sdn b { position: absolute; display: grid; text-align: center; font-size: 13px; }
+[data-fx="storage-donut"] .fx-sdn small { font-size: 8px; font-weight: 400; opacity: .65; }
+[data-fx="storage-donut"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="storage-donut"] li { display: flex; gap: 5px; align-items: center; outline: none; transition: opacity .2s; }
+[data-fx="storage-donut"] li i { width: 9px; height: 9px; border-radius: 2px; }
+[data-fx="storage-donut"] li span { margin-left: auto; font-weight: 700; }
+[data-fx="storage-donut"] .fx-dim { opacity: .25; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

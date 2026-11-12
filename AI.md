@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1273<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1274<!-- /total --> effets.
 
 ## Règles
 
@@ -448,6 +448,7 @@ La bibliothèque contient <!-- total -->1273<!-- /total --> effets.
 | `culture-values` | Présentation | Les valeurs d'une équipe défilent, chacune avec une preuve concrète en dessous |
 | `plan-compare` | Présentation | Un tableau compare les offres ; la colonne choisie ou survolée s'éclaire, ses coches grossissent |
 | `billing-history` | Présentation | L'historique de facturation liste les factures et leur statut, et filtre celles qui restent à régler |
+| `storage-donut` | Présentation | L'espace de stockage se répartit en anneau par type de fichier ; survoler la légende isole une part |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |
