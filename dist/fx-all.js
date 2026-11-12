@@ -21401,6 +21401,16 @@
       el.querySelectorAll('.fx-dkb button:not(:disabled)').forEach(function (b) { b.addEventListener('click', function () { if (mine) mine.setAttribute('aria-pressed', 'false'); mine = mine === b ? null : b; if (mine) { b.setAttribute('aria-pressed', 'true'); p.innerHTML = '✓ Poste <b>' + b.dataset.n + '</b> réservé pour demain'; } else p.textContent = 'Réservation annulée'; }); });
     }
   });
+
+  // Une grille d'évolution, du premier niveau au dernier
+  FX.register('career-ladder', {
+    setup: function (el) {
+      var L = JSON.parse(el.dataset.fxData || '[["Junior","Réalise des tâches définies avec un accompagnement."],["Confirmé","Mène ses sujets en autonomie."],["Senior","Guide les autres et anticipe les problèmes."],["Référent","Fait progresser toute l\'équipe sur son domaine."]]'), k = U.num(el, 'fxLevel', 1);
+      el.innerHTML = '<ol></ol><div class="fx-crl" aria-live="polite"></div>';
+      var ol = el.querySelector('ol'), d = el.querySelector('.fx-crl');
+      L.slice().reverse().forEach(function (l, r) { var i = L.length - 1 - r, li = U.make('li', i < k ? 'fx-past' : i === k ? 'fx-cur' : '', ol), b = U.make('button', '', li); b.type = 'button'; b.innerHTML = '<span>' + (i + 1) + '</span>' + l[0] + (i === k ? ' <em>vous êtes ici</em>' : ''); b.style.setProperty('--fx-i', i); b.addEventListener('click', function () { ol.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); d.innerHTML = '<b>' + l[0] + '</b> · ' + l[1]; }); if (i === k + 1 || (i === k && k === L.length - 1)) setTimeout(function () { b.click(); }); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

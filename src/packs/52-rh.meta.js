@@ -219,4 +219,13 @@ module.exports = [
     '<div data-fx="desk-booking" data-fx-items="0110|1001"></div>',
     '<div data-fx="desk-booking" style="color:var(--ink)"></div>',
     { a11y: 'Postes en boutons nommés avec leur état, occupés désactivés, réservation annoncée.' }),
+  E('career-ladder', 'Navigation',
+    'Une grille d\'évolution empile ses niveaux, marque la position actuelle et détaille les attentes de chaque niveau.',
+    'Savoir comment progresser, noir sur blanc.',
+    '- `data-fx-data` : JSON `[[niveau, attentes], …]` du plus bas au plus haut\n- `data-fx-level` : niveau actuel, à partir de 0 (1)',
+    'Ressources humaines, entretiens annuels, sites carrières.',
+    'Des attentes floues : chaque niveau doit décrire des comportements observables.',
+    '<div data-fx="career-ladder" data-fx-level="1"></div>',
+    '<div data-fx="career-ladder" style="color:var(--ink)"></div>',
+    { a11y: 'Niveaux en boutons `aria-pressed`, position écrite, attentes annoncées.' }),
 ];
