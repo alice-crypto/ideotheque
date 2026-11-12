@@ -347,4 +347,16 @@
       (function loop(n) { var dt = (n - last) / 1000; last = n; T.forEach(function (t) { if (t.run) { t.l -= dt; if (t.l <= 0) { t.l = 0; t.run = false; t.b.textContent = '↺'; t.b.setAttribute('aria-label', 'Relancer ' + t.n); t.li.classList.add('fx-done'); t.tm.textContent = 'Terminé'; } } }); draw(); requestAnimationFrame(loop); })(last);
     }
   });
+
+  // Du nanomètre au gigamètre, avec un exemple à chaque échelle
+  FX.register('unit-prefix', {
+    setup: function (el) {
+      var P = [['nano', 'n', -9, 'l\'épaisseur d\'un brin d\'ADN (≈ 2 nm)'], ['micro', 'µ', -6, 'une bactérie (≈ 2 µm)'], ['milli', 'm', -3, 'un grain de sable (≈ 1 mm)'], ['', '', 0, 'une porte (≈ 2 m)'], ['kilo', 'k', 3, 'un petit village (≈ 1 km)'], ['méga', 'M', 6, 'la France d\'ouest en est (≈ 1 Mm)'], ['giga', 'G', 9, 'la distance Terre-Lune (≈ 0,38 Gm)']];
+      el.innerHTML = '<div class="fx-upx"><b></b><sup></sup></div><input type="range" min="0" max="6" value="3" aria-label="Échelle"><p aria-live="polite"></p>';
+      var big = el.querySelector('.fx-upx b'), sup = el.querySelector('.fx-upx sup'), r = el.querySelector('input'), p = el.querySelector('p');
+      var upd = function () { var x = P[+r.value]; big.textContent = x[1] + 'm'; sup.textContent = '10' + (x[2] ? String(x[2]).replace('-', '−') : '⁰'); el.style.setProperty('--fx-z', (+r.value - 3) / 3); p.innerHTML = '<b>1 ' + x[0] + 'mètre</b> : ' + x[3]; big.parentNode.classList.remove('fx-go'); void big.offsetWidth; big.parentNode.classList.add('fx-go'); };
+      r.addEventListener('input', upd);
+      upd();
+    }
+  });
 })(window.FX);
