@@ -12801,6 +12801,14 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="decision-tree"] .fx-dtr-r button { justify-self: start; margin-top: 4px; padding: 2px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 @keyframes fx-dtree-in { from { opacity: 0; transform: translateX(14px); } }
 
+/* sticky-cluster : regrouper des post-it */
+[data-fx="sticky-cluster"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 235px)); font-size: 9px; }
+[data-fx="sticky-cluster"] .fx-stk { position: relative; height: 140px; border-radius: 6px; background: color-mix(in srgb, currentColor 5%, transparent); overflow: hidden; }
+[data-fx="sticky-cluster"] .fx-stk::before { content: 'Prix · Délai · Service'; position: absolute; left: 0; right: 0; top: 2px; display: flex; justify-content: space-around; word-spacing: 30px; font-weight: 800; text-align: center; opacity: 0; transition: opacity .3s .4s; }
+[data-fx="sticky-cluster"] .fx-stk.fx-grp::before { opacity: .7; }
+[data-fx="sticky-cluster"] .fx-stk p { position: absolute; left: 0; top: 0; width: 66px; margin: 0; padding: 4px 5px; color: #333; font: 10px/1.2 "Segoe Print", "Comic Sans MS", cursive; box-shadow: 0 2px 4px #0003; transition: transform .7s var(--fx-ease-out); }
+[data-fx="sticky-cluster"] button { justify-self: start; padding: 4px 11px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: 11px system-ui, sans-serif; font-weight: 700; cursor: pointer; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

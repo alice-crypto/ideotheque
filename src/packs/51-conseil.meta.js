@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="decision-tree"></div>',
     '<div data-fx="decision-tree" style="color:var(--ink)"></div>',
     { a11y: 'Zone annoncée, réponses en boutons, focus placé sur la question suivante.' }),
+  E('sticky-cluster', 'Micro-interaction',
+    'Des post-it éparpillés se regroupent par thème d\'un clic, puis se remélangent.',
+    'L\'atelier post-it, sans le mur couvert de papier.',
+    '- `data-fx-items` : « thème:idée » séparés par `|` (thèmes : Prix, Délai, Service)',
+    'Ateliers de conseil, rétrospectives, analyse de verbatims.',
+    'Plus d\'une douzaine de post-it : la démonstration devient illisible.',
+    '<div data-fx="sticky-cluster" data-fx-items="Prix:Trop cher|Délai:Livraison lente"></div>',
+    '<div data-fx="sticky-cluster" style="color:var(--ink)"></div>',
+    { a11y: 'Bouton `aria-pressed` ; les idées restent du texte lisible dans l\'ordre.' }),
 ];
