@@ -137,3 +137,12 @@
 [data-fx="semver-bump"] .fx-smv-b button { display: flex; justify-content: space-between; gap: 6px; padding: 4px 8px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 [data-fx="semver-bump"] .fx-smv-b small { opacity: .65; }
 @keyframes fx-semver-roll { from { transform: translateY(60%); opacity: 0; } }
+
+/* base64-convert : encoder en base 64 */
+[data-fx="base64-convert"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="base64-convert"] textarea { height: 40px; padding: 5px; font: 10px ui-monospace, monospace; resize: vertical; box-sizing: border-box; width: 100%; word-break: break-all; }
+[data-fx="base64-convert"] textarea.fx-go { animation: fx-b64-glow .6s; }
+[data-fx="base64-convert"] .fx-b64 { display: flex; gap: 3px; }
+[data-fx="base64-convert"] .fx-b64 button { flex: 1; padding: 4px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="base64-convert"] small { opacity: .7; min-height: 1.2em; }
+@keyframes fx-b64-glow { from { box-shadow: 0 0 0 3px color-mix(in srgb, var(--fx-accent) 50%, transparent); } }
