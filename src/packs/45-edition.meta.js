@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="print-preview"></div>',
     '<div data-fx="print-preview" style="color:var(--ink)"></div>',
     { a11y: 'Boutons `aria-pressed`, case des repères étiquetée, format annoncé.' }),
+  E('isbn-barcode', 'Présentation',
+    'Un ISBN-13 est vérifié par sa clé de contrôle, puis dessiné en code-barres EAN-13.',
+    'Le dos du livre, exact au chiffre près.',
+    '- `data-fx-isbn` : 12 ou 13 chiffres (la clé est calculée si elle manque)',
+    'Éditeurs, libraires, outils d\'auto-édition.',
+    'De l\'imprimer tel quel sur une couverture : un code-barres imprimé suit des règles de taille et de marges.',
+    '<div data-fx="isbn-barcode" data-fx-isbn="978200000123"></div>',
+    '<div data-fx="isbn-barcode" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Le numéro est un champ texte lisible ; le dessin est décoratif.' }),
 ];

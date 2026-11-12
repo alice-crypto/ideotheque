@@ -11058,6 +11058,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="print-preview"] .fx-ppv-b [aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
 [data-fx="print-preview"] small { opacity: .7; }
 
+/* isbn-barcode : un code-barres ISBN */
+[data-fx="isbn-barcode"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 210px)); font-size: 11px; }
+[data-fx="isbn-barcode"] svg { width: 100%; background: #fff; border-radius: 4px; }
+[data-fx="isbn-barcode"] rect { fill: #111; transform: scaleY(0); transition: transform .25s var(--fx-ease-out) calc(var(--fx-i) * 18ms); }
+.fx-in[data-fx="isbn-barcode"] rect { transform: none; }
+[data-fx="isbn-barcode"] text { fill: #111; font: 7px monospace; }
+[data-fx="isbn-barcode"] form { display: flex; gap: 3px; }
+[data-fx="isbn-barcode"] input { flex: 1; min-width: 0; padding: 4px; font: 12px monospace; }
+[data-fx="isbn-barcode"] button { padding: 4px 8px; border: 0; border-radius: 4px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="isbn-barcode"].fx-ko input { outline: 2px solid var(--fx-down, #d0261c); animation: fx-isbn-shake .25s; }
+[data-fx="isbn-barcode"] output { font-size: 10px; }
+@keyframes fx-isbn-shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

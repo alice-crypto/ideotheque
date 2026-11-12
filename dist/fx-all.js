@@ -18814,6 +18814,41 @@
       el.querySelector('input').addEventListener('change', function (e) { el.classList.toggle('fx-guides', e.target.checked); });
     }
   });
+
+  // Un ISBN-13 vérifié et dessiné en code-barres
+  FX.register('isbn-barcode', {
+    entrance: true,
+    setup: function (el) {
+      var L = ['0001101', '0011001', '0010011', '0111101', '0100011', '0110001', '0101111', '0111011', '0110111', '0001011'], PAR = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'];
+      var R = function (d) { return L[d].replace(/./g, function (c) { return c === '0' ? '1' : '0'; }); }, G = function (d) { return R(d).split('').reverse().join(''); };
+      var key = function (s) { var t = 0; for (var i = 0; i < 12; i++) t += +s[i] * (i % 2 ? 3 : 1); return (10 - t % 10) % 10; };
+      var base = (el.dataset.fxIsbn || '978200000123').replace(/\D/g, '');
+      if (base.length === 12) base += key(base);
+      el.innerHTML = '<svg viewBox="0 0 113 66" aria-hidden="true"></svg><form><input aria-label="ISBN-13" inputmode="numeric" value="' + base + '"><button>Vérifier</button></form><output aria-live="polite"></output>';
+      var svg = el.querySelector('svg'), inp = el.querySelector('input'), o = el.querySelector('output');
+      var draw = function (s) {
+        var bits = '101', p = PAR[+s[0]];
+        for (var i = 1; i < 7; i++) bits += p[i - 1] === 'L' ? L[+s[i]] : G(+s[i]);
+        bits += '01010';
+        for (i = 7; i < 13; i++) bits += R(+s[i]);
+        bits += '101';
+        var h = '', k = 0;
+        bits.split('').forEach(function (b, x) { if (b === '1') { var g = x < 3 || (x >= 45 && x < 50) || x >= 92; h += '<rect x="' + (x + 9) + '" width="1" height="' + (g ? 56 : 50) + '" style="--fx-i:' + (k++) + '"/>'; } });
+        h += '<text x="4" y="62">' + s[0] + '</text><text x="20" y="62">' + s.slice(1, 7) + '</text><text x="66" y="62">' + s.slice(7) + '</text>';
+        svg.innerHTML = h;
+      };
+      var check = function () {
+        var s = inp.value.replace(/\D/g, '');
+        if (s.length !== 13) { o.textContent = 'Un ISBN-13 compte 13 chiffres.'; el.classList.add('fx-ko'); return; }
+        var ok = key(s) === +s[12];
+        el.classList.toggle('fx-ko', !ok);
+        o.textContent = ok ? 'Clé de contrôle valide. ISBN d\'exemple, fictif.' : 'Clé de contrôle fausse : ' + key(s) + ' attendu.';
+        if (ok) draw(s);
+      };
+      el.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); check(); });
+      check();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
