@@ -145,3 +145,15 @@
 [data-fx="recovery-codes"] .fx-rcc-ok:disabled { opacity: .4; cursor: default; }
 [data-fx="recovery-codes"] small { opacity: .7; }
 @keyframes fx-recovery-in { from { opacity: 0; transform: translateY(-6px); filter: blur(2px); } }
+
+/* severity-badge : la gravité d'une vulnérabilité */
+[data-fx="severity-badge"] { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; align-items: center; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="severity-badge"] > b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--fx-c); color: #fff; font: 900 15px system-ui, sans-serif; grid-row: span 2; transform: scale(0); transition: transform .4s var(--fx-ease-spring) .6s; }
+.fx-in[data-fx="severity-badge"] > b { transform: none; }
+[data-fx="severity-badge"] > span { font-weight: 800; color: var(--fx-c); text-transform: uppercase; }
+[data-fx="severity-badge"] .fx-svb { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #8a8f98, #c9b521 20%, #e8930c 50%, #d0261c 75%, #7a0f1a); }
+[data-fx="severity-badge"] .fx-svb i { position: absolute; top: -3px; left: 0; width: 4px; height: 14px; margin-left: -2px; border-radius: 2px; background: currentColor; box-shadow: 0 0 0 2px var(--fx-bg, #fff); transition: left .8s var(--fx-ease-out); }
+.fx-in[data-fx="severity-badge"] .fx-svb i { left: calc(var(--fx-q) * 100%); }
+[data-fx="severity-badge"] p, [data-fx="severity-badge"] small { grid-column: 1 / -1; margin: 0; }
+[data-fx="severity-badge"] p { font-weight: 700; font-size: 11px; }
+[data-fx="severity-badge"] small { opacity: .7; }
