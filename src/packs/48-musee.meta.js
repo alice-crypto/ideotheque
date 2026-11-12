@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="patron-goal" data-fx-goal="25000" data-fx-raised="17350"></div>',
     '<div data-fx="patron-goal" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Montants écrits et annoncés, mention de simulation visible.' }),
+  E('pigment-cards', 'Présentation',
+    'Des cartes de pigments donnent leur origine, et se retournent sur une anecdote.',
+    'La boîte de couleurs des maîtres anciens.',
+    '- `data-fx-data` : JSON `[[nom, couleur, origine, anecdote], …]`',
+    'Musées, restauration, ateliers de peinture, boutiques de beaux-arts.',
+    'De suggérer de manipuler des pigments toxiques sans précaution.',
+    '<div data-fx="pigment-cards"></div>',
+    '<div data-fx="pigment-cards" style="color:var(--ink)"></div>',
+    { a11y: 'Chaque carte est un bouton nommé selon la face visible.' }),
 ];

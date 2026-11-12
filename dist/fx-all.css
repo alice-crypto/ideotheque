@@ -12034,6 +12034,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="patron-goal"] small { opacity: .55; font-size: 9px; }
 @keyframes fx-patron-glint { from { background-position: 100% 0; filter: brightness(1.4); } to { background-position: -100% 0; } }
 
+/* pigment-cards : les pigments des peintres */
+[data-fx="pigment-cards"] { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 9px; perspective: 600px; }
+[data-fx="pigment-cards"] .fx-pgc { position: relative; height: 82px; padding: 0; border: 0; background: none; color: #2a2620; font: inherit; transform-style: preserve-3d; transition: transform .5s var(--fx-ease-out); cursor: pointer; animation: fx-pigment-in .4s var(--fx-ease-out) calc(var(--fx-i) * 90ms) backwards; }
+[data-fx="pigment-cards"] .fx-pgc.fx-turn { transform: rotateY(180deg); }
+[data-fx="pigment-cards"] .fx-pgc > span { position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 5px; border-radius: 6px; background: #fbf7ec; box-shadow: 0 2px 6px #0003; backface-visibility: hidden; text-align: center; }
+[data-fx="pigment-cards"] .fx-pgc i { width: 34px; height: 16px; border-radius: 50% 50% 4px 4px / 100% 100% 4px 4px; background: radial-gradient(circle at 40% 30%, color-mix(in srgb, var(--fx-c) 60%, #fff), var(--fx-c)); }
+[data-fx="pigment-cards"] .fx-pgc b { font-size: 11px; }
+[data-fx="pigment-cards"] .fx-pgc-b { transform: rotateY(180deg); background: var(--fx-c) !important; color: #fff; font-size: 10px; font-weight: 700; }
+@keyframes fx-pigment-in { from { opacity: 0; transform: translateY(8px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -20180,6 +20180,15 @@
       upd();
     }
   });
+
+  // Les pigments des peintres, carte par carte
+  FX.register('pigment-cards', {
+    setup: function (el) {
+      var P = JSON.parse(el.dataset.fxData || '[["Ocre","#c27c2c","Terre riche en oxyde de fer.","Utilisée dès la préhistoire."],["Lapis-lazuli","#1f3f9a","Pierre broyée pour obtenir l\'outremer.","Longtemps l\'un des pigments les plus coûteux."],["Vermillon","#d23a1f","Sulfure de mercure.","Toxique : manipulé avec précaution."],["Vert-de-gris","#3f9a85","Acétate de cuivre.","Peut brunir avec le temps."]]');
+      el.innerHTML = P.map(function (p, i) { return '<button type="button" class="fx-pgc" style="--fx-c:' + p[1] + ';--fx-i:' + i + '" aria-label="' + p[0] + ' : ' + p[2] + ' Retourner pour une anecdote"><span class="fx-pgc-f"><i></i><b>' + p[0] + '</b><small>' + p[2] + '</small></span><span class="fx-pgc-b">' + p[3] + '</span></button>'; }).join('');
+      el.querySelectorAll('.fx-pgc').forEach(function (b, i) { b.addEventListener('click', function () { var t = b.classList.toggle('fx-turn'); b.setAttribute('aria-label', t ? P[i][0] + ' : ' + P[i][3] : P[i][0] + ' : ' + P[i][2] + ' Retourner pour une anecdote'); }); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
