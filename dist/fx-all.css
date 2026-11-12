@@ -12349,6 +12349,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="sponsor-tiers"] .fx-spt-2 span { font-size: 9px; font-weight: 600; padding: 2px 6px; }
 [data-fx="sponsor-tiers"] small { font-size: 9px; opacity: .5; }
 
+/* Pack 50 — Juridique */
+
+/* defined-terms : les termes définis */
+[data-fx="defined-terms"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 12px; }
+[data-fx="defined-terms"] p { margin: 0; font: 12px/1.6 Georgia, serif; }
+[data-fx="defined-terms"] .fx-dft-t { padding: 0 1px; border: 0; border-bottom: 1.5px dotted var(--fx-accent); background: none; color: inherit; font: inherit; font-weight: 700; cursor: help; transition: background .2s; }
+[data-fx="defined-terms"] .fx-dft-t.fx-on { background: color-mix(in srgb, var(--fx-accent) 25%, transparent); border-bottom-style: solid; }
+[data-fx="defined-terms"] .fx-dft { min-height: 1.3em; font-size: 11px; }
+[data-fx="defined-terms"] .fx-dft.fx-go { padding: 6px 8px; border-left: 3px solid var(--fx-accent); background: color-mix(in srgb, currentColor 6%, transparent); animation: fx-defterm-in .3s var(--fx-ease-out); }
+@keyframes fx-defterm-in { from { opacity: 0; transform: translateY(-4px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
