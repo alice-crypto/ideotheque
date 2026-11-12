@@ -21588,6 +21588,20 @@
       draw();
     }
   });
+
+  // Un export de données, étape par étape
+  FX.register('data-export', {
+    setup: function (el) {
+      var S = ['Préparation', 'Collecte des données', 'Compression', 'Prêt'], fmt = 'CSV';
+      el.innerHTML = '<div class="fx-dxp-f" role="radiogroup" aria-label="Format">' + ['CSV', 'JSON'].map(function (f, i) { return '<button type="button" role="radio" aria-checked="' + !i + '">' + f + '</button>'; }).join('') + '</div><button type="button" class="fx-dxp-go">Exporter mes données</button><div class="fx-dxp-b"><i></i></div><p role="status"></p>';
+      var go = el.querySelector('.fx-dxp-go'), p = el.querySelector('p');
+      el.querySelectorAll('[role=radio]').forEach(function (b) { b.addEventListener('click', function () { fmt = b.textContent; el.querySelectorAll('[role=radio]').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); }); });
+      go.addEventListener('click', function () {
+        go.disabled = true; var k = 0;
+        (function step() { el.style.setProperty('--fx-q', k / (S.length - 1)); p.textContent = S[k] + (k < S.length - 1 ? '…' : ''); if (k < S.length - 1) { k++; setTimeout(step, U.reduced ? 100 : 700); } else { var a = document.createElement('a'), data = fmt === 'CSV' ? 'nom;ville\nExemple;Nantes\n' : '[{"nom":"Exemple","ville":"Nantes"}]'; a.href = URL.createObjectURL(new Blob([data], { type: 'text/plain' })); a.download = 'export-demo.' + fmt.toLowerCase(); a.textContent = 'Télécharger export-demo.' + fmt.toLowerCase(); p.textContent = ''; p.appendChild(a); el.classList.add('fx-done'); go.disabled = false; } })();
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

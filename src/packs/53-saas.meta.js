@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="rate-limit-gauge" data-fx-limit="60"></div>',
     '<div data-fx="rate-limit-gauge" style="color:var(--ink)"></div>',
     { a11y: 'Compte et erreur écrits et annoncés.' }),
+  E('data-export', 'État',
+    'Un export de données passe par ses étapes, puis propose son fichier au téléchargement.',
+    'Récupérer ses données, simplement, quand on veut.',
+    'Aucun réglage. Le fichier produit est un exemple.',
+    'Logiciels en ligne, espaces personnels, droit à la portabilité.',
+    'De rendre l\'export difficile à trouver : c\'est un droit.',
+    '<div data-fx="data-export"></div>',
+    '<div data-fx="data-export" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, étapes annoncées en région `status`, lien de téléchargement explicite.' }),
 ];
