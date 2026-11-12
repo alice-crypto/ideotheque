@@ -151,3 +151,16 @@
 [data-fx="excerpt-reveal"] .fx-erv > div { overflow: hidden; }
 [data-fx="excerpt-reveal"] .fx-erv-p { padding: 10px 12px; background: #fbf7ec; color: #2a2620; font: 12px/1.55 Georgia, serif; box-shadow: inset 0 0 0 1px #0001; text-indent: 1.2em; }
 [data-fx="excerpt-reveal"] .fx-erv-p p { margin: 0; }
+
+/* series-order : l'ordre d'une série */
+[data-fx="series-order"] { width: min(100%, var(--fx-w, 210px)); font-size: 12px; }
+[data-fx="series-order"] ol { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="series-order"] label { display: flex; gap: 7px; align-items: center; padding: 4px 6px; border-radius: 6px; cursor: pointer; transition: background .3s, transform .3s var(--fx-ease-spring); }
+[data-fx="series-order"] input { accent-color: var(--fx-accent); }
+[data-fx="series-order"] b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 10px; }
+[data-fx="series-order"] span { flex: 1; font-family: Georgia, serif; }
+[data-fx="series-order"] input:checked ~ * { opacity: .5; }
+[data-fx="series-order"] .fx-next label { background: color-mix(in srgb, var(--fx-accent) 18%, transparent); transform: translateX(4px); }
+[data-fx="series-order"] .fx-next span::after { content: ' →'; color: var(--fx-accent); font-weight: 800; animation: fx-series-nudge 1.2s infinite; display: inline-block; }
+[data-fx="series-order"] p { margin: 6px 0 0; font-weight: 700; font-size: 11px; }
+@keyframes fx-series-nudge { 50% { transform: translateX(3px); } }

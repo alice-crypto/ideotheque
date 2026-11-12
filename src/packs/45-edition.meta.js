@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="excerpt-reveal"><p>Il pleuvait…</p></div>',
     '<div data-fx="excerpt-reveal" style="color:var(--ink)"><p>Il pleuvait sur le port depuis trois jours. Marin regardait les mâts se balancer, en se demandant si le bateau du soir partirait quand même.</p></div>',
     { a11y: 'Bouton `aria-expanded`, contenu replié rendu inerte.' }),
+  E('series-order', 'Navigation',
+    'Une série liste ses tomes dans l\'ordre, coche les tomes lus et met en avant le prochain.',
+    'Ne plus jamais se demander quel tome vient après.',
+    '- `data-fx-items` : titres séparés par `|`\n- `data-fx-read` : tomes lus (2)',
+    'Éditeurs, librairies, bibliothèques, sites d\'auteurs.',
+    'Une série dont l\'ordre est discuté : dites-le plutôt que d\'en imposer un.',
+    '<div data-fx="series-order" data-fx-items="Le Port|La Brume|Les Phares"></div>',
+    '<div data-fx="series-order" style="color:var(--ink)"></div>',
+    { a11y: 'Cases à cocher étiquetées, prochain tome annoncé.' }),
 ];
