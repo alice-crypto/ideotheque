@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="diff-lines" data-fx-text="-ancien&#10;+nouveau"></div>',
     '<div data-fx="diff-lines"></div>',
     { trigger: 'Rejouer', a11y: 'Signes + et − écrits sur chaque ligne, total en texte.' }),
+  E('json-tree', 'Navigation',
+    'Une réponse JSON s\'explore en arbre, nœud par nœud, les valeurs colorées selon leur type.',
+    'Lire une réponse d\'API sans se noyer dans les accolades.',
+    '- `data-fx-data` : un objet JSON',
+    'Documentations d\'API, consoles développeurs, tutoriels.',
+    'D\'y afficher des données personnelles réelles.',
+    '<div data-fx="json-tree" data-fx-data=\'{"ville":"Nantes"}\'></div>',
+    '<div data-fx="json-tree"></div>',
+    { a11y: '`details` natifs, dépliables au clavier ; la valeur reste lisible sans couleur.' }),
 ];
