@@ -30,4 +30,19 @@
       el.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !back.hidden) back.click(); });
     }
   });
+
+  // Un audioguide : on tape le numéro affiché près de l'œuvre
+  FX.register('audio-guide', {
+    setup: function (el) {
+      var S = JSON.parse(el.dataset.fxData || '{"12":"Marée basse au couchant. Regardez comme le ciel se reflète dans le sable mouillé.","27":"Le port. Le peintre a ajouté les bateaux en dernier, en quelques touches.","35":"Bouquet. Les fleurs sont peintes sans dessin préalable, directement au pinceau."}'), v = '', ok = !!window.speechSynthesis;
+      el.innerHTML = '<div class="fx-adg-d" aria-live="polite"><b>– –</b></div><div class="fx-adg-k">' + '123456789C0▶'.split('').map(function (k) { return '<button type="button" data-k="' + k + '"' + (k === 'C' ? ' aria-label="Effacer"' : k === '▶' ? ' aria-label="Écouter"' : '') + '>' + k + '</button>'; }).join('') + '</div><p aria-live="polite">Tapez le numéro affiché près de l\'œuvre (12, 27 ou 35)</p>';
+      var d = el.querySelector('.fx-adg-d b'), p = el.querySelector('p');
+      el.querySelector('.fx-adg-k').addEventListener('click', function (e) {
+        var k = e.target.dataset.k; if (!k) return;
+        if (k === 'C') v = ''; else if (k === '▶') { var t = S[v]; if (!t) { p.textContent = 'Numéro ' + (v || '?') + ' inconnu.'; el.classList.remove('fx-ko'); void el.offsetWidth; el.classList.add('fx-ko'); } else { p.textContent = t; el.classList.add('fx-play'); if (ok) { var u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.onend = function () { el.classList.remove('fx-play'); }; speechSynthesis.cancel(); speechSynthesis.speak(u); } else setTimeout(function () { el.classList.remove('fx-play'); }, 3000); } }
+        else if (v.length < 3) v += k;
+        d.textContent = v || '– –';
+      });
+    }
+  });
 })(window.FX);
