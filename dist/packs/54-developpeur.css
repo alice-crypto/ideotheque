@@ -262,3 +262,13 @@
 [data-fx="query-builder"] .fx-qbd-a button { padding: 2px 8px; border: 1px dashed currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
 [data-fx="query-builder"] pre { margin: 0; padding: 6px; border-radius: 6px; background: #14141c; color: #9fe8c3; font: 9px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
 @keyframes fx-query-in { from { opacity: 0; transform: translateX(-8px); } }
+
+/* breakpoint-preview : le design adaptatif */
+[data-fx="breakpoint-preview"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="breakpoint-preview"] input { width: 100%; margin: 0; accent-color: var(--fx-accent); }
+[data-fx="breakpoint-preview"] .fx-bpv { justify-self: center; padding: 5px; border: 2px solid currentColor; border-radius: 6px; transition: width .2s; box-sizing: border-box; }
+[data-fx="breakpoint-preview"] .fx-bpv-g { display: grid; gap: 3px; }
+[data-fx="breakpoint-preview"] .fx-bpv-g.fx-go i { animation: fx-bp-shuffle .4s var(--fx-ease-spring); }
+[data-fx="breakpoint-preview"] .fx-bpv-g i { display: grid; place-items: center; height: 18px; border-radius: 3px; background: color-mix(in srgb, var(--fx-accent) 30%, transparent); font-style: normal; font-weight: 800; font-size: 9px; }
+[data-fx="breakpoint-preview"] p { margin: 0; text-align: center; }
+@keyframes fx-bp-shuffle { from { transform: scale(.8); opacity: .5; } }

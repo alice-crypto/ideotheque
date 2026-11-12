@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="query-builder"></div>',
     '<div data-fx="query-builder" style="color:var(--ink)"></div>',
     { a11y: 'Chaque champ est nommé, condition retirable par bouton nommé, requête annoncée.' }),
+  E('breakpoint-preview', 'Présentation',
+    'Un curseur fait varier la largeur d\'écran simulée, et la grille passe d\'une à trois colonnes aux points de rupture.',
+    'Comprendre le design adaptatif en le manipulant.',
+    '- `data-fx-width` (760)',
+    'Cours d\'intégration web, design systems, documentations.',
+    'Des points de rupture calés sur des appareils précis plutôt que sur le contenu.',
+    '<div data-fx="breakpoint-preview"></div>',
+    '<div data-fx="breakpoint-preview" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur nommé, point de rupture et colonnes annoncés.' }),
 ];

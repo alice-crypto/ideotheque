@@ -316,4 +316,16 @@
       add('ville', '=', 'Nantes'); add('âge', '>', '30');
     }
   });
+
+  // Voir une mise en page s'adapter à la largeur d'écran
+  FX.register('breakpoint-preview', {
+    setup: function (el) {
+      var B = [[0, 'Mobile', 1], [600, 'Tablette', 2], [1000, 'Bureau', 3]];
+      el.innerHTML = '<input type="range" min="320" max="1400" step="10" value="' + U.num(el, 'fxWidth', 760) + '" aria-label="Largeur simulée"><div class="fx-bpv"><div class="fx-bpv-g">' + Array.from({ length: 6 }, function (_, i) { return '<i>' + (i + 1) + '</i>'; }).join('') + '</div></div><p aria-live="polite"></p>';
+      var r = el.querySelector('input'), box = el.querySelector('.fx-bpv'), g = el.querySelector('.fx-bpv-g'), p = el.querySelector('p');
+      var run = function () { var w = +r.value, k = 0; B.forEach(function (b, i) { if (w >= b[0]) k = i; }); box.style.width = (40 + (w - 320) / 1080 * 60) + '%'; g.style.gridTemplateColumns = 'repeat(' + B[k][2] + ', 1fr)'; p.innerHTML = '<b>' + w + ' px</b> · ' + B[k][1] + ' · ' + B[k][2] + ' colonne' + (B[k][2] > 1 ? 's' : ''); if (el._k !== k) { g.classList.remove('fx-go'); void g.offsetWidth; g.classList.add('fx-go'); el._k = k; } };
+      r.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);

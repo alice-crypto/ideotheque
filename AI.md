@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1297<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1298<!-- /total --> effets.
 
 ## Règles
 
@@ -454,6 +454,7 @@ La bibliothèque contient <!-- total -->1297<!-- /total --> effets.
 | `diff-lines` | Présentation | Un correctif colore ses lignes retirées et ajoutées, avec le compte des changements |
 | `git-graph` | Présentation | Un graphe trace la branche principale, une branche de fonction qui s'en écarte, puis la fusion |
 | `bundle-size` | Présentation | Le poids des dépendances se compare en barres, brut ou compressé, avec l'impact sur le temps de chargement |
+| `breakpoint-preview` | Présentation | Un curseur fait varier la largeur d'écran simulée, et la grille passe d'une à trois colonnes aux points de rupture |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |
