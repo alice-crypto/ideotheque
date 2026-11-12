@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="word-frequency" data-fx-text="…"></div>',
     '<div data-fx="word-frequency" style="color:var(--ink)"></div>',
     { a11y: 'Champ nommé, classement en liste annoncée.' }),
+  E('lab-timer', 'État',
+    'Plusieurs minuteurs tournent en parallèle, chacun avec son anneau, et sonnent visuellement à leur terme.',
+    'Une paillasse bien orchestrée.',
+    '- `data-fx-items` : « nom:secondes » séparés par `|`',
+    'Laboratoires, cuisine, ateliers, salles de sport.',
+    'De s\'y fier pour une manipulation critique : un onglet en arrière-plan peut ralentir.',
+    '<div data-fx="lab-timer" data-fx-items="Incubation:1800|Séchage:600"></div>',
+    '<div data-fx="lab-timer" style="color:var(--ink)"></div>',
+    { a11y: 'Rôle `timer`, boutons nommés selon l\'action.' }),
 ];
