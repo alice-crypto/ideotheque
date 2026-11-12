@@ -302,4 +302,18 @@
       draw();
     }
   });
+
+  // L'horloge de l'intervenant : vert, orange, rouge
+  FX.register('stage-clock', {
+    setup: function (el) {
+      var tot = U.num(el, 'fxMinutes', 10) * 60, left = tot, run = false, last = 0;
+      el.innerHTML = '<div class="fx-stc" role="timer"></div><div class="fx-stc-b"><button type="button">▶ Démarrer</button><button type="button">↺</button></div>';
+      var d = el.querySelector('.fx-stc'), B = el.querySelectorAll('.fx-stc-b button');
+      var draw = function () { var s = Math.abs(Math.ceil(left)); d.textContent = (left < 0 ? '+' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); el.dataset.fxState = left < 0 ? 'over' : left <= 60 ? 'red' : left <= 300 && tot > 300 || left <= tot / 3 ? 'orange' : 'green'; d.setAttribute('aria-label', left < 0 ? 'Temps dépassé' : 'Temps restant ' + d.textContent); };
+      B[0].addEventListener('click', function () { run = !run; last = performance.now(); B[0].textContent = run ? '❚❚ Pause' : '▶ Reprendre'; });
+      B[1].addEventListener('click', function () { left = tot; run = false; B[0].textContent = '▶ Démarrer'; draw(); });
+      (function loop(n) { if (run) { left -= (n - last) / 1000; draw(); } last = n; requestAnimationFrame(loop); })(performance.now());
+      draw();
+    }
+  });
 })(window.FX);

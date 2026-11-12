@@ -201,4 +201,13 @@ module.exports = [
     '<span data-fx="livestream-badge" data-fx-viewers="1240"></span>',
     '<span data-fx="livestream-badge"></span>',
     { a11y: 'Mention « En direct » écrite, audience nommée.' }),
+  E('stage-clock', 'État',
+    'L\'horloge de l\'intervenant décompte son temps de parole, passe à l\'orange, au rouge, puis signale le dépassement.',
+    'Tenir son créneau, sans regarder sa montre en plein discours.',
+    '- `data-fx-minutes` : temps de parole (10)',
+    'Conférences, soutenances, réunions, concours d\'éloquence.',
+    'Un clignotement rapide : le dépassement clignote lentement, une fois par seconde.',
+    '<div data-fx="stage-clock" data-fx-minutes="10"></div>',
+    '<div data-fx="stage-clock" data-fx-minutes="1.5" style="color:var(--ink)"></div>',
+    { a11y: 'Rôle `timer` avec un libellé en mots, boutons explicites.' }),
 ];

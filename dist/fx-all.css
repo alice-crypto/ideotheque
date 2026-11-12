@@ -12326,6 +12326,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="livestream-badge"] .fx-lsb-v { padding-right: 6px; }
 @keyframes fx-livestream-dot { 50% { opacity: .2; transform: scale(.7); } }
 
+/* stage-clock : l'horloge de l'intervenant */
+[data-fx="stage-clock"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 200px)); }
+[data-fx="stage-clock"] .fx-stc { padding: 10px 0; border-radius: 10px; background: #1c7a44; color: #fff; font: 800 40px/1 ui-monospace, monospace; font-variant-numeric: tabular-nums; text-align: center; transition: background .5s; }
+[data-fx="stage-clock"][data-fx-state="orange"] .fx-stc { background: #d97a0a; }
+[data-fx="stage-clock"][data-fx-state="red"] .fx-stc { background: #c62828; }
+[data-fx="stage-clock"][data-fx-state="over"] .fx-stc { background: #c62828; animation: fx-stageclock-over 1s steps(2) infinite; }
+[data-fx="stage-clock"] .fx-stc-b { display: flex; gap: 4px; }
+[data-fx="stage-clock"] .fx-stc-b button { flex: 1; padding: 5px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: 11px system-ui, sans-serif; cursor: pointer; }
+[data-fx="stage-clock"] .fx-stc-b button + button { flex: 0 0 34px; }
+@keyframes fx-stageclock-over { 50% { background: #7a1414; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
