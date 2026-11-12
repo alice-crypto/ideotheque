@@ -12,4 +12,13 @@ module.exports = [
     '<div data-fx="swot-grid"></div>',
     '<div data-fx="swot-grid" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Quadrants en sections titrées, éléments en listes.' }),
+  E('maturity-steps', 'Présentation',
+    'Un escalier de maturité monte jusqu\'au niveau atteint, et décrit la marche suivante.',
+    'Savoir d\'où l\'on part, et quel est le prochain pas.',
+    '- `data-fx-items` : niveaux séparés par `|`\n- `data-fx-level` (3), `data-fx-next` : prochaines étapes',
+    'Diagnostics numériques, audits, autoévaluations, formations.',
+    'D\'en faire une note : c\'est un repère pour progresser.',
+    '<div data-fx="maturity-steps" data-fx-level="3"></div>',
+    '<div data-fx="maturity-steps" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Niveau et prochaine étape écrits ; l\'escalier est un doublon visuel.' }),
 ];

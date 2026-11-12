@@ -20849,6 +20849,15 @@
       el.innerHTML = Q.map(function (q, i) { return '<section style="--fx-c:' + C[i] + ';--fx-i:' + i + '"><h4>' + q[0] + '</h4><ul>' + q[1].split('|').map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></section>'; }).join('');
     }
   });
+
+  // Un escalier de maturité : où en est-on, quelle marche ensuite ?
+  FX.register('maturity-steps', {
+    entrance: true,
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Initial|Reproductible|Défini|Piloté|Optimisé').split('|'), k = U.num(el, 'fxLevel', 3), N = (el.dataset.fxNext || 'Mesurer les résultats de chaque processus|Mettre en place des indicateurs partagés|Améliorer en continu à partir des mesures|Partager les bonnes pratiques|Maintenir le niveau').split('|');
+      el.innerHTML = '<div class="fx-mts">' + S.map(function (s, i) { return '<div class="' + (i < k ? 'fx-on' : '') + (i === k - 1 ? ' fx-cur' : '') + '" style="--fx-i:' + i + ';--fx-h:' + (i + 1) * 18 + 'px"><span>' + s + '</span></div>'; }).join('') + '</div><p>Niveau <b>' + k + ' / ' + S.length + '</b> · prochaine marche : ' + N[k - 1] + '</p>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
