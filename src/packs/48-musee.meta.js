@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="underdrawing-lens"></div>',
     '<div data-fx="underdrawing-lens"></div>',
     { a11y: 'Image nommée, focalisable et pilotable aux flèches.' }),
+  E('era-timeline', 'Navigation',
+    'Une frise des grandes périodes s\'élargit sur celle que l\'on choisit, avec ses dates.',
+    'Se repérer dans le temps long d\'un musée.',
+    '- `data-fx-items` : « période:dates:couleur » séparés par `|`',
+    'Musées, cours d\'histoire, parcours de visite.',
+    'De présenter ce découpage comme universel : il varie selon les pays et les disciplines.',
+    '<div data-fx="era-timeline"></div>',
+    '<div data-fx="era-timeline" style="color:var(--ink)"></div>',
+    { a11y: 'Onglets `aria-selected`, dates écrites et annoncées.' }),
 ];

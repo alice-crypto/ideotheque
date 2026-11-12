@@ -48,3 +48,14 @@
 [data-fx="underdrawing-lens"] .fx-udl-u { position: absolute; inset: 0; width: 100%; height: 100%; background: #cfcac0; clip-path: circle(22% at var(--fx-x) var(--fx-y)); transition: clip-path .08s linear; }
 [data-fx="underdrawing-lens"] .fx-udl-u path { fill: none; stroke: #2a2a2a; stroke-width: .7; stroke-linecap: round; }
 [data-fx="underdrawing-lens"]::after { content: ''; position: absolute; left: var(--fx-x); top: var(--fx-y); width: 44%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 2px #fff9, inset 0 0 12px #0006; pointer-events: none; }
+
+/* era-timeline : une frise des périodes */
+[data-fx="era-timeline"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="era-timeline"] .fx-ert { display: flex; gap: 2px; }
+[data-fx="era-timeline"] [role="tab"] { flex: 1; min-width: 0; height: 40px; padding: 2px; border: 0; border-radius: 4px; background: var(--fx-c); color: #fff; font: 700 9px/1.1 system-ui, sans-serif; overflow: hidden; cursor: pointer; opacity: .65; transition: flex .45s var(--fx-ease-out), opacity .3s; animation: fx-era-in .4s var(--fx-ease-out) calc(var(--fx-i) * 90ms) backwards; }
+[data-fx="era-timeline"] [aria-selected="true"] { flex: 2.4; opacity: 1; font-size: 11px; }
+[data-fx="era-timeline"] p { margin: 0; padding: 4px 8px; border-left: 3px solid; font-size: 12px; }
+[data-fx="era-timeline"] p.fx-go { animation: fx-era-text .35s var(--fx-ease-out); }
+[data-fx="era-timeline"] small { opacity: .55; font-size: 9px; }
+@keyframes fx-era-in { from { transform: scaleY(0); } }
+@keyframes fx-era-text { from { opacity: 0; transform: translateX(-6px); } }

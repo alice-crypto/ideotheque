@@ -19927,6 +19927,22 @@
       put();
     }
   });
+
+  // Une frise des grandes périodes historiques
+  FX.register('era-timeline', {
+    setup: function (el) {
+      var E = (el.dataset.fxItems || 'Antiquité:vers −3000 à 476:#c9a227|Moyen Âge:476 à 1492:#8c2f39|Temps modernes:1492 à 1789:#2c5d63|Époque contemporaine:1789 à nos jours:#3b3f6b').split('|').map(function (r) { return r.split(':'); });
+      el.innerHTML = '<div class="fx-ert" role="tablist" aria-label="Périodes"></div><p aria-live="polite"></p>';
+      var bar = el.querySelector('.fx-ert'), p = el.querySelector('p');
+      E.forEach(function (e, i) {
+        var b = U.make('button', '', bar);
+        b.type = 'button'; b.setAttribute('role', 'tab'); b.style.setProperty('--fx-c', e[2]); b.style.setProperty('--fx-i', i); b.textContent = e[0];
+        b.addEventListener('click', function () { bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === b); }); p.innerHTML = '<b>' + e[0] + '</b> : ' + e[1]; p.style.borderColor = e[2]; p.classList.remove('fx-go'); void p.offsetWidth; p.classList.add('fx-go'); });
+        if (!i) b.click();
+      });
+      U.make('small', '', el).textContent = 'Découpage conventionnel, en usage en France.';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
