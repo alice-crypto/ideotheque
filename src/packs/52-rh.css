@@ -279,3 +279,15 @@
 [data-fx="payslip-breakdown"] .fx-psb-net dd { color: var(--fx-up, #2eaf63); font: 900 17px system-ui, sans-serif; }
 [data-fx="payslip-breakdown"] small { opacity: .6; font-size: 8px; }
 @keyframes fx-payslip-split { from { flex: 1; } }
+
+/* job-alerts : une alerte emploi */
+[data-fx="job-alerts"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="job-alerts"] fieldset { display: flex; flex-wrap: wrap; gap: 3px; margin: 0; padding: 0; border: 0; }
+[data-fx="job-alerts"] legend { width: 100%; padding: 0; margin-bottom: 2px; font-weight: 800; font-size: 9px; text-transform: uppercase; opacity: .7; }
+[data-fx="job-alerts"] fieldset button { padding: 2px 8px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; transition: background .2s; }
+[data-fx="job-alerts"] fieldset [aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+[data-fx="job-alerts"] p { margin: 0; min-height: 2.4em; }
+[data-fx="job-alerts"] .fx-jba-s { padding: 5px; border: 0; border-radius: 6px; background: var(--fx-accent-2, #2d6fd2); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+[data-fx="job-alerts"] .fx-jba-s:disabled { opacity: .4; cursor: default; }
+[data-fx="job-alerts"] .fx-jba-s.fx-go { animation: fx-alert-ring .6s; }
+@keyframes fx-alert-ring { 20% { transform: rotate(-4deg); } 40% { transform: rotate(4deg); } 60% { transform: rotate(-2deg); } 80% { transform: rotate(2deg); } }
