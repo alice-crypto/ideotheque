@@ -262,4 +262,20 @@
       b.addEventListener('click', function () { var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.textContent = o ? 'Refermer l\'extrait' : 'Lire un extrait'; box.inert = !o; });
     }
   });
+
+  // L'ordre de lecture d'une série, et le prochain tome
+  FX.register('series-order', {
+    setup: function (el) {
+      var T = (el.dataset.fxItems || 'Le Port|La Brume|Les Phares|La Haute Mer|Le Retour').split('|'), r = U.num(el, 'fxRead', 2), ol = U.make('ol', '', el), p = U.make('p', '', el);
+      p.setAttribute('aria-live', 'polite');
+      var upd = function () {
+        var B = ol.querySelectorAll('input'), nx = -1, n = 0;
+        B.forEach(function (c, i) { if (c.checked) n++; else if (nx < 0) nx = i; });
+        ol.querySelectorAll('li').forEach(function (li, i) { li.classList.toggle('fx-next', i === nx); });
+        p.textContent = nx < 0 ? 'Série terminée !' : 'Prochain : tome ' + (nx + 1) + ', ' + T[nx];
+      };
+      T.forEach(function (t, i) { var li = U.make('li', '', ol); li.innerHTML = '<label><input type="checkbox"' + (i < r ? ' checked' : '') + '><b>' + (i + 1) + '</b><span>' + t + '</span></label>'; li.querySelector('input').addEventListener('change', upd); });
+      upd();
+    }
+  });
 })(window.FX);
