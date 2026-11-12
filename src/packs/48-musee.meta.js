@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="guestbook-wall" data-fx-items="Magnifique !"></div>',
     '<div data-fx="guestbook-wall" style="color:var(--ink)"></div>',
     { a11y: 'Champ nommé, nouveaux mots annoncés.' }),
+  E('coin-inspect', 'Image',
+    'Une pièce ancienne se retourne d\'avers en revers, chaque face décrite.',
+    'Tenir une monnaie entre ses doigts, sans gants blancs.',
+    'Aucun réglage. Pièce fictive, faces dessinées en trait.',
+    'Cabinets de numismatique, musées, ventes, cours d\'histoire.',
+    'De dessiner une monnaie réelle : utilisez de vraies photographies.',
+    '<div data-fx="coin-inspect"></div>',
+    '<div data-fx="coin-inspect" style="color:var(--ink)"></div>',
+    { trigger: 'Retourner', a11y: 'Bouton nommé, description de la face annoncée.' }),
 ];

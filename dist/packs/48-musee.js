@@ -203,4 +203,18 @@
       f.addEventListener('submit', function (e) { e.preventDefault(); var t = i.value.trim(); if (!t) return; add(t); i.value = ''; });
     }
   });
+
+  // Une pièce ancienne que l'on retourne
+  FX.register('coin-inspect', {
+    setup: function (el) {
+      var F = [['Avers', 'Profil d\'une figure couronnée de laurier, légende circulaire.'], ['Revers', 'Navire à voile sur les flots, date effacée.']], k = 0;
+      el.innerHTML = '<button type="button" class="fx-cni" aria-label="Retourner la pièce"><span class="fx-cni-a"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M24 44c-4-6-4-16 2-22 5-4 12-3 14 2 1 4-2 6-1 9s4 4 2 7c-2 2-5 1-7 3-3 3-7 5-10 1Z"/><path d="M22 24c3-4 8-6 12-5M20 30c2-3 6-5 10-4" stroke-dasharray="2 2"/></svg></span><span class="fx-cni-b"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M14 38h32l-5 6H19Z"/><path d="M30 14v24M30 16l11 18H30M30 20l-9 14h9"/><path d="M10 48q5-3 10 0t10 0 10 0 10 0"/></svg></span></button><p aria-live="polite"></p><small>Monnaie fictive</small>';
+      var b = el.querySelector('.fx-cni'), p = el.querySelector('p');
+      var show = function () { p.innerHTML = '<b>' + F[k][0] + '</b> : ' + F[k][1]; };
+      el._fxFlip = function () { k = 1 - k; b.classList.toggle('fx-turn', !!k); show(); };
+      b.addEventListener('click', el._fxFlip);
+      show();
+    },
+    trigger: function (el) { el._fxFlip(); }
+  });
 })(window.FX);
