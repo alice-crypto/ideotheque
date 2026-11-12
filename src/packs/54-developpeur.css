@@ -114,3 +114,15 @@
 [data-fx="contrast-check"] li { padding: 2px 6px; border-radius: 4px; font-weight: 700; transition: background .3s; }
 [data-fx="contrast-check"] .fx-ok { background: color-mix(in srgb, var(--fx-up, #2eaf63) 22%, transparent); }
 [data-fx="contrast-check"] .fx-ko { background: color-mix(in srgb, var(--fx-down, #d0261c) 18%, transparent); }
+
+/* http-status : les codes HTTP */
+[data-fx="http-status"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 215px)); font-size: 10px; }
+[data-fx="http-status"] input { padding: 4px; font: 13px ui-monospace, monospace; }
+[data-fx="http-status"] .fx-hts { display: grid; padding: 8px 10px; border-left: 4px solid var(--fx-c); border-radius: 6px; background: color-mix(in srgb, var(--fx-c) 14%, transparent); transition: background .3s, border-color .3s; }
+[data-fx="http-status"] .fx-hts small { color: var(--fx-c); font-weight: 800; text-transform: uppercase; font-size: 8px; }
+[data-fx="http-status"] .fx-hts b { font: 900 26px/1 ui-monospace, monospace; }
+[data-fx="http-status"] .fx-hts.fx-go b { animation: fx-http-drop .35s var(--fx-ease-out); }
+[data-fx="http-status"] .fx-hts p { margin: 3px 0 0; font-size: 11px; }
+[data-fx="http-status"] .fx-hts-q { display: flex; gap: 3px; flex-wrap: wrap; }
+[data-fx="http-status"] .fx-hts-q button { padding: 1px 6px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 4px; background: none; color: inherit; font: 9px ui-monospace, monospace; cursor: pointer; }
+@keyframes fx-http-drop { from { opacity: 0; transform: translateY(-6px); } }
