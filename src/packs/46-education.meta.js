@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="skill-tree"></div>',
     '<div data-fx="skill-tree" style="color:var(--ink)"></div>',
     { a11y: 'Boutons `aria-pressed`, compétences verrouillées désactivées, changement annoncé.' }),
+  E('grade-scale', 'Présentation',
+    'Une note sur 20 se compte et glisse sur son échelle, puis sa mention apparaît.',
+    'Un résultat clair, sans fioriture.',
+    '- `data-fx-grade` : note sur 20 (14.5)',
+    'Bulletins en ligne, résultats d\'examens, auto-évaluations.',
+    'D\'afficher les notes d\'une personne sans son accord.',
+    '<div data-fx="grade-scale" data-fx-grade="14.5"></div>',
+    '<div data-fx="grade-scale" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'La note et la mention sont du texte ; les couleurs ne portent pas seules l\'information.' }),
 ];

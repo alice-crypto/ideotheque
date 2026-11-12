@@ -64,4 +64,19 @@
       upd();
     }
   });
+
+  // Une note sur 20, placée sur son échelle avec sa mention
+  FX.register('grade-scale', {
+    entrance: true,
+    setup: function (el) {
+      var n = U.num(el, 'fxGrade', 14.5), m = n >= 16 ? 'Très bien' : n >= 14 ? 'Bien' : n >= 12 ? 'Assez bien' : n >= 10 ? 'Admis, sans mention' : 'Non admis';
+      el.style.setProperty('--fx-g', n / 20);
+      el.innerHTML = '<p><b>0</b>,0<small> / 20</small></p><div class="fx-gds"><i></i><span style="left:50%">10</span><span style="left:60%">12</span><span style="left:70%">14</span><span style="left:80%">16</span></div><strong>' + m + '</strong><small>Note fictive</small>';
+      el._fxN = n;
+    },
+    enter: function (el) {
+      var b = el.querySelector('p b'), n = el._fxN;
+      U.tween(el, 1100, function (p) { var v = n * U.easeOut(p); b.parentNode.firstChild.textContent = Math.floor(v); b.nextSibling.textContent = ',' + Math.round((v % 1) * 10) % 10; });
+    }
+  });
 })(window.FX);
