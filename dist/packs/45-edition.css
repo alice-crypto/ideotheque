@@ -256,3 +256,10 @@
 [data-fx="translation-swap"] .fx-tsw.fx-flip { transform: rotateY(90deg); opacity: .3; }
 [data-fx="translation-swap"] p { margin: 0; font: italic 13px/1.45 Georgia, serif; }
 [data-fx="translation-swap"] button { justify-self: start; padding: 4px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+
+/* colophon-card : l'achevé d'imprimer */
+[data-fx="colophon-card"] { display: grid; gap: 2px; justify-items: center; width: min(100%, var(--fx-w, 210px)); padding: 12px; background: #fbf7ec; color: #2a2620; font: 11px/1.4 Georgia, serif; font-variant: small-caps; letter-spacing: .04em; text-align: center; box-sizing: border-box; }
+[data-fx="colophon-card"] p { margin: 0; opacity: 0; filter: blur(2px); transition: opacity .5s calc(var(--fx-i) * 220ms + 300ms), filter .5s calc(var(--fx-i) * 220ms + 300ms); }
+.fx-in[data-fx="colophon-card"] p { opacity: 1; filter: none; }
+[data-fx="colophon-card"] .fx-cpc-o { margin-bottom: 4px; font-size: 18px; font-variant: normal; transform: scale(.5); transition: opacity .4s, transform .5s var(--fx-ease-spring); }
+.fx-in[data-fx="colophon-card"] .fx-cpc-o { transform: none; }

@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="translation-swap" data-fx-original="…" data-fx-translation="…"></div>',
     '<div data-fx="translation-swap" style="color:var(--ink)"></div>',
     { a11y: 'Attribut `lang` mis à jour pour une bonne prononciation, bouton explicite.' }),
+  E('colophon-card', 'Entrée',
+    'L\'achevé d\'imprimer d\'un livre se compose ligne après ligne, sous un fleuron.',
+    'La dernière page, celle des artisans du livre.',
+    '- `data-fx-items` : lignes séparées par `|`',
+    'Éditeurs, sites d\'artisans, pages « à propos » de fabrication.',
+    'D\'y mettre des mentions inexactes : le dépôt légal et l\'imprimeur doivent être réels.',
+    '<div data-fx="colophon-card" data-fx-items="Composé en Georgia|Achevé d\'imprimer en mars 2027"></div>',
+    '<div data-fx="colophon-card"></div>',
+    { trigger: 'Rejouer', a11y: 'Texte réel en paragraphes ; le fleuron est masqué aux lecteurs d\'écran.' }),
 ];
