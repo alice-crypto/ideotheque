@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="arena-zones"></div>',
     '<div data-fx="arena-zones" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, zones complètes désactivées et écrites ; le plan est un doublon visuel.' }),
+  E('attendee-badge', 'Micro-interaction',
+    'Un badge de participant se compose en direct, sa couleur suivant le rôle, et se balance à son cordon.',
+    'L\'arrivée au salon, badge autour du cou.',
+    '- `data-fx-event` : nom de l\'événement',
+    'Salons, conférences, séminaires, inscriptions.',
+    'De faire passer le motif décoratif pour un vrai code de contrôle.',
+    '<div data-fx="attendee-badge" data-fx-event="Rencontres 2027"></div>',
+    '<div data-fx="attendee-badge" style="color:var(--ink)"></div>',
+    { a11y: 'Champs nommés ; le motif du badge est décoratif.' }),
 ];

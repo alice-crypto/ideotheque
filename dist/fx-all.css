@@ -12075,6 +12075,22 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="arena-zones"] p { margin: 0; }
 @keyframes fx-arena-on { from { fill-opacity: .3; } }
 
+/* attendee-badge : un badge de participant */
+[data-fx="attendee-badge"] { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; width: min(100%, var(--fx-w, 235px)); font-size: 11px; }
+[data-fx="attendee-badge"] .fx-atb { display: grid; justify-items: center; transform-origin: 50% 0; animation: fx-badge-sway 4s ease-in-out infinite; }
+[data-fx="attendee-badge"].fx-go .fx-atb { animation: fx-badge-swing .9s var(--fx-ease-out); }
+[data-fx="attendee-badge"] .fx-atb > i { width: 8px; height: 26px; background: repeating-linear-gradient(#ff6a3d 0 4px, #c94d27 4px 8px); }
+[data-fx="attendee-badge"] .fx-atb-c { display: grid; gap: 2px; justify-items: center; width: 96px; padding: 8px 6px; border-radius: 8px; background: #fff; color: #1b1b1b; border-top: 10px solid var(--fx-c); box-shadow: 0 4px 10px #0004; text-align: center; transition: border-color .3s; }
+[data-fx="attendee-badge"] .fx-atb-c small { font-size: 7px; opacity: .6; }
+[data-fx="attendee-badge"] .fx-atb-c b { font-size: 13px; line-height: 1.1; overflow-wrap: anywhere; }
+[data-fx="attendee-badge"] .fx-atb-c span { padding: 1px 6px; border-radius: 99px; background: var(--fx-c); color: #fff; font-size: 8px; font-weight: 800; text-transform: uppercase; transition: background .3s; }
+[data-fx="attendee-badge"] .fx-atb-c em { display: grid; grid-template-columns: repeat(5, 5px); gap: 1px; margin-top: 3px; }
+[data-fx="attendee-badge"] .fx-atb-c u { width: 5px; height: 5px; background: #222; }
+[data-fx="attendee-badge"] .fx-atb-f { display: grid; gap: 4px; }
+[data-fx="attendee-badge"] input, [data-fx="attendee-badge"] select { padding: 4px; font: inherit; min-width: 0; }
+@keyframes fx-badge-sway { 50% { transform: rotate(2deg); } }
+@keyframes fx-badge-swing { 20% { transform: rotate(-10deg); } 45% { transform: rotate(7deg); } 70% { transform: rotate(-3deg); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
