@@ -37,4 +37,18 @@
       });
     }
   });
+
+  // Composer son badge de participant
+  FX.register('attendee-badge', {
+    setup: function (el) {
+      var R = { 'Participant': '#2d6fd2', 'Intervenant': '#ff6a3d', 'Organisation': '#2eaf63', 'Presse': '#6b4fa0' };
+      el.innerHTML = '<div class="fx-atb"><i></i><div class="fx-atb-c"><small>' + (el.dataset.fxEvent || 'Rencontres du Littoral 2027') + '</small><b>Votre nom</b><span></span><em aria-hidden="true"></em></div></div><div class="fx-atb-f"><input aria-label="Nom" placeholder="Votre nom" maxlength="24"><select aria-label="Rôle">' + Object.keys(R).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select></div>';
+      var c = el.querySelector('.fx-atb-c'), b = c.querySelector('b'), s = c.querySelector('span'), i = el.querySelector('input'), sel = el.querySelector('select'), em = c.querySelector('em');
+      var pat = ''; for (var k = 0; k < 25; k++) pat += '<u style="opacity:' + (Math.random() > .5 ? 1 : .15) + '"></u>'; em.innerHTML = pat;
+      var upd = function () { b.textContent = i.value || 'Votre nom'; s.textContent = sel.value; c.style.setProperty('--fx-c', R[sel.value]); };
+      i.addEventListener('input', upd);
+      sel.addEventListener('change', function () { upd(); el.classList.remove('fx-go'); void el.offsetWidth; el.classList.add('fx-go'); });
+      upd();
+    }
+  });
 })(window.FX);
