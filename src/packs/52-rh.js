@@ -257,4 +257,14 @@
     },
     trigger: function (el) { el._fxNext(); }
   });
+
+  // Réserver son bureau sur le plan de l'étage
+  FX.register('desk-booking', {
+    setup: function (el) {
+      var D = (el.dataset.fxItems || '0110|1001|0010').split('|'), mine = null;
+      el.innerHTML = '<div class="fx-dkb">' + D.map(function (r, y) { return '<div>' + r.split('').map(function (c, x) { var n = String.fromCharCode(65 + y) + (x + 1); return '<button type="button"' + (c === '1' ? ' disabled aria-label="Poste ' + n + ', occupé"' : ' aria-pressed="false" aria-label="Poste ' + n + ', libre"') + ' data-n="' + n + '">' + n + '</button>'; }).join('') + '</div>'; }).join('') + '</div><p aria-live="polite">Choisissez un poste libre pour demain</p>';
+      var p = el.querySelector('p');
+      el.querySelectorAll('.fx-dkb button:not(:disabled)').forEach(function (b) { b.addEventListener('click', function () { if (mine) mine.setAttribute('aria-pressed', 'false'); mine = mine === b ? null : b; if (mine) { b.setAttribute('aria-pressed', 'true'); p.innerHTML = '✓ Poste <b>' + b.dataset.n + '</b> réservé pour demain'; } else p.textContent = 'Réservation annulée'; }); });
+    }
+  });
 })(window.FX);
