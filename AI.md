@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1204<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1205<!-- /total --> effets.
 
 ## Règles
 
@@ -422,6 +422,7 @@ La bibliothèque contient <!-- total -->1204<!-- /total --> effets.
 | `watermark-draft` | Présentation | Un document porte un filigrane selon son statut, qui disparaît une fois validé |
 | `swot-grid` | Présentation | Une matrice forces, faiblesses, opportunités et menaces se déploie quadrant par quadrant |
 | `maturity-steps` | Présentation | Un escalier de maturité monte jusqu'au niveau atteint, et décrit la marche suivante |
+| `kpi-delta` | Présentation | Des indicateurs clés affichent leur valeur, leur évolution en pourcentage et une courbe de tendance |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |

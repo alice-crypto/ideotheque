@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="roi-calc" data-fx-cost="12000" data-fx-gain="1500"></div>',
     '<div data-fx="roi-calc" style="color:var(--ink)"></div>',
     { a11y: 'Champs étiquetés, résultat écrit et annoncé.' }),
+  E('kpi-delta', 'Présentation',
+    'Des indicateurs clés affichent leur valeur, leur évolution en pourcentage et une courbe de tendance.',
+    'Le pouls de l\'activité, en trois tuiles.',
+    '- `data-fx-items` : « nom:valeur:précédent:unité:sens » séparés par `|` (sens 1 si la hausse est bonne, −1 sinon)',
+    'Tableaux de bord, comités de direction, rapports mensuels.',
+    'De colorer en vert une hausse qui est une mauvaise nouvelle : le sens est réglable.',
+    '<div data-fx="kpi-delta" data-fx-items="Délai moyen:4.2:5.1: j:-1"></div>',
+    '<div data-fx="kpi-delta" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Valeurs et évolutions écrites ; flèche et couleur doublées par le signe.' }),
 ];

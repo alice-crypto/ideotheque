@@ -37,4 +37,13 @@
       run();
     }
   });
+
+  // Un indicateur clé, son évolution et sa tendance
+  FX.register('kpi-delta', {
+    entrance: true,
+    setup: function (el) {
+      var K = (el.dataset.fxItems || 'Chiffre d\'affaires:184000:162000:€:1|Délai moyen:4.2:5.1: j:-1|Satisfaction:86:88: %:1').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], +p[2], p[3], +p[4]]; });
+      el.innerHTML = K.map(function (k, i) { var d = (k[1] - k[2]) / k[2] * 100, good = d * k[4] >= 0, pts = []; for (var j = 0; j < 8; j++) pts.push((j / 7 * 60).toFixed(0) + ' ' + (18 - (k[2] + (k[1] - k[2]) * j / 7 + Math.sin(j * 1.7 + i) * Math.abs(k[1] - k[2]) * .25 - Math.min(k[1], k[2])) / (Math.abs(k[1] - k[2]) * 1.6 || 1) * 14).toFixed(1)); return '<div style="--fx-i:' + i + '" class="' + (good ? 'fx-good' : 'fx-bad') + '"><span>' + k[0] + '</span><b>' + k[1].toLocaleString('fr-FR') + k[3] + '</b><em>' + (d >= 0 ? '▲ +' : '▼ ') + d.toFixed(1).replace('.', ',') + ' %</em><svg viewBox="0 0 60 20" aria-hidden="true"><path d="M' + pts.join('L') + '" pathLength="1"/></svg></div>'; }).join('') + '<small>Par rapport au mois précédent · données fictives</small>';
+    }
+  });
 })(window.FX);
