@@ -218,4 +218,16 @@
     },
     trigger: function (el) { el._fxNext(); }
   });
+
+  // Le poids des dépendances, brut ou compressé
+  FX.register('bundle-size', {
+    setup: function (el) {
+      var D = (el.dataset.fxItems || 'graphiques:212:68|dates:72:18|utilitaires:24:8|icônes:180:41').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], +p[2]]; }), z = true;
+      el.innerHTML = '<label><input type="checkbox" checked> Compressé (gzip)</label><ul></ul><p aria-live="polite"></p><small>Poids fictifs</small>';
+      var ul = el.querySelector('ul'), p = el.querySelector('p');
+      var draw = function () { var k = z ? 2 : 1, M = Math.max.apply(null, D.map(function (d) { return d[1]; })), tot = D.reduce(function (a, d) { return a + d[k]; }, 0); ul.innerHTML = D.slice().sort(function (a, b) { return b[k] - a[k]; }).map(function (d, i) { return '<li style="--fx-q:' + d[k] / M + ';--fx-i:' + i + '"><span>' + d[0] + '</span><i></i><b>' + d[k] + ' Ko</b></li>'; }).join(''); p.innerHTML = 'Total : <b>' + tot + ' Ko</b> · ≈ ' + (tot * 8 / 1600).toFixed(1).replace('.', ',') + ' s en connexion lente (1,6 Mbit/s)'; };
+      el.querySelector('input').addEventListener('change', function (e) { z = e.target.checked; draw(); });
+      draw();
+    }
+  });
 })(window.FX);

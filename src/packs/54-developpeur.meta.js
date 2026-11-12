@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="code-highlight"></div>',
     '<div data-fx="code-highlight"></div>',
     { trigger: 'Étape suivante', a11y: 'Boutons nommés, note de l\'étape annoncée ; le code reste entièrement lisible.' }),
+  E('bundle-size', 'Présentation',
+    'Le poids des dépendances se compare en barres, brut ou compressé, avec l\'impact sur le temps de chargement.',
+    'Voir ce que coûte chaque bibliothèque à l\'utilisateur.',
+    '- `data-fx-items` : « dépendance:Ko brut:Ko compressé » séparés par `|`',
+    'Blogs techniques, documentations de performance, revues de code.',
+    'D\'ignorer le coût d\'exécution : le poids n\'est qu\'une partie de l\'histoire.',
+    '<div data-fx="bundle-size" data-fx-items="graphiques:212:68"></div>',
+    '<div data-fx="bundle-size" style="color:var(--ink)"></div>',
+    { a11y: 'Case étiquetée, tailles écrites, total annoncé.' }),
 ];

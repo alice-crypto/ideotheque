@@ -13823,6 +13823,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="code-highlight"] .fx-cdh button { height: 24px; padding: 0; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: 700 14px system-ui, sans-serif; cursor: pointer; }
 [data-fx="code-highlight"] .fx-cdh p { margin: 0; }
 
+/* bundle-size : le poids des dépendances */
+[data-fx="bundle-size"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="bundle-size"] label { display: flex; gap: 5px; align-items: center; }
+[data-fx="bundle-size"] input { accent-color: var(--fx-accent); }
+[data-fx="bundle-size"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="bundle-size"] li { display: grid; grid-template-columns: 62px 1fr 44px; gap: 5px; align-items: center; font-family: ui-monospace, monospace; }
+[data-fx="bundle-size"] li i { height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--fx-accent), color-mix(in srgb, var(--fx-accent) 50%, transparent)) no-repeat 0 0 / calc(var(--fx-q) * 100%) 100%; animation: fx-bundle-grow .5s var(--fx-ease-out) calc(var(--fx-i) * 70ms) backwards; }
+[data-fx="bundle-size"] li b { text-align: right; }
+[data-fx="bundle-size"] p { margin: 0; }
+[data-fx="bundle-size"] small { opacity: .55; font-size: 8px; }
+@keyframes fx-bundle-grow { from { background-size: 0 100%; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
