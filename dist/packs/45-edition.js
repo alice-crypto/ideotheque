@@ -115,4 +115,25 @@
     },
     trigger: function (el) { el._fxSet((+getComputedStyle(el).getPropertyValue('--fx-p') * (el._fxN - 1) + 1) % el._fxN); }
   });
+
+  // Filtrer un catalogue par genre
+  FX.register('genre-filter', {
+    setup: function (el) {
+      var B = (el.dataset.fxItems || 'Roman:Les Marées lentes|Polar:Sept nuits à Brest|Poésie:Écume|Roman:La Halte|Jeunesse:Le chat du phare').split('|').map(function (r) { return r.split(':'); }), G = ['Tous'].concat(B.map(function (b) { return b[0]; }).filter(function (g, i, a) { return a.indexOf(g) === i; }));
+      el.innerHTML = '<div class="fx-gf" role="group" aria-label="Genre"></div><ul></ul><p aria-live="polite"></p>';
+      var bar = el.querySelector('.fx-gf'), ul = el.querySelector('ul'), p = el.querySelector('p');
+      B.forEach(function (b) { var li = U.make('li', '', ul); li.dataset.g = b[0]; li.innerHTML = '<i>' + b[0] + '</i>' + b[1]; });
+      G.forEach(function (g, i) {
+        var x = U.make('button', '', bar);
+        x.type = 'button'; x.textContent = g; x.setAttribute('aria-pressed', !i);
+        x.addEventListener('click', function () {
+          bar.querySelectorAll('button').forEach(function (y) { y.setAttribute('aria-pressed', y === x); });
+          var n = 0;
+          ul.querySelectorAll('li').forEach(function (li) { var on = g === 'Tous' || li.dataset.g === g; li.hidden = !on; if (on) { n++; li.style.setProperty('--fx-i', n); } });
+          p.textContent = n + ' livre' + (n > 1 ? 's' : '') + ' (titres fictifs)';
+        });
+      });
+      bar.firstChild.click();
+    }
+  });
 })(window.FX);

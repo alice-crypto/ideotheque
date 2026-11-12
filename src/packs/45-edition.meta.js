@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="manuscript-status" data-fx-step="2"></div>',
     '<div data-fx="manuscript-status" style="color:var(--ink)"></div>',
     { trigger: 'Étape suivante', a11y: 'Liste ordonnée, étape en cours marquée `aria-current`.' }),
+  E('genre-filter', 'Navigation',
+    'Des boutons de genre filtrent un catalogue, et les livres restants réapparaissent en cascade.',
+    'Trouver son prochain livre en un clic.',
+    '- `data-fx-items` : « genre:titre » séparés par `|`',
+    'Librairies, bibliothèques, catalogues d\'éditeurs.',
+    'De vider la liste sans message : le compte reste toujours affiché.',
+    '<div data-fx="genre-filter" data-fx-items="Roman:Titre|Polar:Titre"></div>',
+    '<div data-fx="genre-filter" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe de boutons `aria-pressed`, nombre de résultats annoncé.' }),
 ];
