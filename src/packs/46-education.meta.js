@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="element-tile"></div>',
     '<div data-fx="element-tile" style="color:var(--ink)"></div>',
     { a11y: 'La case est un bouton nommé ; le choix d\'élément est un groupe `aria-pressed`.' }),
+  E('number-line', 'Micro-interaction',
+    'On place un nombre sur une droite graduée, et la réponse dit s\'il faut aller à gauche ou à droite.',
+    'Se repérer parmi les nombres, y compris négatifs.',
+    '- `data-fx-min` (−10), `data-fx-max` (10)',
+    'Écoles, soutien scolaire, jeux de calcul.',
+    'Une droite trop longue : au-delà de 20 graduations, le curseur devient imprécis au doigt.',
+    '<div data-fx="number-line" data-fx-min="-10" data-fx-max="10"></div>',
+    '<div data-fx="number-line" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur natif nommé, utilisable aux flèches ; consigne et correction écrites.' }),
 ];

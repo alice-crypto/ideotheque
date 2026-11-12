@@ -184,4 +184,23 @@
       show();
     }
   });
+
+  // Placer un nombre sur une droite graduée
+  FX.register('number-line', {
+    setup: function (el) {
+      var lo = U.num(el, 'fxMin', -10), hi = U.num(el, 'fxMax', 10), tg;
+      el.innerHTML = '<p></p><div class="fx-nml"><input type="range" min="' + lo + '" max="' + hi + '" step="1" value="0" aria-label="Position sur la droite"><div class="fx-nml-t" aria-hidden="true"></div></div><button type="button">Valider</button><output aria-live="polite"></output>';
+      var p = el.querySelector('p'), r = el.querySelector('input'), t = el.querySelector('.fx-nml-t'), o = el.querySelector('output');
+      for (var i = lo; i <= hi; i++) { var s = U.make('span', i % 5 ? '' : 'fx-big', t); s.textContent = i % 5 ? '' : i; }
+      var ask = function () { do { tg = Math.round(U.rand(lo, hi)); } while (tg === +r.value); p.innerHTML = 'Placez <b>' + tg + '</b> sur la droite'; };
+      r.addEventListener('input', function () { o.textContent = 'Position : ' + r.value; el.classList.remove('fx-ok', 'fx-ko'); });
+      el.querySelector('button').addEventListener('click', function () {
+        var ok = +r.value === tg;
+        el.classList.remove('fx-ok', 'fx-ko'); void el.offsetWidth; el.classList.add(ok ? 'fx-ok' : 'fx-ko');
+        o.textContent = ok ? 'Exact ! Nouveau nombre.' : 'Vous êtes sur ' + r.value + ', ' + (r.value < tg ? 'allez plus à droite.' : 'allez plus à gauche.');
+        if (ok) setTimeout(ask, 900);
+      });
+      ask();
+    }
+  });
 })(window.FX);
