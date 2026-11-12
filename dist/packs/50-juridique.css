@@ -113,3 +113,18 @@
 [data-fx="anonymize-toggle"].fx-anon .fx-anz > span + span { opacity: 1; }
 [data-fx="anonymize-toggle"].fx-anon .fx-anz::after { animation: fx-anon-bar .5s calc(var(--fx-i) * 80ms) both; }
 @keyframes fx-anon-bar { 50% { width: calc(100% + 2px); left: -1px; } 100% { width: 0; left: 100%; } }
+
+/* exhibit-list : un bordereau de pièces */
+[data-fx="exhibit-list"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="exhibit-list"] ol { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="exhibit-list"] li { display: grid; grid-template-columns: 54px 1fr repeat(3, 20px); gap: 3px; align-items: center; padding: 3px 5px; border-radius: 5px; background: color-mix(in srgb, currentColor 6%, transparent); }
+[data-fx="exhibit-list"] li b { font-variant-numeric: tabular-nums; color: var(--fx-accent); }
+[data-fx="exhibit-list"] li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-fx="exhibit-list"] li button { height: 20px; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="exhibit-list"] li button:hover:not(:disabled) { background: color-mix(in srgb, currentColor 12%, transparent); }
+[data-fx="exhibit-list"] li button:disabled { opacity: .25; cursor: default; }
+[data-fx="exhibit-list"] .fx-mv { animation: fx-exhibit-move .4s var(--fx-ease-out); }
+[data-fx="exhibit-list"] .fx-mv b { animation: fx-exhibit-num .6s; }
+[data-fx="exhibit-list"] small { opacity: .65; }
+@keyframes fx-exhibit-move { from { background: color-mix(in srgb, var(--fx-accent) 35%, transparent); transform: scale(1.03); } }
+@keyframes fx-exhibit-num { 30% { transform: scale(1.2); } }

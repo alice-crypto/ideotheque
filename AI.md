@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1187<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1188<!-- /total --> effets.
 
 ## Règles
 
@@ -1002,6 +1002,7 @@ La bibliothèque contient <!-- total -->1187<!-- /total --> effets.
 | `access-icons` | Navigation | Les services d'accessibilité d'un lieu s'affichent en pastilles qui se déplient sur leur détail |
 | `agenda-tracks` | Navigation | Le programme de deux salles s'aligne sur une grille horaire, avec la ligne du présent et des favoris étoilés |
 | `stand-finder` | Navigation | On tape le nom d'un exposant ; ses stands s'allument sur le plan et se listent en dessous |
+| `exhibit-list` | Navigation | Un bordereau de pièces se renumérote seul quand une pièce est déplacée ou retirée |
 | `scanlines` | Ambiance | Des lignes d'écran cathodique et un balayage lumineux passent sur un visuel, avec un léger scintillement |
 | `dot-grid` | Ambiance | Une trame de points recouvre le fond ; autour du curseur, les points grossissent et prennent la couleur d'accent |
 | `grain` | Ambiance | Un grain de pellicule animé recouvre le contenu, comme un film argentique |

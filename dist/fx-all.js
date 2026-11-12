@@ -20641,6 +20641,27 @@
       b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Afficher les noms' : 'Anonymiser'; el.classList.toggle('fx-anon', on); });
     }
   });
+
+  // Un bordereau de pièces qui se renumérote tout seul
+  FX.register('exhibit-list', {
+    setup: function (el) {
+      var P = (el.dataset.fxItems || 'Contrat signé|Facture du 3 mars|Courriel de relance|Mise en demeure|Accusé de réception').split('|');
+      el.innerHTML = '<ol></ol><small aria-live="polite"></small>';
+      var ol = el.querySelector('ol'), s = el.querySelector('small');
+      var draw = function (moved) {
+        ol.innerHTML = P.map(function (p, i) { return '<li' + (i === moved ? ' class="fx-mv"' : '') + '><b>Pièce n° ' + (i + 1) + '</b><span>' + p + '</span><button type="button" data-a="u" data-i="' + i + '" aria-label="Monter ' + p + '"' + (i ? '' : ' disabled') + '>↑</button><button type="button" data-a="d" data-i="' + i + '" aria-label="Descendre ' + p + '"' + (i < P.length - 1 ? '' : ' disabled') + '>↓</button><button type="button" data-a="x" data-i="' + i + '" aria-label="Retirer ' + p + '">✕</button></li>'; }).join('');
+        s.textContent = P.length + ' pièces au bordereau';
+      };
+      ol.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        var i = +b.dataset.i, a = b.dataset.a, j = a === 'u' ? i - 1 : i + 1;
+        if (a === 'x') { s.textContent = '« ' + P[i] + ' » retiré, pièces renumérotées'; P.splice(i, 1); draw(); return; }
+        var t = P[i]; P[i] = P[j]; P[j] = t; draw(j);
+        var nb = ol.children[j].querySelector('[data-a="' + a + '"]'); (nb && !nb.disabled ? nb : ol.children[j].querySelector('button:not(:disabled)')).focus();
+      });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

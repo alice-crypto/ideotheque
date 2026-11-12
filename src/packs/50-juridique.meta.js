@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="anonymize-toggle" data-fx-data=\'{"Camille Orsel":"[Partie A]"}\'><p>…</p></div>',
     '<div data-fx="anonymize-toggle" style="color:var(--ink)"><p>Camille Orsel, domiciliée rue des Mouettes à Saint-Malo, a assigné Noé Variel le 3 mars.</p></div>',
     { a11y: 'Bouton `aria-pressed` ; seule la version visible est lue.' }),
+  E('exhibit-list', 'Navigation',
+    'Un bordereau de pièces se renumérote seul quand une pièce est déplacée ou retirée.',
+    'Un dossier en ordre, sans renuméroter à la main.',
+    '- `data-fx-items` : pièces séparées par `|`',
+    'Cabinets, services contentieux, dossiers administratifs, appels d\'offres.',
+    'Plus d\'une trentaine de pièces : passez à un tableau avec glisser-déposer.',
+    '<div data-fx="exhibit-list" data-fx-items="Contrat signé|Facture"></div>',
+    '<div data-fx="exhibit-list" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons nommés avec la pièce, focus conservé après déplacement, changement annoncé.' }),
 ];
