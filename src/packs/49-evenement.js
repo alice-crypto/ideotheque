@@ -83,4 +83,13 @@
       draw();
     }
   });
+
+  // Une affiche de festival qui se compose ligne par ligne
+  FX.register('lineup-poster', {
+    entrance: true,
+    setup: function (el) {
+      var L = (el.dataset.fxItems || 'Les Marées Hautes|Nova Sel · Ébène Club|Clara Brume · Les Phares · Halo').split('|');
+      el.innerHTML = '<small>' + (el.dataset.fxDates || '18 · 19 · 20 juin') + '</small><b class="fx-lnp-t">' + (el.dataset.fxTitle || 'Festival du Port') + '</b>' + L.map(function (l, i) { return '<p style="--fx-i:' + i + ';--fx-s:' + (18 - i * 3.5) + 'px">' + l + '</p>'; }).join('') + '<small>Programmation fictive</small>';
+    }
+  });
 })(window.FX);
