@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="lab-timer" data-fx-items="Incubation:1800|Séchage:600"></div>',
     '<div data-fx="lab-timer" style="color:var(--ink)"></div>',
     { a11y: 'Rôle `timer`, boutons nommés selon l\'action.' }),
+  E('unit-prefix', 'Présentation',
+    'Un curseur passe du nanomètre au gigamètre, chaque échelle avec sa puissance de dix et un exemple.',
+    'Sentir les ordres de grandeur, de l\'ADN à la Lune.',
+    'Aucun réglage. Sept échelles proposées.',
+    'Vulgarisation, cours de sciences, musées.',
+    'Des exemples trop précis : ce sont des ordres de grandeur, arrondis.',
+    '<div data-fx="unit-prefix"></div>',
+    '<div data-fx="unit-prefix" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur nommé, préfixe et exemple écrits et annoncés.' }),
 ];
