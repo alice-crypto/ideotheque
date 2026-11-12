@@ -1,0 +1,12 @@
+/* Pack 51 — Conseil */
+
+/* swot-grid : une matrice SWOT */
+[data-fx="swot-grid"] { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="swot-grid"] section { padding: 6px 7px; border-top: 3px solid var(--fx-c); background: color-mix(in srgb, var(--fx-c) 12%, transparent); opacity: 0; transition: opacity .35s calc(var(--fx-i) * 130ms), transform .45s var(--fx-ease-out) calc(var(--fx-i) * 130ms); }
+[data-fx="swot-grid"] section:nth-child(1) { transform: translate(8px, 8px); }
+[data-fx="swot-grid"] section:nth-child(2) { transform: translate(-8px, 8px); }
+[data-fx="swot-grid"] section:nth-child(3) { transform: translate(8px, -8px); }
+[data-fx="swot-grid"] section:nth-child(4) { transform: translate(-8px, -8px); }
+.fx-in[data-fx="swot-grid"] section { opacity: 1; transform: none; }
+[data-fx="swot-grid"] h4 { margin: 0 0 3px; color: var(--fx-c); font-size: 11px; }
+[data-fx="swot-grid"] ul { margin: 0; padding-left: 12px; }
