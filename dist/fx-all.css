@@ -12439,6 +12439,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-case-now { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--fx-accent) 30%, transparent); } }
 @keyframes fx-case-open { from { opacity: 0; transform: translateY(-3px); } }
 
+/* fee-compare : forfait ou taux horaire */
+[data-fx="fee-compare"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="fee-compare"] label { display: flex; gap: 6px; align-items: center; }
+[data-fx="fee-compare"] input { flex: 1; min-width: 0; accent-color: var(--fx-accent); }
+[data-fx="fee-compare"] .fx-fcp { display: grid; gap: 4px; }
+[data-fx="fee-compare"] .fx-fcp > div { display: grid; grid-template-columns: 50px 1fr 62px; gap: 6px; align-items: center; }
+[data-fx="fee-compare"] .fx-fcp i { height: 14px; border-radius: 3px; background: linear-gradient(currentColor, currentColor) no-repeat 0 0 / calc(var(--fx-q) * 100%) 100%; opacity: .35; transition: background-size .35s var(--fx-ease-out), opacity .3s; }
+[data-fx="fee-compare"] .fx-fcp .fx-best i { background-image: linear-gradient(var(--fx-accent), var(--fx-accent)); opacity: 1; }
+[data-fx="fee-compare"] .fx-fcp strong { text-align: right; font-variant-numeric: tabular-nums; }
+[data-fx="fee-compare"] p { margin: 0; font-weight: 700; }
+[data-fx="fee-compare"] small { opacity: .55; font-size: 9px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

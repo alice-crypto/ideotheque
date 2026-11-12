@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="case-timeline" data-fx-step="2"></div>',
     '<div data-fx="case-timeline" style="color:var(--ink)"></div>',
     { a11y: 'Liste ordonnée, étape courante `aria-current`, explications dépliables.' }),
+  E('fee-compare', 'Micro-interaction',
+    'On règle le nombre d\'heures estimé ; deux barres comparent forfait et taux horaire, la moins chère en couleur.',
+    'Des honoraires compris avant le premier rendez-vous.',
+    '- `data-fx-flat` (1200), `data-fx-hourly` (180)',
+    'Cabinets d\'avocats, conseil, prestations intellectuelles, freelances.',
+    'D\'afficher des montants hors taxes sans le dire clairement.',
+    '<div data-fx="fee-compare" data-fx-flat="1200" data-fx-hourly="180"></div>',
+    '<div data-fx="fee-compare" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur étiqueté, montants et conclusion écrits.' }),
 ];
