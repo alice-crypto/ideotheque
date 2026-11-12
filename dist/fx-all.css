@@ -11000,6 +11000,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="word-goal"] p { margin: 0; }
 @keyframes fx-wordgoal-pop { 50% { transform: rotate(-90deg) scale(1.2); } }
 
+/* manuscript-status : le suivi d'un manuscrit */
+[data-fx="manuscript-status"] { width: min(100%, var(--fx-w, 210px)); font-size: 11px; }
+[data-fx="manuscript-status"] ol { position: relative; display: grid; gap: 10px; margin: 0; padding: 0 0 0 22px; list-style: none; }
+[data-fx="manuscript-status"] ol::before, [data-fx="manuscript-status"] ol::after { content: ''; position: absolute; left: 6px; top: 6px; width: 2px; bottom: 6px; background: color-mix(in srgb, currentColor 18%, transparent); }
+[data-fx="manuscript-status"] ol::after { background: var(--fx-accent); bottom: auto; height: 0; transition: height .8s var(--fx-ease-out) .2s; }
+.fx-in[data-fx="manuscript-status"] ol::after { height: calc(var(--fx-p) * (100% - 12px)); }
+[data-fx="manuscript-status"] li { position: relative; display: grid; }
+[data-fx="manuscript-status"] li::before { content: ''; position: absolute; left: -21px; top: 1px; z-index: 1; width: 10px; height: 10px; border: 2px solid currentColor; border-radius: 50%; background: var(--fx-bg, #fff); opacity: .4; }
+[data-fx="manuscript-status"] .fx-done::before { opacity: 1; border-color: var(--fx-accent); background: var(--fx-accent); }
+[data-fx="manuscript-status"] .fx-now::before { opacity: 1; border-color: var(--fx-accent); animation: fx-manuscript-pulse 1.6s infinite; }
+[data-fx="manuscript-status"] li:not(.fx-done):not(.fx-now) { opacity: .55; }
+[data-fx="manuscript-status"] small { opacity: .7; }
+@keyframes fx-manuscript-pulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--fx-accent) 30%, transparent); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

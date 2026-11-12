@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="word-goal" data-fx-goal="500"></div>',
     '<div data-fx="word-goal" data-fx-goal="12" style="color:var(--ink)"></div>',
     { a11y: 'Champ nommé, compte annoncé en texte.' }),
+  E('manuscript-status', 'État',
+    'Le suivi d\'un manuscrit montre les étapes franchies et celle en cours, avec les dates.',
+    'Attendre une réponse, mais sans être dans le noir.',
+    '- `data-fx-items` : « étape:date » séparés par `|`\n- `data-fx-step` : étape en cours (2)',
+    'Maisons d\'édition, concours, revues, appels à projets.',
+    'D\'afficher une étape « en cours » qui ne bouge pas pendant des mois sans explication.',
+    '<div data-fx="manuscript-status" data-fx-step="2"></div>',
+    '<div data-fx="manuscript-status" style="color:var(--ink)"></div>',
+    { trigger: 'Étape suivante', a11y: 'Liste ordonnée, étape en cours marquée `aria-current`.' }),
 ];
