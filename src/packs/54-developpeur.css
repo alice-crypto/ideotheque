@@ -59,3 +59,16 @@
 [data-fx="json-tree"] .fx-jst-number { color: #ff9e64; }
 [data-fx="json-tree"] .fx-jst-boolean, [data-fx="json-tree"] .fx-jst-null { color: #bb9af7; }
 @keyframes fx-json-open { from { opacity: 0; transform: translateY(-3px); } }
+
+/* regex-tester : tester une expression régulière */
+[data-fx="regex-tester"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="regex-tester"] label { display: flex; align-items: center; gap: 1px; padding: 3px 6px; border: 1.5px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 6px; font: 12px ui-monospace, monospace; transition: border-color .2s; }
+[data-fx="regex-tester"].fx-bad label { border-color: var(--fx-down, #d0261c); }
+[data-fx="regex-tester"] input { flex: 1; min-width: 0; border: 0; background: none; color: inherit; font: inherit; outline: none; }
+[data-fx="regex-tester"] .fx-rgx-f { flex: 0 0 26px; }
+[data-fx="regex-tester"] textarea { height: 40px; padding: 5px; font: 10px ui-monospace, monospace; resize: vertical; box-sizing: border-box; width: 100%; }
+[data-fx="regex-tester"] .fx-rgx-o p { margin: 0; padding: 5px; border-radius: 6px; background: color-mix(in srgb, currentColor 6%, transparent); font: 10px/1.6 ui-monospace, monospace; word-break: break-all; }
+[data-fx="regex-tester"] mark { border-radius: 2px; background: #ffe066; color: #222; animation: fx-regex-hit .3s; }
+[data-fx="regex-tester"] small { opacity: .7; }
+[data-fx="regex-tester"] .fx-rgx-e { color: var(--fx-down, #d0261c); }
+@keyframes fx-regex-hit { from { background: #ffb000; } }
