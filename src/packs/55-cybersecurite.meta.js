@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="password-meter"></div>',
     '<div data-fx="password-meter" style="color:var(--ink)"></div>',
     { a11y: 'Champ nommé, bouton d\'affichage `aria-pressed`, niveau annoncé, critères écrits.' }),
+  E('phishing-spot', 'Micro-interaction',
+    'Un faux courriel cache quatre indices de fraude ; chaque indice trouvé s\'entoure et s\'explique.',
+    'Apprendre à se méfier, en jouant.',
+    'Aucun réglage. Courriel fictif, domaines en .example.',
+    'Formations à la sécurité, sensibilisation des équipes, écoles.',
+    'D\'utiliser le nom ou le logo d\'une vraie banque dans l\'exemple.',
+    '<div data-fx="phishing-spot"></div>',
+    '<div data-fx="phishing-spot" style="color:var(--ink)"></div>',
+    { a11y: 'Indices en boutons, explication annoncée, score écrit.' }),
 ];

@@ -35,4 +35,14 @@
       run();
     }
   });
+
+  // Repérer les indices d'un courriel frauduleux
+  FX.register('phishing-spot', {
+    setup: function (el) {
+      var C = { from: 'L\'expéditeur imite une banque avec un domaine étrange.', urgent: 'L\'urgence pousse à agir sans réfléchir.', link: 'Le lien affiché ne mène pas au vrai site.', ask: 'Aucune banque ne demande votre code par courriel.' };
+      el.innerHTML = '<div class="fx-phs"><p><b>De :</b> <button type="button" data-k="from">service@banque-securite-alerte.example</button></p><p><b>Objet :</b> <button type="button" data-k="urgent">URGENT : compte bloqué sous 24 h</button></p><p>Bonjour, pour débloquer votre compte, cliquez ici : <button type="button" data-k="link">www.mabanque.example</button> et <button type="button" data-k="ask">saisissez votre code secret</button>.</p></div><output aria-live="polite">Trouvez les 4 indices · courriel fictif</output>';
+      var o = el.querySelector('output'), n = 0;
+      el.querySelectorAll('[data-k]').forEach(function (b) { b.addEventListener('click', function () { if (!b.classList.contains('fx-found')) { b.classList.add('fx-found'); n++; } o.innerHTML = '<b>' + n + ' / 4</b> · ' + C[b.dataset.k] + (n === 4 ? ' <strong>Bravo, tout est repéré !</strong>' : ''); }); });
+    }
+  });
 })(window.FX);

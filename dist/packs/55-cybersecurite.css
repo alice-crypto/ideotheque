@@ -26,3 +26,15 @@
 [data-fx="password-meter"] ul { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
 [data-fx="password-meter"] li { opacity: .6; transition: opacity .2s, color .2s; }
 [data-fx="password-meter"] li.fx-ok { opacity: 1; color: var(--fx-up, #2eaf63); }
+
+/* phishing-spot : repérer un faux courriel */
+[data-fx="phishing-spot"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="phishing-spot"] .fx-phs { padding: 8px; border-radius: 6px; background: #fff; color: #222; box-shadow: 0 2px 8px #0003; }
+[data-fx="phishing-spot"] .fx-phs p { margin: 0 0 4px; line-height: 1.5; }
+[data-fx="phishing-spot"] [data-k] { padding: 0 2px; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+[data-fx="phishing-spot"] [data-k="link"] { color: #1f5fbf; text-decoration: underline; }
+[data-fx="phishing-spot"] [data-k]:hover { background: #0000000d; }
+[data-fx="phishing-spot"] .fx-found { box-shadow: 0 0 0 2px #d0261c; animation: fx-phish-circle .4s var(--fx-ease-spring); }
+[data-fx="phishing-spot"] output { min-height: 2.4em; }
+[data-fx="phishing-spot"] output strong { color: var(--fx-up, #2eaf63); }
+@keyframes fx-phish-circle { from { box-shadow: 0 0 0 8px #d0261c00; } }
