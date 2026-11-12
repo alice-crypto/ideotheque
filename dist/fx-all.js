@@ -19530,6 +19530,29 @@
       });
     }
   });
+
+  // Une molécule qui tourne, que l'on peut faire pivoter à la main
+  FX.register('molecule-spin', {
+    setup: function (el) {
+      var M = { 'Eau H₂O': [['O', 0, 0, 0], ['H', .76, .59, 0], ['H', -.76, .59, 0]], 'Dioxyde de carbone CO₂': [['C', 0, 0, 0], ['O', 1.16, 0, 0], ['O', -1.16, 0, 0]], 'Méthane CH₄': [['C', 0, 0, 0], ['H', .63, .63, .63], ['H', -.63, -.63, .63], ['H', -.63, .63, -.63], ['H', .63, -.63, -.63]] }, C = { H: ['#f2f2f2', 7], O: ['#e0413a', 11], C: ['#3b3b3b', 10] }, k = Object.keys(M)[0], a = 0, b = .3, drag = null;
+      el.innerHTML = '<svg viewBox="-60 -60 120 120" role="img"></svg><select aria-label="Molécule">' + Object.keys(M).map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select>';
+      var svg = el.querySelector('svg'), s = el.querySelector('select');
+      el._fxDraw = function () {
+        var A = M[k], P = A.map(function (p) { var x = p[1] * Math.cos(a) + p[3] * Math.sin(a), z = -p[1] * Math.sin(a) + p[3] * Math.cos(a), y = p[2] * Math.cos(b) - z * Math.sin(b); z = p[2] * Math.sin(b) + z * Math.cos(b); return [p[0], x * 38, y * 38, z]; }), h = '';
+        for (var i = 1; i < P.length; i++) h += '<line x1="0" y1="0" x2="' + P[i][1].toFixed(1) + '" y2="' + P[i][2].toFixed(1) + '"/>';
+        P.map(function (p, i) { return [p, i]; }).sort(function (u, v) { return u[0][3] - v[0][3]; }).forEach(function (q) { var p = q[0], c = C[p[0]], r = c[1] * (1 + p[3] * .12); h += '<circle cx="' + p[1].toFixed(1) + '" cy="' + p[2].toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + c[0] + '"/><text x="' + p[1].toFixed(1) + '" y="' + (p[2] + 3).toFixed(1) + '" fill="' + (p[0] === 'H' ? '#333' : '#fff') + '">' + p[0] + '</text>'; });
+        svg.innerHTML = h;
+      };
+      svg.setAttribute('aria-label', 'Modèle de la molécule : ' + k);
+      s.addEventListener('change', function () { k = s.value; svg.setAttribute('aria-label', 'Modèle de la molécule : ' + k); el._fxDraw(); });
+      svg.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY, a, b]; svg.setPointerCapture(e.pointerId); });
+      svg.addEventListener('pointermove', function (e) { if (!drag) return; a = drag[2] + (e.clientX - drag[0]) / 40; b = U.clamp(drag[3] + (e.clientY - drag[1]) / 40, -1.4, 1.4); el._fxDraw(); });
+      svg.addEventListener('pointerup', function () { drag = null; });
+      el._fxSpin = function (dt) { if (!drag && !U.reduced) { a += dt * .0008; el._fxDraw(); } };
+      el._fxDraw();
+    },
+    tick: function (el, dt) { if (el._fxSpin) el._fxSpin(dt); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

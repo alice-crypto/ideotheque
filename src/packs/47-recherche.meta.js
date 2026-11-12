@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="dataset-sort" data-fx-items="Nord:11.2:24|Port:13.5:31"></div>',
     '<div data-fx="dataset-sort" style="color:var(--ink)"></div>',
     { a11y: 'Vrai tableau, en-têtes en boutons avec `aria-sort`.' }),
+  E('molecule-spin', 'Ambiance',
+    'Une molécule en 3D tourne lentement, se fait pivoter à la main et se change au menu.',
+    'La chimie qui prend du relief.',
+    'Aucun réglage. Trois molécules sont proposées.',
+    'Cours de chimie, vulgarisation, musées des sciences.',
+    'De la présenter comme un modèle à l\'échelle : les rayons sont stylisés.',
+    '<div data-fx="molecule-spin"></div>',
+    '<div data-fx="molecule-spin" style="color:var(--ink)"></div>',
+    { a11y: 'Image nommée avec la molécule, menu natif ; la rotation s\'arrête si l\'animation est réduite.' }),
 ];
