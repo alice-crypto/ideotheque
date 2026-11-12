@@ -12570,6 +12570,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="clause-builder"] small { opacity: .55; font-size: 9px; }
 @keyframes fx-clause-insert { from { opacity: 0; transform: translateX(-10px); background: color-mix(in srgb, var(--fx-accent) 25%, transparent); } }
 
+/* article-outline : le plan d'un texte */
+[data-fx="article-outline"] { width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="article-outline"] ul, [data-fx="article-outline"] ol { margin: 0; padding: 0; list-style: none; }
+[data-fx="article-outline"] .fx-aro > li { border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+[data-fx="article-outline"] .fx-aro > li > button { display: flex; width: 100%; padding: 5px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-align: left; cursor: pointer; }
+[data-fx="article-outline"] .fx-aro > li > button::before { content: '▸'; width: 12px; transition: transform .25s; }
+[data-fx="article-outline"] .fx-aro [aria-expanded="true"]::before { transform: rotate(90deg); }
+[data-fx="article-outline"] .fx-aro > li > ul { padding: 0 0 5px 12px; animation: fx-outline-open .3s var(--fx-ease-out); }
+[data-fx="article-outline"] .fx-aro > li > ul > li { padding: 1px 0; }
+[data-fx="article-outline"] ol { padding-left: 14px !important; counter-reset: fx-al; }
+[data-fx="article-outline"] ol li { counter-increment: fx-al; opacity: .75; }
+[data-fx="article-outline"] ol li::before { content: counter(fx-al, lower-alpha) ') '; }
+@keyframes fx-outline-open { from { opacity: 0; transform: translateY(-4px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

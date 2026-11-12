@@ -233,4 +233,19 @@
       draw();
     }
   });
+
+  // Le plan d'un texte réglementaire, dépliable niveau par niveau
+  FX.register('article-outline', {
+    setup: function (el) {
+      var T = JSON.parse(el.dataset.fxData || '[["Dispositions générales",[["Objet",[]],["Définitions",["Usager","Service"]]]],["Fonctionnement",[["Horaires",[]],["Accès",["Inscription","Badge"]]]],["Sanctions",[["Avertissement",[]],["Exclusion",[]]]]]');
+      var h = '<ul class="fx-aro">';
+      T.forEach(function (t, i) {
+        h += '<li><button type="button" aria-expanded="' + !i + '">Titre ' + ['I', 'II', 'III', 'IV', 'V'][i] + ' · ' + t[0] + '</button><ul' + (i ? ' hidden' : '') + '>';
+        t[1].forEach(function (a, j) { h += '<li><span>Art. ' + (i + 1) + '.' + (j + 1) + ' ' + a[0] + '</span>' + (a[1].length ? '<ol>' + a[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' : '') + '</li>'; });
+        h += '</ul></li>';
+      });
+      el.innerHTML = h + '</ul>';
+      el.querySelectorAll('.fx-aro > li > button').forEach(function (b) { b.addEventListener('click', function () { var u = b.nextElementSibling, o = u.hidden; u.hidden = !o; b.setAttribute('aria-expanded', o); }); });
+    }
+  });
 })(window.FX);

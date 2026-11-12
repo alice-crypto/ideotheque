@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="clause-builder"></div>',
     '<div data-fx="clause-builder" style="color:var(--ink)"></div>',
     { a11y: 'Clauses en boutons `aria-pressed`, projet en liste ordonnée annoncée.' }),
+  E('article-outline', 'Navigation',
+    'Le plan d\'un texte réglementaire se déplie titre par titre, sur ses articles numérotés et leurs alinéas.',
+    'S\'orienter dans un règlement de cinquante pages.',
+    '- `data-fx-data` : JSON `[[titre, [[article, [alinéas]], …]], …]`',
+    'Règlements intérieurs, statuts, conditions générales, codes de conduite.',
+    'De renuméroter différemment du texte officiel.',
+    '<div data-fx="article-outline"></div>',
+    '<div data-fx="article-outline" style="color:var(--ink)"></div>',
+    { a11y: 'Titres en boutons `aria-expanded`, listes imbriquées.' }),
 ];
