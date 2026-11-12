@@ -302,4 +302,14 @@
       run();
     }
   });
+
+  // Un filigrane « projet » sur un document non définitif
+  FX.register('watermark-draft', {
+    setup: function (el) {
+      var c = el.innerHTML, S = ['Projet', 'Pour relecture', 'Validé'];
+      el.innerHTML = '<div class="fx-wmd"><div class="fx-wmd-c">' + c + '</div><b aria-hidden="true"></b></div><div class="fx-wmd-s" role="radiogroup" aria-label="Statut du document"></div>';
+      var w = el.querySelector('.fx-wmd b'), g = el.querySelector('.fx-wmd-s');
+      S.forEach(function (s, i) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = s; b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); w.textContent = i < 2 ? s : ''; el.dataset.fxState = i; w.classList.remove('fx-go'); void w.offsetWidth; w.classList.add('fx-go'); }); if (!i) b.click(); });
+    }
+  });
 })(window.FX);

@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="version-in-force"></div>',
     '<div data-fx="version-in-force" style="color:var(--ink)"></div>',
     { a11y: 'Curseur natif nommé, version annoncée avec ses dates.' }),
+  E('watermark-draft', 'Présentation',
+    'Un document porte un filigrane selon son statut, qui disparaît une fois validé.',
+    'Ne jamais confondre un brouillon avec la version finale.',
+    'Aucun réglage. Le contenu de l\'élément est le document.',
+    'Contrats, rapports, devis, documents internes.',
+    'De compter sur le filigrane seul : indiquez aussi le statut en texte.',
+    '<div data-fx="watermark-draft"><p>…</p></div>',
+    '<div data-fx="watermark-draft"><p style="margin:0">Article 1. Le présent accord fixe les conditions de collaboration entre les parties.</p></div>',
+    { a11y: 'Statut choisi dans un groupe radio nommé ; le filigrane est décoratif.' }),
 ];
