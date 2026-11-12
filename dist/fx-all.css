@@ -12756,6 +12756,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="risk-matrix"] .fx-rkm-x { position: absolute; bottom: 0; left: 45%; opacity: .65; }
 [data-fx="risk-matrix"] output { min-height: 1.3em; font-size: 10px; }
 
+/* stakeholder-map : les parties prenantes */
+[data-fx="stakeholder-map"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 9px; }
+[data-fx="stakeholder-map"] .fx-skm { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+[data-fx="stakeholder-map"] .fx-skm > div { display: flex; flex-wrap: wrap; gap: 3px; align-content: flex-start; min-height: 52px; padding: 4px; border-radius: 6px; background: color-mix(in srgb, currentColor 6%, transparent); }
+[data-fx="stakeholder-map"] .fx-skm > div:nth-child(2) { background: color-mix(in srgb, var(--fx-accent) 18%, transparent); }
+[data-fx="stakeholder-map"] .fx-skm b { width: 100%; font-size: 8px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+[data-fx="stakeholder-map"] .fx-skm button { padding: 2px 7px; border: 0; border-radius: 99px; background: #1b1b24; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="stakeholder-map"] .fx-skm .fx-go { animation: fx-stake-hop .4s var(--fx-ease-spring); }
+[data-fx="stakeholder-map"] p { margin: 0; font-size: 10px; }
+@keyframes fx-stake-hop { from { transform: scale(.4); opacity: .3; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

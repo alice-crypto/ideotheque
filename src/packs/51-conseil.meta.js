@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="risk-matrix" data-fx-items="R1:Panne serveur:2:4"></div>',
     '<div data-fx="risk-matrix" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Chaque risque est un bouton nommé avec ses notes, criticité annoncée en mots.' }),
+  E('stakeholder-map', 'Micro-interaction',
+    'Des parties prenantes se placent dans une carte influence × intérêt, et changent de quadrant au toucher.',
+    'Savoir qui associer, et comment.',
+    '- `data-fx-items` : « nom:quadrant 0-3 » séparés par `|`',
+    'Conseil, projets publics, concertation, conduite du changement.',
+    'De diffuser la carte aux personnes cartographiées sans précaution.',
+    '<div data-fx="stakeholder-map" data-fx-items="Élus:3|Riverains:1"></div>',
+    '<div data-fx="stakeholder-map" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons nommés avec leur quadrant et sa signification, focus conservé.' }),
 ];
