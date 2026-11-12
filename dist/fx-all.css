@@ -13795,6 +13795,23 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="base64-convert"] small { opacity: .7; min-height: 1.2em; }
 @keyframes fx-b64-glow { from { box-shadow: 0 0 0 3px color-mix(in srgb, var(--fx-accent) 50%, transparent); } }
 
+/* test-runner : des tests automatisés */
+[data-fx="test-runner"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="test-runner"] button { justify-self: start; padding: 4px 12px; border: 0; border-radius: 6px; background: #1b1b24; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="test-runner"] button:disabled { opacity: .5; }
+[data-fx="test-runner"] ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-family: ui-monospace, monospace; }
+[data-fx="test-runner"] li { display: grid; grid-template-columns: 14px 1fr; gap: 0 5px; animation: fx-test-in .2s; }
+[data-fx="test-runner"] li i { font-style: normal; font-weight: 900; text-align: center; }
+[data-fx="test-runner"] .fx-run i { width: 8px; height: 8px; margin: 2px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: fx-test-spin .6s linear infinite; }
+[data-fx="test-runner"] li.fx-ok i { color: var(--fx-up, #2eaf63); }
+[data-fx="test-runner"] li.fx-ko { color: var(--fx-down, #d0261c); }
+[data-fx="test-runner"] li small { grid-column: 2; opacity: .8; }
+[data-fx="test-runner"] p { margin: 0; min-height: 1.2em; }
+[data-fx="test-runner"] p .fx-ok { color: var(--fx-up, #2eaf63); }
+[data-fx="test-runner"] p .fx-ko { color: var(--fx-down, #d0261c); }
+@keyframes fx-test-spin { to { transform: rotate(360deg); } }
+@keyframes fx-test-in { from { opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="base64-convert"></div>',
     '<div data-fx="base64-convert" style="color:var(--ink)"></div>',
     { a11y: 'Champs nommés, boutons explicites, résultat annoncé.' }),
+  E('test-runner', 'État',
+    'Des tests s\'exécutent un à un, se cochent ou échouent avec leur message, puis le bilan s\'affiche.',
+    'La satisfaction de la ligne toute verte, ou presque.',
+    '- `data-fx-items` : « nom:1 ou 0 » séparés par `|`',
+    'Documentations, tutoriels, pages de démonstration d\'outils.',
+    'De simuler de vrais résultats dans un rapport : c\'est une illustration.',
+    '<div data-fx="test-runner" data-fx-items="calcule le total:1|refuse un code expiré:0"></div>',
+    '<div data-fx="test-runner" style="color:var(--ink)"></div>',
+    { a11y: 'Signes ✓ et ✕ écrits, bilan annoncé en région `status`.' }),
 ];

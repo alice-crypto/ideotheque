@@ -187,4 +187,21 @@
       enc();
     }
   });
+
+  // Des tests qui s'exécutent un à un
+  FX.register('test-runner', {
+    setup: function (el) {
+      var T = (el.dataset.fxItems || 'calcule le total du panier:1|applique la remise:1|refuse un code expiré:0|arrondit au centime:1|vide le panier:1').split('|').map(function (r) { var p = r.split(':'); return [p[0], p[1] === '1']; });
+      el.innerHTML = '<button type="button">▶ Lancer les tests</button><ul></ul><p role="status"></p>';
+      var b = el.querySelector('button'), ul = el.querySelector('ul'), p = el.querySelector('p');
+      b.addEventListener('click', function () {
+        b.disabled = true; ul.innerHTML = ''; p.textContent = ''; var k = 0, ok = 0, ms = 0;
+        (function next() {
+          if (k >= T.length) { p.innerHTML = '<b class="' + (ok === T.length ? 'fx-ok' : 'fx-ko') + '">' + ok + ' réussis, ' + (T.length - ok) + ' en échec</b> · ' + ms + ' ms'; b.disabled = false; return; }
+          var t = T[k++], li = U.make('li', 'fx-run', ul), d = Math.round(U.rand(4, 60)); li.innerHTML = '<i></i>' + t[0]; ms += d;
+          setTimeout(function () { li.className = t[1] ? 'fx-ok' : 'fx-ko'; li.querySelector('i').textContent = t[1] ? '✓' : '✕'; if (t[1]) ok++; else li.insertAdjacentHTML('beforeend', '<small>attendu : erreur, reçu : 0 €</small>'); next(); }, U.reduced ? 30 : 220 + d * 4);
+        })();
+      });
+    }
+  });
 })(window.FX);
