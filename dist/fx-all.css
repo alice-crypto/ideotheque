@@ -11775,6 +11775,25 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="sensor-stream"] small { opacity: .55; font-size: 9px; }
 @keyframes fx-sensor-live { 50% { opacity: .3; } }
 
+/* Pack 48 — Musées */
+
+/* artwork-label : un cartel */
+[data-fx="artwork-label"] { position: relative; display: grid; gap: 1px; justify-items: start; width: min(100%, var(--fx-w, 200px)); padding: 2px 0 2px 12px; font-size: 11px; }
+[data-fx="artwork-label"]::before { content: ''; position: absolute; left: 0; top: 0; width: 2px; height: 0; background: currentColor; transition: height .5s var(--fx-ease-out); }
+.fx-in[data-fx="artwork-label"]::before { height: 100%; }
+[data-fx="artwork-label"] > * { opacity: 0; transform: translateX(-4px); transition: opacity .3s, transform .3s; }
+.fx-in[data-fx="artwork-label"] > * { opacity: 1; transform: none; }
+.fx-in[data-fx="artwork-label"] > :nth-child(2) { transition-delay: .1s; }
+.fx-in[data-fx="artwork-label"] > :nth-child(3) { transition-delay: .2s; }
+.fx-in[data-fx="artwork-label"] > :nth-child(4) { transition-delay: .3s; }
+.fx-in[data-fx="artwork-label"] > :nth-child(n+5) { transition-delay: .4s; }
+[data-fx="artwork-label"] b { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+[data-fx="artwork-label"] i { font: italic 15px/1.2 Georgia, serif; }
+[data-fx="artwork-label"] small { opacity: .6; font-size: 9px; }
+[data-fx="artwork-label"] button { margin-top: 5px; padding: 0; border: 0; border-bottom: 1px solid currentColor; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="artwork-label"] p { margin: 4px 0 0; font: 12px/1.45 Georgia, serif; animation: fx-artlabel-in .35s var(--fx-ease-out); }
+@keyframes fx-artlabel-in { from { opacity: 0; transform: translateY(-4px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
