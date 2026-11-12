@@ -187,4 +187,14 @@
       });
     }
   });
+
+  // Les droits de chaque rôle, case par case
+  FX.register('role-permissions', {
+    setup: function (el) {
+      var R = ['Admin', 'Membre', 'Invité'], P = JSON.parse(el.dataset.fxData || '[["Voir les projets","LLL"],["Modifier","L10"],["Inviter","L00"],["Facturation","L00"]]');
+      el.innerHTML = '<table><tr><th></th>' + R.map(function (r) { return '<th>' + r + '</th>'; }).join('') + '</tr>' + P.map(function (p) { return '<tr><th>' + p[0] + '</th>' + p[1].split('').map(function (v, i) { return '<td><input type="checkbox" aria-label="' + p[0] + ' pour ' + R[i] + '"' + (v !== '0' ? ' checked' : '') + (v === 'L' ? ' disabled' : '') + '></td>'; }).join('') + '</tr>'; }).join('') + '</table><p aria-live="polite">Les droits verrouillés sont indispensables.</p>';
+      var p = el.querySelector('p');
+      el.querySelectorAll('input:not(:disabled)').forEach(function (c) { c.addEventListener('change', function () { p.textContent = (c.checked ? 'Ajouté : ' : 'Retiré : ') + c.getAttribute('aria-label'); c.closest('td').classList.remove('fx-go'); void c.offsetWidth; c.closest('td').classList.add('fx-go'); }); });
+    }
+  });
 })(window.FX);
