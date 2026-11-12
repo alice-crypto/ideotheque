@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="cover-maker" data-fx-title="Mon livre"></div>',
     '<div data-fx="cover-maker" style="color:var(--ink)"></div>',
     { a11y: 'Champs nommés, boutons de style `aria-pressed` dans un groupe nommé.' }),
+  E('dedication-ink', 'Texte',
+    'Une dédicace s\'écrit ligne après ligne, comme à la plume, puis s\'encre.',
+    'La page de garde d\'un livre offert.',
+    '- `data-fx-text` : lignes séparées par `|` (la dernière est la signature, à droite)',
+    'Éditeurs, faire-part, pages de remerciements.',
+    'D\'imiter la signature réelle d\'une personne.',
+    '<div data-fx="dedication-ink" data-fx-text="Pour Lou,|en souvenir du phare.|Camille"></div>',
+    '<div data-fx="dedication-ink"></div>',
+    { trigger: 'Rejouer', a11y: 'Image nommée avec le texte complet de la dédicace.' }),
 ];

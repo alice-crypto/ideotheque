@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1077<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1078<!-- /total --> effets.
 
 ## Règles
 
@@ -191,6 +191,7 @@ La bibliothèque contient <!-- total -->1077<!-- /total --> effets.
 | `line-measure` | Texte | On règle la largeur d'un paragraphe et on voit s'il reste entre 45 et 75 caractères par ligne |
 | `font-pairing` | Texte | Des couples de polices s'essaient sur un titre et un texte, en un clic |
 | `proof-marks` | Texte | Des corrections d'épreuves se posent au stylo rouge, puis s'appliquent d'un clic |
+| `dedication-ink` | Texte | Une dédicace s'écrit ligne après ligne, comme à la plume, puis s'encre |
 | `water-title` | Texte | Un grand titre rendu sous l'eau : il apparaît par grains, ondule en continu et se trouble autour du curseur |
 | `film-sheen` | Texte | Un reflet de nacre qui tourne vers le curseur, sur un texte ou sur la bordure d'une carte |
 | `count-up` | Présentation | Mettre en scène un chiffre clé en le faisant défiler de 0 jusqu'à sa valeur |

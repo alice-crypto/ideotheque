@@ -18987,6 +18987,17 @@
       txt();
     }
   });
+
+  // Une dédicace qui s'écrit à la plume
+  FX.register('dedication-ink', {
+    entrance: true,
+    setup: function (el) {
+      var L = (el.dataset.fxText || 'Pour Lou,|en souvenir du phare.|Camille').split('|');
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', 'Dédicace : ' + L.join(' '));
+      el.innerHTML = '<svg viewBox="0 0 200 ' + (L.length * 30 + 6) + '" aria-hidden="true">' + L.map(function (l, i) { return '<text x="' + (i === L.length - 1 ? 190 : 10) + '" y="' + (i * 30 + 26) + '" style="--fx-i:' + i + '"' + (i === L.length - 1 ? ' text-anchor="end"' : '') + '>' + l + '</text>'; }).join('') + '</svg>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
