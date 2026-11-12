@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="leave-balance" data-fx-total="25" data-fx-taken="11"></div>',
     '<div data-fx="leave-balance" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Compteurs en paires terme-valeur, champ nommé.' }),
+  E('team-presence', 'Présentation',
+    'Un planning montre qui est au bureau, en télétravail ou absent chaque jour, avec le compte des présents.',
+    'Savoir quel jour venir pour voir son équipe.',
+    '- `data-fx-items` : « prénom:code par jour (B, T, A) » séparés par `|`',
+    'Intranets, outils d\'équipe, gestion des bureaux partagés.',
+    'D\'afficher le motif d\'une absence : « absent » suffit.',
+    '<div data-fx="team-presence" data-fx-items="Lou:BTBBA|Noé:TBBTB"></div>',
+    '<div data-fx="team-presence" style="color:var(--ink)"></div>',
+    { a11y: 'Vrai tableau, chaque pastille nommée en mots ; motifs doublés par la légende.' }),
 ];

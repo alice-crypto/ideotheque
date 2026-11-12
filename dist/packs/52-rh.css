@@ -96,3 +96,20 @@
 [data-fx="leave-balance"] input { width: 46px; padding: 3px; font: inherit; text-align: center; }
 [data-fx="leave-balance"] button { padding: 4px 12px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 @keyframes fx-leave-bump { 50% { transform: scale(1.3); } }
+
+/* team-presence : la présence de l'équipe */
+[data-fx="team-presence"] { width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="team-presence"] table { width: 100%; border-collapse: collapse; }
+[data-fx="team-presence"] th { padding: 2px 3px; font-weight: 700; text-align: left; }
+[data-fx="team-presence"] tr:first-child th { text-align: center; }
+[data-fx="team-presence"] th.fx-today { color: var(--fx-accent); box-shadow: inset 0 -2px 0 var(--fx-accent); }
+[data-fx="team-presence"] td { padding: 2px; text-align: center; }
+[data-fx="team-presence"] td span, [data-fx="team-presence"] .fx-tp-l span { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: middle; }
+[data-fx="team-presence"] td span { animation: fx-presence-in .3s var(--fx-ease-spring) calc(var(--fx-i) * 25ms) backwards; }
+[data-fx="team-presence"] .fx-tpB { background: var(--fx-accent-2, #2d6fd2); }
+[data-fx="team-presence"] .fx-tpT { background: repeating-linear-gradient(45deg, #2eaf63 0 3px, #2eaf6380 3px 6px); }
+[data-fx="team-presence"] .fx-tpA { background: color-mix(in srgb, currentColor 15%, transparent); }
+[data-fx="team-presence"] .fx-tp-n td { font-weight: 800; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+[data-fx="team-presence"] .fx-tp-l { display: flex; gap: 4px; align-items: center; margin-top: 4px; font-size: 9px; }
+[data-fx="team-presence"] .fx-tp-l span { width: 10px; height: 10px; margin-left: 4px; }
+@keyframes fx-presence-in { from { transform: scale(0); } }

@@ -21217,6 +21217,14 @@
       draw();
     }
   });
+
+  // Qui est au bureau cette semaine ?
+  FX.register('team-presence', {
+    setup: function (el) {
+      var D = ['L', 'M', 'M', 'J', 'V'], P = (el.dataset.fxItems || 'Lou:BTBBA|Noé:TBBTB|Sami:BBTBT|Inès:AABBT').split('|').map(function (r) { return r.split(':'); }), N = { B: 'Bureau', T: 'Télétravail', A: 'Absent' }, today = (new Date().getDay() + 6) % 7;
+      el.innerHTML = '<table><tr><th></th>' + D.map(function (d, i) { return '<th class="' + (i === today ? 'fx-today' : '') + '">' + d + '</th>'; }).join('') + '</tr>' + P.map(function (p, r) { return '<tr><th>' + p[0] + '</th>' + p[1].split('').map(function (c, i) { return '<td><span class="fx-tp' + c + '" style="--fx-i:' + (r * 5 + i) + '" title="' + N[c] + '" aria-label="' + p[0] + ', ' + ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi'][i] + ' : ' + N[c] + '"></span></td>'; }).join('') + '</tr>'; }).join('') + '<tr class="fx-tp-n"><th>Bureau</th>' + D.map(function (d, i) { return '<td>' + P.filter(function (p) { return p[1][i] === 'B'; }).length + '</td>'; }).join('') + '</tr></table><div class="fx-tp-l"><span class="fx-tpB"></span>Bureau <span class="fx-tpT"></span>Télétravail <span class="fx-tpA"></span>Absent</div>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
