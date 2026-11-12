@@ -21266,6 +21266,15 @@
       el.innerHTML = '<div class="fx-cvs"><i class="fx-cvs-l"></i><header><b></b><span></span></header>' + S.map(function (s, i) { return '<section style="--fx-c:' + s[2] + ';--fx-i:' + i + '"><em>' + s[0] + '</em>' + Array.from({ length: s[1] }, function () { return '<u></u>'; }).join('') + '</section>'; }).join('') + '</div><ul>' + S.map(function (s, i) { return '<li style="--fx-c:' + s[2] + ';--fx-i:' + i + '">' + s[0] + ' repérée</li>'; }).join('') + '</ul>';
     }
   });
+
+  // Les avantages du poste, carte par carte
+  FX.register('benefits-flip', {
+    setup: function (el) {
+      var B = JSON.parse(el.dataset.fxData || '[["🏡","Télétravail","2 jours par semaine, équipement fourni"],["🍽️","Repas","Titres-restaurant pris en charge à 60 %"],["🚲","Mobilité","Forfait vélo et transports"],["📚","Formation","5 jours par an au choix"]]');
+      el.innerHTML = B.map(function (b, i) { return '<button type="button" class="fx-bnf" style="--fx-i:' + i + '" aria-label="' + b[1] + '. Retourner pour le détail"><span class="fx-bnf-f"><i aria-hidden="true">' + b[0] + '</i><b>' + b[1] + '</b></span><span class="fx-bnf-b">' + b[2] + '</span></button>'; }).join('') + '<small>Avantages fictifs</small>';
+      el.querySelectorAll('.fx-bnf').forEach(function (c, i) { c.addEventListener('click', function () { var t = c.classList.toggle('fx-turn'); c.setAttribute('aria-label', t ? B[i][1] + ' : ' + B[i][2] : B[i][1] + '. Retourner pour le détail'); }); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

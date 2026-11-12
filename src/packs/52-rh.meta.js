@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="cv-scan"></div>',
     '<div data-fx="cv-scan" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Rubriques repérées listées en texte ; le CV schématique est décoratif.' }),
+  E('benefits-flip', 'Présentation',
+    'Les avantages d\'un poste s\'affichent en cartes qui se retournent sur leur détail concret.',
+    'Des avantages réels, pas des promesses vagues.',
+    '- `data-fx-data` : JSON `[[pictogramme, avantage, détail], …]`',
+    'Sites carrières, offres d\'emploi, livrets d\'accueil.',
+    'D\'afficher des avantages qui ne s\'appliquent pas à tous les postes sans le préciser.',
+    '<div data-fx="benefits-flip"></div>',
+    '<div data-fx="benefits-flip" style="color:var(--ink)"></div>',
+    { a11y: 'Cartes en boutons nommés selon la face visible.' }),
 ];

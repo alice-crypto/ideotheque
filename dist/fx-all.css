@@ -13131,6 +13131,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 .fx-in[data-fx="cv-scan"] li { opacity: 1; }
 @keyframes fx-cvscan-line { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
 
+/* benefits-flip : les avantages du poste */
+[data-fx="benefits-flip"] { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; perspective: 600px; }
+[data-fx="benefits-flip"] .fx-bnf { position: relative; height: 70px; padding: 0; border: 0; background: none; color: inherit; font: inherit; transform-style: preserve-3d; transition: transform .5s var(--fx-ease-out); cursor: pointer; animation: fx-benefit-in .4s var(--fx-ease-out) calc(var(--fx-i) * 80ms) backwards; }
+[data-fx="benefits-flip"] .fx-bnf.fx-turn { transform: rotateY(180deg); }
+[data-fx="benefits-flip"] .fx-bnf > span { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 2px; padding: 6px; border-radius: 8px; background: color-mix(in srgb, currentColor 8%, transparent); backface-visibility: hidden; text-align: center; }
+[data-fx="benefits-flip"] .fx-bnf i { font-size: 22px; font-style: normal; }
+[data-fx="benefits-flip"] .fx-bnf-b { transform: rotateY(180deg); background: var(--fx-accent) !important; color: #fff; font-weight: 700; }
+[data-fx="benefits-flip"] small { grid-column: 1 / -1; opacity: .55; font-size: 9px; }
+@keyframes fx-benefit-in { from { opacity: 0; transform: translateY(8px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
