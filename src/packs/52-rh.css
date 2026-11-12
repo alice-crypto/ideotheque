@@ -263,3 +263,19 @@
 [data-fx="timesheet-week"] label input { order: 2; width: 100%; padding: 2px; font: inherit; text-align: center; box-sizing: border-box; }
 [data-fx="timesheet-week"] p { margin: 0; }
 [data-fx="timesheet-week"] .fx-ot { color: var(--fx-warn, #e8930c); font-weight: 700; }
+
+/* payslip-breakdown : du brut au net */
+[data-fx="payslip-breakdown"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="payslip-breakdown"] label { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+[data-fx="payslip-breakdown"] input { width: 70px; padding: 3px; font: inherit; text-align: right; }
+[data-fx="payslip-breakdown"] .fx-psb { display: flex; gap: 2px; height: 22px; }
+[data-fx="payslip-breakdown"] .fx-psb i { border-radius: 4px; animation: fx-payslip-split .6s var(--fx-ease-out); transition: flex .3s; }
+[data-fx="payslip-breakdown"] .fx-psb-n { background: var(--fx-up, #2eaf63); }
+[data-fx="payslip-breakdown"] .fx-psb-c { background: repeating-linear-gradient(45deg, #8a8f98 0 4px, #6b707a 4px 8px); }
+[data-fx="payslip-breakdown"] dl { display: grid; gap: 2px; margin: 0; }
+[data-fx="payslip-breakdown"] dl div { display: flex; justify-content: space-between; }
+[data-fx="payslip-breakdown"] dd { margin: 0; font-weight: 700; }
+[data-fx="payslip-breakdown"] .fx-psb-net { font-size: 12px; }
+[data-fx="payslip-breakdown"] .fx-psb-net dd { color: var(--fx-up, #2eaf63); font: 900 17px system-ui, sans-serif; }
+[data-fx="payslip-breakdown"] small { opacity: .6; font-size: 8px; }
+@keyframes fx-payslip-split { from { flex: 1; } }
