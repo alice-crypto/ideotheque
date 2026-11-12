@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1175<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1176<!-- /total --> effets.
 
 ## Règles
 
@@ -1195,6 +1195,7 @@ La bibliothèque contient <!-- total -->1175<!-- /total --> effets.
 | `waitlist-position` | État | Sa position sur la liste d'attente descend, la jauge avance, jusqu'à la place obtenue |
 | `shuttle-times` | État | Un panneau affiche les prochaines navettes et leurs minutes d'attente, la navette à quai clignotant |
 | `session-clash` | État | On coche ses sessions ; celles qui se chevauchent se signalent en orange, avec le compte |
+| `livestream-badge` | État | Une pastille « en direct » pulse, avec la durée de la retransmission et son audience |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)

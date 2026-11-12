@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="session-clash" data-fx-items="Ouverture:9:10|Atelier:9.5:11"></div>',
     '<div data-fx="session-clash" style="color:var(--ink)"></div>',
     { a11y: 'Cases à cocher étiquetées, conflit écrit et annoncé.' }),
+  E('livestream-badge', 'État',
+    'Une pastille « en direct » pulse, avec la durée de la retransmission et son audience.',
+    'Rejoindre le direct, au bon moment.',
+    '- `data-fx-elapsed` (1325 s), `data-fx-viewers` (1240, simulation)',
+    'Retransmissions, webinaires, radios, événements hybrides.',
+    'D\'afficher une audience simulée sans le dire : branchez le vrai compteur.',
+    '<span data-fx="livestream-badge" data-fx-viewers="1240"></span>',
+    '<span data-fx="livestream-badge"></span>',
+    { a11y: 'Mention « En direct » écrite, audience nommée.' }),
 ];

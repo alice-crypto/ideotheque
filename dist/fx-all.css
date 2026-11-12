@@ -12318,6 +12318,14 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="session-clash"].fx-bad p { color: var(--fx-warn, #e8930c); }
 @keyframes fx-clash-buzz { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
 
+/* livestream-badge : une pastille de direct */
+[data-fx="livestream-badge"] { display: inline-flex; gap: 8px; align-items: center; padding: 4px 4px 4px 4px; border-radius: 6px; background: #14141c; color: #fff; font: 11px system-ui, sans-serif; }
+[data-fx="livestream-badge"] b { display: flex; gap: 5px; align-items: center; padding: 2px 7px; border-radius: 4px; background: #e0262e; text-transform: uppercase; font-size: 10px; letter-spacing: .05em; }
+[data-fx="livestream-badge"] b i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: fx-livestream-dot 1.2s infinite; }
+[data-fx="livestream-badge"] span { font-variant-numeric: tabular-nums; opacity: .9; }
+[data-fx="livestream-badge"] .fx-lsb-v { padding-right: 6px; }
+@keyframes fx-livestream-dot { 50% { opacity: .2; transform: scale(.7); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
