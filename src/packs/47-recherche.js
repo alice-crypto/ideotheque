@@ -359,4 +359,21 @@
       upd();
     }
   });
+
+  // Des planètes qui tournent selon la troisième loi de Kepler
+  FX.register('orbit-model', {
+    setup: function (el) {
+      var P = [['Mercure', .39, 3, '#b0a090'], ['Vénus', .72, 5, '#e8c46b'], ['Terre', 1, 5, '#3f8fd8'], ['Mars', 1.52, 4, '#d0573a']], box = U.make('div', 'fx-orm', el), r = document.createElement('input'), o = U.make('output', '', el), a = [0, 1, 2, 3];
+      box.setAttribute('role', 'img'); box.setAttribute('aria-label', 'Orbites de Mercure, Vénus, la Terre et Mars, à l\'échelle des distances');
+      U.make('b', 'fx-orm-s', box);
+      P.forEach(function (p) { var ring = U.make('div', 'fx-orm-r', box); ring.style.setProperty('--fx-d', p[1] / 1.52); var pl = U.make('i', '', ring); pl.style.setProperty('--fx-s', p[2] + 'px'); pl.style.background = p[3]; pl.title = p[0]; });
+      r.type = 'range'; r.min = 1; r.max = 10; r.value = 3; r.setAttribute('aria-label', 'Vitesse');
+      el.insertBefore(r, o);
+      o.setAttribute('aria-live', 'polite');
+      var R = box.querySelectorAll('.fx-orm-r'), last = performance.now();
+      var lab = function () { o.textContent = '1 année terrestre ≈ ' + (12 / r.value).toFixed(1).replace('.', ',') + ' s'; };
+      r.addEventListener('input', lab); lab();
+      (function loop(n) { var dt = Math.min(.1, (n - last) / 1000); last = n; if (!U.reduced) P.forEach(function (p, i) { a[i] += dt * r.value / 12 * 360 / Math.pow(p[1], 1.5); R[i].style.transform = 'rotate(' + a[i] + 'deg)'; }); requestAnimationFrame(loop); })(last);
+    }
+  });
 })(window.FX);
