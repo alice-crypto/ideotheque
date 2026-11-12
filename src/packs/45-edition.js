@@ -99,4 +99,20 @@
       upd();
     }
   });
+
+  // Où en est mon manuscrit ?
+  FX.register('manuscript-status', {
+    entrance: true,
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Reçu:3 févr.|Première lecture:20 févr.|Comité de lecture:en cours|Réponse:—').split('|').map(function (r) { var p = r.split(':'); return [p[0], p.slice(1).join(':')]; }), k = U.num(el, 'fxStep', 2), ol = U.make('ol', '', el);
+      el._fxSet = function (n) {
+        k = n;
+        ol.innerHTML = S.map(function (s, i) { return '<li class="' + (i < k ? 'fx-done' : i === k ? 'fx-now' : '') + '"' + (i === k ? ' aria-current="step"' : '') + ' style="--fx-i:' + i + '"><b>' + s[0] + '</b><small>' + s[1] + '</small></li>'; }).join('');
+        el.style.setProperty('--fx-p', k / (S.length - 1));
+      };
+      el._fxSet(k);
+      el._fxN = S.length;
+    },
+    trigger: function (el) { el._fxSet((+getComputedStyle(el).getPropertyValue('--fx-p') * (el._fxN - 1) + 1) % el._fxN); }
+  });
 })(window.FX);
