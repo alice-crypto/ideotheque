@@ -64,4 +64,15 @@
       el.setAttribute('aria-label', 'État des services');
     }
   });
+
+  // Les jours restants de la période d'essai
+  FX.register('trial-countdown', {
+    entrance: true,
+    setup: function (el) {
+      var d = U.num(el, 'fxDays', 4), T = U.num(el, 'fxTotal', 14);
+      el.dataset.fxState = d <= 0 ? 'over' : d <= 3 ? 'soon' : 'ok';
+      el.style.setProperty('--fx-q', Math.max(0, d) / T);
+      el.innerHTML = '<div class="fx-trc"><i></i></div><p>' + (d <= 0 ? 'Votre essai est terminé.' : 'Plus que <b>' + d + ' jour' + (d > 1 ? 's' : '') + '</b> d\'essai gratuit') + '</p><a href="#">Choisir une offre</a><small>Aucun prélèvement automatique à la fin de l\'essai.</small>';
+    }
+  });
 })(window.FX);
