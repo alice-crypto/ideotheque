@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="line-measure"><p>…</p></div>',
     '<div data-fx="line-measure" style="color:var(--ink)"><p>La mer montait doucement sur la grève, et les enfants regardaient les vagues effacer un à un les châteaux qu\'ils avaient bâtis tout l\'après-midi.</p></div>',
     { a11y: 'Curseur nommé, diagnostic écrit et annoncé.' }),
+  E('font-pairing', 'Texte',
+    'Des couples de polices s\'essaient sur un titre et un texte, en un clic.',
+    'Trouver la voix d\'un livre avant de l\'imprimer.',
+    'Aucun réglage. Utilise le titre `h3` et le paragraphe `p` de l\'élément.',
+    'Éditeurs, graphistes, auteurs auto-édités.',
+    'De charger des polices lourdes pour un simple essai : ces couples utilisent les polices du système.',
+    '<div data-fx="font-pairing"><h3>Titre</h3><p>Texte…</p></div>',
+    '<div data-fx="font-pairing" style="color:var(--ink)"><h3>Les Marées lentes</h3><p>Le phare clignotait encore quand le bateau quitta le port.</p></div>',
+    { a11y: 'Boutons `aria-pressed`, familles écrites en clair.' }),
 ];

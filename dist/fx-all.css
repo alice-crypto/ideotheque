@@ -11033,6 +11033,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="line-measure"].fx-bad p { border-color: var(--fx-warn, #e8930c); }
 [data-fx="line-measure"] output { font-weight: 700; }
 
+/* font-pairing : des couples de polices */
+[data-fx="font-pairing"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); }
+[data-fx="font-pairing"] .fx-fpr { display: flex; flex-wrap: wrap; gap: 3px; }
+[data-fx="font-pairing"] .fx-fpr button { padding: 2px 8px; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font-size: 11px; cursor: pointer; }
+[data-fx="font-pairing"] .fx-fpr [aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+[data-fx="font-pairing"] h3 { margin: 0; font-size: 20px; line-height: 1.1; }
+[data-fx="font-pairing"] p { margin: 0; font-size: 12px; line-height: 1.45; }
+[data-fx="font-pairing"] .fx-go { animation: fx-pairing-fade .35s var(--fx-ease-out); }
+[data-fx="font-pairing"] small { font-size: 9px; opacity: .6; }
+@keyframes fx-pairing-fade { from { opacity: 0; transform: translateY(3px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
