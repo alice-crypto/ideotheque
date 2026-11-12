@@ -34,4 +34,13 @@
       el.innerHTML = Q.map(function (q, i) { var r = q[1] / q[2], s = r >= 1 ? 'full' : r >= .8 ? 'warn' : 'ok'; return '<div class="fx-uq-' + s + '" style="--fx-q:' + Math.min(1, r) + ';--fx-i:' + i + '"><span>' + q[0] + '</span><em>' + q[1].toLocaleString('fr-FR') + ' / ' + q[2].toLocaleString('fr-FR') + q[3] + '</em><i></i>' + (s !== 'ok' ? '<small>' + (s === 'full' ? 'Limite atteinte' : 'Bientôt atteinte') + '</small>' : '') + '</div>'; }).join('') + '<a href="#">Augmenter mes limites</a>';
     }
   });
+
+  // Connecter ses outils, un interrupteur à la fois
+  FX.register('integration-toggles', {
+    setup: function (el) {
+      var I = (el.dataset.fxItems || 'Agenda:#2d6fd2:1|Messagerie:#6b4fa0:0|Stockage:#2eaf63:0|Facturation:#ff6a3d:0').split('|').map(function (r) { return r.split(':'); });
+      el.innerHTML = '<ul>' + I.map(function (x) { return '<li><i style="background:' + x[1] + '" aria-hidden="true">' + x[0][0] + '</i><span><b>' + x[0] + '</b><small></small></span><button type="button" role="switch" aria-checked="' + (x[2] === '1') + '" aria-label="' + x[0] + '"></button></li>'; }).join('') + '</ul><small>Services génériques, fictifs</small>';
+      el.querySelectorAll('li').forEach(function (li) { var b = li.querySelector('button'), s = li.querySelector('span small'); var lab = function () { s.textContent = b.getAttribute('aria-checked') === 'true' ? 'Connecté' : 'Non connecté'; }; b.addEventListener('click', function () { if (b.getAttribute('aria-checked') === 'true') { b.setAttribute('aria-checked', 'false'); lab(); return; } li.classList.add('fx-load'); s.textContent = 'Connexion…'; setTimeout(function () { li.classList.remove('fx-load'); b.setAttribute('aria-checked', 'true'); lab(); }, U.reduced ? 100 : 900); }); lab(); });
+    }
+  });
 })(window.FX);
