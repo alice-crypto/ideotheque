@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="wristband-scan" data-fx-code="PASS 3 JOURS"></div>',
     '<div data-fx="wristband-scan" style="color:var(--ink)"></div>',
     { trigger: 'Scanner', a11y: 'Verdict en région `status`, écrit en toutes lettres et pas seulement en couleur.' }),
+  E('stage-lights', 'Ambiance',
+    'Des projecteurs colorés balaient la scène à des rythmes décalés, et éclairent le titre au passage.',
+    'Les secondes avant que le concert ne commence.',
+    '- `data-fx-colors` : couleurs séparées par `|`\n- le contenu de l\'élément est le titre',
+    'Concerts, spectacles, soirées, lancements.',
+    'Des flashs rapides : ce balayage reste lent, sans clignotement.',
+    '<div data-fx="stage-lights">Ce soir</div>',
+    '<div data-fx="stage-lights">Ce soir</div>',
+    { a11y: 'Le titre reste du texte ; les faisceaux sont masqués et s\'arrêtent si l\'animation est réduite.' }),
 ];

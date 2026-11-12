@@ -107,4 +107,12 @@
     },
     trigger: function (el) { el._fxScan(); }
   });
+
+  // Des projecteurs qui balaient la scène
+  FX.register('stage-lights', {
+    setup: function (el) {
+      var C = (el.dataset.fxColors || '#ff3d7f|#3dc8ff|#ffd23d').split('|'), t = el.innerHTML;
+      el.innerHTML = C.map(function (c, i) { return '<i style="--fx-c:' + c + ';--fx-i:' + i + ';left:' + (20 + i * 30) + '%" aria-hidden="true"></i>'; }).join('') + '<div class="fx-stl">' + t + '</div><b aria-hidden="true"></b>';
+    }
+  });
 })(window.FX);

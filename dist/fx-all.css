@@ -12154,6 +12154,14 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-wristband-laser { to { left: 105%; } }
 @keyframes fx-wristband-ko { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
+/* stage-lights : des projecteurs */
+[data-fx="stage-lights"] { position: relative; display: grid; place-items: center; width: min(100%, var(--fx-w, 230px)); height: 150px; background: radial-gradient(ellipse at 50% 120%, #2a2240, #0b0912 70%); overflow: hidden; color: #fff; }
+[data-fx="stage-lights"] i { position: absolute; top: -10px; width: 120px; height: 190px; margin-left: -60px; background: linear-gradient(color-mix(in srgb, var(--fx-c) 80%, transparent), transparent 85%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); transform-origin: 50% 0; mix-blend-mode: screen; opacity: .7; animation: fx-stage-sweep calc(3s + var(--fx-i) * .9s) ease-in-out infinite alternate; animation-delay: calc(var(--fx-i) * -.7s); }
+[data-fx="stage-lights"] .fx-stl { position: relative; z-index: 1; font: 900 20px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .1em; text-shadow: 0 0 12px #fff8; }
+[data-fx="stage-lights"] > b { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(#1a1626, #0b0912); box-shadow: 0 -2px 10px #ffffff22; }
+@keyframes fx-stage-sweep { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+@media (prefers-reduced-motion: reduce) { [data-fx="stage-lights"] i { animation: none; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
