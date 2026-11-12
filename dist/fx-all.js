@@ -21658,6 +21658,21 @@
       });
     }
   });
+
+  // L'aide-mémoire des raccourcis clavier, ouvert avec « ? »
+  FX.register('shortcut-sheet', {
+    setup: function (el) {
+      var K = (el.dataset.fxItems || 'Ctrl+K:Rechercher|N:Nouvelle tâche|G puis P:Aller aux projets|Ctrl+Entrée:Envoyer|?:Afficher cette aide').split('|').map(function (r) { var i = r.indexOf(':', 1); return [r.slice(0, i), r.slice(i + 1)]; });
+      el.innerHTML = '<button type="button" class="fx-sks-o" aria-expanded="false">Raccourcis <kbd>?</kbd></button><div class="fx-sks" role="dialog" aria-label="Raccourcis clavier" hidden><input type="search" aria-label="Filtrer les raccourcis" placeholder="Filtrer…"><ul></ul></div>';
+      var o = el.querySelector('.fx-sks-o'), d = el.querySelector('.fx-sks'), i = d.querySelector('input'), ul = d.querySelector('ul');
+      var draw = function () { var q = i.value.toLowerCase(); ul.innerHTML = K.filter(function (k) { return k[1].toLowerCase().indexOf(q) >= 0; }).map(function (k) { return '<li><span>' + k[1] + '</span><span>' + k[0].split(/(\+| puis )/).map(function (p) { return p === '+' ? '+' : p === ' puis ' ? ' puis ' : '<kbd>' + p + '</kbd>'; }).join('') + '</span></li>'; }).join(''); };
+      var open = function (v) { d.hidden = !v; o.setAttribute('aria-expanded', v); if (v) { i.value = ''; draw(); i.focus(); } else o.focus(); };
+      o.addEventListener('click', function () { open(d.hidden); });
+      i.addEventListener('input', draw);
+      d.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === '?' && !/input|textarea|select/i.test(e.target.tagName) && el.getBoundingClientRect().top < innerHeight && el.getBoundingClientRect().bottom > 0) open(true); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

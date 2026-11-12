@@ -13581,6 +13581,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-deploy-spin { to { transform: rotate(360deg); } }
 @keyframes fx-deploy-ko { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 
+/* shortcut-sheet : les raccourcis clavier */
+[data-fx="shortcut-sheet"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="shortcut-sheet"] kbd { display: inline-block; min-width: 14px; padding: 1px 4px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-bottom-width: 2px; border-radius: 4px; font: 700 9px ui-monospace, monospace; text-align: center; }
+[data-fx="shortcut-sheet"] .fx-sks-o { justify-self: start; padding: 4px 9px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="shortcut-sheet"] .fx-sks { display: grid; gap: 4px; padding: 8px; border-radius: 10px; background: #14141c; color: #eee; box-shadow: 0 8px 20px #0005; animation: fx-shortcut-up .3s var(--fx-ease-out); }
+[data-fx="shortcut-sheet"] .fx-sks[hidden] { display: none; }
+[data-fx="shortcut-sheet"] input { padding: 4px 6px; border: 0; border-radius: 5px; background: #ffffff1a; color: inherit; font: inherit; }
+[data-fx="shortcut-sheet"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="shortcut-sheet"] li { display: flex; justify-content: space-between; gap: 6px; }
+@keyframes fx-shortcut-up { from { opacity: 0; transform: translateY(8px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="deploy-pipeline"></div>',
     '<div data-fx="deploy-pipeline" style="color:var(--ink)"></div>',
     { a11y: 'Étapes en liste ordonnée, résultat annoncé en région `status`.' }),
+  E('shortcut-sheet', 'Navigation',
+    'La touche « ? » ouvre un aide-mémoire des raccourcis, filtrable, refermé par Échap.',
+    'Gagner du temps, sans tout apprendre par cœur.',
+    '- `data-fx-items` : « touches:action » séparés par `|` (`+` et « puis » sont reconnus)',
+    'Logiciels en ligne, outils de productivité, applications web.',
+    'De détourner des raccourcis du navigateur ou des technologies d\'assistance.',
+    '<div data-fx="shortcut-sheet" data-fx-items="Ctrl+K:Rechercher|N:Nouvelle tâche"></div>',
+    '<div data-fx="shortcut-sheet" style="color:var(--ink)"></div>',
+    { a11y: 'Bouton `aria-expanded`, dialogue nommé, champ de filtre focalisé, Échap pour fermer.' }),
 ];
