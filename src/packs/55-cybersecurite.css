@@ -257,3 +257,16 @@
 [data-fx="login-heatmap"] .fx-lhm .fx-odd { box-shadow: 0 0 0 2px var(--fx-warn, #e8930c); animation: fx-heat-odd 1.6s infinite 1s; }
 [data-fx="login-heatmap"] p { margin: 0; font-size: 10px; color: var(--fx-warn, #e8930c); font-weight: 700; }
 @keyframes fx-heat-odd { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--fx-warn, #e8930c) 40%, transparent); } }
+
+/* passkey-flow : la connexion sans mot de passe */
+[data-fx="passkey-flow"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="passkey-flow"] ol { position: relative; display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+[data-fx="passkey-flow"] li { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 7px; align-items: center; opacity: .45; transition: opacity .3s; }
+[data-fx="passkey-flow"] li + li::before { content: ''; position: absolute; left: 13px; top: -8px; height: 8px; width: 2px; background: color-mix(in srgb, currentColor 25%, transparent); transition: background .3s; }
+[data-fx="passkey-flow"] li i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, currentColor 10%, transparent); font-style: normal; font-size: 14px; transition: background .3s, transform .3s var(--fx-ease-spring); }
+[data-fx="passkey-flow"] .fx-on, [data-fx="passkey-flow"] .fx-done { opacity: 1; }
+[data-fx="passkey-flow"] .fx-on i { background: color-mix(in srgb, var(--fx-accent) 35%, transparent); transform: scale(1.15); }
+[data-fx="passkey-flow"] .fx-done i { background: color-mix(in srgb, var(--fx-up, #2eaf63) 30%, transparent); }
+[data-fx="passkey-flow"] .fx-done + li::before, [data-fx="passkey-flow"] .fx-done + .fx-on::before { background: var(--fx-up, #2eaf63); }
+[data-fx="passkey-flow"] button { justify-self: start; padding: 4px 12px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="passkey-flow"] button:disabled { opacity: .5; }
