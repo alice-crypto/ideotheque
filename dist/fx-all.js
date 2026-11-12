@@ -21862,6 +21862,23 @@
       run();
     }
   });
+
+  // Le contraste entre deux couleurs, et les seuils d'accessibilité
+  FX.register('contrast-check', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-cnc-i"><label>Texte <input type="color" value="' + (el.dataset.fxFg || '#5a6b7c') + '"></label><label>Fond <input type="color" value="' + (el.dataset.fxBg || '#ffffff') + '"></label></div><div class="fx-cnc-p"><b>Aa</b><span>Un texte d\'exemple</span></div><p aria-live="polite"></p><ul></ul>';
+      var I = el.querySelectorAll('input'), pv = el.querySelector('.fx-cnc-p'), p = el.querySelector('p'), ul = el.querySelector('ul');
+      var lum = function (h) { return [1, 3, 5].map(function (i) { var c = parseInt(h.substr(i, 2), 16) / 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }).reduce(function (a, c, i) { return a + c * [.2126, .7152, .0722][i]; }, 0); };
+      var run = function () {
+        var a = lum(I[0].value), b = lum(I[1].value), r = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+        pv.style.color = I[0].value; pv.style.background = I[1].value;
+        p.innerHTML = 'Contraste <b>' + r.toFixed(2).replace('.', ',') + ' : 1</b>';
+        ul.innerHTML = [['AA texte courant', 4.5], ['AA grand texte', 3], ['AAA texte courant', 7]].map(function (t) { var ok = r >= t[1]; return '<li class="fx-' + (ok ? 'ok' : 'ko') + '">' + (ok ? '✓' : '✕') + ' ' + t[0] + ' (≥ ' + String(t[1]).replace('.', ',') + ')</li>'; }).join('');
+      };
+      I.forEach(function (x) { x.addEventListener('input', run); });
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="cron-explain" data-fx-value="0 9 1 * *"></div>',
     '<div data-fx="cron-explain" style="color:var(--ink)"></div>',
     { a11y: 'Champ nommé, traduction annoncée, exemples en boutons.' }),
+  E('contrast-check', 'Micro-interaction',
+    'On choisit une couleur de texte et de fond ; le rapport de contraste se calcule et se compare aux seuils.',
+    'Des couleurs lisibles par tout le monde, vérifiées sur place.',
+    '- `data-fx-fg` (#5a6b7c), `data-fx-bg` (#ffffff)',
+    'Design systems, documentations, outils de conception.',
+    'De s\'arrêter au rapport : la taille et la graisse du texte comptent aussi.',
+    '<div data-fx="contrast-check" data-fx-fg="#5a6b7c" data-fx-bg="#ffffff"></div>',
+    '<div data-fx="contrast-check" style="color:var(--ink)"></div>',
+    { a11y: 'Sélecteurs de couleur étiquetés, verdicts écrits avec ✓ ou ✕.' }),
 ];

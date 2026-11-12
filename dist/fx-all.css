@@ -13749,6 +13749,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="cron-explain"] .fx-crn-x button { padding: 1px 6px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 4px; background: none; color: inherit; font: 9px ui-monospace, monospace; cursor: pointer; }
 @keyframes fx-cron-say { from { opacity: 0; transform: translateX(-4px); } }
 
+/* contrast-check : vérifier un contraste */
+[data-fx="contrast-check"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="contrast-check"] .fx-cnc-i { display: flex; gap: 10px; }
+[data-fx="contrast-check"] label { display: flex; gap: 4px; align-items: center; }
+[data-fx="contrast-check"] input { width: 30px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
+[data-fx="contrast-check"] .fx-cnc-p { display: flex; gap: 8px; align-items: baseline; padding: 8px 10px; border-radius: 8px; box-shadow: inset 0 0 0 1px #0002; transition: color .2s, background .2s; }
+[data-fx="contrast-check"] .fx-cnc-p b { font: 900 24px system-ui, sans-serif; }
+[data-fx="contrast-check"] .fx-cnc-p span { font-size: 12px; }
+[data-fx="contrast-check"] p { margin: 0; font-size: 12px; }
+[data-fx="contrast-check"] ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+[data-fx="contrast-check"] li { padding: 2px 6px; border-radius: 4px; font-weight: 700; transition: background .3s; }
+[data-fx="contrast-check"] .fx-ok { background: color-mix(in srgb, var(--fx-up, #2eaf63) 22%, transparent); }
+[data-fx="contrast-check"] .fx-ko { background: color-mix(in srgb, var(--fx-down, #d0261c) 18%, transparent); }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
