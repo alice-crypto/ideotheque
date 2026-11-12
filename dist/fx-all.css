@@ -14330,6 +14330,14 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="temperature-demo"] small { opacity: .55; font-size: 8px; }
 @keyframes fx-temp-in { from { opacity: 0; transform: translateY(-5px); } }
 
+/* ai-disclosure : la transparence sur l'IA */
+[data-fx="ai-disclosure"] { display: inline-grid; gap: 4px; max-width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="ai-disclosure"] button { display: inline-flex; gap: 5px; align-items: center; justify-self: start; padding: 3px 9px; border: 1.5px solid var(--fx-c); border-radius: 99px; background: color-mix(in srgb, var(--fx-c) 12%, transparent); color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="ai-disclosure"] button i { color: var(--fx-c); font-style: normal; animation: fx-disclose-twinkle 2.4s ease-in-out 2; }
+[data-fx="ai-disclosure"] p { margin: 0; padding: 6px 8px; border-left: 3px solid var(--fx-c); background: color-mix(in srgb, currentColor 5%, transparent); animation: fx-disclose-open .3s var(--fx-ease-out); }
+@keyframes fx-disclose-twinkle { 50% { transform: rotate(90deg) scale(1.4); } }
+@keyframes fx-disclose-open { from { opacity: 0; transform: translateY(-4px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -61,4 +61,15 @@
       run();
     }
   });
+
+  // Dire clairement ce que l'IA a fait dans un contenu
+  FX.register('ai-disclosure', {
+    setup: function (el) {
+      var L = { aide: ['Aidé par une IA', 'Relecture et suggestions de formulation. Texte écrit et vérifié par l\'équipe.', '#2eaf63'], mixte: ['Coécrit avec une IA', 'Premier jet généré, puis réécrit et vérifié par l\'équipe.', '#e8930c'], genere: ['Généré par une IA', 'Contenu produit automatiquement, relu avant publication.', '#6b4fa0'] }, k = L[el.dataset.fxLevel] || L.aide, id = 'fxaid' + Math.floor(U.rand(1e5, 1e6));
+      el.style.setProperty('--fx-c', k[2]);
+      el.innerHTML = '<button type="button" aria-expanded="false" aria-controls="' + id + '"><i aria-hidden="true">✦</i>' + k[0] + '</button><p id="' + id + '" hidden>' + k[1] + '</p>';
+      var b = el.querySelector('button'), p = el.querySelector('p');
+      b.addEventListener('click', function () { var o = p.hidden; p.hidden = !o; b.setAttribute('aria-expanded', o); });
+    }
+  });
 })(window.FX);

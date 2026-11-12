@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="temperature-demo"></div>',
     '<div data-fx="temperature-demo" style="color:var(--ink)"></div>',
     { a11y: 'Curseur nommé avec une valeur en mots, variantes annoncées.' }),
+  E('ai-disclosure', 'Présentation',
+    'Une pastille indique le degré d\'intervention d\'une IA dans un contenu, et en détaille la nature.',
+    'La confiance par l\'honnêteté.',
+    '- `data-fx-level` : `aide`, `mixte` ou `genere`',
+    'Médias, blogs, marques, administrations, éditeurs.',
+    'De minimiser l\'intervention : la mention doit correspondre à la réalité.',
+    '<span data-fx="ai-disclosure" data-fx-level="mixte"></span>',
+    '<span data-fx="ai-disclosure" style="color:var(--ink)"></span>',
+    { a11y: 'Bouton `aria-expanded` relié à son explication.' }),
 ];
