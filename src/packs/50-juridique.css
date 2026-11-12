@@ -178,3 +178,13 @@
 [data-fx="signature-status"] li button { padding: 2px 7px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 [data-fx="signature-status"] p { margin: 0; font-weight: 700; }
 @keyframes fx-signstat-in { from { opacity: .3; } }
+
+/* retention-timeline : les durées de conservation */
+[data-fx="retention-timeline"] { width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="retention-timeline"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="retention-timeline"] li { display: grid; gap: 2px; }
+[data-fx="retention-timeline"] li span { font-weight: 700; }
+[data-fx="retention-timeline"] li i { display: block; height: 8px; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--fx-accent-2, #2d6fd2), color-mix(in srgb, var(--fx-accent-2, #2d6fd2) 30%, transparent)); transition: width .7s var(--fx-ease-out) calc(var(--fx-i) * 120ms); }
+.fx-in[data-fx="retention-timeline"] li i { width: calc(var(--fx-q) * 100%); }
+[data-fx="retention-timeline"] li small { opacity: .7; }
+[data-fx="retention-timeline"] p { margin: 6px 0 0; font-size: 9px; opacity: .55; }
