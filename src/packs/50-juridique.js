@@ -166,4 +166,21 @@
       });
     }
   });
+
+  // Une FAQ qui se filtre et surligne les mots cherchés
+  FX.register('faq-filter', {
+    setup: function (el) {
+      var Q = JSON.parse(el.dataset.fxData || '[["Puis-je résilier mon bail avant la fin ?","Oui, avec un préavis dont la durée dépend du type de logement."],["Combien de temps garder mes factures ?","Plusieurs années selon leur nature : vérifiez la durée applicable."],["Qu\'est-ce qu\'une mise en demeure ?","Un courrier qui demande formellement d\'exécuter une obligation."],["Faut-il un avocat pour un litige de voisinage ?","Pas toujours : une conciliation peut suffire."]]');
+      el.innerHTML = '<input type="search" aria-label="Chercher dans la FAQ" placeholder="Chercher : bail, facture…"><div class="fx-fqf"></div><p aria-live="polite"></p>';
+      var i = el.querySelector('input'), box = el.querySelector('.fx-fqf'), p = el.querySelector('p');
+      var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+      var run = function () {
+        var q = i.value.trim(), re = q.length > 1 ? new RegExp('(' + esc(q) + ')', 'gi') : null, n = 0;
+        box.innerHTML = Q.filter(function (x) { return !re || re.test(x[0] + ' ' + x[1]) && (re.lastIndex = 0, true); }).map(function (x) { n++; var hl = function (s) { return re ? s.replace(re, '<mark>$1</mark>') : s; }; return '<details><summary>' + hl(x[0]) + '</summary><p>' + hl(x[1]) + '</p></details>'; }).join('');
+        p.textContent = re ? n + ' résultat' + (n > 1 ? 's' : '') : Q.length + ' questions · réponses générales, fictives';
+      };
+      i.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);
