@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="clause-diff" data-fx-before="…" data-fx-after="…"></div>',
     '<div data-fx="clause-diff" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Balises `del` et `ins` réelles, légende écrite.' }),
+  E('consent-purposes', 'Micro-interaction',
+    'Le consentement se règle finalité par finalité ; « tout refuser » et « tout accepter » ont le même poids.',
+    'Choisir librement, sans bouton piège.',
+    '- `data-fx-data` : JSON `[[finalité, description, obligatoire], …]`\n- événement `fx:consent`',
+    'Sites web, applications, formulaires d\'inscription.',
+    'De cocher par défaut les finalités facultatives, ou de cacher le refus.',
+    '<div data-fx="consent-purposes"></div>',
+    '<div data-fx="consent-purposes" style="color:var(--ink)"></div>',
+    { a11y: 'Interrupteurs natifs `role="switch"` étiquetés, choix annoncés.' }),
 ];

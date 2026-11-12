@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1182<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1183<!-- /total --> effets.
 
 ## Règles
 
@@ -762,6 +762,7 @@ La bibliothèque contient <!-- total -->1182<!-- /total --> effets.
 | `interest-match` | Micro-interaction | On coche ses intérêts ; les participants qui les partagent accourent, et leur nombre s'affiche |
 | `volunteer-shifts` | Micro-interaction | Les créneaux de bénévoles montrent leurs places en pastilles ; on s'inscrit d'un clic, les complets se ferment |
 | `deadline-calc` | Micro-interaction | On saisit un point de départ et un délai ; la date limite s'affiche, en jours calendaires ou ouvrés |
+| `consent-purposes` | Micro-interaction | Le consentement se règle finalité par finalité ; « tout refuser » et « tout accepter » ont le même poids |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |
