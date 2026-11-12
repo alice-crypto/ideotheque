@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="reading-challenge" data-fx-goal="24" data-fx-read="17"></div>',
     '<div data-fx="reading-challenge" style="color:var(--ink)"></div>',
     { trigger: 'Livre suivant', a11y: 'Compte et rythme écrits en texte et annoncés.' }),
+  E('excerpt-reveal', 'Présentation',
+    'Un bouton déplie un extrait du livre sur une page crème, et le replie.',
+    'Feuilleter les premières pages avant d\'acheter.',
+    'Aucun réglage. Le contenu de l\'élément est l\'extrait.',
+    'Éditeurs, librairies, auteurs.',
+    'Un extrait sans l\'accord de l\'éditeur ou de l\'auteur.',
+    '<div data-fx="excerpt-reveal"><p>Il pleuvait…</p></div>',
+    '<div data-fx="excerpt-reveal" style="color:var(--ink)"><p>Il pleuvait sur le port depuis trois jours. Marin regardait les mâts se balancer, en se demandant si le bateau du soir partirait quand même.</p></div>',
+    { a11y: 'Bouton `aria-expanded`, contenu replié rendu inerte.' }),
 ];

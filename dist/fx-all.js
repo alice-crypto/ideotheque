@@ -18868,6 +18868,17 @@
     },
     trigger: function (el) { el._fxSet(+el.querySelectorAll('.fx-on').length + 1); }
   });
+
+  // Feuilleter un extrait du livre
+  FX.register('excerpt-reveal', {
+    setup: function (el) {
+      var c = el.innerHTML, id = 'fxer' + Math.floor(U.rand(1e5, 1e6));
+      el.innerHTML = '<button type="button" aria-expanded="false" aria-controls="' + id + '">Lire un extrait</button><div class="fx-erv" id="' + id + '"><div><div class="fx-erv-p">' + c + '</div></div></div>';
+      var b = el.querySelector('button'), box = el.querySelector('.fx-erv');
+      box.inert = true;
+      b.addEventListener('click', function () { var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.textContent = o ? 'Refermer l\'extrait' : 'Lire un extrait'; box.inert = !o; });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
