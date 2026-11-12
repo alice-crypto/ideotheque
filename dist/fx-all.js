@@ -22000,6 +22000,22 @@
       run();
     }
   });
+
+  // Dessiner sa courbe d'accélération à la main
+  FX.register('easing-editor', {
+    setup: function (el) {
+      var P = [.25, .1, .25, 1], drag = -1;
+      el.innerHTML = '<svg viewBox="-10 -40 120 160" aria-hidden="true"><rect x="0" y="0" width="100" height="100" class="fx-ese-g"/><path class="fx-ese-c"/><line class="fx-ese-l1"/><line class="fx-ese-l2"/><circle r="5" data-p="0"/><circle r="5" data-p="1"/></svg><div class="fx-ese-r"><i></i></div><code aria-live="polite"></code><button type="button">Rejouer</button>';
+      var svg = el.querySelector('svg'), C = el.querySelectorAll('circle'), path = el.querySelector('.fx-ese-c'), L1 = el.querySelector('.fx-ese-l1'), L2 = el.querySelector('.fx-ese-l2'), code = el.querySelector('code'), ball = el.querySelector('.fx-ese-r i');
+      var draw = function () { var x1 = P[0] * 100, y1 = 100 - P[1] * 100, x2 = P[2] * 100, y2 = 100 - P[3] * 100; path.setAttribute('d', 'M0 100C' + x1 + ' ' + y1 + ' ' + x2 + ' ' + y2 + ' 100 0'); C[0].setAttribute('cx', x1); C[0].setAttribute('cy', y1); C[1].setAttribute('cx', x2); C[1].setAttribute('cy', y2); L1.setAttribute('x1', 0); L1.setAttribute('y1', 100); L1.setAttribute('x2', x1); L1.setAttribute('y2', y1); L2.setAttribute('x1', 100); L2.setAttribute('y1', 0); L2.setAttribute('x2', x2); L2.setAttribute('y2', y2); code.textContent = 'cubic-bezier(' + P.map(function (v) { return +v.toFixed(2); }).join(', ') + ')'; };
+      var play = function () { ball.style.transition = 'none'; ball.style.left = '0'; void ball.offsetWidth; ball.style.transition = 'left 1s ' + code.textContent; ball.style.left = 'calc(100% - 14px)'; };
+      C.forEach(function (c) { c.addEventListener('pointerdown', function (e) { drag = +c.dataset.p; svg.setPointerCapture(e.pointerId); }); });
+      svg.addEventListener('pointermove', function (e) { if (drag < 0) return; var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var q = pt.matrixTransform(svg.getScreenCTM().inverse()); P[drag * 2] = U.clamp(q.x / 100, 0, 1); P[drag * 2 + 1] = U.clamp((100 - q.y) / 100, -.4, 1.4); draw(); });
+      svg.addEventListener('pointerup', function () { if (drag >= 0) play(); drag = -1; });
+      el.querySelector('button').addEventListener('click', play);
+      draw(); play();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

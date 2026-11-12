@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="uuid-gen"></div>',
     '<div data-fx="uuid-gen" style="color:var(--ink)"></div>',
     { a11y: 'Boutons de copie nommés avec la valeur, copie annoncée.' }),
+  E('easing-editor', 'Micro-interaction',
+    'On déplace les deux points d\'une courbe d\'accélération ; une bille rejoue le mouvement et la valeur CSS s\'affiche.',
+    'Trouver le bon rebond à l\'œil, pas au hasard.',
+    'Aucun réglage. Départ sur une courbe douce.',
+    'Outils de conception, documentations d\'animation, cours.',
+    'Des courbes trop élastiques sur des interfaces sérieuses.',
+    '<div data-fx="easing-editor"></div>',
+    '<div data-fx="easing-editor" style="color:var(--ink)"></div>',
+    { a11y: 'Valeur CSS écrite et annoncée, bouton pour rejouer ; points manipulables à la souris ou au doigt.' }),
 ];

@@ -221,3 +221,15 @@
 [data-fx="uuid-gen"] input { width: 34px; padding: 2px; font: inherit; }
 [data-fx="uuid-gen"] small { opacity: .7; min-height: 1.2em; }
 @keyframes fx-uuid-roll { from { opacity: 0; transform: translateY(-8px); filter: blur(2px); } }
+
+/* easing-editor : une courbe d'accélération */
+[data-fx="easing-editor"] { display: grid; grid-template-columns: 100px 1fr; gap: 4px 8px; align-items: center; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="easing-editor"] svg { grid-row: span 3; width: 100px; overflow: visible; touch-action: none; }
+[data-fx="easing-editor"] .fx-ese-g { fill: color-mix(in srgb, currentColor 5%, transparent); stroke: color-mix(in srgb, currentColor 20%, transparent); }
+[data-fx="easing-editor"] .fx-ese-c { fill: none; stroke: var(--fx-accent); stroke-width: 3; }
+[data-fx="easing-editor"] line { stroke: currentColor; stroke-width: 1; opacity: .4; }
+[data-fx="easing-editor"] circle { fill: var(--fx-accent-2, #2d6fd2); stroke: #fff; stroke-width: 2; cursor: grab; }
+[data-fx="easing-editor"] .fx-ese-r { position: relative; height: 14px; border-radius: 7px; background: color-mix(in srgb, currentColor 8%, transparent); }
+[data-fx="easing-editor"] .fx-ese-r i { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--fx-accent); }
+[data-fx="easing-editor"] code { font: 9px ui-monospace, monospace; word-break: break-all; }
+[data-fx="easing-editor"] button { justify-self: start; padding: 3px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }

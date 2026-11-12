@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1294<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1295<!-- /total --> effets.
 
 ## Règles
 
@@ -841,6 +841,7 @@ La bibliothèque contient <!-- total -->1294<!-- /total --> effets.
 | `base64-convert` | Micro-interaction | Un texte s'encode en base 64, accents et symboles compris, ou se décode dans l'autre sens |
 | `timestamp-convert` | Micro-interaction | Un horodatage Unix se convertit en date locale et universelle, et inversement, avec la durée relative |
 | `uuid-gen` | Micro-interaction | Des identifiants uniques aléatoires se génèrent et se copient d'un clic |
+| `easing-editor` | Micro-interaction | On déplace les deux points d'une courbe d'accélération ; une bille rejoue le mouvement et la valeur CSS s'affiche |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |
