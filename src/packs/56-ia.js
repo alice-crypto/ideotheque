@@ -258,4 +258,14 @@
       b.addEventListener('click', function () { b.disabled = true; ol.innerHTML = ''; var k = 0; (function next() { if (k >= S.length) { b.disabled = false; b.textContent = 'Relancer'; return; } var s = S[k++], li = U.make('li', 'fx-run', ol); li.innerHTML = '<i aria-hidden="true">' + s[0] + '</i><span><b>' + s[1] + '</b><small>…</small></span>'; setTimeout(function () { li.className = k === S.length ? 'fx-wait' : 'fx-done'; li.querySelector('small').textContent = s[2]; next(); }, U.reduced ? 50 : 800); })(); });
     }
   });
+
+  // Les passages incertains d'une réponse, signalés
+  FX.register('uncertain-spans', {
+    setup: function (el) {
+      el.innerHTML = '<p>Le phare de la pointe a été construit <button type="button" data-w="Date non retrouvée dans les sources consultées.">vers 1850</button> et mesure <button type="button" data-w="Deux sources donnent des hauteurs différentes.">32 mètres</button>. Il est ouvert à la visite l\'été.</p><label><input type="checkbox" checked> Afficher les incertitudes</label><output aria-live="polite"></output>';
+      var o = el.querySelector('output');
+      el.querySelectorAll('p button').forEach(function (b) { b.addEventListener('click', function () { o.innerHTML = '⚠ « ' + b.textContent + ' » : ' + b.dataset.w; }); });
+      el.querySelector('input').addEventListener('change', function (e) { el.classList.toggle('fx-off', !e.target.checked); o.textContent = ''; });
+    }
+  });
 })(window.FX);
