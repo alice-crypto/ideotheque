@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="privacy-label"></div>',
     '<div data-fx="privacy-label" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Région nommée, rubriques en paires terme-définition.' }),
+  E('dispute-options', 'Présentation',
+    'Trois voies de règlement d\'un litige se comparent sur la durée, le coût et le caractère contraignant.',
+    'Choisir sa voie en connaissance de cause.',
+    '- `data-fx-data` : JSON `[[voie, durée 1-3, coût 1-3, contraignant], …]`',
+    'Cabinets, services de médiation, associations de consommateurs.',
+    'De recommander une voie : c\'est une comparaison générale, pas un conseil.',
+    '<div data-fx="dispute-options"></div>',
+    '<div data-fx="dispute-options" style="color:var(--ink)"></div>',
+    { a11y: 'Onglets `aria-selected`, niveaux écrits en mots.' }),
 ];

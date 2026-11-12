@@ -20798,6 +20798,20 @@
       el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Vos données en bref');
     }
   });
+
+  // Négocier, passer par un médiateur, ou aller en justice ?
+  FX.register('dispute-options', {
+    setup: function (el) {
+      var O = JSON.parse(el.dataset.fxData || '[["Accord amiable",1,1,"Non, sauf accord signé"],["Médiation",2,2,"Non, sauf accord homologué"],["Procédure judiciaire",3,3,"Oui, la décision s\'impose"]]'), L = ['', 'faible', 'moyen', 'élevé'];
+      el.innerHTML = '<div class="fx-dpo" role="tablist" aria-label="Voies de règlement"></div><dl class="fx-dpo-d" role="tabpanel" aria-live="polite"></dl><small>Ordres de grandeur indicatifs</small>';
+      var g = el.querySelector('.fx-dpo'), d = el.querySelector('.fx-dpo-d');
+      O.forEach(function (o, i) {
+        var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = o[0];
+        b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === b); }); d.innerHTML = '<dt>Durée</dt><dd><i style="--fx-q:' + o[1] / 3 + '"></i>' + L[o[1]] + '</dd><dt>Coût</dt><dd><i style="--fx-q:' + o[2] / 3 + '"></i>' + L[o[2]] + '</dd><dt>Contraignant</dt><dd>' + o[3] + '</dd>'; });
+        if (!i) b.click();
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
