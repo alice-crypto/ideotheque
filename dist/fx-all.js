@@ -20244,6 +20244,18 @@
       upd();
     }
   });
+
+  // Le programme de deux salles en parallèle, avec ses favoris
+  FX.register('agenda-tracks', {
+    setup: function (el) {
+      var S = JSON.parse(el.dataset.fxData || '[[0,9,10,"Ouverture"],[0,10,11.5,"Littoral et climat"],[0,11.5,12.5,"Table ronde"],[1,9.5,10.5,"Atelier données"],[1,10.5,12,"Cartographie"],[1,12,12.5,"Démo"]]'), T = ['Salle A', 'Salle B'], a = 9, b = 13, now = U.num(el, 'fxNow', 11), H = 34;
+      var h = '<div class="fx-agt"><div class="fx-agt-h">' + T.map(function (t) { return '<b>' + t + '</b>'; }).join('') + '</div><div class="fx-agt-g" style="height:' + (b - a) * H + 'px">';
+      for (var t = a; t < b; t++) h += '<span style="top:' + (t - a) * H + 'px">' + t + ' h</span>';
+      S.forEach(function (s, i) { h += '<button type="button" aria-pressed="false" style="left:calc(28px + ' + s[0] + ' * (100% - 28px) / 2);top:' + (s[1] - a) * H + 'px;height:' + ((s[2] - s[1]) * H - 2) + 'px;--fx-i:' + i + '"' + (now >= s[1] && now < s[2] ? ' class="fx-live"' : '') + '>' + s[3] + '</button>'; });
+      el.innerHTML = h + '<i style="top:' + (now - a) * H + 'px" aria-hidden="true"></i></div></div><small>Touchez une session pour l\'ajouter à vos favoris · programme fictif</small>';
+      el.querySelectorAll('.fx-agt-g button').forEach(function (x) { x.addEventListener('click', function () { x.setAttribute('aria-pressed', x.getAttribute('aria-pressed') !== 'true'); }); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

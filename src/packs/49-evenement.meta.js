@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="attendee-badge" data-fx-event="Rencontres 2027"></div>',
     '<div data-fx="attendee-badge" style="color:var(--ink)"></div>',
     { a11y: 'Champs nommés ; le motif du badge est décoratif.' }),
+  E('agenda-tracks', 'Navigation',
+    'Le programme de deux salles s\'aligne sur une grille horaire, avec la ligne du présent et des favoris étoilés.',
+    'Ne rater aucune session, même en courant d\'une salle à l\'autre.',
+    '- `data-fx-data` : JSON `[salle, début, fin, titre]` (heures décimales)\n- `data-fx-now` : heure courante (11)',
+    'Conférences, festivals, salons, colloques.',
+    'Plus de trois salles sur mobile : passez à une liste par salle.',
+    '<div data-fx="agenda-tracks" data-fx-now="11"></div>',
+    '<div data-fx="agenda-tracks" style="color:var(--ink)"></div>',
+    { a11y: 'Sessions en boutons `aria-pressed` pour les favoris, titres écrits.' }),
 ];
