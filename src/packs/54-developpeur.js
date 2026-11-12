@@ -62,4 +62,17 @@
       el.querySelector('p').innerHTML = '<b class="fx-dfl-a">+' + a + '</b> <b class="fx-dfl-r">−' + r + '</b> lignes';
     }
   });
+
+  // Explorer une réponse JSON en arbre
+  FX.register('json-tree', {
+    setup: function (el) {
+      var D = JSON.parse(el.dataset.fxData || '{"ville":"Nantes","temperature":14.5,"pluie":false,"previsions":[{"jour":"lun","max":16},{"jour":"mar","max":13}],"station":{"id":"N-07","altitude":26}}');
+      var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+      var node = function (k, v, open) {
+        if (v && typeof v === 'object') { var arr = Array.isArray(v), keys = Object.keys(v); return '<details' + (open ? ' open' : '') + '><summary><span class="fx-jst-k">' + esc(k) + '</span> <em>' + (arr ? '[' + keys.length + ']' : '{' + keys.length + '}') + '</em></summary><div>' + keys.map(function (c) { return node(c, v[c], false); }).join('') + '</div></details>'; }
+        var t = v === null ? 'null' : typeof v; return '<p><span class="fx-jst-k">' + esc(k) + '</span> : <span class="fx-jst-' + t + '">' + (t === 'string' ? '"' + esc(v) + '"' : esc(v)) + '</span></p>';
+      };
+      el.innerHTML = node('réponse', D, true);
+    }
+  });
 })(window.FX);
