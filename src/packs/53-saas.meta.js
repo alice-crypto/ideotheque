@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="role-permissions"></div>',
     '<div data-fx="role-permissions" style="color:var(--ink)"></div>',
     { a11y: 'Cases nommées par droit et rôle, changements annoncés.' }),
+  E('feature-flags', 'Micro-interaction',
+    'Chaque fonction s\'active et se déploie à une part réglable des utilisateurs, avec sa jauge.',
+    'Lancer une nouveauté sans risquer tout le monde d\'un coup.',
+    '- `data-fx-items` : « fonction:0 ou 1:pourcentage » séparés par `|`',
+    'Consoles techniques, équipes produit, documentation interne.',
+    'De confondre ce réglage d\'interface avec un vrai mécanisme de déploiement côté serveur.',
+    '<div data-fx="feature-flags" data-fx-items="export-pdf:1:100"></div>',
+    '<div data-fx="feature-flags" style="color:var(--ink)"></div>',
+    { a11y: 'Interrupteurs et curseurs nommés, état écrit.' }),
 ];

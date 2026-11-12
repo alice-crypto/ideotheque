@@ -197,4 +197,13 @@
       el.querySelectorAll('input:not(:disabled)').forEach(function (c) { c.addEventListener('change', function () { p.textContent = (c.checked ? 'Ajouté : ' : 'Retiré : ') + c.getAttribute('aria-label'); c.closest('td').classList.remove('fx-go'); void c.offsetWidth; c.closest('td').classList.add('fx-go'); }); });
     }
   });
+
+  // Déployer une fonction progressivement
+  FX.register('feature-flags', {
+    setup: function (el) {
+      var F = (el.dataset.fxItems || 'nouveau-tableau-de-bord:1:25|export-pdf:1:100|recherche-ia:0:0').split('|').map(function (r) { var p = r.split(':'); return [p[0], p[1] === '1', +p[2]]; });
+      el.innerHTML = '<ul>' + F.map(function (f) { return '<li><code>' + f[0] + '</code><button type="button" role="switch" aria-checked="' + f[1] + '" aria-label="Activer ' + f[0] + '"></button><input type="range" min="0" max="100" step="5" value="' + f[2] + '" aria-label="Part des utilisateurs pour ' + f[0] + '"><b></b></li>'; }).join('') + '</ul>';
+      el.querySelectorAll('li').forEach(function (li) { var s = li.querySelector('[role=switch]'), r = li.querySelector('input'), b = li.querySelector('b'); var draw = function () { var on = s.getAttribute('aria-checked') === 'true'; r.disabled = !on; b.textContent = on ? r.value + ' %' : 'désactivé'; li.style.setProperty('--fx-q', on ? r.value / 100 : 0); }; s.addEventListener('click', function () { s.setAttribute('aria-checked', s.getAttribute('aria-checked') !== 'true'); draw(); }); r.addEventListener('input', draw); draw(); });
+    }
+  });
 })(window.FX);
