@@ -224,3 +224,18 @@
 [data-fx="feature-flags"] input { min-width: 0; accent-color: var(--fx-up, #2eaf63); }
 [data-fx="feature-flags"] input:disabled { opacity: .35; }
 [data-fx="feature-flags"] li b { font-variant-numeric: tabular-nums; }
+
+/* billing-history : l'historique de facturation */
+[data-fx="billing-history"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="billing-history"] label { display: flex; gap: 5px; align-items: center; }
+[data-fx="billing-history"] input { accent-color: var(--fx-accent); }
+[data-fx="billing-history"] table { width: 100%; border-collapse: collapse; }
+[data-fx="billing-history"] td { padding: 5px 3px; border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+[data-fx="billing-history"] tr { animation: fx-billing-in .3s var(--fx-ease-out) calc(var(--fx-i) * 60ms) backwards; }
+[data-fx="billing-history"] td:nth-child(2) { text-align: right; font-variant-numeric: tabular-nums; }
+[data-fx="billing-history"] span { padding: 1px 6px; border-radius: 99px; font-size: 9px; font-weight: 700; }
+[data-fx="billing-history"] .fx-bh-ok { background: color-mix(in srgb, var(--fx-up, #2eaf63) 22%, transparent); }
+[data-fx="billing-history"] .fx-bh-ko { background: var(--fx-down, #d0261c); color: #fff; }
+[data-fx="billing-history"] a { color: inherit; font-weight: 700; }
+[data-fx="billing-history"] small { opacity: .55; font-size: 8px; }
+@keyframes fx-billing-in { from { opacity: 0; transform: translateY(-4px); } }

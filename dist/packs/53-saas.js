@@ -206,4 +206,16 @@
       el.querySelectorAll('li').forEach(function (li) { var s = li.querySelector('[role=switch]'), r = li.querySelector('input'), b = li.querySelector('b'); var draw = function () { var on = s.getAttribute('aria-checked') === 'true'; r.disabled = !on; b.textContent = on ? r.value + ' %' : 'désactivé'; li.style.setProperty('--fx-q', on ? r.value / 100 : 0); }; s.addEventListener('click', function () { s.setAttribute('aria-checked', s.getAttribute('aria-checked') !== 'true'); draw(); }); r.addEventListener('input', draw); draw(); });
     }
   });
+
+  // L'historique de facturation, avec les statuts
+  FX.register('billing-history', {
+    setup: function (el) {
+      var F = (el.dataset.fxItems || 'Nov. 2026:59:payée|Oct. 2026:59:payée|Sept. 2026:59:échouée|Août 2026:29:payée').split('|').map(function (r) { return r.split(':'); });
+      el.innerHTML = '<label><input type="checkbox"> À régler seulement</label><table><tbody></tbody></table><small>Factures fictives</small>';
+      var tb = el.querySelector('tbody'), c = el.querySelector('input');
+      var draw = function () { tb.innerHTML = F.filter(function (f) { return !c.checked || f[2] !== 'payée'; }).map(function (f, i) { return '<tr style="--fx-i:' + i + '"><td>' + f[0] + '</td><td>' + f[1] + ' €</td><td><span class="fx-bh-' + (f[2] === 'payée' ? 'ok' : 'ko') + '">' + f[2] + '</span></td><td>' + (f[2] === 'payée' ? '<a href="#">PDF</a>' : '<a href="#">Régler</a>') + '</td></tr>'; }).join(''); };
+      c.addEventListener('change', draw);
+      draw();
+    }
+  });
 })(window.FX);

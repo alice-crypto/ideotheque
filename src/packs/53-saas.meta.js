@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="feature-flags" data-fx-items="export-pdf:1:100"></div>',
     '<div data-fx="feature-flags" style="color:var(--ink)"></div>',
     { a11y: 'Interrupteurs et curseurs nommés, état écrit.' }),
+  E('billing-history', 'Présentation',
+    'L\'historique de facturation liste les factures et leur statut, et filtre celles qui restent à régler.',
+    'Retrouver une facture en deux secondes.',
+    '- `data-fx-items` : « période:montant:statut » séparés par `|`',
+    'Logiciels en ligne, comptes clients, abonnements.',
+    'De signaler un impayé sans proposer de régler immédiatement.',
+    '<div data-fx="billing-history" data-fx-items="Nov. 2026:59:payée"></div>',
+    '<div data-fx="billing-history" style="color:var(--ink)"></div>',
+    { a11y: 'Vrai tableau, statut écrit en mot, filtre étiqueté.' }),
 ];
