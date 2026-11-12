@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="candidate-pipeline" data-fx-items="A. M.:0|S. K.:1"></div>',
     '<div data-fx="candidate-pipeline" style="color:var(--ink)"></div>',
     { a11y: 'Cartes en boutons nommés avec leur étape, déplacement annoncé, focus conservé.' }),
+  E('interview-picker', 'Micro-interaction',
+    'On choisit un jour puis une heure d\'entretien ; le rendez-vous se récapitule en clair.',
+    'Fixer un entretien sans dix courriels d\'aller-retour.',
+    'Aucun réglage. Jours ouvrés suivants, créneaux décrits dans le code.',
+    'Recrutement, rendez-vous clients, administrations.',
+    'D\'afficher des créneaux qui ne sont plus libres : synchronisez avec l\'agenda réel.',
+    '<div data-fx="interview-picker"></div>',
+    '<div data-fx="interview-picker" style="color:var(--ink)"></div>',
+    { a11y: 'Deux groupes radio nommés, jours complets désactivés, récapitulatif annoncé.' }),
 ];

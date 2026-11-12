@@ -21168,6 +21168,20 @@
       draw();
     }
   });
+
+  // Choisir son créneau d'entretien
+  FX.register('interview-picker', {
+    setup: function (el) {
+      var base = new Date(), D = [], S = { 0: ['9:00', '10:30', '14:00'], 1: ['11:00', '15:30'], 2: [], 3: ['9:30', '13:00', '16:00'] };
+      for (var i = 1; D.length < 4; i++) { var d = new Date(base); d.setDate(d.getDate() + i); if (d.getDay() % 6) D.push(d); }
+      el.innerHTML = '<div class="fx-ivp-d" role="radiogroup" aria-label="Jour"></div><div class="fx-ivp-s" role="radiogroup" aria-label="Heure"></div><p aria-live="polite">Choisissez un jour</p>';
+      var gd = el.querySelector('.fx-ivp-d'), gs = el.querySelector('.fx-ivp-s'), p = el.querySelector('p'), day;
+      D.forEach(function (d, i) {
+        var b = U.make('button', '', gd); b.type = 'button'; b.setAttribute('role', 'radio'); b.innerHTML = '<small>' + d.toLocaleDateString('fr-FR', { weekday: 'short' }) + '</small><b>' + d.getDate() + '</b>'; b.disabled = !S[i].length;
+        b.addEventListener('click', function () { day = d; gd.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); gs.innerHTML = ''; S[i].forEach(function (t, j) { var s = U.make('button', '', gs); s.type = 'button'; s.setAttribute('role', 'radio'); s.textContent = t.replace(':', ' h '); s.style.setProperty('--fx-i', j); s.addEventListener('click', function () { gs.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === s); }); p.innerHTML = '✓ Entretien le <b>' + day.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + ' à ' + t.replace(':', ' h ') + '</b> (visio, 45 min)'; el.classList.add('fx-done'); }); }); p.textContent = 'Choisissez une heure'; el.classList.remove('fx-done'); });
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
