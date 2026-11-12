@@ -139,4 +139,22 @@
       draw(T);
     }
   });
+
+  // Des post-it qui se regroupent par thème
+  FX.register('sticky-cluster', {
+    setup: function (el) {
+      var N = (el.dataset.fxItems || 'Prix:Trop cher|Délai:Livraison lente|Prix:Frais cachés|Service:Hotline aimable|Délai:Retard d\'une semaine|Service:Réponse rapide|Prix:Promo appréciée').split('|').map(function (r) { return r.split(':'); }), C = { Prix: '#ffe066', 'Délai': '#ffb3c1', Service: '#b9f0c9' }, grouped = false;
+      el.innerHTML = '<div class="fx-stk"></div><button type="button" aria-pressed="false">Regrouper par thème</button>';
+      var box = el.querySelector('.fx-stk'), b = el.querySelector('button');
+      var notes = N.map(function (n) { var d = U.make('p', '', box); d.textContent = n[1]; d.style.background = C[n[0]] || '#fff'; d.dataset.t = n[0]; return d; });
+      var lay = function () {
+        var W = box.clientWidth, H = box.clientHeight, T = Object.keys(C), cnt = {};
+        notes.forEach(function (d, i) { var x, y, r; if (grouped) { var t = T.indexOf(d.dataset.t), k = cnt[t] = (cnt[t] || 0) + 1; x = t * (W / T.length) + 4; y = (k - 1) * 30 + 16; r = U.rand(-3, 3); } else { x = (i * 67) % (W - 70); y = (i * 41) % (H - 34); r = U.rand(-8, 8); } d.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + r + 'deg)'; });
+        box.classList.toggle('fx-grp', grouped);
+      };
+      b.addEventListener('click', function () { grouped = !grouped; b.setAttribute('aria-pressed', grouped); b.textContent = grouped ? 'Remélanger' : 'Regrouper par thème'; lay(); });
+      U.onResize(lay);
+      lay();
+    }
+  });
 })(window.FX);
