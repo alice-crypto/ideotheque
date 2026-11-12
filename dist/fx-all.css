@@ -11999,6 +11999,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="kids-trail"] .fx-win { animation: fx-trail-medal .6s var(--fx-ease-spring); }
 @keyframes fx-trail-medal { from { transform: translateY(-20px) scale(.6); opacity: 0; } }
 
+/* label-languages : un cartel multilingue */
+[data-fx="label-languages"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 215px)); perspective: 500px; }
+[data-fx="label-languages"] .fx-lbl { display: flex; gap: 3px; }
+[data-fx="label-languages"] .fx-lbl button { width: 32px; padding: 3px 0; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font: 700 10px system-ui, sans-serif; cursor: pointer; }
+[data-fx="label-languages"] .fx-lbl [aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+[data-fx="label-languages"] p { margin: 0; padding: 8px 10px; border-left: 2px solid currentColor; font: 13px/1.45 Georgia, serif; transform-origin: left center; }
+[data-fx="label-languages"] p.fx-go { animation: fx-lang-turn .45s var(--fx-ease-out); }
+@keyframes fx-lang-turn { from { transform: rotateY(-70deg); opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

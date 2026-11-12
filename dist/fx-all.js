@@ -20144,6 +20144,20 @@
       r.textContent = '0 / ' + T.length + ' trouvés';
     }
   });
+
+  // Un cartel en plusieurs langues
+  FX.register('label-languages', {
+    setup: function (el) {
+      var L = JSON.parse(el.dataset.fxData || '{"fr":["Français","Le peintre a laissé la toile nue par endroits, pour faire vibrer la lumière."],"en":["English","The painter left the canvas bare in places, to make the light vibrate."],"es":["Español","El pintor dejó el lienzo desnudo en algunas partes, para hacer vibrar la luz."]}');
+      el.innerHTML = '<div class="fx-lbl" role="group" aria-label="Langue"></div><p></p>';
+      var g = el.querySelector('.fx-lbl'), p = el.querySelector('p');
+      Object.keys(L).forEach(function (k, i) {
+        var b = U.make('button', '', g); b.type = 'button'; b.textContent = k.toUpperCase(); b.lang = k; b.setAttribute('aria-label', L[k][0]);
+        b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); p.lang = k; p.textContent = L[k][1]; p.classList.remove('fx-go'); void p.offsetWidth; p.classList.add('fx-go'); });
+        if (!i) b.click();
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

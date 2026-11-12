@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="kids-trail" data-fx-items="🐚 un coquillage|⛵ un bateau"></div>',
     '<div data-fx="kids-trail" style="color:var(--ink)"></div>',
     { a11y: 'Boutons `aria-pressed`, progression annoncée.' }),
+  E('label-languages', 'Texte',
+    'Le commentaire d\'une œuvre bascule d\'une langue à l\'autre, comme une plaque pivotante.',
+    'Un musée qui accueille chacun dans sa langue.',
+    '- `data-fx-data` : JSON code de langue vers [nom, texte]',
+    'Musées, monuments, offices de tourisme.',
+    'Une traduction automatique non relue : faites-la valider.',
+    '<div data-fx="label-languages" data-fx-data=\'{"fr":["Français","…"],"en":["English","…"]}\'></div>',
+    '<div data-fx="label-languages" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons nommés dans leur langue, attribut `lang` mis à jour sur le texte.' }),
 ];
