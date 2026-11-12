@@ -14441,6 +14441,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="sentiment-meter"] p { display: grid; margin: 0; font-weight: 700; font-size: 12px; }
 [data-fx="sentiment-meter"] p small { font-weight: 400; font-size: 9px; opacity: .7; }
 
+/* ocr-scan : extraire le texte d'une image */
+[data-fx="ocr-scan"] { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: min(100%, var(--fx-w, 235px)); font-size: 9px; }
+[data-fx="ocr-scan"] .fx-ocr { position: relative; display: grid; gap: 5px; padding: 10px 8px; background: #fbf8ef; color: #333; font: 9px ui-monospace, monospace; transform: rotate(-2deg); box-shadow: 0 3px 8px #0003; overflow: hidden; }
+[data-fx="ocr-scan"] .fx-ocr span { outline: 1.5px solid transparent; outline-offset: 1px; transition: outline-color .3s calc(.5s + var(--fx-i) * .45s), background .3s calc(.5s + var(--fx-i) * .45s); }
+.fx-in[data-fx="ocr-scan"] .fx-ocr span { outline-color: var(--fx-accent-2, #2d6fd2); background: #2d6fd214; }
+[data-fx="ocr-scan"] .fx-ocr-l { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--fx-accent); box-shadow: 0 0 8px var(--fx-accent); opacity: 0; }
+.fx-in[data-fx="ocr-scan"] .fx-ocr-l { animation: fx-ocr-line 2.2s ease-in-out; }
+[data-fx="ocr-scan"] pre { margin: 0; padding: 6px; border-radius: 6px; background: #14141c; color: #9fe8c3; font: 9px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+@keyframes fx-ocr-line { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

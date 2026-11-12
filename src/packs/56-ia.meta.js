@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="sentiment-meter"></div>',
     '<div data-fx="sentiment-meter" style="color:var(--ink)"></div>',
     { a11y: 'Champ nommé, ton écrit en mots, mots repérés listés.' }),
+  E('ocr-scan', 'Image',
+    'Une ligne de lecture balaye un ticket, encadre chaque ligne de texte et la recopie en texte brut.',
+    'Transformer un papier en données, sans tout retaper.',
+    '- `data-fx-items` : lignes séparées par `|`',
+    'Notes de frais, numérisation, démonstrations d\'IA.',
+    'De présenter le résultat comme vérifié : montrez toujours l\'original à côté.',
+    '<div data-fx="ocr-scan" data-fx-items="TOTAL 3,60 €"></div>',
+    '<div data-fx="ocr-scan" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Le texte extrait est annoncé une fois complet ; le ticket reste lisible.' }),
 ];
