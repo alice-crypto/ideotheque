@@ -243,3 +243,18 @@
 [data-fx="shuttle-times"] small { color: #ffffff77; font-size: 9px; }
 @keyframes fx-shuttle-in { from { opacity: 0; transform: translateY(-3px); } }
 @keyframes fx-shuttle-blink { 50% { opacity: .35; } }
+
+/* volunteer-shifts : le planning des bénévoles */
+[data-fx="volunteer-shifts"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="volunteer-shifts"] ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+[data-fx="volunteer-shifts"] li { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 8px; background: color-mix(in srgb, currentColor 6%, transparent); }
+[data-fx="volunteer-shifts"] li div { display: grid; gap: 3px; }
+[data-fx="volunteer-shifts"] .fx-vls { display: flex; gap: 2px; }
+[data-fx="volunteer-shifts"] .fx-vls i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; opacity: .5; }
+[data-fx="volunteer-shifts"] .fx-vls .fx-on { background: currentColor; opacity: .7; }
+[data-fx="volunteer-shifts"] .fx-vls .fx-me { background: var(--fx-accent); border-color: var(--fx-accent); opacity: 1; animation: fx-volunteer-pop .4s var(--fx-ease-spring); }
+[data-fx="volunteer-shifts"] li button { flex: none; padding: 3px 8px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="volunteer-shifts"] li [aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+[data-fx="volunteer-shifts"] li button:disabled { opacity: .4; cursor: not-allowed; }
+[data-fx="volunteer-shifts"] small { opacity: .6; }
+@keyframes fx-volunteer-pop { from { transform: scale(2); } }
