@@ -191,4 +191,16 @@
       el.innerHTML = '<b>' + (el.dataset.fxTitle || 'Lumières du littoral') + '</b><div class="fx-exd"><i></i></div><div class="fx-exd-l"><span>' + f(a) + '</span><span>' + f(b) + '</span></div><p>' + (now < a ? 'Ouverture dans ' + Math.ceil((a - now) / 864e5) + ' jours' : left < 0 ? 'Exposition terminée' : left <= 14 ? 'Derniers jours : plus que ' + left + ' jour' + (left > 1 ? 's' : '') : 'Encore ' + left + ' jours') + '</p>';
     }
   });
+
+  // Un livre d'or en papillons collés au mur
+  FX.register('guestbook-wall', {
+    setup: function (el) {
+      var N = (el.dataset.fxItems || 'Magnifique !|Les vagues m\'ont émue.|À refaire en famille').split('|'), C = ['#fff3a8', '#ffd1dc', '#c8f0d8', '#cfe4ff'];
+      el.innerHTML = '<div class="fx-gbw" aria-live="polite"></div><form><input maxlength="40" aria-label="Votre mot" placeholder="Votre mot (40 signes)"><button>Coller</button></form>';
+      var w = el.querySelector('.fx-gbw'), f = el.querySelector('form'), i = f.querySelector('input');
+      var add = function (t) { var n = U.make('p', '', w); n.textContent = t; n.style.background = C[w.children.length % C.length]; n.style.setProperty('--fx-r', U.rand(-6, 6).toFixed(1) + 'deg'); while (w.children.length > 6) w.firstChild.remove(); };
+      N.forEach(add);
+      f.addEventListener('submit', function (e) { e.preventDefault(); var t = i.value.trim(); if (!t) return; add(t); i.value = ''; });
+    }
+  });
 })(window.FX);
