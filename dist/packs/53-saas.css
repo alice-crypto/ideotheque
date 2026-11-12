@@ -1,0 +1,14 @@
+/* Pack 53 — Logiciels en ligne */
+
+/* seat-pricing : le prix par utilisateur */
+[data-fx="seat-pricing"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="seat-pricing"] label { display: flex; gap: 6px; align-items: center; }
+[data-fx="seat-pricing"] input { flex: 1; min-width: 0; accent-color: var(--fx-accent); }
+[data-fx="seat-pricing"] .fx-stp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+[data-fx="seat-pricing"] .fx-stp span { padding: 4px 2px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 6px; text-align: center; transition: background .3s, color .3s; }
+[data-fx="seat-pricing"] .fx-stp .fx-on { background: var(--fx-accent); border-color: transparent; color: #fff; font-weight: 800; }
+[data-fx="seat-pricing"] p { margin: 0; text-align: center; }
+[data-fx="seat-pricing"] strong { font: 900 24px system-ui, sans-serif; }
+[data-fx="seat-pricing"] p.fx-go strong { display: inline-block; animation: fx-seat-bump .4s var(--fx-ease-spring); }
+[data-fx="seat-pricing"] small { opacity: .55; font-size: 8px; text-align: center; }
+@keyframes fx-seat-bump { 50% { transform: scale(1.15); } }
