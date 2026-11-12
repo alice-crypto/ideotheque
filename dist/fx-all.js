@@ -19705,6 +19705,15 @@
       upd();
     }
   });
+
+  // Un cadenas qui s'ouvre : l'article est en accès libre
+  FX.register('open-access', {
+    entrance: true,
+    setup: function (el) {
+      var l = el.dataset.fxLicense || 'CC BY 4.0';
+      el.innerHTML = '<svg viewBox="0 0 24 30" aria-hidden="true"><path class="fx-oac-s" d="M6 13V8a6 6 0 0 1 12 0v5"/><rect x="3" y="13" width="18" height="15" rx="3"/><circle cx="12" cy="20" r="2"/></svg><div><b>Accès libre</b><small>Licence ' + l + '</small></div>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

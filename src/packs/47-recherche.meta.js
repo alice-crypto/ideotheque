@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="sample-size"></div>',
     '<div data-fx="sample-size" style="color:var(--ink)"></div>',
     { a11y: 'Curseur étiqueté, groupe radio nommé, résultat annoncé.' }),
+  E('open-access', 'Entrée',
+    'Un cadenas s\'ouvre pour signaler un article en accès libre, avec sa licence.',
+    'Le savoir ouvert à tous.',
+    '- `data-fx-license` (CC BY 4.0)',
+    'Revues, archives ouvertes, bibliothèques, sites de chercheurs.',
+    'D\'afficher une licence qui n\'est pas celle de l\'article.',
+    '<span data-fx="open-access" data-fx-license="CC BY 4.0"></span>',
+    '<span data-fx="open-access" style="color:var(--ink)"></span>',
+    { trigger: 'Rejouer', a11y: 'Mention et licence écrites ; le cadenas est décoratif.' }),
 ];

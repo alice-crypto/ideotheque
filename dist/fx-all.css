@@ -11668,6 +11668,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="sample-size"] strong { font: 900 26px system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--fx-accent); }
 [data-fx="sample-size"] small { opacity: .6; font-size: 9px; }
 
+/* open-access : l'accès libre */
+[data-fx="open-access"] { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px 6px 8px; border-radius: 99px; background: color-mix(in srgb, #f68212 15%, transparent); font-size: 11px; }
+[data-fx="open-access"] svg { width: 22px; overflow: visible; }
+[data-fx="open-access"] svg path { fill: none; stroke: #f68212; stroke-width: 3; stroke-linecap: round; transform-origin: 18px 13px; transition: transform .5s var(--fx-ease-spring) .3s; }
+.fx-in[data-fx="open-access"] svg path { transform: translateY(-3px) rotate(35deg); }
+[data-fx="open-access"] rect { fill: #f68212; }
+[data-fx="open-access"] circle { fill: #fff; }
+[data-fx="open-access"] div { display: grid; opacity: 0; transform: translateX(-4px); transition: opacity .3s .7s, transform .3s .7s; }
+.fx-in[data-fx="open-access"] div { opacity: 1; transform: none; }
+[data-fx="open-access"] b { color: #f68212; }
+[data-fx="open-access"] small { opacity: .75; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

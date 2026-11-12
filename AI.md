@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1120<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1121<!-- /total --> effets.
 
 ## Règles
 
@@ -106,6 +106,7 @@ La bibliothèque contient <!-- total -->1120<!-- /total --> effets.
 | `book-stack` | Entrée | Des livres tombent l'un après l'autre pour former une pile de nouveautés |
 | `colophon-card` | Entrée | L'achevé d'imprimer d'un livre se compose ligne après ligne, sous un fleuron |
 | `certificate-seal` | Entrée | Un certificat se compose ligne à ligne, puis un sceau de cire vient s'y apposer |
+| `open-access` | Entrée | Un cadenas s'ouvre pour signaler un article en accès libre, avec sa licence |
 | `dive-intro` | Entrée | Une ouverture plein écran : on descend en comptant, des anneaux s'ouvrent, puis la page apparaît dans un éclat |
 | `node-bloom` | Entrée | Une petite constellation se forme : un noyau, des liens qui se tracent, des points qui éclosent, puis une orbite très lente |
 | `text-split` | Texte | Donner du poids à un titre en le faisant apparaître lettre par lettre |
