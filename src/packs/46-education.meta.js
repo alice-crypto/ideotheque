@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="raise-hand" data-fx-items="Noa|Sami"></div>',
     '<div data-fx="raise-hand" style="color:var(--ink)"></div>',
     { trigger: 'Donner la parole', a11y: 'Bouton `aria-pressed`, liste ordonnée nommée, position annoncée.' }),
+  E('lesson-segments', 'État',
+    'Le déroulé d\'une séance avance segment par segment, avec l\'étape en cours et le temps restant.',
+    'Tenir le rythme d\'un cours sans regarder sa montre.',
+    '- `data-fx-items` : « étape:minutes » séparés par `|`\n- `data-fx-speed` : minutes simulées par seconde × 60 (60 = temps réel ralenti pour la démo)',
+    'Formateurs, ateliers, réunions animées, conférences.',
+    'De l\'afficher aux participants comme un compte à rebours stressant.',
+    '<div data-fx="lesson-segments" data-fx-items="Accueil:5|Notion:20|Exercice:15"></div>',
+    '<div data-fx="lesson-segments" data-fx-speed="600" style="color:var(--ink)"></div>',
+    { a11y: 'Bouton `aria-pressed`, étape et temps restant écrits.' }),
 ];
