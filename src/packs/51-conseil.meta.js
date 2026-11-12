@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="pareto-chart" data-fx-items="Retards:48|Erreurs:27"></div>',
     '<div data-fx="pareto-chart" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Causes et parts listées en texte, conclusion écrite.' }),
+  E('decision-tree', 'Navigation',
+    'Des questions oui/non s\'enchaînent jusqu\'à une recommandation, le chemin parcouru restant visible.',
+    'Trouver la bonne offre en trois questions.',
+    '- `data-fx-data` : JSON `{q, o: {réponse: nœud}}` ou `{r: recommandation}`',
+    'Qualification commerciale, aide au choix, diagnostic, orientation.',
+    'Des arbres trop profonds : au-delà de quatre questions, on décroche.',
+    '<div data-fx="decision-tree"></div>',
+    '<div data-fx="decision-tree" style="color:var(--ink)"></div>',
+    { a11y: 'Zone annoncée, réponses en boutons, focus placé sur la question suivante.' }),
 ];

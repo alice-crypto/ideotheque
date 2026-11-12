@@ -12788,6 +12788,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="pareto-chart"] li.fx-key { font-weight: 700; }
 [data-fx="pareto-chart"] p { margin: 0; font-size: 10px; }
 
+/* decision-tree : un arbre de décision */
+[data-fx="decision-tree"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="decision-tree"] .fx-dtr-p { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: 9px; opacity: .7; }
+[data-fx="decision-tree"] .fx-dtr-p li::before { content: '✓ '; color: var(--fx-up, #2eaf63); }
+[data-fx="decision-tree"] .fx-dtr-q, [data-fx="decision-tree"] .fx-dtr-r { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 8px; border-radius: 8px; background: color-mix(in srgb, currentColor 6%, transparent); animation: fx-dtree-in .35s var(--fx-ease-out); }
+[data-fx="decision-tree"] .fx-dtr-q p { width: 100%; margin: 0 0 3px; font-weight: 800; font-size: 12px; }
+[data-fx="decision-tree"] .fx-dtr-q button { flex: 1; padding: 6px; border: 1.5px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="decision-tree"] .fx-dtr-q button:hover { background: color-mix(in srgb, var(--fx-accent) 20%, transparent); }
+[data-fx="decision-tree"] .fx-dtr-r { display: grid; border-left: 4px solid var(--fx-accent); }
+[data-fx="decision-tree"] .fx-dtr-r b { font-size: 14px; }
+[data-fx="decision-tree"] .fx-dtr-r button { justify-self: start; margin-top: 4px; padding: 2px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+@keyframes fx-dtree-in { from { opacity: 0; transform: translateX(14px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
