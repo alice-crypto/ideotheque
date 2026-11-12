@@ -48,3 +48,23 @@
 [data-fx="kpi-delta"] .fx-bad em { color: var(--fx-down, #d0261c); }
 [data-fx="kpi-delta"] .fx-bad path { stroke: var(--fx-down, #d0261c); }
 [data-fx="kpi-delta"] small { opacity: .55; font-size: 8px; }
+
+/* org-chart : un organigramme */
+[data-fx="org-chart"] { width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="org-chart"] .fx-orc { display: grid; justify-items: center; }
+[data-fx="org-chart"] .fx-orc-r { padding: 5px 12px; border-radius: 6px; background: var(--fx-accent); color: #fff; }
+[data-fx="org-chart"] .fx-orc > ul { position: relative; display: flex; gap: 4px; margin: 14px 0 0; padding: 0; list-style: none; }
+[data-fx="org-chart"] .fx-orc > ul::before { content: ''; position: absolute; left: 50%; top: -14px; height: 7px; border-left: 1.5px solid currentColor; }
+[data-fx="org-chart"] .fx-orc > ul > li { position: relative; display: grid; justify-items: center; align-content: start; flex: 1; animation: fx-org-grow .4s var(--fx-ease-out) calc(var(--fx-i) * 100ms) backwards; }
+[data-fx="org-chart"] .fx-orc > ul > li::before { content: ''; position: absolute; top: -7px; left: 0; right: 0; height: 7px; border-top: 1.5px solid currentColor; }
+[data-fx="org-chart"] .fx-orc > ul > li:first-child::before { left: 50%; }
+[data-fx="org-chart"] .fx-orc > ul > li:last-child::before { right: 50%; }
+[data-fx="org-chart"] .fx-orc > ul > li::after { content: ''; position: absolute; top: -7px; left: 50%; height: 7px; border-left: 1.5px solid currentColor; }
+[data-fx="org-chart"] .fx-orc button { width: 100%; padding: 4px 2px; border: 1.5px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="org-chart"] .fx-orc [aria-expanded="true"] { background: color-mix(in srgb, var(--fx-accent) 20%, transparent); }
+[data-fx="org-chart"] .fx-orc ul ul { display: grid; gap: 2px; width: 100%; margin: 4px 0 0; padding: 0; list-style: none; animation: fx-org-open .3s var(--fx-ease-out); }
+[data-fx="org-chart"] .fx-orc ul ul[hidden] { display: none; }
+[data-fx="org-chart"] .fx-orc ul ul li { padding: 2px; border-radius: 4px; background: color-mix(in srgb, currentColor 7%, transparent); text-align: center; }
+[data-fx="org-chart"] > small { display: block; margin-top: 6px; opacity: .55; font-size: 9px; }
+@keyframes fx-org-grow { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes fx-org-open { from { opacity: 0; transform: translateY(-4px); } }
