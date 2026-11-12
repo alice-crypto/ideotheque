@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="spectrum-slider" data-fx-wave="520"></div>',
     '<div data-fx="spectrum-slider" style="color:var(--ink)"></div>',
     { a11y: 'Curseur natif nommé, longueur d\'onde et bande écrites.' }),
+  E('histogram-bins', 'Présentation',
+    'Un histogramme se redessine selon le nombre de classes, pour voir la forme de la distribution.',
+    'Comprendre qu\'un graphique dépend de ses choix.',
+    '- `data-fx-bins` : classes de départ (10)',
+    'Cours de statistiques, outils d\'analyse, data journalisme.',
+    'De choisir le découpage qui arrange une conclusion.',
+    '<div data-fx="histogram-bins" data-fx-bins="10"></div>',
+    '<div data-fx="histogram-bins" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur étiqueté, valeur écrite ; le nombre de mesures est indiqué.' }),
 ];

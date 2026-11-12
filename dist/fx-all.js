@@ -19646,6 +19646,26 @@
       upd();
     }
   });
+
+  // Un histogramme dont on règle le nombre de classes
+  FX.register('histogram-bins', {
+    setup: function (el) {
+      var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, D = [];
+      for (var i = 0; i < 300; i++) D.push(170 + (rnd() + rnd() + rnd() + rnd() - 2) * 14);
+      var lo = Math.min.apply(null, D), hi = Math.max.apply(null, D);
+      el.innerHTML = '<div class="fx-hgb" aria-hidden="true"></div><div class="fx-hgb-x"><span>' + Math.round(lo) + '</span><span>' + Math.round(hi) + ' cm</span></div><label>Classes <input type="range" min="4" max="24" value="' + U.num(el, 'fxBins', 10) + '"> <b></b></label><small>300 tailles fictives</small>';
+      var box = el.querySelector('.fx-hgb'), r = el.querySelector('input'), b = el.querySelector('label b');
+      var draw = function () {
+        var n = +r.value, C = new Array(n).fill(0), w = (hi - lo) / n;
+        D.forEach(function (v) { C[Math.min(n - 1, Math.floor((v - lo) / w))]++; });
+        var m = Math.max.apply(null, C);
+        box.innerHTML = C.map(function (c) { return '<i style="height:' + (c / m * 100) + '%" title="' + c + '"></i>'; }).join('');
+        b.textContent = n;
+      };
+      r.addEventListener('input', draw);
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
