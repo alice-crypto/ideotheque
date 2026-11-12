@@ -11794,6 +11794,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="artwork-label"] p { margin: 4px 0 0; font: 12px/1.45 Georgia, serif; animation: fx-artlabel-in .35s var(--fx-ease-out); }
 @keyframes fx-artlabel-in { from { opacity: 0; transform: translateY(-4px); } }
 
+/* gallery-wall : un mur d'exposition */
+[data-fx="gallery-wall"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 235px)); font-size: 11px; }
+[data-fx="gallery-wall"] > div:first-child { position: relative; }
+[data-fx="gallery-wall"] .fx-glw { position: relative; height: 130px; background: linear-gradient(#f1ece2 82%, #b9a88e 82%); border-radius: 4px; transform-origin: 50% 50%; transition: transform .8s var(--fx-ease-out); overflow: visible; }
+[data-fx="gallery-wall"] { overflow: hidden; }
+[data-fx="gallery-wall"] .fx-glw button { position: absolute; padding: 0; border: 3px solid #6b4f2a; outline: 1px solid #c9a96b; outline-offset: -5px; box-shadow: 0 3px 6px #0005; cursor: zoom-in; }
+[data-fx="gallery-wall"] .fx-glw button:focus-visible { box-shadow: 0 0 0 3px var(--fx-accent); }
+[data-fx="gallery-wall"] .fx-glw-c { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+[data-fx="gallery-wall"] .fx-glw-c button { padding: 2px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
