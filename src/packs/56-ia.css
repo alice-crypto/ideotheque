@@ -1,1 +1,10 @@
 /* Pack 56 — Intelligence artificielle */
+
+/* chat-stream : une réponse qui s'écrit */
+[data-fx="chat-stream"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 11px; }
+[data-fx="chat-stream"] .fx-cst-q { justify-self: end; max-width: 85%; margin: 0; padding: 6px 9px; border-radius: 12px 12px 2px 12px; background: var(--fx-accent); color: #fff; }
+[data-fx="chat-stream"] .fx-cst-a { min-height: 3em; margin: 0; padding: 7px 9px; border-radius: 12px 12px 12px 2px; background: color-mix(in srgb, currentColor 8%, transparent); line-height: 1.45; }
+[data-fx="chat-stream"] .fx-typing::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 3px; border-radius: 50%; background: currentColor; animation: fx-stream-dot .8s infinite; }
+[data-fx="chat-stream"] button { justify-self: start; padding: 2px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: 10px system-ui, sans-serif; cursor: pointer; }
+[data-fx="chat-stream"] small { opacity: .55; font-size: 9px; }
+@keyframes fx-stream-dot { 50% { opacity: .2; transform: scale(.6); } }
