@@ -20119,6 +20119,16 @@
       el.innerHTML = '<div class="fx-msa" style="--fx-w2:' + W + '">' + h + '</div>';
     }
   });
+
+  // Un vitrail que traverse la lumière
+  FX.register('stained-glass', {
+    setup: function (el) {
+      var C = ['#1f4e9a', '#b5202a', '#e8b100', '#2a8a4a', '#6b2d8a'], h = '<svg viewBox="0 0 100 140" role="img" aria-label="Vitrail fictif en ogive, aux verres colorés"><defs><clipPath id="fxsg-c"><path d="M0 140V50Q0 0 50 0Q100 0 100 50V140Z"/></clipPath></defs><g clip-path="url(#fxsg-c)">', k = 0;
+      for (var y = 0; y < 140; y += 20) for (var x = 0; x < 100; x += 20) { var o = (y / 20) % 2 ? 10 : 0; h += '<polygon points="' + [x + o, y, x + o + 20, y, x + o + 10, y + 20].join(' ') + '" fill="' + C[k++ % 5] + '"/><polygon points="' + [x + o - 10, y + 20, x + o + 10, y + 20, x + o, y] .join(' ') + '" fill="' + C[(k + 2) % 5] + '"/>'; }
+      h += '<circle cx="50" cy="50" r="22" fill="#e8b100" stroke="#222" stroke-width="2"/><circle cx="50" cy="50" r="12" fill="#b5202a" stroke="#222" stroke-width="2"/><rect class="fx-sgl" x="-60" y="0" width="40" height="140"/></g><path d="M0 140V50Q0 0 50 0Q100 0 100 50V140Z" fill="none" stroke="#3a3a3a" stroke-width="4"/></svg>';
+      el.innerHTML = h;
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

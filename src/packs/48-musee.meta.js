@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="mosaic-assemble"></div>',
     '<div data-fx="mosaic-assemble"></div>',
     { trigger: 'Rejouer', a11y: 'Image nommée par sa description.' }),
+  E('stained-glass', 'Ambiance',
+    'Un vitrail en ogive aux verres colorés est balayé lentement par un rai de lumière.',
+    'Le soleil qui traverse une nef silencieuse.',
+    'Aucun réglage. Le dessin est une composition fictive.',
+    'Patrimoine, ateliers de vitraux, offices de tourisme.',
+    'De reproduire un vitrail réel protégé sans autorisation.',
+    '<div data-fx="stained-glass"></div>',
+    '<div data-fx="stained-glass"></div>',
+    { a11y: 'Image nommée ; la lumière s\'arrête si l\'animation est réduite.' }),
 ];
