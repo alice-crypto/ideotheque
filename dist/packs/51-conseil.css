@@ -294,3 +294,12 @@
 [data-fx="five-whys"] .fx-root { border: 2px solid var(--fx-accent); background: color-mix(in srgb, var(--fx-accent) 15%, transparent); font-weight: 800; }
 [data-fx="five-whys"] button { justify-self: start; padding: 4px 12px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 @keyframes fx-why-drop { from { opacity: 0; transform: translateY(-8px); } }
+
+/* lean-canvas : un canevas de modèle d'affaires */
+[data-fx="lean-canvas"] { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-areas: 'p s v a c' 'p i v h c' 'k k k r r'; gap: 2px; width: min(100%, var(--fx-w, 240px)); font-size: 7px; }
+[data-fx="lean-canvas"] div { display: grid; align-content: start; gap: 2px; min-height: 34px; padding: 3px; border-radius: 3px; background: color-mix(in srgb, currentColor 7%, transparent); outline: none; opacity: 0; transition: opacity .3s calc(var(--fx-i) * 90ms), transform .2s, background .2s; }
+.fx-in[data-fx="lean-canvas"] div { opacity: 1; }
+[data-fx="lean-canvas"] div:hover, [data-fx="lean-canvas"] div:focus-visible { transform: scale(1.06); z-index: 1; background: color-mix(in srgb, var(--fx-accent) 25%, var(--fx-bg, #fff)); }
+[data-fx="lean-canvas"] b { font-size: 6px; text-transform: uppercase; letter-spacing: .04em; color: var(--fx-accent); }
+[data-fx="lean-canvas"] span { line-height: 1.25; }
+[data-fx="lean-canvas"] div:nth-child(3) { background: color-mix(in srgb, var(--fx-accent) 15%, transparent); }

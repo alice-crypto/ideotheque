@@ -273,4 +273,13 @@
       add();
     }
   });
+
+  // Un canevas de modèle d'affaires, case par case
+  FX.register('lean-canvas', {
+    entrance: true,
+    setup: function (el) {
+      var C = JSON.parse(el.dataset.fxData || '[["Problème","Vélos en panne loin d\'un atelier"],["Solution","Réparateur qui vient à domicile"],["Proposition","Votre vélo réparé sans bouger"],["Avantage","Réseau local de mécaniciens"],["Clients","Cyclistes urbains"],["Indicateurs","Réparations par semaine"],["Canaux","Bouche-à-oreille, réseaux"],["Coûts","Camionnette, pièces"],["Revenus","Forfait et abonnement"]]'), A = ['p', 's', 'v', 'a', 'c', 'i', 'h', 'k', 'r'];
+      el.innerHTML = C.map(function (c, i) { return '<div tabindex="0" style="grid-area:' + A[i] + ';--fx-i:' + i + '"><b>' + c[0] + '</b><span>' + c[1] + '</span></div>'; }).join('');
+    }
+  });
 })(window.FX);

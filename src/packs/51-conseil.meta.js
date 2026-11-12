@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="five-whys" data-fx-items="Problème|Cause 1|Cause 2"></div>',
     '<div data-fx="five-whys" style="color:var(--ink)"></div>',
     { a11y: 'Liste ordonnée annoncée, bouton qui dit l\'action.' }),
+  E('lean-canvas', 'Présentation',
+    'Un canevas de modèle d\'affaires se remplit case par case, dans l\'ordre de la réflexion.',
+    'Un projet entier tenu sur une page.',
+    '- `data-fx-data` : JSON `[[case, contenu], …]` dans l\'ordre : problème, solution, proposition, avantage, clients, indicateurs, canaux, coûts, revenus',
+    'Ateliers de création d\'entreprise, incubateurs, cours d\'entrepreneuriat.',
+    'D\'y écrire des paragraphes : une case, une phrase.',
+    '<div data-fx="lean-canvas"></div>',
+    '<div data-fx="lean-canvas" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Cases focalisables, titre et contenu en texte, dans l\'ordre logique.' }),
 ];
