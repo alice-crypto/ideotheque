@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1319<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1320<!-- /total --> effets.
 
 ## Règles
 
@@ -1113,6 +1113,7 @@ La bibliothèque contient <!-- total -->1319<!-- /total --> effets.
 | `json-tree` | Navigation | Une réponse JSON s'explore en arbre, nœud par nœud, les valeurs colorées selon leur type |
 | `dep-tree` | Navigation | L'arbre des dépendances d'un projet se déplie branche par branche, avec le compte total |
 | `cert-details` | Navigation | Le cadenas d'une adresse se déplie sur les détails du certificat et sa validité restante |
+| `incident-playbook` | Navigation | Une fiche réflexe guide la réponse à un piratage étape par étape ; chaque étape terminée ouvre la suivante |
 | `scanlines` | Ambiance | Des lignes d'écran cathodique et un balayage lumineux passent sur un visuel, avec un léger scintillement |
 | `dot-grid` | Ambiance | Une trame de points recouvre le fond ; autour du curseur, les points grossissent et prennent la couleur d'accent |
 | `grain` | Ambiance | Un grain de pellicule animé recouvre le contenu, comme un film argentique |

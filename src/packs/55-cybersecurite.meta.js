@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="patch-status" data-fx-items="Poste accueil:1|Portable Noé:0"></div>',
     '<div data-fx="patch-status" style="color:var(--ink)"></div>',
     { a11y: 'État écrit avec ✓ ou ⚠, pourcentage en texte.' }),
+  E('incident-playbook', 'Navigation',
+    'Une fiche réflexe guide la réponse à un piratage étape par étape ; chaque étape terminée ouvre la suivante.',
+    'Garder la tête froide quand tout s\'emballe.',
+    '- `data-fx-data` : JSON `[[étape, "action|action"], …]`',
+    'Intranets, affichage dans les bureaux, formations, associations.',
+    'D\'y mettre des consignes génériques : adaptez les contacts à votre structure.',
+    '<div data-fx="incident-playbook"></div>',
+    '<div data-fx="incident-playbook" style="color:var(--ink)"></div>',
+    { a11y: 'Étapes en boutons `aria-expanded`, actions en cases à cocher étiquetées.' }),
 ];
