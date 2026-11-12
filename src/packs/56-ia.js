@@ -268,4 +268,14 @@
       el.querySelector('input').addEventListener('change', function (e) { el.classList.toggle('fx-off', !e.target.checked); o.textContent = ''; });
     }
   });
+
+  // Deux réponses à l'aveugle : laquelle préférez-vous ?
+  FX.register('blind-compare', {
+    setup: function (el) {
+      var A = [['Réponse A', 'Arrosez le basilic dès que la terre sèche, sans le noyer.', 'Rédigée par une personne'], ['Réponse B', 'Un arrosage modéré, quand le sol est sec en surface, lui convient.', 'Générée par un outil']];
+      el.innerHTML = '<p>Comment arroser son basilic ?</p><div class="fx-blc">' + A.map(function (a, i) { return '<button type="button" data-i="' + i + '"><b>' + a[0] + '</b><span>' + a[1] + '</span><em hidden>' + a[2] + '</em></button>'; }).join('') + '</div><output aria-live="polite">Votez, puis la source sera révélée · exemple fictif</output>';
+      var B = el.querySelectorAll('.fx-blc button'), o = el.querySelector('output');
+      B.forEach(function (b) { b.addEventListener('click', function () { B.forEach(function (x) { x.disabled = true; x.querySelector('em').hidden = false; x.classList.toggle('fx-pick', x === b); }); o.textContent = 'Vous avez préféré la ' + b.querySelector('b').textContent.toLowerCase() + ' : ' + b.querySelector('em').textContent.toLowerCase() + '.'; el.classList.add('fx-shown'); }); });
+    }
+  });
 })(window.FX);
