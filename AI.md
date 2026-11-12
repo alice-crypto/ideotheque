@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1291<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1292<!-- /total --> effets.
 
 ## Règles
 
@@ -1091,6 +1091,7 @@ La bibliothèque contient <!-- total -->1291<!-- /total --> effets.
 | `facet-filters` | Navigation | Des facettes se combinent et chaque option affiche en direct le nombre de résultats qu'elle donnerait |
 | `code-tabs` | Navigation | Un exemple de code s'affiche dans le langage choisi, et ce choix s'applique aux autres blocs de la page |
 | `json-tree` | Navigation | Une réponse JSON s'explore en arbre, nœud par nœud, les valeurs colorées selon leur type |
+| `dep-tree` | Navigation | L'arbre des dépendances d'un projet se déplie branche par branche, avec le compte total |
 | `scanlines` | Ambiance | Des lignes d'écran cathodique et un balayage lumineux passent sur un visuel, avec un léger scintillement |
 | `dot-grid` | Ambiance | Une trame de points recouvre le fond ; autour du curseur, les points grossissent et prennent la couleur d'accent |
 | `grain` | Ambiance | Un grain de pellicule animé recouvre le contenu, comme un film argentique |

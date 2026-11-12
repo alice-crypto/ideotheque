@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="bundle-size" data-fx-items="graphiques:212:68"></div>',
     '<div data-fx="bundle-size" style="color:var(--ink)"></div>',
     { a11y: 'Case étiquetée, tailles écrites, total annoncé.' }),
+  E('dep-tree', 'Navigation',
+    'L\'arbre des dépendances d\'un projet se déplie branche par branche, avec le compte total.',
+    'Savoir d\'où vient ce paquet qu\'on n\'a jamais installé.',
+    '- `data-fx-data` : objet JSON imbriqué « nom@version »',
+    'Documentations, audits de sécurité, revues de projet.',
+    'D\'afficher des arbres de centaines de nœuds sans recherche.',
+    '<div data-fx="dep-tree"></div>',
+    '<div data-fx="dep-tree" style="color:var(--ink)"></div>',
+    { a11y: 'Rôles `tree` et `treeitem`, navigation aux flèches, état `aria-expanded`.' }),
 ];
