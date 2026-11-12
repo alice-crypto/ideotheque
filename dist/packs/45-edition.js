@@ -232,4 +232,23 @@
       check();
     }
   });
+
+  // Un défi de lecture : combien de livres cette année ?
+  FX.register('reading-challenge', {
+    setup: function (el) {
+      var g = U.num(el, 'fxGoal', 24), n = U.num(el, 'fxRead', 17), box = U.make('div', 'fx-rch', el), p = U.make('p', '', el);
+      p.setAttribute('aria-live', 'polite');
+      var C = ['#8c2f39', '#2c5d63', '#c28b2c', '#3b3f6b', '#5d7a3a', '#7a4e8c'];
+      for (var i = 0; i < g; i++) { var s = U.make('i', '', box); s.style.setProperty('--fx-c', C[i % C.length]); s.style.setProperty('--fx-i', i); }
+      el._fxSet = function (v) {
+        n = Math.max(0, Math.min(g, v));
+        box.querySelectorAll('i').forEach(function (s, i) { s.classList.toggle('fx-on', i < n); });
+        var d = new Date(), y = (d - new Date(d.getFullYear(), 0, 1)) / 31536e6, exp = Math.round(g * y);
+        p.innerHTML = '<b>' + n + ' / ' + g + '</b> livres lus · ' + (n >= g ? 'Défi relevé !' : n >= exp ? 'en avance sur le rythme' : (exp - n) + ' de retard sur le rythme');
+      };
+      el._fxSet(n);
+      box.addEventListener('click', function () { el._fxSet(n + 1); });
+    },
+    trigger: function (el) { el._fxSet(+el.querySelectorAll('.fx-on').length + 1); }
+  });
 })(window.FX);

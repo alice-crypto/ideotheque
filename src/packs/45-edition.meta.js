@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="isbn-barcode" data-fx-isbn="978200000123"></div>',
     '<div data-fx="isbn-barcode" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Le numéro est un champ texte lisible ; le dessin est décoratif.' }),
+  E('reading-challenge', 'État',
+    'Un défi de lecture colore un dos de livre par lecture, et compare au rythme de l\'année.',
+    'Une étagère qui se remplit, livre après livre.',
+    '- `data-fx-goal` (24), `data-fx-read` (17)',
+    'Bibliothèques, clubs de lecture, applications de lecteurs.',
+    'De culpabiliser : le retard est dit sobrement, sans rouge.',
+    '<div data-fx="reading-challenge" data-fx-goal="24" data-fx-read="17"></div>',
+    '<div data-fx="reading-challenge" style="color:var(--ink)"></div>',
+    { trigger: 'Livre suivant', a11y: 'Compte et rythme écrits en texte et annoncés.' }),
 ];
