@@ -216,3 +216,19 @@
 [data-fx="context-gauge"] button { justify-self: start; padding: 3px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 [data-fx="context-gauge"] small { opacity: .55; font-size: 8px; }
 @keyframes fx-ctx-warn { 50% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--fx-warn, #e8930c) 60%, transparent); } }
+
+/* agent-steps : les étapes d'un assistant */
+[data-fx="agent-steps"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="agent-steps"] ol { display: grid; gap: 3px; min-height: 30px; margin: 0; padding: 0; list-style: none; }
+[data-fx="agent-steps"] li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; align-items: center; padding: 4px 6px; border-radius: 8px; background: color-mix(in srgb, currentColor 6%, transparent); animation: fx-agent-in .3s var(--fx-ease-out); }
+[data-fx="agent-steps"] li i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-style: normal; }
+[data-fx="agent-steps"] li span { display: grid; }
+[data-fx="agent-steps"] li small { opacity: .7; }
+[data-fx="agent-steps"] .fx-run i { animation: fx-agent-spin 1s linear infinite; }
+[data-fx="agent-steps"] .fx-done { box-shadow: inset 3px 0 0 var(--fx-up, #2eaf63); }
+[data-fx="agent-steps"] .fx-wait { box-shadow: inset 3px 0 0 var(--fx-warn, #e8930c); background: color-mix(in srgb, var(--fx-warn, #e8930c) 12%, transparent); }
+[data-fx="agent-steps"] button { justify-self: start; padding: 4px 12px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="agent-steps"] button:disabled { opacity: .5; }
+[data-fx="agent-steps"] > small { opacity: .55; font-size: 8px; }
+@keyframes fx-agent-in { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes fx-agent-spin { to { transform: rotate(360deg); } }
