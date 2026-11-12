@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="snippet-copy"><pre>$ npm install ideotheque</pre></div>',
     '<div data-fx="snippet-copy"><pre>$ npm install ideotheque\n$ npx ideotheque init</pre></div>',
     { a11y: 'Bouton nommé, confirmation annoncée.' }),
+  E('terminal-session', 'Entrée',
+    'Une session de terminal se joue toute seule : chaque commande se tape, puis sa sortie s\'affiche.',
+    'L\'installation en trente secondes, comme si on y était.',
+    '- `data-fx-data` : JSON `[[commande, sortie], …]`',
+    'Pages d\'accueil d\'outils, documentations, présentations.',
+    'D\'y mettre des commandes dangereuses à copier sans réfléchir.',
+    '<div data-fx="terminal-session"></div>',
+    '<div data-fx="terminal-session"></div>',
+    { trigger: 'Rejouer', a11y: 'Image nommée avec l\'ensemble des commandes et sorties ; la frappe n\'est pas lue lettre à lettre.' }),
 ];

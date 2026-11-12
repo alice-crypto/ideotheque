@@ -21761,6 +21761,26 @@
       });
     }
   });
+
+  // Une session de terminal qui se joue toute seule
+  FX.register('terminal-session', {
+    entrance: true,
+    setup: function (el) {
+      el._fxS = JSON.parse(el.dataset.fxData || '[["npx creer-projet mon-site","✔ Projet créé dans ./mon-site"],["cd mon-site && npm run dev","Serveur prêt sur http://localhost:3000"]]');
+      el.innerHTML = '<div class="fx-tms-h"><i></i><i></i><i></i></div><pre aria-live="off"></pre>';
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Session de terminal : ' + el._fxS.map(function (s) { return s[0] + ', puis ' + s[1]; }).join(' ; '));
+    },
+    enter: function (el) {
+      var pre = el.querySelector('pre'), S = el._fxS, k = 0, run = (el._fxRun || 0) + 1; el._fxRun = run; pre.innerHTML = '';
+      var next = function () {
+        if (run !== el._fxRun || k >= S.length) { if (k >= S.length) pre.insertAdjacentHTML('beforeend', '<span class="fx-tms-p">$ </span><b class="fx-tms-c"></b>'); return; }
+        var s = S[k++], line = document.createElement('div'), i = 0; line.innerHTML = '<span class="fx-tms-p">$ </span><span></span><b class="fx-tms-c"></b>'; pre.appendChild(line);
+        var t = line.children[1];
+        (function type() { if (run !== el._fxRun) return; if (i < s[0].length) { t.textContent += s[0][i++]; setTimeout(type, U.reduced ? 0 : U.rand(25, 70)); } else { line.querySelector('.fx-tms-c').remove(); setTimeout(function () { var o = document.createElement('div'); o.className = 'fx-tms-o'; o.textContent = s[1]; pre.appendChild(o); setTimeout(next, 400); }, 300); } })();
+      };
+      next();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
