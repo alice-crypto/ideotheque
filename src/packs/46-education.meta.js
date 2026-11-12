@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="angle-gauge" data-fx-angle="60"></div>',
     '<div data-fx="angle-gauge" style="color:var(--ink)"></div>',
     { a11y: 'Curseur natif nommé, mesure et nature écrites.' }),
+  E('certificate-seal', 'Entrée',
+    'Un certificat se compose ligne à ligne, puis un sceau de cire vient s\'y apposer.',
+    'La fierté d\'une formation terminée.',
+    '- `data-fx-name`, `data-fx-course`, `data-fx-date`',
+    'Formations en ligne, ateliers, badges internes.',
+    'De le présenter comme un diplôme officiel s\'il n\'en est pas un.',
+    '<div data-fx="certificate-seal" data-fx-name="Alex Martin" data-fx-course="Typographie"></div>',
+    '<div data-fx="certificate-seal"></div>',
+    { trigger: 'Rejouer', a11y: 'Texte réel, le sceau est décoratif.' }),
 ];
