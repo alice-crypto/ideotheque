@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1219<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1220<!-- /total --> effets.
 
 ## Règles
 
@@ -789,6 +789,7 @@ La bibliothèque contient <!-- total -->1219<!-- /total --> effets.
 | `raci-matrix` | Micro-interaction | Une matrice des responsabilités se remplit au clic, et vérifie qu'il y a un seul responsable final par tâche |
 | `stakeholder-map` | Micro-interaction | Des parties prenantes se placent dans une carte influence × intérêt, et changent de quadrant au toucher |
 | `sticky-cluster` | Micro-interaction | Des post-it éparpillés se regroupent par thème d'un clic, puis se remélangent |
+| `priority-matrix` | Micro-interaction | Des tâches se classent en quatre quadrants selon qu'elles sont urgentes ou importantes, avec la consigne associée |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |

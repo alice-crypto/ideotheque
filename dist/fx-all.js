@@ -21051,6 +21051,18 @@
       el.innerHTML = '<svg viewBox="0 0 100 64" aria-hidden="true"><path d="' + d + '" class="fx-mlp-b"/><path d="' + d + '" class="fx-mlp-f" pathLength="1" style="--fx-p:' + (k - 1) / (n - 1) + '"/>' + P.map(function (p, i) { return '<g class="' + (i < k ? 'fx-done' : '') + '" style="--fx-i:' + i + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="3"/>' + (i < k ? '<path d="M' + p[0] + ' ' + p[1] + 'v-11l6 3l-6 3" class="fx-mlp-fl"/>' : '') + '<text x="' + p[0] + '" y="' + (p[1] + 10) + '">' + M[i] + '</text></g>'; }).join('') + '</svg><p>' + k + ' jalon' + (k > 1 ? 's' : '') + ' franchi' + (k > 1 ? 's' : '') + ' sur ' + n + ' · prochain : ' + (M[k] || 'mission terminée') + '</p>';
     }
   });
+
+  // Urgent ou important ? Classer ses tâches
+  FX.register('priority-matrix', {
+    setup: function (el) {
+      var T = (el.dataset.fxItems || 'Répondre au client mécontent:11|Préparer le séminaire:01|Trier les courriels:10|Ranger le bureau:00').split('|').map(function (r) { var p = r.split(':'); return { t: p[0], u: p[1][0] === '1', i: p[1][1] === '1' }; }), Q = { '11': 'Faire maintenant', '01': 'Planifier', '10': 'Déléguer', '00': 'Abandonner' };
+      el.innerHTML = '<div class="fx-prm">' + ['11', '01', '10', '00'].map(function (k) { return '<div data-k="' + k + '"><b>' + Q[k] + '</b></div>'; }).join('') + '</div><ul></ul>';
+      var ul = el.querySelector('ul');
+      var draw = function () { el.querySelectorAll('.fx-prm span').forEach(function (s) { s.remove(); }); T.forEach(function (x) { var s = document.createElement('span'); s.textContent = x.t; el.querySelector('[data-k="' + (+x.u) + (+x.i) + '"]').appendChild(s); }); };
+      T.forEach(function (x) { var li = U.make('li', '', ul); li.innerHTML = '<span>' + x.t + '</span><label><input type="checkbox"' + (x.u ? ' checked' : '') + '> urgent</label><label><input type="checkbox"' + (x.i ? ' checked' : '') + '> important</label>'; var I = li.querySelectorAll('input'); I[0].addEventListener('change', function () { x.u = I[0].checked; draw(); }); I[1].addEventListener('change', function () { x.i = I[1].checked; draw(); }); });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

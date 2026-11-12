@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="milestone-path" data-fx-done="3"></div>',
     '<div data-fx="milestone-path" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Avancement et prochain jalon écrits ; le dessin est un doublon visuel.' }),
+  E('priority-matrix', 'Micro-interaction',
+    'Des tâches se classent en quatre quadrants selon qu\'elles sont urgentes ou importantes, avec la consigne associée.',
+    'Savoir quoi faire maintenant, et quoi laisser tomber.',
+    '- `data-fx-items` : « tâche:urgent important » (ex. `10`) séparés par `|`',
+    'Coaching, gestion du temps, ateliers d\'équipe.',
+    'D\'y gérer une vraie liste de tâches : c\'est un outil de réflexion.',
+    '<div data-fx="priority-matrix" data-fx-items="Répondre au client:11|Trier les courriels:10"></div>',
+    '<div data-fx="priority-matrix" style="color:var(--ink)"></div>',
+    { a11y: 'Cases à cocher étiquetées pour chaque tâche ; quadrants titrés.' }),
 ];
