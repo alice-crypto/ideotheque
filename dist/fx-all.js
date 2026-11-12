@@ -20285,6 +20285,21 @@
       el.innerHTML = '<small>' + (el.dataset.fxDates || '18 · 19 · 20 juin') + '</small><b class="fx-lnp-t">' + (el.dataset.fxTitle || 'Festival du Port') + '</b>' + L.map(function (l, i) { return '<p style="--fx-i:' + i + ';--fx-s:' + (18 - i * 3.5) + 'px">' + l + '</p>'; }).join('') + '<small>Programmation fictive</small>';
     }
   });
+
+  // Scanner un bracelet à l'entrée
+  FX.register('wristband-scan', {
+    setup: function (el) {
+      var used = false;
+      el.innerHTML = '<div class="fx-wbs"><i class="fx-wbs-l"></i><span>' + (el.dataset.fxCode || 'PASS 3 JOURS · N° 00000') + '</span></div><button type="button">Scanner</button><p role="status"></p>';
+      var b = el.querySelector('button'), p = el.querySelector('p');
+      el._fxScan = function () {
+        el.classList.remove('fx-ok', 'fx-ko'); el.classList.add('fx-scan'); b.disabled = true; p.textContent = 'Lecture…';
+        setTimeout(function () { el.classList.remove('fx-scan'); el.classList.add(used ? 'fx-ko' : 'fx-ok'); p.textContent = used ? 'Déjà scanné à ' + used : 'Accès autorisé, bon festival !'; if (!used) used = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); b.disabled = false; b.textContent = 'Scanner à nouveau'; }, U.reduced ? 100 : 900);
+      };
+      b.addEventListener('click', el._fxScan);
+    },
+    trigger: function (el) { el._fxScan(); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

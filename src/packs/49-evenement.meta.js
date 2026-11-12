@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="lineup-poster" data-fx-items="Tête d\'affiche|Deuxième ligne"></div>',
     '<div data-fx="lineup-poster"></div>',
     { trigger: 'Rejouer', a11y: 'Noms en texte réel, ordre de lecture respecté.' }),
+  E('wristband-scan', 'État',
+    'Un trait laser balaie le bracelet ; le premier passage est validé, le second signalé comme déjà scanné.',
+    'Le bip libérateur à l\'entrée du festival.',
+    '- `data-fx-code` : texte imprimé sur le bracelet',
+    'Festivals, salons, parcs, contrôles d\'accès.',
+    'De servir de vrai contrôle : la validation doit se faire côté serveur.',
+    '<div data-fx="wristband-scan" data-fx-code="PASS 3 JOURS"></div>',
+    '<div data-fx="wristband-scan" style="color:var(--ink)"></div>',
+    { trigger: 'Scanner', a11y: 'Verdict en région `status`, écrit en toutes lettres et pas seulement en couleur.' }),
 ];

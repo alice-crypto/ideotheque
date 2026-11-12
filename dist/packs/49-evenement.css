@@ -91,3 +91,19 @@
 [data-fx="lineup-poster"] p { margin: 0; font: 900 var(--fx-s)/1.05 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .3em; opacity: 0; filter: blur(4px); transition: letter-spacing .7s var(--fx-ease-out) calc(var(--fx-i) * 180ms), opacity .5s calc(var(--fx-i) * 180ms), filter .5s calc(var(--fx-i) * 180ms); }
 .fx-in[data-fx="lineup-poster"] p { letter-spacing: .02em; opacity: 1; filter: none; }
 [data-fx="lineup-poster"] p:first-of-type { color: #ffd166; }
+
+/* wristband-scan : scanner un bracelet */
+[data-fx="wristband-scan"] { display: grid; gap: 6px; justify-items: center; width: min(100%, var(--fx-w, 215px)); font-size: 11px; }
+[data-fx="wristband-scan"] .fx-wbs { position: relative; display: grid; place-items: center; width: 100%; height: 40px; border-radius: 20px; background: repeating-linear-gradient(90deg, #ff6a3d 0 14px, #ffb347 14px 28px); color: #fff; font: 800 10px system-ui, sans-serif; letter-spacing: .08em; overflow: hidden; box-shadow: inset 0 0 0 3px #0002; transition: box-shadow .3s; }
+[data-fx="wristband-scan"] .fx-wbs span { padding: 2px 6px; border-radius: 4px; background: #0006; }
+[data-fx="wristband-scan"] .fx-wbs-l { position: absolute; top: 0; bottom: 0; left: -10%; width: 3px; background: #ff2a2a; box-shadow: 0 0 10px 3px #ff2a2a99; opacity: 0; }
+[data-fx="wristband-scan"].fx-scan .fx-wbs-l { opacity: 1; animation: fx-wristband-laser .45s linear 2 alternate; }
+[data-fx="wristband-scan"].fx-ok .fx-wbs { box-shadow: 0 0 0 4px var(--fx-up, #2eaf63); }
+[data-fx="wristband-scan"].fx-ko .fx-wbs { box-shadow: 0 0 0 4px var(--fx-down, #d0261c); animation: fx-wristband-ko .3s; }
+[data-fx="wristband-scan"] button { padding: 5px 14px; border: 0; border-radius: 99px; background: #1b1b24; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="wristband-scan"] button:disabled { opacity: .5; }
+[data-fx="wristband-scan"] p { margin: 0; min-height: 1.3em; font-weight: 700; }
+[data-fx="wristband-scan"].fx-ok p { color: var(--fx-up, #2eaf63); }
+[data-fx="wristband-scan"].fx-ko p { color: var(--fx-down, #d0261c); }
+@keyframes fx-wristband-laser { to { left: 105%; } }
+@keyframes fx-wristband-ko { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
