@@ -316,4 +316,13 @@
       draw();
     }
   });
+
+  // Les partenaires d'un événement, par niveau
+  FX.register('sponsor-tiers', {
+    entrance: true,
+    setup: function (el) {
+      var T = JSON.parse(el.dataset.fxData || '[["Partenaires or",["Marée Énergie","Port Numérique"]],["Partenaires argent",["Atelier Sel","Vélos du Quai","Ondes FM"]],["Soutiens",["Café Brume","Librairie Écume","Club Voile","Imprimerie Nord"]]]'), S = ['◆', '●', '▲', '■'], k = 0;
+      el.innerHTML = T.map(function (t, i) { return '<section class="fx-spt-' + i + '"><h4>' + t[0] + '</h4><div>' + t[1].map(function (n, j) { return '<span style="--fx-i:' + (k++) + '"><i aria-hidden="true">' + S[(i + j) % 4] + '</i>' + n + '</span>'; }).join('') + '</div></section>'; }).join('') + '<small>Partenaires fictifs</small>';
+    }
+  });
 })(window.FX);
