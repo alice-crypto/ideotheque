@@ -80,4 +80,16 @@
       el.innerHTML = '<div class="fx-rml"><span></span>' + Q.map(function (q, i) { return '<b class="' + (i === now ? 'fx-now' : '') + '">' + q + '</b>'; }).join('') + L.map(function (l) { return '<span>' + l[0] + '</span><div>' + l[1].map(function (x) { return '<i style="grid-column:' + (x[0] + 1) + ' / span ' + x[1] + ';--fx-i:' + (k++) + '">' + x[2] + '</i>'; }).join('') + '</div>'; }).join('') + '</div><small>Feuille de route fictive</small>';
     }
   });
+
+  // Une matrice des risques : probabilité × impact
+  FX.register('risk-matrix', {
+    entrance: true,
+    setup: function (el) {
+      var R = (el.dataset.fxItems || 'R1:Panne serveur:2:4|R2:Départ clé:3:3|R3:Retard fournisseur:4:2|R4:Fuite de données:1:5|R5:Hausse des coûts:4:4').split('|').map(function (r) { return r.split(':'); }), h = '';
+      for (var y = 5; y >= 1; y--) for (var x = 1; x <= 5; x++) { var s = x * y; h += '<i class="fx-rk' + (s >= 15 ? 3 : s >= 8 ? 2 : 1) + '"></i>'; }
+      el.innerHTML = '<div class="fx-rkm"><div class="fx-rkm-g">' + h + R.map(function (r, i) { return '<button type="button" style="--fx-x:' + r[2] + ';--fx-y:' + r[3] + ';--fx-i:' + i + '" aria-label="' + r[0] + ' ' + r[1] + ', probabilité ' + r[2] + ', impact ' + r[3] + '">' + r[0] + '</button>'; }).join('') + '</div><span class="fx-rkm-y">Impact</span><span class="fx-rkm-x">Probabilité</span></div><output aria-live="polite">Touchez un risque</output>';
+      var o = el.querySelector('output');
+      el.querySelectorAll('.fx-rkm-g button').forEach(function (b, i) { b.addEventListener('click', function () { var r = R[i], s = r[2] * r[3]; o.innerHTML = '<b>' + r[0] + '</b> ' + r[1] + ' · criticité ' + s + ' (' + (s >= 15 ? 'élevée' : s >= 8 ? 'moyenne' : 'faible') + ')'; }); });
+    }
+  });
 })(window.FX);
