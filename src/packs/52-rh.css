@@ -12,3 +12,17 @@
 [data-fx="job-offer"] ul { margin: 0; padding-left: 14px; animation: fx-job-open .3s var(--fx-ease-out); }
 [data-fx="job-offer"] a { padding: 5px 14px; border-radius: 99px; background: var(--fx-accent); color: #fff; font-weight: 800; text-decoration: none; }
 @keyframes fx-job-open { from { opacity: 0; transform: translateY(-4px); } }
+
+/* salary-band : une fourchette de salaire */
+[data-fx="salary-band"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="salary-band"] p { margin: 0; font-weight: 700; font-size: 12px; }
+[data-fx="salary-band"] .fx-slb { position: relative; height: 34px; margin-top: 16px; }
+[data-fx="salary-band"] .fx-slb::before { content: ''; position: absolute; left: 0; right: 0; top: 14px; height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 10%, transparent); }
+[data-fx="salary-band"] .fx-slb-r { position: absolute; top: 12px; height: 10px; left: calc(var(--fx-a) * 100%); width: 0; border-radius: 5px; background: color-mix(in srgb, var(--fx-up, #2eaf63) 55%, transparent); transition: width .6s var(--fx-ease-out); }
+.fx-in[data-fx="salary-band"] .fx-slb-r { width: calc((var(--fx-b) - var(--fx-a)) * 100%); }
+[data-fx="salary-band"] .fx-slb-m { position: absolute; top: 8px; left: calc(var(--fx-m) * 100%); width: 1px; height: 18px; border-left: 1.5px dashed currentColor; opacity: .5; }
+[data-fx="salary-band"] .fx-slb-v { position: absolute; top: 6px; left: calc(var(--fx-a) * 100%); width: 4px; height: 22px; margin-left: -2px; border-radius: 2px; background: var(--fx-accent); transition: left .9s var(--fx-ease-spring) .4s; }
+.fx-in[data-fx="salary-band"] .fx-slb-v { left: calc(var(--fx-v) * 100%); }
+[data-fx="salary-band"] .fx-slb-v span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding: 1px 5px; border-radius: 4px; background: var(--fx-accent); color: #fff; font-size: 10px; white-space: nowrap; }
+[data-fx="salary-band"] .fx-slb-l { display: flex; justify-content: space-between; padding: 0 calc((1 - var(--fx-b)) * 100%) 0 calc(var(--fx-a) * 100%); font-weight: 700; }
+[data-fx="salary-band"] small { opacity: .55; font-size: 9px; }
