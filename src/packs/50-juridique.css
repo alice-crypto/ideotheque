@@ -128,3 +128,18 @@
 [data-fx="exhibit-list"] small { opacity: .65; }
 @keyframes fx-exhibit-move { from { background: color-mix(in srgb, var(--fx-accent) 35%, transparent); transform: scale(1.03); } }
 @keyframes fx-exhibit-num { 30% { transform: scale(1.2); } }
+
+/* argument-balance : une balance d'arguments */
+[data-fx="argument-balance"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="argument-balance"] svg { width: 150px; justify-self: center; overflow: visible; }
+[data-fx="argument-balance"] svg path, [data-fx="argument-balance"] svg circle { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[data-fx="argument-balance"] .fx-agb-c { fill: color-mix(in srgb, var(--fx-accent) 25%, transparent); stroke-width: 1.5; }
+[data-fx="argument-balance"] svg circle { fill: currentColor; }
+[data-fx="argument-balance"] .fx-agb-b { transform-origin: 60px 14px; transition: transform .7s cubic-bezier(.3, 1.5, .5, 1); }
+[data-fx="argument-balance"] ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+[data-fx="argument-balance"] label { display: flex; gap: 4px; align-items: center; cursor: pointer; }
+[data-fx="argument-balance"] input { accent-color: var(--fx-accent); }
+[data-fx="argument-balance"] label span { padding: 0 4px; border-radius: 3px; font-size: 8px; font-weight: 800; text-transform: uppercase; color: #fff; }
+[data-fx="argument-balance"] .fx-agb-p { background: var(--fx-up, #2eaf63); }
+[data-fx="argument-balance"] .fx-agb-c { background: var(--fx-down, #d0261c); }
+[data-fx="argument-balance"] p { margin: 0; font-weight: 700; }
