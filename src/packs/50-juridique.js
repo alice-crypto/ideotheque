@@ -29,4 +29,22 @@
       upd();
     }
   });
+
+  // Calculer la date limite d'un délai
+  FX.register('deadline-calc', {
+    setup: function (el) {
+      var today = new Date().toISOString().slice(0, 10);
+      el.innerHTML = '<label>Point de départ <input type="date" value="' + today + '"></label><label>Délai <input type="number" min="1" max="365" value="' + U.num(el, 'fxDays', 14) + '"> jours</label><label><input type="checkbox"> Jours ouvrés seulement</label><div class="fx-ddc" aria-live="polite"></div><small>Calcul indicatif : jours fériés et règles particulières non pris en compte.</small>';
+      var I = el.querySelectorAll('input'), out = el.querySelector('.fx-ddc');
+      var run = function () {
+        var d = new Date(I[0].value + 'T12:00'), n = +I[1].value, wk = I[2].checked;
+        if (isNaN(d) || !n) { out.textContent = ''; return; }
+        if (wk) { while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n--; } } else d.setDate(d.getDate() + n);
+        out.innerHTML = 'Date limite : <b>' + d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</b>';
+        out.classList.remove('fx-go'); void out.offsetWidth; out.classList.add('fx-go');
+      };
+      I.forEach(function (x) { x.addEventListener('input', run); x.addEventListener('change', run); });
+      run();
+    }
+  });
 })(window.FX);
