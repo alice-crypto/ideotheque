@@ -75,4 +75,13 @@ module.exports = [
     '<figure data-fx="denoise-reveal"><img src="…" alt="…"></figure>',
     '<figure data-fx="denoise-reveal" style="margin:0"><img src="assets/wave.svg" alt="Des vagues au lever du jour"></figure>',
     { trigger: 'Rejouer', a11y: 'L\'image garde son texte alternatif ; le compteur d\'étapes n\'est pas annoncé.' }),
+  E('embedding-map', 'Présentation',
+    'Des mots se placent sur une carte selon leur proximité de sens ; un mot touché se relie à ses voisins.',
+    'Voir comment une machine « range » les idées.',
+    'Aucun réglage. Positions d\'exemple, en deux dimensions.',
+    'Vulgarisation de l\'IA, cours de linguistique, démonstrations.',
+    'De présenter cette carte comme le résultat d\'un vrai modèle.',
+    '<div data-fx="embedding-map"></div>',
+    '<div data-fx="embedding-map" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Mots en boutons, voisins écrits et annoncés.' }),
 ];

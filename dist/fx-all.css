@@ -14354,6 +14354,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="denoise-reveal"] .fx-dnr-n { position: absolute; inset: 0; width: 100%; height: 100%; opacity: calc(1 - var(--fx-p)); mix-blend-mode: overlay; pointer-events: none; }
 [data-fx="denoise-reveal"] output { position: absolute; left: 6px; bottom: 6px; padding: 1px 6px; border-radius: 4px; background: #000a; color: #fff; font: 9px ui-monospace, monospace; }
 
+/* embedding-map : une carte des sens */
+[data-fx="embedding-map"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 9px; }
+[data-fx="embedding-map"] .fx-emb { position: relative; height: 140px; border-radius: 8px; background: color-mix(in srgb, currentColor 5%, transparent); }
+[data-fx="embedding-map"] svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+[data-fx="embedding-map"] line { stroke: currentColor; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: fx-embed-line .4s forwards; }
+[data-fx="embedding-map"] .fx-emb button { position: absolute; transform: translate(-50%, -50%) scale(0); padding: 2px 6px; border: 0; border-radius: 99px; background: color-mix(in srgb, var(--fx-c) 30%, transparent); color: inherit; font: inherit; font-weight: 700; cursor: pointer; transition: transform .4s var(--fx-ease-spring) calc(var(--fx-i) * 60ms), background .2s; }
+.fx-in[data-fx="embedding-map"] .fx-emb button { transform: translate(-50%, -50%); }
+[data-fx="embedding-map"] .fx-emb .fx-on { background: var(--fx-c); color: #fff; }
+[data-fx="embedding-map"] p { margin: 0; font-size: 10px; }
+@keyframes fx-embed-line { to { stroke-dashoffset: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

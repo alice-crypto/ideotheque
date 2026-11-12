@@ -96,4 +96,15 @@
       U.tween(el, U.reduced ? 1 : 2200, function (p) { if (run !== el._fxRun) return; var k = Math.round(p * N); el.style.setProperty('--fx-p', p); o.textContent = k < N ? 'Étape ' + k + ' / ' + N : 'Terminé'; });
     }
   });
+
+  // Une carte où les mots proches par le sens se regroupent
+  FX.register('embedding-map', {
+    entrance: true,
+    setup: function (el) {
+      var W = [['chat', 20, 25, 0], ['chien', 28, 18, 0], ['lapin', 15, 35, 0], ['pomme', 70, 22, 1], ['poire', 78, 30, 1], ['cerise', 66, 34, 1], ['voiture', 50, 78, 2], ['vélo', 60, 72, 2], ['train', 42, 84, 2]], C = ['#ff6a3d', '#2eaf63', '#2d6fd2'];
+      el.innerHTML = '<div class="fx-emb"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>' + W.map(function (w, i) { return '<button type="button" style="left:' + w[1] + '%;top:' + w[2] + '%;--fx-c:' + C[w[3]] + ';--fx-i:' + i + '">' + w[0] + '</button>'; }).join('') + '</div><p aria-live="polite">Touchez un mot pour voir ses plus proches voisins · carte d\'exemple</p>';
+      var svg = el.querySelector('svg'), p = el.querySelector('p');
+      el.querySelectorAll('.fx-emb button').forEach(function (b, i) { b.addEventListener('click', function () { var d = W.map(function (w, j) { return [j, Math.hypot(w[1] - W[i][1], w[2] - W[i][2])]; }).filter(function (x) { return x[0] !== i; }).sort(function (a, c) { return a[1] - c[1]; }).slice(0, 2); svg.innerHTML = d.map(function (x) { return '<line x1="' + W[i][1] + '" y1="' + W[i][2] + '" x2="' + W[x[0]][1] + '" y2="' + W[x[0]][2] + '" pathLength="1"/>'; }).join(''); p.innerHTML = 'Voisins de <b>' + W[i][0] + '</b> : ' + d.map(function (x) { return W[x[0]][0]; }).join(', '); el.querySelectorAll('.fx-emb button').forEach(function (x, j) { x.classList.toggle('fx-on', j === i || d.some(function (y) { return y[0] === j; })); }); }); });
+    }
+  });
 })(window.FX);
