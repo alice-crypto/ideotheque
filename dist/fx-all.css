@@ -13775,6 +13775,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="http-status"] .fx-hts-q button { padding: 1px 6px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 4px; background: none; color: inherit; font: 9px ui-monospace, monospace; cursor: pointer; }
 @keyframes fx-http-drop { from { opacity: 0; transform: translateY(-6px); } }
 
+/* semver-bump : le versionnage sémantique */
+[data-fx="semver-bump"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="semver-bump"] .fx-smv { display: flex; justify-content: center; align-items: baseline; font: 900 34px ui-monospace, monospace; }
+[data-fx="semver-bump"] .fx-smv i { font-style: normal; opacity: .4; }
+[data-fx="semver-bump"] .fx-smv span { display: inline-block; }
+[data-fx="semver-bump"] .fx-smv .fx-ch { color: var(--fx-accent); animation: fx-semver-roll .4s var(--fx-ease-out); }
+[data-fx="semver-bump"] .fx-smv-b { display: grid; gap: 3px; }
+[data-fx="semver-bump"] .fx-smv-b button { display: flex; justify-content: space-between; gap: 6px; padding: 4px 8px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+[data-fx="semver-bump"] .fx-smv-b small { opacity: .65; }
+@keyframes fx-semver-roll { from { transform: translateY(60%); opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -21892,6 +21892,18 @@
       run();
     }
   });
+
+  // Quelle version suivante, selon le changement ?
+  FX.register('semver-bump', {
+    setup: function (el) {
+      var v = (el.dataset.fxVersion || '2.4.7').split('.').map(Number), T = [['Majeure', 'Changement qui casse la compatibilité'], ['Mineure', 'Nouvelle fonction compatible'], ['Correctif', 'Correction sans nouveauté']];
+      el.innerHTML = '<div class="fx-smv" aria-live="polite"></div><div class="fx-smv-b">' + T.map(function (t, i) { return '<button type="button" data-i="' + i + '"><b>' + t[0] + '</b><small>' + t[1] + '</small></button>'; }).join('') + '</div>';
+      var d = el.querySelector('.fx-smv');
+      var draw = function (ch) { d.innerHTML = v.map(function (n, i) { return '<span class="' + (ch !== undefined && i >= ch ? 'fx-ch' : '') + '">' + n + '</span>'; }).join('<i>.</i>'); };
+      el.querySelectorAll('.fx-smv-b button').forEach(function (b) { b.addEventListener('click', function () { var i = +b.dataset.i; v[i]++; for (var j = i + 1; j < 3; j++) v[j] = 0; draw(i); }); });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

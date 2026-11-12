@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="http-status" data-fx-code="404"></div>',
     '<div data-fx="http-status" style="color:var(--ink)"></div>',
     { a11y: 'Champ nommé, famille écrite en mots, résultat annoncé.' }),
+  E('semver-bump', 'Micro-interaction',
+    'Un numéro de version avance selon le type de changement, les niveaux inférieurs retombant à zéro.',
+    'Choisir le bon numéro sans hésiter.',
+    '- `data-fx-version` (2.4.7)',
+    'Documentations, tutoriels, guides de contribution.',
+    'De confondre version publique et numéro de build interne.',
+    '<div data-fx="semver-bump" data-fx-version="2.4.7"></div>',
+    '<div data-fx="semver-bump" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons décrits, version annoncée.' }),
 ];
