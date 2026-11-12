@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1154<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1155<!-- /total --> effets.
 
 ## Règles
 
@@ -1174,6 +1174,7 @@ La bibliothèque contient <!-- total -->1154<!-- /total --> effets.
 | `sensor-stream` | État | Un capteur envoie ses mesures en direct : la courbe défile, avec la dernière valeur, le minimum et le maximum |
 | `exhibit-dates` | État | Une exposition temporaire situe aujourd'hui entre ses dates et compte les jours restants |
 | `patron-goal` | État | Une campagne de mécénat remplit sa jauge vers l'objectif de restauration, donateurs comptés |
+| `doors-open` | État | Un panneau compte les heures, minutes et secondes avant l'ouverture des portes, puis s'illumine |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)

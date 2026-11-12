@@ -12044,6 +12044,21 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="pigment-cards"] .fx-pgc-b { transform: rotateY(180deg); background: var(--fx-c) !important; color: #fff; font-size: 10px; font-weight: 700; }
 @keyframes fx-pigment-in { from { opacity: 0; transform: translateY(8px); } }
 
+/* Pack 49 — Événements */
+
+/* doors-open : l'ouverture des portes */
+[data-fx="doors-open"] { display: grid; gap: 3px; justify-items: center; width: min(100%, var(--fx-w, 220px)); padding: 10px; border-radius: 10px; background: #14141c; color: #fff; box-sizing: border-box; font-size: 11px; }
+[data-fx="doors-open"] small { text-transform: uppercase; letter-spacing: .15em; opacity: .7; font-size: 9px; }
+[data-fx="doors-open"] .fx-dop { display: flex; align-items: center; gap: 3px; font: 800 30px/1 ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+[data-fx="doors-open"] .fx-dop span { padding: 4px 5px; border-radius: 5px; background: #262634; box-shadow: inset 0 -12px 0 #0003; }
+[data-fx="doors-open"] .fx-dop .fx-tk { animation: fx-doors-flip .35s var(--fx-ease-out); }
+[data-fx="doors-open"] .fx-dop i { font-style: normal; opacity: .5; }
+[data-fx="doors-open"] p { margin: 0; opacity: .7; }
+[data-fx="doors-open"].fx-open { background: linear-gradient(135deg, #ff6a3d, #ffb347); animation: fx-doors-open .6s var(--fx-ease-spring); }
+[data-fx="doors-open"].fx-open .fx-dop { font-size: 22px; }
+@keyframes fx-doors-flip { from { transform: rotateX(80deg); opacity: .3; } }
+@keyframes fx-doors-open { from { transform: scale(.9); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
