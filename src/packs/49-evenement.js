@@ -290,4 +290,16 @@
       run();
     }
   });
+
+  // Une pastille de direct, avec sa durée et son audience
+  FX.register('livestream-badge', {
+    setup: function (el) {
+      var t0 = Date.now() - U.num(el, 'fxElapsed', 1325) * 1000, v = U.num(el, 'fxViewers', 1240);
+      el.innerHTML = '<b><i aria-hidden="true"></i>En direct</b><span class="fx-lsb-t"></span><span class="fx-lsb-v"></span>';
+      var t = el.querySelector('.fx-lsb-t'), w = el.querySelector('.fx-lsb-v');
+      var draw = function () { var s = Math.floor((Date.now() - t0) / 1000), h = Math.floor(s / 3600); t.textContent = (h ? h + ':' : '') + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); if (!U.reduced) v = Math.max(0, Math.round(v + U.rand(-12, 14))); w.textContent = '👁 ' + v.toLocaleString('fr-FR'); w.setAttribute('aria-label', v + ' spectateurs (simulation)'); };
+      setInterval(draw, 1000);
+      draw();
+    }
+  });
 })(window.FX);
