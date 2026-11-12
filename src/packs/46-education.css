@@ -113,3 +113,15 @@
 [data-fx="times-table"] .fx-ttb .fx-line { background: color-mix(in srgb, var(--fx-accent) 30%, transparent); }
 [data-fx="times-table"] .fx-ttb .fx-hit { background: var(--fx-accent); color: #fff; font-weight: 900; transform: scale(1.25); z-index: 1; transition: transform .2s var(--fx-ease-spring); }
 [data-fx="times-table"] output { font: 800 13px system-ui, sans-serif; text-align: center; }
+
+/* element-tile : une case d'élément */
+[data-fx="element-tile"] { display: grid; justify-items: center; gap: 6px; font-size: 10px; perspective: 600px; }
+[data-fx="element-tile"] .fx-elt { position: relative; width: 104px; height: 112px; padding: 0; border: 0; background: none; color: #fff; transform-style: preserve-3d; transition: transform .55s var(--fx-ease-out); cursor: pointer; }
+[data-fx="element-tile"] .fx-elt.fx-turn { transform: rotateY(180deg); }
+[data-fx="element-tile"] .fx-elt > span { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 1px; padding: 8px; border-radius: 8px; background: var(--fx-c); backface-visibility: hidden; box-shadow: inset 0 0 0 3px #fff3; transition: background .4s; }
+[data-fx="element-tile"] .fx-elt-f b { font: 900 36px/1 system-ui, sans-serif; }
+[data-fx="element-tile"] .fx-elt-f > small:first-child { position: absolute; top: 6px; left: 8px; font-weight: 800; }
+[data-fx="element-tile"] .fx-elt-b { transform: rotateY(180deg); font: 600 12px/1.3 system-ui, sans-serif; }
+[data-fx="element-tile"] .fx-elt-n { display: flex; gap: 3px; }
+[data-fx="element-tile"] .fx-elt-n button { width: 28px; padding: 3px 0; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font: 700 11px system-ui, sans-serif; cursor: pointer; }
+[data-fx="element-tile"] .fx-elt-n [aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
