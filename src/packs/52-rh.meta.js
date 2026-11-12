@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="pulse-survey" data-fx-average="3.6"></div>',
     '<div data-fx="pulse-survey" style="color:var(--ink)"></div>',
     { a11y: 'Curseur natif nommé, humeur en mots, résultat annoncé.' }),
+  E('cv-scan', 'Présentation',
+    'Une ligne de lecture balaye un CV, et les rubriques s\'encadrent une à une, listées à côté.',
+    'Montrer ce que repère l\'outil, sans boîte noire.',
+    'Aucun réglage. Le CV est schématique.',
+    'Logiciels de recrutement, pages produit, démonstrations.',
+    'De suggérer un tri automatique sans relecture humaine des candidatures.',
+    '<div data-fx="cv-scan"></div>',
+    '<div data-fx="cv-scan" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Rubriques repérées listées en texte ; le CV schématique est décoratif.' }),
 ];

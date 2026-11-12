@@ -21257,6 +21257,15 @@
       upd();
     }
   });
+
+  // Un CV balayé rubrique par rubrique
+  FX.register('cv-scan', {
+    entrance: true,
+    setup: function (el) {
+      var S = [['Expérience', 3, '#2d6fd2'], ['Formation', 2, '#2eaf63'], ['Compétences', 2, '#e8930c']];
+      el.innerHTML = '<div class="fx-cvs"><i class="fx-cvs-l"></i><header><b></b><span></span></header>' + S.map(function (s, i) { return '<section style="--fx-c:' + s[2] + ';--fx-i:' + i + '"><em>' + s[0] + '</em>' + Array.from({ length: s[1] }, function () { return '<u></u>'; }).join('') + '</section>'; }).join('') + '</div><ul>' + S.map(function (s, i) { return '<li style="--fx-c:' + s[2] + ';--fx-i:' + i + '">' + s[0] + ' repérée</li>'; }).join('') + '</ul>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -13112,6 +13112,25 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="pulse-survey"] output { min-height: 1.3em; font-size: 10px; }
 @keyframes fx-pulse-face { 50% { transform: scale(1.3) rotate(8deg); } }
 
+/* cv-scan : un CV balayé */
+[data-fx="cv-scan"] { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: center; width: min(100%, var(--fx-w, 230px)); font-size: 9px; }
+[data-fx="cv-scan"] .fx-cvs { position: relative; display: grid; gap: 5px; padding: 8px; background: #fff; border-radius: 3px; box-shadow: 0 3px 10px #0003; overflow: hidden; }
+[data-fx="cv-scan"] header { display: grid; gap: 2px; }
+[data-fx="cv-scan"] header b { width: 60%; height: 6px; border-radius: 3px; background: #333; }
+[data-fx="cv-scan"] header span { width: 40%; height: 3px; border-radius: 2px; background: #bbb; }
+[data-fx="cv-scan"] section { display: grid; gap: 2px; padding: 3px; border-radius: 3px; outline: 1.5px solid transparent; transition: outline-color .3s calc(var(--fx-i) * .5s + .3s), background .3s calc(var(--fx-i) * .5s + .3s); }
+.fx-in[data-fx="cv-scan"] section { outline-color: var(--fx-c); background: color-mix(in srgb, var(--fx-c) 12%, transparent); }
+[data-fx="cv-scan"] section em { font: 700 6px system-ui, sans-serif; color: var(--fx-c); font-style: normal; text-transform: uppercase; }
+[data-fx="cv-scan"] section u { height: 3px; border-radius: 2px; background: #ccc; text-decoration: none; }
+[data-fx="cv-scan"] section u:nth-of-type(2) { width: 80%; }
+[data-fx="cv-scan"] .fx-cvs-l { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--fx-accent); box-shadow: 0 0 8px var(--fx-accent); opacity: 0; }
+.fx-in[data-fx="cv-scan"] .fx-cvs-l { animation: fx-cvscan-line 1.8s ease-in-out; }
+[data-fx="cv-scan"] ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+[data-fx="cv-scan"] li { padding-left: 14px; position: relative; opacity: 0; transition: opacity .3s calc(var(--fx-i) * .5s + .4s); }
+[data-fx="cv-scan"] li::before { content: '✓'; position: absolute; left: 0; color: var(--fx-c); font-weight: 900; }
+.fx-in[data-fx="cv-scan"] li { opacity: 1; }
+@keyframes fx-cvscan-line { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
