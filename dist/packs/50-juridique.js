@@ -290,4 +290,16 @@
       });
     }
   });
+
+  // Quelle version d'un article s'appliquait à telle date ?
+  FX.register('version-in-force', {
+    setup: function (el) {
+      var V = JSON.parse(el.dataset.fxData || '[[2015,"Le délai de réponse est de deux mois."],[2019,"Le délai de réponse est de un mois."],[2024,"Le délai de réponse est de un mois, prolongeable une fois."]]'), lo = V[0][0], hi = new Date().getFullYear();
+      el.innerHTML = '<input type="range" min="' + lo + '" max="' + hi + '" value="' + hi + '" aria-label="Année de consultation"><div class="fx-vif-t">' + V.map(function (v) { return '<span style="--fx-x:' + (v[0] - lo) / (hi - lo) + '">' + v[0] + '</span>'; }).join('') + '</div><blockquote aria-live="polite"></blockquote><small>Texte fictif</small>';
+      var r = el.querySelector('input'), q = el.querySelector('blockquote'), cur = -1;
+      var run = function () { var y = +r.value, k = 0; V.forEach(function (v, i) { if (v[0] <= y) k = i; }); if (k !== cur) { cur = k; q.innerHTML = '<b>Version du ' + V[k][0] + (k === V.length - 1 ? ' (en vigueur)' : ' au ' + (V[k + 1][0] - 1)) + '</b><p>' + V[k][1] + '</p>'; q.classList.remove('fx-go'); void q.offsetWidth; q.classList.add('fx-go'); } };
+      r.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);

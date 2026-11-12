@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="dispute-options"></div>',
     '<div data-fx="dispute-options" style="color:var(--ink)"></div>',
     { a11y: 'Onglets `aria-selected`, niveaux écrits en mots.' }),
+  E('version-in-force', 'Navigation',
+    'Un curseur d\'années retrouve la version d\'un article en vigueur à la date choisie.',
+    'Voyager dans l\'histoire d\'un texte, sans se tromper de version.',
+    '- `data-fx-data` : JSON `[[année d\'entrée en vigueur, texte], …]`',
+    'Bases juridiques, règlements internes, conditions générales versionnées.',
+    'Une précision à l\'année seulement si les changements datent au jour près.',
+    '<div data-fx="version-in-force"></div>',
+    '<div data-fx="version-in-force" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur natif nommé, version annoncée avec ses dates.' }),
 ];

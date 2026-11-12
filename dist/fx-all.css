@@ -12619,6 +12619,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="dispute-options"] small { opacity: .55; font-size: 9px; }
 @keyframes fx-dispute-fill { from { background-size: 0 100%, auto; } }
 
+/* version-in-force : la version applicable */
+[data-fx="version-in-force"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="version-in-force"] input { width: 100%; margin: 0; accent-color: var(--fx-accent); }
+[data-fx="version-in-force"] .fx-vif-t { position: relative; height: 12px; margin: 0 8px; }
+[data-fx="version-in-force"] .fx-vif-t span { position: absolute; left: calc(var(--fx-x) * 100%); transform: translateX(-50%); opacity: .7; }
+[data-fx="version-in-force"] blockquote { margin: 0; padding: 7px 9px; border-left: 3px solid var(--fx-accent); background: color-mix(in srgb, currentColor 6%, transparent); }
+[data-fx="version-in-force"] blockquote.fx-go { animation: fx-inforce-slide .35s var(--fx-ease-out); }
+[data-fx="version-in-force"] blockquote p { margin: 3px 0 0; font: 12px/1.4 Georgia, serif; }
+[data-fx="version-in-force"] small { opacity: .55; font-size: 9px; }
+@keyframes fx-inforce-slide { from { opacity: 0; transform: translateY(-6px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
