@@ -21490,6 +21490,18 @@
       el.innerHTML = '<div class="fx-trc"><i></i></div><p>' + (d <= 0 ? 'Votre essai est terminé.' : 'Plus que <b>' + d + ' jour' + (d > 1 ? 's' : '') + '</b> d\'essai gratuit') + '</p><a href="#">Choisir une offre</a><small>Aucun prélèvement automatique à la fin de l\'essai.</small>';
     }
   });
+
+  // Les premiers pas dans un produit, cochés un à un
+  FX.register('setup-checklist', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Créer son espace:1|Inviter un collègue:0|Importer ses données:0|Activer les notifications:0').split('|').map(function (r) { var p = r.split(':'); return [p[0], p[1] === '1']; });
+      el.innerHTML = '<div class="fx-scl"><b>Bien démarrer</b><span></span></div><div class="fx-scl-b"><i></i></div><ul></ul>';
+      var ul = el.querySelector('ul'), sp = el.querySelector('.fx-scl span');
+      var draw = function () { var n = S.filter(function (s) { return s[1]; }).length; el.style.setProperty('--fx-q', n / S.length); sp.textContent = n === S.length ? '🎉 Terminé !' : n + ' / ' + S.length; el.classList.toggle('fx-done', n === S.length); };
+      S.forEach(function (s) { var li = U.make('li', '', ul); li.innerHTML = '<label><input type="checkbox"' + (s[1] ? ' checked' : '') + '><span>' + s[0] + '</span></label>'; li.querySelector('input').addEventListener('change', function (e) { s[1] = e.target.checked; draw(); }); });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

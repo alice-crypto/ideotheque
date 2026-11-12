@@ -13394,6 +13394,21 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="trial-countdown"] a { justify-self: start; padding: 4px 12px; border-radius: 99px; background: var(--fx-accent); color: #fff; font-weight: 700; text-decoration: none; }
 [data-fx="trial-countdown"] small { opacity: .6; font-size: 9px; }
 
+/* setup-checklist : bien démarrer */
+[data-fx="setup-checklist"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 215px)); font-size: 10px; }
+[data-fx="setup-checklist"] .fx-scl { display: flex; justify-content: space-between; font-size: 12px; }
+[data-fx="setup-checklist"] .fx-scl span { font-weight: 700; color: var(--fx-accent); }
+[data-fx="setup-checklist"].fx-done .fx-scl span { animation: fx-setup-done .5s var(--fx-ease-spring); }
+[data-fx="setup-checklist"] .fx-scl-b { height: 5px; border-radius: 3px; background: color-mix(in srgb, currentColor 12%, transparent); }
+[data-fx="setup-checklist"] .fx-scl-b i { display: block; height: 100%; width: calc(var(--fx-q) * 100%); border-radius: inherit; background: var(--fx-accent); transition: width .4s var(--fx-ease-out); }
+[data-fx="setup-checklist"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="setup-checklist"] label { display: flex; gap: 7px; align-items: center; padding: 4px 6px; border-radius: 6px; background: color-mix(in srgb, currentColor 5%, transparent); cursor: pointer; }
+[data-fx="setup-checklist"] input { appearance: none; flex: none; width: 15px; height: 15px; margin: 0; border: 1.5px solid currentColor; border-radius: 50%; cursor: pointer; transition: background .2s; }
+[data-fx="setup-checklist"] input:checked { border-color: var(--fx-up, #2eaf63); background: var(--fx-up, #2eaf63) radial-gradient(circle, #fff 0 2px, transparent 2.5px); }
+[data-fx="setup-checklist"] input:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 2px; }
+[data-fx="setup-checklist"] input:checked + span { opacity: .55; text-decoration: line-through; }
+@keyframes fx-setup-done { 50% { transform: scale(1.25); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

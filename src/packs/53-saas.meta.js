@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="trial-countdown" data-fx-days="4"></div>',
     '<div data-fx="trial-countdown" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Jours restants écrits, engagement de non-prélèvement visible.' }),
+  E('setup-checklist', 'État',
+    'Les premiers pas d\'un produit se cochent un à un ; la barre avance et la fin se fête.',
+    'Être guidé sans être pris par la main.',
+    '- `data-fx-items` : « étape:0 ou 1 » séparés par `|`',
+    'Logiciels en ligne, applications, espaces membres.',
+    'D\'empêcher d\'utiliser le produit tant que la liste n\'est pas finie.',
+    '<div data-fx="setup-checklist" data-fx-items="Créer son espace:1|Inviter un collègue:0"></div>',
+    '<div data-fx="setup-checklist" style="color:var(--ink)"></div>',
+    { a11y: 'Vraies cases à cocher étiquetées, avancement écrit.' }),
 ];
