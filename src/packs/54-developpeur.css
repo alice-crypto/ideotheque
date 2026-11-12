@@ -209,3 +209,15 @@
 [data-fx="timestamp-convert"] code { font: 10px ui-monospace, monospace; }
 [data-fx="timestamp-convert"] p span { color: var(--fx-accent); font-weight: 700; }
 [data-fx="timestamp-convert"] button { justify-self: start; padding: 3px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+
+/* uuid-gen : des identifiants uniques */
+[data-fx="uuid-gen"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="uuid-gen"] ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+[data-fx="uuid-gen"] li { display: flex; gap: 4px; align-items: center; padding: 3px 5px; border-radius: 5px; background: #14141c; color: #9fe8c3; animation: fx-uuid-roll .4s var(--fx-ease-out) calc(var(--fx-i) * 90ms) backwards; }
+[data-fx="uuid-gen"] code { flex: 1; font: 9px ui-monospace, monospace; overflow: hidden; text-overflow: ellipsis; }
+[data-fx="uuid-gen"] li button { padding: 0 4px; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
+[data-fx="uuid-gen"] > div { display: flex; gap: 6px; align-items: center; }
+[data-fx="uuid-gen"] .fx-uid-g { padding: 4px 12px; border: 0; border-radius: 6px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="uuid-gen"] input { width: 34px; padding: 2px; font: inherit; }
+[data-fx="uuid-gen"] small { opacity: .7; min-height: 1.2em; }
+@keyframes fx-uuid-roll { from { opacity: 0; transform: translateY(-8px); filter: blur(2px); } }
