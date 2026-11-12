@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="json-tree" data-fx-data=\'{"ville":"Nantes"}\'></div>',
     '<div data-fx="json-tree"></div>',
     { a11y: '`details` natifs, dépliables au clavier ; la valeur reste lisible sans couleur.' }),
+  E('regex-tester', 'Micro-interaction',
+    'Une expression régulière s\'applique en direct au texte de test, ses correspondances surlignées.',
+    'Mettre au point une expression sans aller-retour.',
+    '- `data-fx-pattern`, `data-fx-text`',
+    'Documentations, outils développeurs, cours de programmation.',
+    'Des expressions catastrophiques sur de longs textes : le nombre de correspondances est limité.',
+    '<div data-fx="regex-tester" data-fx-pattern="\\d+"></div>',
+    '<div data-fx="regex-tester" style="color:var(--ink)"></div>',
+    { a11y: 'Champs nommés, résultat et erreurs annoncés.' }),
 ];
