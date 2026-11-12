@@ -166,3 +166,15 @@
 [data-fx="faq-filter"] mark { padding: 0 1px; border-radius: 2px; background: #ffe066; color: #222; }
 [data-fx="faq-filter"] > p { margin: 0; opacity: .65; font-size: 9px; }
 @keyframes fx-faq-in { from { opacity: 0; transform: translateY(-3px); } }
+
+/* signature-status : le suivi des signatures */
+[data-fx="signature-status"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="signature-status"] .fx-sgs { height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 12%, transparent); }
+[data-fx="signature-status"] .fx-sgs i { display: block; height: 100%; width: calc(var(--fx-q) * 100%); border-radius: inherit; background: var(--fx-up, #2eaf63); transition: width .5s var(--fx-ease-out); }
+[data-fx="signature-status"] ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-fx="signature-status"] li { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center; padding: 4px 6px; border-radius: 6px; background: color-mix(in srgb, currentColor 6%, transparent); animation: fx-signstat-in .35s var(--fx-ease-out); }
+[data-fx="signature-status"] .fx-ok span { color: var(--fx-up, #2eaf63); font-weight: 700; }
+[data-fx="signature-status"] .fx-wait span { opacity: .75; }
+[data-fx="signature-status"] li button { padding: 2px 7px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="signature-status"] p { margin: 0; font-weight: 700; }
+@keyframes fx-signstat-in { from { opacity: .3; } }
