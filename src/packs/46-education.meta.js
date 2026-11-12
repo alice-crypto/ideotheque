@@ -147,4 +147,13 @@ module.exports = [
     '<div data-fx="match-pairs" data-fx-items="Delta:Embouchure en éventail|Méandre:Courbe"></div>',
     '<div data-fx="match-pairs" style="color:var(--ink)"></div>',
     { a11y: 'Vrais boutons, sélection `aria-pressed`, résultat annoncé ; une paire trouvée garde une coche implicite (bouton désactivé).' }),
+  E('letter-sound', 'Micro-interaction',
+    'Un abécédaire coloré dit chaque lettre avec un mot exemple quand on la touche.',
+    'Les premières lettres, en jouant.',
+    'Aucun réglage. Les mots exemples sont en français.',
+    'Écoles maternelles, applis d\'éveil, FLE.',
+    'De compter sur la voix seule : la voix dépend de l\'appareil, le mot reste écrit.',
+    '<div data-fx="letter-sound"></div>',
+    '<div data-fx="letter-sound" style="color:var(--ink)"></div>',
+    { a11y: 'Chaque lettre est un bouton nommé avec son mot, réponse écrite et annoncée.' }),
 ];

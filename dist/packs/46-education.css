@@ -200,3 +200,13 @@
 [data-fx="match-pairs"] output { font-weight: 700; }
 @keyframes fx-match-ok { 50% { transform: scale(1.05); } }
 @keyframes fx-match-ko { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* letter-sound : un abécédaire qui parle */
+[data-fx="letter-sound"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 12px; }
+[data-fx="letter-sound"] .fx-lts { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+[data-fx="letter-sound"] .fx-lts button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 6px; background: hsl(var(--fx-h) 70% 55%); color: #fff; font: 900 15px system-ui, sans-serif; text-shadow: 0 1px 0 #0003; cursor: pointer; }
+[data-fx="letter-sound"] .fx-lts .fx-go { animation: fx-letter-jump .5s var(--fx-ease-spring); }
+[data-fx="letter-sound"] output { min-height: 1.5em; text-align: center; }
+[data-fx="letter-sound"] output b { font-size: 20px; color: var(--fx-accent); }
+[data-fx="letter-sound"] output span { font: italic 15px Georgia, serif; }
+@keyframes fx-letter-jump { 40% { transform: translateY(-8px) scale(1.15); } }

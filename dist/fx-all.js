@@ -19333,6 +19333,25 @@
       });
     }
   });
+
+  // Un abécédaire qui parle
+  FX.register('letter-sound', {
+    setup: function (el) {
+      var W = 'arbre bateau chat dauphin étoile fleur girafe hibou île jardin kiwi lune maison nuage orange pomme quille robot soleil tortue usine vélo wagon xylophone yaourt zèbre'.split(' '), g = U.make('div', 'fx-lts', el), o = U.make('output', '', el), ok = !!window.speechSynthesis;
+      o.setAttribute('aria-live', 'polite');
+      o.textContent = 'Touchez une lettre';
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function (L, i) {
+        var b = U.make('button', '', g);
+        b.type = 'button'; b.textContent = L; b.style.setProperty('--fx-h', i * 14);
+        b.setAttribute('aria-label', L + ' comme ' + W[i]);
+        b.addEventListener('click', function () {
+          b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go');
+          o.innerHTML = '<b>' + L + '</b> comme <span>' + W[i] + '</span>';
+          if (ok) { var u = new SpeechSynthesisUtterance(L + ', comme ' + W[i]); u.lang = 'fr-FR'; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+        });
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
