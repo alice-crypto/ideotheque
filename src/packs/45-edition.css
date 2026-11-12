@@ -175,3 +175,12 @@
 [data-fx="library-due"] p { margin: 0; }
 [data-fx="library-due"] button { justify-self: start; padding: 4px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 [data-fx="library-due"] button:disabled { opacity: .4; cursor: default; }
+
+/* bookmark-ribbon : un signet */
+[data-fx="bookmark-ribbon"] { position: relative; display: grid; gap: 4px; width: min(100%, var(--fx-w, 200px)); padding: 14px 40px 10px 14px; background: #fbf7ec; color: #2a2620; box-shadow: 0 3px 10px #0003; box-sizing: border-box; font: 12px/1.5 Georgia, serif; }
+[data-fx="bookmark-ribbon"] p { margin: 0; }
+[data-fx="bookmark-ribbon"] small { font: 10px system-ui, sans-serif; opacity: .65; }
+[data-fx="bookmark-ribbon"] .fx-bkr { position: absolute; top: 0; right: 14px; width: 18px; height: 18px; padding: 0; border: 0; background: var(--fx-accent); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); cursor: pointer; transition: height .5s var(--fx-ease-spring); }
+[data-fx="bookmark-ribbon"] .fx-bkr:hover { height: 24px; }
+[data-fx="bookmark-ribbon"] .fx-bkr[aria-pressed="true"] { height: 56px; }
+[data-fx="bookmark-ribbon"] .fx-bkr:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
