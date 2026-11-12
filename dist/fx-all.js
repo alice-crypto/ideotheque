@@ -19601,6 +19601,20 @@
       el.innerHTML = '<div class="fx-rgt">' + T.map(function (t, i) { var done = Math.max(0, Math.min(1, (now - t[1]) / t[2])); return '<span>' + t[0] + '</span><div><i style="--fx-s:' + t[1] + ';--fx-l:' + t[2] + ';--fx-d:' + done + ';--fx-i:' + i + '" title="Mois ' + (+t[1] + 1) + ' à ' + (+t[1] + +t[2]) + '"></i></div>'; }).join('') + '<b style="--fx-n:' + now + '" aria-hidden="true"></b></div><small>Mois ' + (now + 1) + ' sur ' + M + ' · calendrier fictif</small>';
     }
   });
+
+  // La démarche scientifique en trois étapes
+  FX.register('hypothesis-card', {
+    setup: function (el) {
+      var S = JSON.parse(el.dataset.fxData || '[["Hypothèse","Les dunes plantées d\'oyats reculent moins vite."],["Méthode","Comparer 6 dunes plantées et 6 nues pendant 3 hivers."],["Résultat","Recul moyen : 1,2 m contre 3,5 m. Hypothèse soutenue (données fictives)."]]'), k = 0;
+      el.innerHTML = '<div class="fx-hyc-n" role="tablist">' + S.map(function (s, i) { return '<button type="button" role="tab" aria-selected="' + !i + '"><b>' + (i + 1) + '</b>' + s[0] + '</button>'; }).join('') + '</div><div class="fx-hyc-c" role="tabpanel" aria-live="polite"><p></p></div>';
+      var T = el.querySelectorAll('[role=tab]'), p = el.querySelector('.fx-hyc-c p');
+      var go = function (i, dir) { k = i; T.forEach(function (t, j) { t.setAttribute('aria-selected', j === k); t.classList.toggle('fx-past', j < k); }); p.textContent = S[k][1]; p.style.setProperty('--fx-dir', dir || 1); p.classList.remove('fx-go'); void p.offsetWidth; p.classList.add('fx-go'); el.dataset.fxStep = k; };
+      T.forEach(function (t, i) { t.addEventListener('click', function () { go(i, i >= k ? 1 : -1); }); });
+      el._fxNext = function () { go((k + 1) % S.length, 1); };
+      go(0);
+    },
+    trigger: function (el) { el._fxNext(); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

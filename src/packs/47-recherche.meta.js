@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="research-gantt" data-fx-items="Terrain:2:5|Analyse:6:4"></div>',
     '<div data-fx="research-gantt" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Tâches écrites, période dans l\'info-bulle, mois en cours écrit sous le graphique.' }),
+  E('hypothesis-card', 'Présentation',
+    'Une carte suit la démarche scientifique : hypothèse, méthode, puis résultat.',
+    'La science expliquée comme une enquête.',
+    '- `data-fx-data` : JSON `[[étape, texte], …]`',
+    'Vulgarisation, musées, cours de sciences, rapports grand public.',
+    'Un résultat présenté comme une preuve définitive : dites « soutenue », pas « prouvée ».',
+    '<div data-fx="hypothesis-card"></div>',
+    '<div data-fx="hypothesis-card" style="color:var(--ink)"></div>',
+    { trigger: 'Étape suivante', a11y: 'Onglets `aria-selected`, texte annoncé.' }),
 ];
