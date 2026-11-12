@@ -14,4 +14,15 @@
       run();
     }
   });
+
+  // Comparer les offres, fonction par fonction
+  FX.register('plan-compare', {
+    setup: function (el) {
+      var P = ['Solo', 'Équipe', 'Entreprise'], F = (el.dataset.fxItems || 'Projets illimités:011|Partage d\'écran:111|Historique 1 an:011|Connexion unique (SSO):001|Support prioritaire:001').split('|').map(function (r) { var p = r.split(':'); return [p[0], p[1]]; });
+      el.innerHTML = '<table><thead><tr><th></th>' + P.map(function (p, i) { return '<th><button type="button" data-c="' + i + '">' + p + '</button></th>'; }).join('') + '</tr></thead><tbody>' + F.map(function (f) { return '<tr><th>' + f[0] + '</th>' + f[1].split('').map(function (v, i) { return '<td data-c="' + i + '">' + (v === '1' ? '<span aria-label="inclus">✓</span>' : '<span aria-label="non inclus">–</span>') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+      var pick = function (c) { el.querySelectorAll('[data-c]').forEach(function (x) { x.classList.toggle('fx-on', x.dataset.c === c); }); el.querySelectorAll('thead button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.c === c); }); };
+      el.querySelectorAll('thead button').forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.c); }); b.addEventListener('mouseenter', function () { pick(b.dataset.c); }); });
+      pick('1');
+    }
+  });
 })(window.FX);
