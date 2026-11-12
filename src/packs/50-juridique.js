@@ -94,4 +94,16 @@
       el.querySelectorAll('li button').forEach(function (b) { b.addEventListener('click', function () { var p = b.nextElementSibling, o = p.hidden; p.hidden = !o; b.setAttribute('aria-expanded', o); }); });
     }
   });
+
+  // Forfait ou taux horaire : lequel revient le moins cher ?
+  FX.register('fee-compare', {
+    setup: function (el) {
+      var F = U.num(el, 'fxFlat', 1200), H = U.num(el, 'fxHourly', 180), f = function (v) { return Math.round(v).toLocaleString('fr-FR') + ' €'; };
+      el.innerHTML = '<label>Heures estimées <input type="range" min="1" max="15" value="6"> <b></b></label><div class="fx-fcp"><div><span>Forfait</span><i></i><strong></strong></div><div><span>Horaire</span><i></i><strong></strong></div></div><p aria-live="polite"></p><small>Tarifs fictifs, hors taxes</small>';
+      var r = el.querySelector('input'), lb = el.querySelector('label b'), D = el.querySelectorAll('.fx-fcp > div'), p = el.querySelector('p');
+      var run = function () { var h = +r.value, a = F, b = H * h, m = Math.max(a, b, 1); lb.textContent = h + ' h'; [a, b].forEach(function (v, i) { D[i].style.setProperty('--fx-q', v / m); D[i].querySelector('strong').textContent = f(v); D[i].classList.toggle('fx-best', v === Math.min(a, b)); }); p.textContent = a === b ? 'Les deux formules se valent.' : (a < b ? 'Le forfait' : 'Le taux horaire') + ' revient moins cher, de ' + f(Math.abs(a - b)) + '.'; };
+      r.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);
