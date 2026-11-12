@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="benefits-flip"></div>',
     '<div data-fx="benefits-flip" style="color:var(--ink)"></div>',
     { a11y: 'Cartes en boutons nommés selon la face visible.' }),
+  E('shift-swap', 'Micro-interaction',
+    'On propose d\'échanger son créneau avec celui d\'un collègue ; une fois accepté, les deux créneaux se croisent.',
+    'Arranger son planning entre collègues, sans passer par trois personnes.',
+    'Aucun réglage. Créneaux décrits dans le code.',
+    'Commerce, soins, restauration, associations, plannings d\'astreinte.',
+    'De valider un échange qui enfreint les règles de repos : le contrôle doit se faire côté serveur.',
+    '<div data-fx="shift-swap"></div>',
+    '<div data-fx="shift-swap" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, bouton désactivé tant que rien n\'est choisi, état annoncé.' }),
 ];

@@ -21275,6 +21275,17 @@
       el.querySelectorAll('.fx-bnf').forEach(function (c, i) { c.addEventListener('click', function () { var t = c.classList.toggle('fx-turn'); c.setAttribute('aria-label', t ? B[i][1] + ' : ' + B[i][2] : B[i][1] + '. Retourner pour le détail'); }); });
     }
   });
+
+  // Échanger son créneau avec un collègue
+  FX.register('shift-swap', {
+    setup: function (el) {
+      var A = ['Vous', 'Samedi 9 h – 13 h'], B = [['Noé', 'Dimanche 9 h – 13 h'], ['Lou', 'Samedi 14 h – 18 h'], ['Sami', 'Lundi 18 h – 22 h']];
+      el.innerHTML = '<div class="fx-shs"><div class="fx-shs-a"><small>' + A[0] + '</small><b>' + A[1] + '</b></div><i aria-hidden="true">⇄</i><div class="fx-shs-b"><small></small><b>Choisissez…</b></div></div><div class="fx-shs-l" role="radiogroup" aria-label="Créneau à prendre"></div><button type="button" disabled>Proposer l\'échange</button><p aria-live="polite"></p>';
+      var bb = el.querySelector('.fx-shs-b'), g = el.querySelector('.fx-shs-l'), go = el.querySelector('button'), p = el.querySelector('p'), cur;
+      B.forEach(function (x) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'radio'); b.innerHTML = '<b>' + x[0] + '</b> ' + x[1]; b.addEventListener('click', function () { cur = x; g.querySelectorAll('button').forEach(function (y) { y.setAttribute('aria-checked', y === b); }); bb.querySelector('small').textContent = x[0]; bb.querySelector('b').textContent = x[1]; go.disabled = false; el.classList.remove('fx-done'); p.textContent = ''; }); });
+      go.addEventListener('click', function () { go.disabled = true; p.textContent = 'Demande envoyée à ' + cur[0] + '…'; setTimeout(function () { el.classList.add('fx-done'); var t = A[1]; A[1] = cur[1]; cur[1] = t; el.querySelector('.fx-shs-a b').textContent = A[1]; bb.querySelector('b').textContent = cur[1]; p.textContent = '✓ ' + cur[0] + ' a accepté (simulation). Planning mis à jour.'; }, U.reduced ? 100 : 1200); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

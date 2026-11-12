@@ -13141,6 +13141,25 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="benefits-flip"] small { grid-column: 1 / -1; opacity: .55; font-size: 9px; }
 @keyframes fx-benefit-in { from { opacity: 0; transform: translateY(8px); } }
 
+/* shift-swap : échanger un créneau */
+[data-fx="shift-swap"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="shift-swap"] .fx-shs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 5px; align-items: center; }
+[data-fx="shift-swap"] .fx-shs > div { display: grid; padding: 6px; border-radius: 8px; background: color-mix(in srgb, currentColor 7%, transparent); min-height: 34px; }
+[data-fx="shift-swap"] .fx-shs-a { border-left: 3px solid var(--fx-accent); }
+[data-fx="shift-swap"] .fx-shs-b { border-left: 3px solid var(--fx-accent-2, #2d6fd2); }
+[data-fx="shift-swap"] .fx-shs i { font-style: normal; font-size: 16px; transition: transform .6s var(--fx-ease-out); }
+[data-fx="shift-swap"].fx-done .fx-shs i { transform: rotate(360deg); color: var(--fx-up, #2eaf63); }
+[data-fx="shift-swap"].fx-done .fx-shs-a { animation: fx-swap-l .6s var(--fx-ease-out); }
+[data-fx="shift-swap"].fx-done .fx-shs-b { animation: fx-swap-r .6s var(--fx-ease-out); }
+[data-fx="shift-swap"] .fx-shs-l { display: grid; gap: 2px; }
+[data-fx="shift-swap"] .fx-shs-l button { padding: 3px 6px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 5px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+[data-fx="shift-swap"] [aria-checked="true"] { border-color: var(--fx-accent-2, #2d6fd2); background: color-mix(in srgb, var(--fx-accent-2, #2d6fd2) 18%, transparent); }
+[data-fx="shift-swap"] > button { padding: 5px; border: 0; border-radius: 6px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="shift-swap"] > button:disabled { opacity: .45; cursor: default; }
+[data-fx="shift-swap"] p { margin: 0; min-height: 1.2em; }
+@keyframes fx-swap-l { 50% { transform: translateX(30px) scale(.9); } }
+@keyframes fx-swap-r { 50% { transform: translateX(-30px) scale(.9); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
