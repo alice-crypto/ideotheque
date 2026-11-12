@@ -127,4 +127,17 @@
       R.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { R.hidden = true; o.textContent = 'Merci : « ' + b.textContent.toLowerCase() + ' » est noté.'; el.dispatchEvent(new CustomEvent('fx:feedback', { bubbles: true, detail: b.textContent })); }); });
     }
   });
+
+  // Plusieurs versions d'une réponse, à feuilleter
+  FX.register('answer-versions', {
+    setup: function (el) {
+      var V = (el.dataset.fxItems || 'Arrosez le basilic dès que la terre est sèche en surface.|Le basilic aime une terre légèrement humide : arrosez peu, mais souvent.|Un arrosage par jour en été, deux par semaine le reste de l\'année, suffit généralement.').split('|'), k = V.length - 1;
+      el.innerHTML = '<p aria-live="polite"></p><div class="fx-avr"><button type="button" aria-label="Version précédente">‹</button><span></span><button type="button" aria-label="Version suivante">›</button><button type="button" class="fx-avr-r">↻ Nouvelle version</button></div><small>Versions d\'exemple</small>';
+      var p = el.querySelector('p'), s = el.querySelector('.fx-avr span'), B = el.querySelectorAll('.fx-avr button'), dir = 1;
+      var show = function () { p.textContent = V[k]; p.style.setProperty('--fx-d', dir); p.classList.remove('fx-go'); void p.offsetWidth; p.classList.add('fx-go'); s.textContent = (k + 1) + ' / ' + V.length; B[0].disabled = !k; B[1].disabled = k === V.length - 1; };
+      B[0].addEventListener('click', function () { dir = -1; k--; show(); }); B[1].addEventListener('click', function () { dir = 1; k++; show(); });
+      B[2].addEventListener('click', function () { dir = 1; k = (k + 1) % V.length; show(); });
+      show();
+    }
+  });
 })(window.FX);

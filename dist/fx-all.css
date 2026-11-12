@@ -14388,6 +14388,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-thumb-hop { 40% { transform: translateY(-6px) rotate(-12deg) scale(1.15); } }
 @keyframes fx-thumb-reasons { from { opacity: 0; transform: translateY(-4px); } }
 
+/* answer-versions : feuilleter des versions */
+[data-fx="answer-versions"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; overflow: hidden; }
+[data-fx="answer-versions"] p { min-height: 4em; margin: 0; padding: 7px 9px; border-radius: 12px 12px 12px 2px; background: color-mix(in srgb, currentColor 8%, transparent); font-size: 11px; line-height: 1.45; }
+[data-fx="answer-versions"] p.fx-go { animation: fx-version-slide .35s var(--fx-ease-out); }
+[data-fx="answer-versions"] .fx-avr { display: flex; gap: 4px; align-items: center; }
+[data-fx="answer-versions"] .fx-avr button { min-width: 22px; height: 22px; padding: 0 6px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 6px; background: none; color: inherit; font: 700 12px system-ui, sans-serif; cursor: pointer; }
+[data-fx="answer-versions"] .fx-avr button:disabled { opacity: .3; cursor: default; }
+[data-fx="answer-versions"] .fx-avr span { font-variant-numeric: tabular-nums; }
+[data-fx="answer-versions"] .fx-avr-r { margin-left: auto; font-size: 10px !important; }
+[data-fx="answer-versions"] small { opacity: .55; font-size: 8px; }
+@keyframes fx-version-slide { from { opacity: 0; transform: translateX(calc(var(--fx-d) * 20px)); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

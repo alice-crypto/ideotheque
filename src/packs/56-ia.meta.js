@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="answer-feedback"></div>',
     '<div data-fx="answer-feedback" style="color:var(--ink)"></div>',
     { a11y: 'Boutons nommés `aria-pressed`, remerciement annoncé.' }),
+  E('answer-versions', 'Navigation',
+    'Plusieurs versions d\'une réponse se feuillettent, avec leur position, et une nouvelle peut être demandée.',
+    'Comparer les formulations et garder la meilleure.',
+    '- `data-fx-items` : versions séparées par `|`',
+    'Assistants, outils d\'écriture, générateurs de texte.',
+    'De perdre les versions précédentes quand une nouvelle arrive.',
+    '<div data-fx="answer-versions" data-fx-items="Version 1|Version 2"></div>',
+    '<div data-fx="answer-versions" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons nommés, version annoncée, position écrite.' }),
 ];
