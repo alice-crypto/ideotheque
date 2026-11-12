@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="legal-tldr" data-fx-items="✓:Résiliation en un clic:Art. 7"></div>',
     '<div data-fx="legal-tldr" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Liste textuelle, nature du point écrite par le texte lui-même, renvois en liens.' }),
+  E('case-timeline', 'Présentation',
+    'Les étapes d\'une procédure s\'alignent sur un fil ; l\'étape en cours pulse et s\'explique simplement.',
+    'Comprendre où en est son dossier, sans jargon.',
+    '- `data-fx-data` : JSON `[[étape, explication], …]`\n- `data-fx-step` (2)',
+    'Cabinets d\'avocats, médiation, services publics, assurances.',
+    'D\'en faire un conseil juridique : c\'est une explication générale.',
+    '<div data-fx="case-timeline" data-fx-step="2"></div>',
+    '<div data-fx="case-timeline" style="color:var(--ink)"></div>',
+    { a11y: 'Liste ordonnée, étape courante `aria-current`, explications dépliables.' }),
 ];
