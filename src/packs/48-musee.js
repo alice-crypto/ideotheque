@@ -260,4 +260,19 @@
       el.innerHTML = h;
     }
   });
+
+  // Un parcours-jeu : trouver les détails cachés dans les salles
+  FX.register('kids-trail', {
+    setup: function (el) {
+      var T = (el.dataset.fxItems || '🐚 un coquillage|⛵ un bateau|🐦 un oiseau|🌙 une lune').split('|'), n = 0;
+      el.innerHTML = '<p>Trouve dans les salles :</p><ul></ul><div class="fx-kdt" aria-live="polite"></div>';
+      var ul = el.querySelector('ul'), r = el.querySelector('.fx-kdt');
+      T.forEach(function (t) {
+        var li = U.make('li', '', ul), b = U.make('button', '', li);
+        b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.innerHTML = '<span>' + t + '</span><i aria-hidden="true">Trouvé !</i>';
+        b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); n += on ? 1 : -1; r.innerHTML = n === T.length ? '<b>🏅 Bravo, explorateur ou exploratrice !</b>' : n + ' / ' + T.length + ' trouvés'; r.classList.toggle('fx-win', n === T.length); });
+      });
+      r.textContent = '0 / ' + T.length + ' trouvés';
+    }
+  });
 })(window.FX);
