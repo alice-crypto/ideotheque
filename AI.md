@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1227<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1228<!-- /total --> effets.
 
 ## Règles
 
@@ -435,6 +435,7 @@ La bibliothèque contient <!-- total -->1227<!-- /total --> effets.
 | `market-bubbles` | Présentation | Des marchés se placent selon leur part et leur croissance, en bulles à la taille de leur chiffre d'affaires |
 | `lean-canvas` | Présentation | Un canevas de modèle d'affaires se remplit case par case, dans l'ordre de la réflexion |
 | `job-offer` | Présentation | Une offre d'emploi affiche d'emblée contrat, lieu, rythme et salaire, et déplie ses missions |
+| `salary-band` | Présentation | Une fourchette de salaire se dessine, et le curseur de l'offre glisse à sa place, avec le point médian |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |

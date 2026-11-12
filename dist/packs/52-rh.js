@@ -13,4 +13,14 @@
       b.addEventListener('click', function () { var o = u.hidden; u.hidden = !o; b.setAttribute('aria-expanded', o); });
     }
   });
+
+  // Une fourchette de salaire, et où se situe l'offre
+  FX.register('salary-band', {
+    entrance: true,
+    setup: function (el) {
+      var lo = U.num(el, 'fxMin', 38), hi = U.num(el, 'fxMax', 52), v = U.num(el, 'fxValue', 46), A = lo - 6, B = hi + 6, f = function (x) { return (x - A) / (B - A); };
+      el.style.setProperty('--fx-a', f(lo)); el.style.setProperty('--fx-b', f(hi)); el.style.setProperty('--fx-v', f(v)); el.style.setProperty('--fx-m', f((lo + hi) / 2));
+      el.innerHTML = '<p>' + (el.dataset.fxTitle || 'Chargé·e de projet, niveau 2') + '</p><div class="fx-slb"><i class="fx-slb-r"></i><i class="fx-slb-m"></i><b class="fx-slb-v"><span>' + v + ' k€</span></b></div><div class="fx-slb-l"><span>' + lo + ' k€</span><span>' + hi + ' k€</span></div><small>Brut annuel · grille fictive</small>';
+    }
+  });
 })(window.FX);
