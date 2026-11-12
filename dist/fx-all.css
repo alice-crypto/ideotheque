@@ -11188,6 +11188,14 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="release-date"] button[aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
 @keyframes fx-release-flip { from { transform: rotateX(-90deg); } }
 
+/* translation-swap : l'original et sa traduction */
+[data-fx="translation-swap"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 220px)); font-size: 11px; perspective: 600px; }
+[data-fx="translation-swap"] .fx-tsw { position: relative; padding: 16px 10px 10px; border-radius: 6px; background: color-mix(in srgb, currentColor 7%, transparent); transition: transform .2s ease-in, opacity .2s; }
+[data-fx="translation-swap"] .fx-tsw::before { content: attr(data-tag); position: absolute; top: 4px; left: 10px; font-size: 9px; font-weight: 800; text-transform: uppercase; color: var(--fx-accent); }
+[data-fx="translation-swap"] .fx-tsw.fx-flip { transform: rotateY(90deg); opacity: .3; }
+[data-fx="translation-swap"] p { margin: 0; font: italic 13px/1.45 Georgia, serif; }
+[data-fx="translation-swap"] button { justify-self: start; padding: 4px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

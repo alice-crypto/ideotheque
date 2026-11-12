@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="release-date" data-fx-date="2027-03-12" data-fx-title="La Haute Mer"></div>',
     '<div data-fx="release-date" style="color:var(--ink)"></div>',
     { a11y: 'Date écrite en toutes lettres, bouton `aria-pressed`.' }),
+  E('translation-swap', 'Texte',
+    'Un passage bascule entre sa version originale et sa traduction, en se retournant.',
+    'Lire en regard, sans perdre le fil.',
+    '- `data-fx-original`, `data-fx-translation`, `data-fx-lang-a` (en), `data-fx-lang-b` (fr)',
+    'Éditions bilingues, apprentissage des langues, traductions littéraires.',
+    'De publier une traduction sans l\'accord du traducteur ou de l\'éditeur.',
+    '<div data-fx="translation-swap" data-fx-original="…" data-fx-translation="…"></div>',
+    '<div data-fx="translation-swap" style="color:var(--ink)"></div>',
+    { a11y: 'Attribut `lang` mis à jour pour une bonne prononciation, bouton explicite.' }),
 ];

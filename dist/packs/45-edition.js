@@ -400,4 +400,16 @@
       b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Alerte activée ✓' : 'M\'avertir à la sortie'; el.dispatchEvent(new CustomEvent('fx:notify', { bubbles: true, detail: { title: t, on: on } })); });
     }
   });
+
+  // Basculer entre l'original et la traduction
+  FX.register('translation-swap', {
+    setup: function (el) {
+      var A = [el.dataset.fxOriginal || 'The tide came in slowly, and the harbour lights went on one by one.', el.dataset.fxLangA || 'en', 'Original'], B = [el.dataset.fxTranslation || 'La marée montait lentement, et les lumières du port s\'allumaient une à une.', el.dataset.fxLangB || 'fr', 'Traduction'], k = 1;
+      el.innerHTML = '<div class="fx-tsw"><p></p></div><button type="button"></button>';
+      var p = el.querySelector('p'), b = el.querySelector('button'), box = el.querySelector('.fx-tsw');
+      var show = function () { var x = k ? B : A, y = k ? A : B; p.textContent = x[0]; p.lang = x[1]; box.dataset.tag = x[2]; b.textContent = 'Voir ' + y[2].toLowerCase(); };
+      b.addEventListener('click', function () { box.classList.add('fx-flip'); setTimeout(function () { k = 1 - k; show(); box.classList.remove('fx-flip'); }, U.reduced ? 0 : 200); });
+      show();
+    }
+  });
 })(window.FX);
