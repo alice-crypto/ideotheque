@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="contrast-check" data-fx-fg="#5a6b7c" data-fx-bg="#ffffff"></div>',
     '<div data-fx="contrast-check" style="color:var(--ink)"></div>',
     { a11y: 'Sélecteurs de couleur étiquetés, verdicts écrits avec ✓ ou ✕.' }),
+  E('http-status', 'Micro-interaction',
+    'On saisit un code de réponse HTTP ; sa famille et sa signification s\'affichent, dans la couleur de la famille.',
+    'Ne plus confondre 401 et 403.',
+    '- `data-fx-code` (404)',
+    'Documentations d\'API, cours de développement web, outils de diagnostic.',
+    'D\'en faire une référence exhaustive : seuls les codes courants sont décrits.',
+    '<div data-fx="http-status" data-fx-code="404"></div>',
+    '<div data-fx="http-status" style="color:var(--ink)"></div>',
+    { a11y: 'Champ nommé, famille écrite en mots, résultat annoncé.' }),
 ];
