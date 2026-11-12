@@ -21244,6 +21244,19 @@
       K.forEach(function (k, i) { var li = U.make('li', '', ul); li.style.setProperty('--fx-i', i); li.innerHTML = '<small>' + k.w + '</small><p>' + k.t + '</p><button type="button" aria-pressed="false">👏 <b>' + k.n + '</b></button>'; var b = li.querySelector('button'); b.setAttribute('aria-label', 'Applaudir ce remerciement, ' + k.n + ' applaudissements'); b.addEventListener('click', function () { k.me = !k.me; k.n += k.me ? 1 : -1; b.querySelector('b').textContent = k.n; b.setAttribute('aria-pressed', k.me); b.setAttribute('aria-label', 'Applaudir ce remerciement, ' + k.n + ' applaudissements'); b.classList.remove('fx-go'); void b.offsetWidth; if (k.me) b.classList.add('fx-go'); }); });
     }
   });
+
+  // Le baromètre de la semaine : comment ça va ?
+  FX.register('pulse-survey', {
+    setup: function (el) {
+      var avg = U.num(el, 'fxAverage', 3.6), E = ['😫', '😕', '😐', '🙂', '😄'];
+      el.innerHTML = '<p>Comment s\'est passée votre semaine ?</p><input type="range" min="1" max="5" value="3" aria-label="Votre humeur, de 1 à 5"><div class="fx-pls"><b aria-hidden="true"></b><span></span></div><button type="button">Envoyer anonymement</button><output aria-live="polite"></output>';
+      var r = el.querySelector('input'), e = el.querySelector('.fx-pls b'), s = el.querySelector('.fx-pls span'), o = el.querySelector('output');
+      var upd = function () { e.textContent = E[r.value - 1]; s.textContent = ['Difficile', 'Moyen bof', 'Correct', 'Bien', 'Excellent'][r.value - 1]; e.classList.remove('fx-go'); void e.offsetWidth; e.classList.add('fx-go'); };
+      r.addEventListener('input', upd);
+      el.querySelector('button').addEventListener('click', function () { o.innerHTML = 'Merci ! Moyenne de l\'équipe : <b>' + String(avg).replace('.', ',') + ' / 5</b> (vous : ' + r.value + ')'; el.style.setProperty('--fx-avg', (avg - 1) / 4); el.classList.add('fx-sent'); });
+      upd();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

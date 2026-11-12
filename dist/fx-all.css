@@ -13100,6 +13100,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-kudos-in { from { opacity: 0; transform: translateY(8px) rotate(-2deg); } }
 @keyframes fx-kudos-clap { 40% { transform: scale(1.3) rotate(-8deg); } }
 
+/* pulse-survey : le baromètre de la semaine */
+[data-fx="pulse-survey"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 215px)); font-size: 11px; }
+[data-fx="pulse-survey"] p { margin: 0; font-weight: 700; }
+[data-fx="pulse-survey"] input { position: relative; width: 100%; margin: 0; accent-color: var(--fx-accent); }
+[data-fx="pulse-survey"].fx-sent input { background: linear-gradient(90deg, transparent calc(var(--fx-avg) * 100% - 1px), var(--fx-accent-2, #2d6fd2) 0 calc(var(--fx-avg) * 100% + 1px), transparent 0); }
+[data-fx="pulse-survey"] .fx-pls { display: flex; gap: 8px; align-items: center; justify-content: center; }
+[data-fx="pulse-survey"] .fx-pls b { font-size: 30px; line-height: 1; }
+[data-fx="pulse-survey"] .fx-pls b.fx-go { animation: fx-pulse-face .4s var(--fx-ease-spring); }
+[data-fx="pulse-survey"] button { padding: 5px; border: 0; border-radius: 6px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="pulse-survey"] output { min-height: 1.3em; font-size: 10px; }
+@keyframes fx-pulse-face { 50% { transform: scale(1.3) rotate(8deg); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
