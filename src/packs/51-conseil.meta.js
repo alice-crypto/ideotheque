@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="scenario-toggle"></div>',
     '<div data-fx="scenario-toggle" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, valeur finale écrite et annoncée.' }),
+  E('nps-gauge', 'Présentation',
+    'Le score de recommandation se calcule à partir des notes de 0 à 10, et l\'aiguille se cale sur la jauge.',
+    'Savoir si les clients parleraient de vous en bien.',
+    '- `data-fx-items` : nombre de réponses pour chaque note de 0 à 10, séparés par `|`',
+    'Enquêtes de satisfaction, conseil en expérience client, tableaux de bord.',
+    'D\'en tirer des conclusions sur moins d\'une centaine de réponses.',
+    '<div data-fx="nps-gauge" data-fx-items="4|6|12|9|14|22|18|35|60|70|55"></div>',
+    '<div data-fx="nps-gauge" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Score et répartition écrits en texte.' }),
 ];

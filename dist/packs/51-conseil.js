@@ -240,4 +240,14 @@
       });
     }
   });
+
+  // Un score de recommandation calculé et placé sur sa jauge
+  FX.register('nps-gauge', {
+    entrance: true,
+    setup: function (el) {
+      var R = (el.dataset.fxItems || '4|6|12|9|14|22|18|35|60|70|55').split('|').map(Number), T = R.reduce(function (a, b) { return a + b; }, 0), P = R[9] + R[10], D = R.slice(0, 7).reduce(function (a, b) { return a + b; }, 0), s = Math.round((P - D) / T * 100);
+      el.style.setProperty('--fx-s', (s + 100) / 200);
+      el.innerHTML = '<svg viewBox="0 0 100 56" aria-hidden="true"><path d="M8 50A42 42 0 0 1 92 50" class="fx-npg-b"/><path d="M8 50A42 42 0 0 1 92 50" class="fx-npg-v" pathLength="1"/><line x1="50" y1="50" x2="50" y2="14" class="fx-npg-n"/></svg><b>' + (s > 0 ? '+' : '') + s + '</b><div class="fx-npg-l"><span style="--fx-c:var(--fx-up,#2eaf63)">Promoteurs ' + Math.round(P / T * 100) + ' %</span><span style="--fx-c:#8a8f98">Passifs ' + Math.round((T - P - D) / T * 100) + ' %</span><span style="--fx-c:var(--fx-down,#d0261c)">Détracteurs ' + Math.round(D / T * 100) + ' %</span></div><small>' + T + ' réponses fictives</small>';
+    }
+  });
 })(window.FX);
