@@ -20628,6 +20628,19 @@
       run();
     }
   });
+
+  // Anonymiser un document d'un clic
+  FX.register('anonymize-toggle', {
+    setup: function (el) {
+      var N = JSON.parse(el.dataset.fxData || '{"Camille Orsel":"[Partie A]","Noé Variel":"[Partie B]","rue des Mouettes":"[adresse]","Saint-Malo":"[ville]"}'), p = el.querySelector('p') || el, h = p.innerHTML, i = 0;
+      Object.keys(N).forEach(function (k) { h = h.split(k).join('<span class="fx-anz" style="--fx-i:' + (i++) + '"><span>' + k + '</span><span>' + N[k] + '</span></span>'); });
+      p.innerHTML = h;
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.textContent = 'Anonymiser';
+      el.insertBefore(b, el.firstChild);
+      b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Afficher les noms' : 'Anonymiser'; el.classList.toggle('fx-anon', on); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="fee-compare" data-fx-flat="1200" data-fx-hourly="180"></div>',
     '<div data-fx="fee-compare" style="color:var(--ink)"></div>',
     { a11y: 'Curseur étiqueté, montants et conclusion écrits.' }),
+  E('anonymize-toggle', 'Texte',
+    'Un document s\'anonymise d\'un clic : une bande noire passe sur chaque nom et laisse une étiquette.',
+    'Publier une décision sans exposer personne.',
+    '- `data-fx-data` : JSON texte vers remplacement',
+    'Décisions de justice, études de cas, comptes rendus, formations.',
+    'De croire le document anonyme côté serveur : le texte d\'origine reste dans la page.',
+    '<div data-fx="anonymize-toggle" data-fx-data=\'{"Camille Orsel":"[Partie A]"}\'><p>…</p></div>',
+    '<div data-fx="anonymize-toggle" style="color:var(--ink)"><p>Camille Orsel, domiciliée rue des Mouettes à Saint-Malo, a assigné Noé Variel le 3 mars.</p></div>',
+    { a11y: 'Bouton `aria-pressed` ; seule la version visible est lue.' }),
 ];
