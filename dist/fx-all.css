@@ -13042,6 +13042,24 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="first-week"] .fx-fwk-p li { animation: fx-week-in .3s var(--fx-ease-out) calc(var(--fx-i) * 80ms) backwards; }
 @keyframes fx-week-in { from { opacity: 0; transform: translateX(-6px); } }
 
+/* leave-balance : le compteur de congés */
+[data-fx="leave-balance"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="leave-balance"] .fx-lvb { display: flex; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--fx-up, #2eaf63) 25%, transparent); overflow: hidden; }
+[data-fx="leave-balance"] .fx-lvb i { height: 100%; width: 0; transition: width .7s var(--fx-ease-out); }
+[data-fx="leave-balance"] .fx-lvb-t { background: color-mix(in srgb, currentColor 45%, transparent); }
+[data-fx="leave-balance"] .fx-lvb-p { background: var(--fx-accent); transition-delay: .2s !important; }
+.fx-in[data-fx="leave-balance"] .fx-lvb-t { width: calc(var(--fx-t) * 100%); }
+.fx-in[data-fx="leave-balance"] .fx-lvb-p { width: calc(var(--fx-p) * 100%); }
+[data-fx="leave-balance"] dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; text-align: center; }
+[data-fx="leave-balance"] dt { opacity: .7; }
+[data-fx="leave-balance"] dd { margin: 0; font: 900 20px system-ui, sans-serif; }
+[data-fx="leave-balance"] .fx-lvb-r dd { color: var(--fx-up, #2eaf63); }
+[data-fx="leave-balance"] dd.fx-go { animation: fx-leave-bump .4s var(--fx-ease-spring); }
+[data-fx="leave-balance"] .fx-lvb-f { display: flex; gap: 4px; justify-content: center; }
+[data-fx="leave-balance"] input { width: 46px; padding: 3px; font: inherit; text-align: center; }
+[data-fx="leave-balance"] button { padding: 4px 12px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+@keyframes fx-leave-bump { 50% { transform: scale(1.3); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

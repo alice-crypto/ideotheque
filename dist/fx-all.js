@@ -21204,6 +21204,19 @@
       W.forEach(function (w, i) { var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = w[0]; b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x, j) { x.setAttribute('aria-selected', x === b); x.classList.toggle('fx-past', j < i); }); p.innerHTML = '<b>Jour ' + (i + 1) + '</b><ul>' + w[1].split(', ').map(function (a, j) { return '<li style="--fx-i:' + j + '">' + a + '</li>'; }).join('') + '</ul>'; }); if (i === k) b.click(); });
     }
   });
+
+  // Le compteur de congés : pris, posés, restants
+  FX.register('leave-balance', {
+    entrance: true,
+    setup: function (el) {
+      var T = U.num(el, 'fxTotal', 25), taken = U.num(el, 'fxTaken', 11), planned = U.num(el, 'fxPlanned', 5);
+      el.innerHTML = '<div class="fx-lvb"><i class="fx-lvb-t"></i><i class="fx-lvb-p"></i></div><dl></dl><div class="fx-lvb-f"><input type="number" min="1" max="10" value="2" aria-label="Jours à poser"><button type="button">Poser</button></div>';
+      var dl = el.querySelector('dl'), i = el.querySelector('input');
+      var draw = function () { var r = T - taken - planned; el.style.setProperty('--fx-t', taken / T); el.style.setProperty('--fx-p', planned / T); dl.innerHTML = '<div><dt>Pris</dt><dd>' + taken + '</dd></div><div><dt>Posés</dt><dd>' + planned + '</dd></div><div class="fx-lvb-r"><dt>Restants</dt><dd>' + r + '</dd></div>'; i.max = r; };
+      el.querySelector('button').addEventListener('click', function () { var n = Math.min(+i.value, T - taken - planned); if (n > 0) { planned += n; draw(); el.querySelector('.fx-lvb-r dd').classList.add('fx-go'); } });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

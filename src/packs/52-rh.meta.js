@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="first-week"></div>',
     '<div data-fx="first-week" style="color:var(--ink)"></div>',
     { a11y: 'Onglets `aria-selected`, activités en liste annoncée.' }),
+  E('leave-balance', 'État',
+    'Un compteur de congés répartit jours pris, posés et restants, et simule une nouvelle demande.',
+    'Préparer ses vacances en sachant ce qu\'il reste.',
+    '- `data-fx-total` (25), `data-fx-taken` (11), `data-fx-planned` (5)',
+    'Espaces salariés, logiciels de paie, petites entreprises.',
+    'De valider une demande sans circuit d\'approbation réel.',
+    '<div data-fx="leave-balance" data-fx-total="25" data-fx-taken="11"></div>',
+    '<div data-fx="leave-balance" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Compteurs en paires terme-valeur, champ nommé.' }),
 ];
