@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="rights-request"></div>',
     '<div data-fx="rights-request" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, explication et date annoncées.' }),
+  E('faq-filter', 'Navigation',
+    'Une FAQ se filtre à la saisie et surligne les mots cherchés dans les questions et les réponses.',
+    'Trouver sa réponse avant d\'appeler.',
+    '- `data-fx-data` : JSON `[[question, réponse], …]`',
+    'Cabinets, administrations, services clients, intranets.',
+    'De présenter des réponses générales comme un avis personnalisé.',
+    '<div data-fx="faq-filter"></div>',
+    '<div data-fx="faq-filter" style="color:var(--ink)"></div>',
+    { a11y: 'Champ de recherche nommé, `details` natifs, nombre de résultats annoncé.' }),
 ];
