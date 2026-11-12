@@ -138,4 +138,13 @@ module.exports = [
     '<div data-fx="key-fingerprint"></div>',
     '<div data-fx="key-fingerprint" style="color:var(--ink)"></div>',
     { a11y: 'Champs étiquetés, verdict écrit avec ✓ ou ✕ et annoncé.' }),
+  E('cert-details', 'Navigation',
+    'Le cadenas d\'une adresse se déplie sur les détails du certificat et sa validité restante.',
+    'Comprendre ce que garantit le petit cadenas.',
+    '- `data-fx-host` (exemple.fr), `data-fx-days` (54)',
+    'Vulgarisation, formations, documentations d\'hébergeurs.',
+    'De suggérer qu\'un cadenas garantit l\'honnêteté d\'un site : il garantit la connexion, pas l\'intention.',
+    '<div data-fx="cert-details" data-fx-host="exemple.fr"></div>',
+    '<div data-fx="cert-details" style="color:var(--ink)"></div>',
+    { a11y: 'Bouton `aria-expanded`, informations en paires terme-valeur.' }),
 ];
