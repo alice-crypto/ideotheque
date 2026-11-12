@@ -21225,6 +21225,15 @@
       el.innerHTML = '<table><tr><th></th>' + D.map(function (d, i) { return '<th class="' + (i === today ? 'fx-today' : '') + '">' + d + '</th>'; }).join('') + '</tr>' + P.map(function (p, r) { return '<tr><th>' + p[0] + '</th>' + p[1].split('').map(function (c, i) { return '<td><span class="fx-tp' + c + '" style="--fx-i:' + (r * 5 + i) + '" title="' + N[c] + '" aria-label="' + p[0] + ', ' + ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi'][i] + ' : ' + N[c] + '"></span></td>'; }).join('') + '</tr>'; }).join('') + '<tr class="fx-tp-n"><th>Bureau</th>' + D.map(function (d, i) { return '<td>' + P.filter(function (p) { return p[1][i] === 'B'; }).length + '</td>'; }).join('') + '</tr></table><div class="fx-tp-l"><span class="fx-tpB"></span>Bureau <span class="fx-tpT"></span>Télétravail <span class="fx-tpA"></span>Absent</div>';
     }
   });
+
+  // Un anniversaire d'arrivée dans l'équipe
+  FX.register('work-anniversary', {
+    entrance: true,
+    setup: function (el) {
+      var n = U.num(el, 'fxYears', 5), who = el.dataset.fxName || 'Inès';
+      el.innerHTML = '<div class="fx-wan"><b>' + n + '</b><small>an' + (n > 1 ? 's' : '') + '</small></div><p><strong>Joyeux anniversaire d\'équipe, ' + who + ' !</strong><span>' + (el.dataset.fxMessage || 'Merci pour ta bonne humeur et tes idées.') + '</span></p>' + Array.from({ length: 10 }, function (_, i) { return '<i style="--fx-a:' + i * 36 + 'deg;--fx-c:' + ['#ff6a3d', '#ffd166', '#2eaf63', '#2d6fd2', '#b36bd4'][i % 5] + '" aria-hidden="true"></i>'; }).join('');
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

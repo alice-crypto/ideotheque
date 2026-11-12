@@ -13077,6 +13077,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="team-presence"] .fx-tp-l span { width: 10px; height: 10px; margin-left: 4px; }
 @keyframes fx-presence-in { from { transform: scale(0); } }
 
+/* work-anniversary : un anniversaire d'équipe */
+[data-fx="work-anniversary"] { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; width: min(100%, var(--fx-w, 230px)); font-size: 11px; }
+[data-fx="work-anniversary"] .fx-wan { display: grid; place-items: center; align-content: center; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe08a, #e8a317); color: #5a3a00; box-shadow: 0 0 0 4px #ffd16655; transform: rotate(-200deg) scale(0); transition: transform .8s var(--fx-ease-spring); }
+.fx-in[data-fx="work-anniversary"] .fx-wan { transform: none; }
+[data-fx="work-anniversary"] .fx-wan b { font: 900 26px/1 system-ui, sans-serif; }
+[data-fx="work-anniversary"] .fx-wan small { font-size: 9px; font-weight: 800; text-transform: uppercase; }
+[data-fx="work-anniversary"] p { display: grid; gap: 2px; margin: 0; }
+[data-fx="work-anniversary"] i { position: absolute; left: 32px; top: 50%; width: 5px; height: 9px; border-radius: 1px; background: var(--fx-c); opacity: 0; transform: rotate(var(--fx-a)) translateY(0); }
+.fx-in[data-fx="work-anniversary"] i { animation: fx-anniv-burst 1s ease-out .5s; }
+@keyframes fx-anniv-burst { 0% { opacity: 1; transform: rotate(var(--fx-a)) translateY(0); } 100% { opacity: 0; transform: rotate(var(--fx-a)) translateY(-56px) rotate(200deg); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

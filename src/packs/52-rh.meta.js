@@ -75,4 +75,13 @@ module.exports = [
     '<div data-fx="team-presence" data-fx-items="Lou:BTBBA|Noé:TBBTB"></div>',
     '<div data-fx="team-presence" style="color:var(--ink)"></div>',
     { a11y: 'Vrai tableau, chaque pastille nommée en mots ; motifs doublés par la légende.' }),
+  E('work-anniversary', 'Entrée',
+    'Un badge d\'ancienneté tourne en se posant, des confettis jaillissent, avec un mot de l\'équipe.',
+    'Marquer le coup, sans grand discours.',
+    '- `data-fx-years` (5), `data-fx-name`, `data-fx-message`',
+    'Intranets, messageries d\'équipe, cartes de remerciement.',
+    'De le publier sans l\'accord de la personne : tout le monde n\'aime pas être célébré.',
+    '<div data-fx="work-anniversary" data-fx-years="5" data-fx-name="Inès"></div>',
+    '<div data-fx="work-anniversary" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Texte réel ; badge et confettis décoratifs.' }),
 ];
