@@ -14348,6 +14348,12 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="answer-citations"] ol .fx-on, [data-fx="answer-citations"] ol li:focus { background: color-mix(in srgb, var(--fx-accent) 20%, transparent); }
 [data-fx="answer-citations"] ol a { color: inherit; }
 
+/* denoise-reveal : une image qui émerge du bruit */
+[data-fx="denoise-reveal"] { position: relative; display: block; width: min(100%, var(--fx-w, 220px)); overflow: hidden; border-radius: 8px; --fx-p: 0; }
+[data-fx="denoise-reveal"] img { display: block; width: 100%; height: var(--fx-h, 140px); object-fit: cover; filter: blur(calc((1 - var(--fx-p)) * 14px)) saturate(var(--fx-p)); transform: scale(calc(1.08 - var(--fx-p) * .08)); }
+[data-fx="denoise-reveal"] .fx-dnr-n { position: absolute; inset: 0; width: 100%; height: 100%; opacity: calc(1 - var(--fx-p)); mix-blend-mode: overlay; pointer-events: none; }
+[data-fx="denoise-reveal"] output { position: absolute; left: 6px; bottom: 6px; padding: 1px 6px; border-radius: 4px; background: #000a; color: #fff; font: 9px ui-monospace, monospace; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

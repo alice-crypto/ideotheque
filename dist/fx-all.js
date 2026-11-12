@@ -22495,6 +22495,20 @@
       el.querySelectorAll('sup button').forEach(function (b) { var on = function (v) { L[+b.dataset.s].classList.toggle('fx-on', v); b.classList.toggle('fx-on', v); }; b.addEventListener('mouseenter', function () { on(true); }); b.addEventListener('mouseleave', function () { on(false); }); b.addEventListener('focus', function () { on(true); }); b.addEventListener('blur', function () { on(false); }); b.addEventListener('click', function () { L[+b.dataset.s].focus(); }); });
     }
   });
+
+  // Une image qui émerge du bruit, étape par étape
+  FX.register('denoise-reveal', {
+    entrance: true,
+    setup: function (el) {
+      var N = U.num(el, 'fxSteps', 20);
+      el.insertAdjacentHTML('beforeend', '<svg class="fx-dnr-n" aria-hidden="true"><filter id="fxdn' + (el._id = Math.floor(U.rand(1e5, 1e6))) + '"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/></filter><rect width="100%" height="100%" filter="url(#fxdn' + el._id + ')"/></svg><output aria-live="off"></output>');
+      el._fxN = N;
+    },
+    enter: function (el) {
+      var o = el.querySelector('output'), N = el._fxN, run = (el._fxRun || 0) + 1; el._fxRun = run;
+      U.tween(el, U.reduced ? 1 : 2200, function (p) { if (run !== el._fxRun) return; var k = Math.round(p * N); el.style.setProperty('--fx-p', p); o.textContent = k < N ? 'Étape ' + k + ' / ' + N : 'Terminé'; });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

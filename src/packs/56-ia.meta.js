@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="answer-citations"></div>',
     '<div data-fx="answer-citations" style="color:var(--ink)"></div>',
     { a11y: 'Renvois en boutons qui déplacent le focus vers la source.' }),
+  E('denoise-reveal', 'Image',
+    'Une image émerge du bruit étape par étape, le grain se dissipant jusqu\'à l\'image nette.',
+    'Voir naître une image, comme dans un bain de développement.',
+    '- `data-fx-steps` (20), `--fx-h`',
+    'Démonstrations d\'IA générative, pages produit, vulgarisation.',
+    'De faire passer une photo pour une image générée, ou l\'inverse.',
+    '<figure data-fx="denoise-reveal"><img src="…" alt="…"></figure>',
+    '<figure data-fx="denoise-reveal" style="margin:0"><img src="assets/wave.svg" alt="Des vagues au lever du jour"></figure>',
+    { trigger: 'Rejouer', a11y: 'L\'image garde son texte alternatif ; le compteur d\'étapes n\'est pas annoncé.' }),
 ];

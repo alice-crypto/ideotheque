@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1332<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1333<!-- /total --> effets.
 
 ## Règles
 
@@ -1039,6 +1039,7 @@ La bibliothèque contient <!-- total -->1332<!-- /total --> effets.
 | `zoom-detail` | Image | Une œuvre s'agrandit au curseur ou à la molette, et se parcourt en la faisant glisser |
 | `vase-turntable` | Image | Un vase tourne lentement sur lui-même, et se fait tourner à la main en glissant |
 | `coin-inspect` | Image | Une pièce ancienne se retourne d'avers en revers, chaque face décrite |
+| `denoise-reveal` | Image | Une image émerge du bruit étape par étape, le grain se dissipant jusqu'à l'image nette |
 | `burger-morph` | Navigation | Les trois barres du bouton de menu se transforment en croix quand le menu est ouvert |
 | `menu-reveal` | Navigation | Un menu plein écran s'ouvre en cercle depuis le bouton, puis ses liens arrivent en cascade |
 | `smart-header` | Navigation | L'en-tête se cache quand on descend dans la page et réapparaît dès qu'on remonte |
