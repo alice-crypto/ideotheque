@@ -21099,6 +21099,18 @@
       el.querySelectorAll('.fx-mkb button').forEach(function (b, i) { b.addEventListener('click', function () { var m = M[i]; o.innerHTML = '<b>' + m[0] + '</b> · part ' + m[1] + ' % · croissance ' + m[2] + ' % · ' + m[3] + ' k€'; }); });
     }
   });
+
+  // Cinq fois « pourquoi ? » pour remonter à la cause
+  FX.register('five-whys', {
+    setup: function (el) {
+      var C = (el.dataset.fxItems || 'Le client a reçu sa commande en retard.|Le colis est parti avec deux jours de retard.|Le stock affiché était faux.|L\'inventaire n\'est fait qu\'une fois par an.|Personne n\'est chargé du suivi du stock.').split('|'), k = 1;
+      el.innerHTML = '<ol aria-live="polite"></ol><button type="button">Pourquoi ?</button>';
+      var ol = el.querySelector('ol'), b = el.querySelector('button');
+      var add = function () { var li = U.make('li', k === C.length ? 'fx-root' : '', ol); li.textContent = C[k - 1]; b.textContent = k === C.length ? 'Recommencer' : 'Pourquoi ?'; };
+      b.addEventListener('click', function () { if (k >= C.length) { ol.innerHTML = ''; k = 1; } else k++; add(); });
+      add();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

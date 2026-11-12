@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="market-bubbles" data-fx-items="Particuliers:20:12:40"></div>',
     '<div data-fx="market-bubbles" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Chaque bulle est un bouton nommé avec ses trois valeurs.' }),
+  E('five-whys', 'Micro-interaction',
+    'Une chaîne de « pourquoi ? » remonte d\'un problème à sa cause profonde, encadrée à la fin.',
+    'Traiter la cause, pas le symptôme.',
+    '- `data-fx-items` : problème puis réponses successives, séparés par `|`',
+    'Démarches qualité, rétrospectives, conseil, analyse d\'incident.',
+    'De chercher un coupable : la méthode cherche une cause d\'organisation.',
+    '<div data-fx="five-whys" data-fx-items="Problème|Cause 1|Cause 2"></div>',
+    '<div data-fx="five-whys" style="color:var(--ink)"></div>',
+    { a11y: 'Liste ordonnée annoncée, bouton qui dit l\'action.' }),
 ];
