@@ -13372,6 +13372,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="release-tags"] small { opacity: .55; font-size: 8px; }
 @keyframes fx-release-in { from { opacity: 0; transform: translateX(-6px); } }
 
+/* status-bars : la page d'état */
+[data-fx="status-bars"] { display: grid; gap: 7px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="status-bars"] p { display: flex; justify-content: space-between; margin: 0 0 2px; }
+[data-fx="status-bars"] p span { color: var(--fx-up, #2eaf63); font-weight: 700; }
+[data-fx="status-bars"] .fx-stb { display: flex; gap: 1px; }
+[data-fx="status-bars"] .fx-stb i { flex: 1; height: 20px; border-radius: 2px; background: var(--fx-up, #2eaf63); animation: fx-status-in .25s var(--fx-ease-out) calc(var(--fx-i) * 18ms) backwards; transition: transform .15s; }
+[data-fx="status-bars"] .fx-stb i:hover { transform: scaleY(1.2); }
+[data-fx="status-bars"] .fx-stb .fx-inc { background: var(--fx-warn, #e8930c); }
+[data-fx="status-bars"] small { opacity: .55; font-size: 8px; }
+@keyframes fx-status-in { from { transform: scaleY(0); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

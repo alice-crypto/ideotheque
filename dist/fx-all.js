@@ -21470,6 +21470,15 @@
       draw('Tout');
     }
   });
+
+  // La page d'état d'un service, jour par jour
+  FX.register('status-bars', {
+    setup: function (el) {
+      var S = JSON.parse(el.dataset.fxData || '[["Application",[12,27]],["API",[5]],["Paiements",[]]]'), N = 30;
+      el.innerHTML = S.map(function (s) { var h = ''; for (var i = 0; i < N; i++) { var bad = s[1].indexOf(i) >= 0; h += '<i class="' + (bad ? 'fx-inc' : '') + '" style="--fx-i:' + i + '" title="Jour ' + (i + 1) + ' : ' + (bad ? 'incident' : 'opérationnel') + '"></i>'; } return '<div><p><b>' + s[0] + '</b><span>' + (100 - s[1].length * .12).toFixed(2).replace('.', ',') + ' %</span></p><div class="fx-stb">' + h + '</div></div>'; }).join('') + '<small>30 derniers jours · données fictives</small>';
+      el.setAttribute('aria-label', 'État des services');
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="release-tags" data-fx-items="Nouveau:Export PDF"></div>',
     '<div data-fx="release-tags" style="color:var(--ink)"></div>',
     { a11y: 'Filtres en boutons `aria-pressed`, type écrit en mot.' }),
+  E('status-bars', 'État',
+    'Une page d\'état montre chaque service jour par jour, les incidents en orange, avec la disponibilité.',
+    'La confiance par la transparence.',
+    '- `data-fx-data` : JSON `[[service, [jours d\'incident]], …]`',
+    'Logiciels en ligne, hébergeurs, services publics numériques.',
+    'De cacher un incident : la page d\'état doit dire la vérité.',
+    '<div data-fx="status-bars"></div>',
+    '<div data-fx="status-bars" style="color:var(--ink)"></div>',
+    { a11y: 'Disponibilité écrite par service, état de chaque jour dans l\'info-bulle.' }),
 ];

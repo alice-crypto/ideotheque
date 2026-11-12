@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1256<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1257<!-- /total --> effets.
 
 ## Règles
 
@@ -1276,6 +1276,7 @@ La bibliothèque contient <!-- total -->1256<!-- /total --> effets.
 | `leave-balance` | État | Un compteur de congés répartit jours pris, posés et restants, et simule une nouvelle demande |
 | `referral-reward` | État | Une cooptation se suit étape par étape, jusqu'à la prime qui se débloque |
 | `usage-quota` | État | Les quotas d'un forfait se remplissent, passent à l'orange près du seuil et au rouge à la limite |
+| `status-bars` | État | Une page d'état montre chaque service jour par jour, les incidents en orange, avec la disponibilité |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)
