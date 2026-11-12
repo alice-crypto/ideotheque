@@ -232,3 +232,12 @@
 [data-fx="agent-steps"] > small { opacity: .55; font-size: 8px; }
 @keyframes fx-agent-in { from { opacity: 0; transform: translateY(-4px); } }
 @keyframes fx-agent-spin { to { transform: rotate(360deg); } }
+
+/* uncertain-spans : les passages incertains */
+[data-fx="uncertain-spans"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="uncertain-spans"] p { margin: 0; font-size: 12px; line-height: 1.6; }
+[data-fx="uncertain-spans"] p button { padding: 0; border: 0; background: color-mix(in srgb, var(--fx-warn, #e8930c) 14%, transparent); color: inherit; font: inherit; text-decoration: underline wavy var(--fx-warn, #e8930c); text-underline-offset: 3px; cursor: help; transition: background .3s; }
+[data-fx="uncertain-spans"].fx-off p button { background: none; text-decoration: none; cursor: text; }
+[data-fx="uncertain-spans"] label { display: flex; gap: 5px; align-items: center; }
+[data-fx="uncertain-spans"] input { accent-color: var(--fx-warn, #e8930c); }
+[data-fx="uncertain-spans"] output { min-height: 2.4em; color: var(--fx-warn, #e8930c); }
