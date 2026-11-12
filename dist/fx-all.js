@@ -22016,6 +22016,21 @@
       draw(); play();
     }
   });
+
+  // Un journal en direct, filtrable par niveau
+  FX.register('log-tail', {
+    setup: function (el) {
+      var M = [['INFO', 'Requête GET /accueil 200 en 42 ms'], ['INFO', 'Utilisateur connecté'], ['WARN', 'Réponse lente de la base : 870 ms'], ['INFO', 'Requête POST /panier 201'], ['ERROR', 'Échec d\'envoi du courriel, nouvelle tentative'], ['DEBUG', 'Cache réchauffé : 120 entrées']], on = { INFO: 1, WARN: 1, ERROR: 1, DEBUG: 0 }, run = true;
+      el.innerHTML = '<div class="fx-lgt-f">' + Object.keys(on).map(function (k) { return '<button type="button" aria-pressed="' + !!on[k] + '" class="fx-lv-' + k + '">' + k + '</button>'; }).join('') + '<button type="button" class="fx-lgt-p" aria-pressed="false">❚❚</button></div><ol></ol><small>Journal simulé</small>';
+      var ol = el.querySelector('ol');
+      el.querySelectorAll('.fx-lgt-f [class^="fx-lv"]').forEach(function (b) { b.addEventListener('click', function () { on[b.textContent] = !on[b.textContent]; b.setAttribute('aria-pressed', !!on[b.textContent]); el.classList.toggle('fx-hide-' + b.textContent, !on[b.textContent]); }); });
+      var pb = el.querySelector('.fx-lgt-p'); pb.setAttribute('aria-label', 'Mettre en pause'); pb.addEventListener('click', function () { run = !run; pb.setAttribute('aria-pressed', !run); pb.textContent = run ? '❚❚' : '▶'; pb.setAttribute('aria-label', run ? 'Mettre en pause' : 'Reprendre'); });
+      el.classList.add('fx-hide-DEBUG');
+      var add = function () { if (!run || U.reduced) return; var m = M[Math.floor(Math.random() * M.length)], li = document.createElement('li'); li.className = 'fx-lv-' + m[0]; li.innerHTML = '<time>' + new Date().toLocaleTimeString('fr-FR') + '</time> <b>' + m[0] + '</b> ' + m[1]; ol.appendChild(li); while (ol.children.length > 30) ol.firstChild.remove(); ol.scrollTop = ol.scrollHeight; };
+      for (var i = 0; i < 4; i++) { var r = run; add(); }
+      setInterval(add, 1100);
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

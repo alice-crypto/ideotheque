@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1295<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1296<!-- /total --> effets.
 
 ## Règles
 
@@ -1315,6 +1315,7 @@ La bibliothèque contient <!-- total -->1295<!-- /total --> effets.
 | `data-export` | État | Un export de données passe par ses étapes, puis propose son fichier au téléchargement |
 | `deploy-pipeline` | État | Un déploiement passe d'étape en étape avec sa durée ; un échec l'arrête net, en rouge |
 | `test-runner` | État | Des tests s'exécutent un à un, se cochent ou échouent avec leur message, puis le bilan s'affiche |
+| `log-tail` | État | Un journal défile en direct, ses lignes colorées par niveau, filtrables et mises en pause |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)

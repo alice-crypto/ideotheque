@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="easing-editor"></div>',
     '<div data-fx="easing-editor" style="color:var(--ink)"></div>',
     { a11y: 'Valeur CSS écrite et annoncée, bouton pour rejouer ; points manipulables à la souris ou au doigt.' }),
+  E('log-tail', 'État',
+    'Un journal défile en direct, ses lignes colorées par niveau, filtrables et mises en pause.',
+    'Garder un œil sur la production, sans s\'y noyer.',
+    'Aucun réglage. Lignes simulées.',
+    'Consoles d\'hébergement, outils techniques, documentations.',
+    'D\'y afficher des données personnelles ou des secrets.',
+    '<div data-fx="log-tail"></div>',
+    '<div data-fx="log-tail" style="color:var(--ink)"></div>',
+    { a11y: 'Filtres et pause en boutons `aria-pressed` ; niveau écrit sur chaque ligne ; arrêt si l\'animation est réduite.' }),
 ];

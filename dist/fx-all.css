@@ -13882,6 +13882,24 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="easing-editor"] code { font: 9px ui-monospace, monospace; word-break: break-all; }
 [data-fx="easing-editor"] button { justify-self: start; padding: 3px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 
+/* log-tail : un journal en direct */
+[data-fx="log-tail"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 235px)); font-size: 9px; }
+[data-fx="log-tail"] .fx-lgt-f { display: flex; gap: 3px; }
+[data-fx="log-tail"] .fx-lgt-f button { padding: 1px 6px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 4px; background: none; color: inherit; font: 700 8px ui-monospace, monospace; cursor: pointer; opacity: .5; }
+[data-fx="log-tail"] .fx-lgt-f [aria-pressed="true"] { opacity: 1; border-color: currentColor; }
+[data-fx="log-tail"] .fx-lgt-p { margin-left: auto; opacity: 1 !important; }
+[data-fx="log-tail"] ol { height: 100px; overflow-y: auto; margin: 0; padding: 5px; border-radius: 6px; background: #0f1117; color: #ccc; font: 8.5px/1.6 ui-monospace, monospace; list-style: none; }
+[data-fx="log-tail"] li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: fx-log-in .3s ease-out; }
+[data-fx="log-tail"] li time { color: #666; }
+[data-fx="log-tail"] .fx-lv-INFO { color: #7aa2f7; }
+[data-fx="log-tail"] .fx-lv-WARN { color: #e0af68; }
+[data-fx="log-tail"] .fx-lv-ERROR { color: #ff7b7b; }
+[data-fx="log-tail"] .fx-lv-DEBUG { color: #888; }
+[data-fx="log-tail"] li b { display: inline-block; width: 36px; }
+[data-fx="log-tail"].fx-hide-INFO li.fx-lv-INFO, [data-fx="log-tail"].fx-hide-WARN li.fx-lv-WARN, [data-fx="log-tail"].fx-hide-ERROR li.fx-lv-ERROR, [data-fx="log-tail"].fx-hide-DEBUG li.fx-lv-DEBUG { display: none; }
+[data-fx="log-tail"] small { opacity: .55; font-size: 8px; }
+@keyframes fx-log-in { from { opacity: 0; transform: translateY(4px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
