@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="maturity-steps" data-fx-level="3"></div>',
     '<div data-fx="maturity-steps" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Niveau et prochaine étape écrits ; l\'escalier est un doublon visuel.' }),
+  E('roi-calc', 'Micro-interaction',
+    'On saisit l\'investissement et le gain mensuel ; la courbe du cumul montre quand l\'investissement est rentabilisé.',
+    'Décider avec un chiffre clair, pas une intuition.',
+    '- `data-fx-cost` (12000), `data-fx-gain` (1500)',
+    'Offres de conseil, logiciels B2B, rénovation énergétique, équipements.',
+    'D\'ignorer les coûts récurrents : ce calcul reste simplifié.',
+    '<div data-fx="roi-calc" data-fx-cost="12000" data-fx-gain="1500"></div>',
+    '<div data-fx="roi-calc" style="color:var(--ink)"></div>',
+    { a11y: 'Champs étiquetés, résultat écrit et annoncé.' }),
 ];

@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1203<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1204<!-- /total --> effets.
 
 ## Règles
 
@@ -777,6 +777,7 @@ La bibliothèque contient <!-- total -->1203<!-- /total --> effets.
 | `rights-request` | Micro-interaction | On choisit un droit sur ses données ; il s'explique et la date de réponse attendue s'affiche |
 | `clause-builder` | Micro-interaction | Des clauses types s'ajoutent ou se retirent d'un projet de contrat, numérotées automatiquement |
 | `notice-period` | Micro-interaction | On saisit la date de notification et la durée du préavis ; la date de fin s'affiche avec le nombre de jours |
+| `roi-calc` | Micro-interaction | On saisit l'investissement et le gain mensuel ; la courbe du cumul montre quand l'investissement est rentabilisé |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |

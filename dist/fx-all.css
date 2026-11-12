@@ -12668,6 +12668,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="maturity-steps"] .fx-on span { color: #fff; }
 [data-fx="maturity-steps"] p { margin: 0; font-size: 11px; }
 
+/* roi-calc : un retour sur investissement */
+[data-fx="roi-calc"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="roi-calc"] label { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+[data-fx="roi-calc"] input { width: 80px; padding: 3px; font: inherit; text-align: right; }
+[data-fx="roi-calc"] .fx-roi svg { width: 100%; height: 60px; }
+[data-fx="roi-calc"] svg line { stroke: currentColor; stroke-dasharray: 2 2; opacity: .5; vector-effect: non-scaling-stroke; }
+[data-fx="roi-calc"] svg path { fill: none; stroke: var(--fx-up, #2eaf63); stroke-width: 2; vector-effect: non-scaling-stroke; transition: d .4s var(--fx-ease-out); }
+[data-fx="roi-calc"].fx-neg svg path { stroke: var(--fx-warn, #e8930c); }
+[data-fx="roi-calc"] p { margin: 0; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
