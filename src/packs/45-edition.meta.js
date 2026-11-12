@@ -12,4 +12,13 @@ module.exports = [
     '<div data-fx="book-spin" data-fx-title="Les Marées lentes" data-fx-author="Camille Orsel"></div>',
     '<div data-fx="book-spin" style="color:var(--ink)"></div>',
     { trigger: 'Retourner', a11y: 'Bouton nommé `aria-pressed`, titre et auteur écrits sous le livre.' }),
+  E('shelf-browse', 'Navigation',
+    'Une étagère de dos de livres : celui qu\'on choisit se soulève et affiche sa fiche.',
+    'Flâner devant les rayons, comme en vrai.',
+    '- `data-fx-items` : « titre:auteur:couleur:hauteur » séparés par `|`',
+    'Librairies, bibliothèques, catalogues d\'éditeurs.',
+    'Une étagère de cent livres : au-delà d\'une dizaine, préférez une liste filtrable.',
+    '<div data-fx="shelf-browse" data-fx-items="Le Phare:Noé Variel:#8c2f39:120"></div>',
+    '<div data-fx="shelf-browse" style="color:var(--ink)"></div>',
+    { a11y: 'Chaque dos est un bouton `aria-pressed`, la fiche est annoncée.' }),
 ];

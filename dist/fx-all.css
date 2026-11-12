@@ -10953,6 +10953,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="book-spin"] .fx-bks-b { left: 0; width: 100%; background: color-mix(in srgb, var(--fx-c) 70%, #000); transform: translateZ(-10px) rotateY(180deg); }
 [data-fx="book-spin"] p { margin: 0; opacity: .75; }
 
+/* shelf-browse : une étagère */
+[data-fx="shelf-browse"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 230px)); font-size: 11px; }
+[data-fx="shelf-browse"] .fx-shb { display: flex; align-items: flex-end; gap: 2px; height: 140px; padding: 0 6px; border-bottom: 8px solid #8a6a45; box-shadow: 0 6px 0 -2px #5e472e; }
+[data-fx="shelf-browse"] .fx-shb button { width: 28px; padding: 6px 0; border: 0; border-radius: 2px 2px 0 0; color: #fff; font: 700 10px Georgia, serif; cursor: pointer; box-shadow: inset 3px 0 0 #fff2, inset -2px 0 0 #0003; transition: transform .35s var(--fx-ease-spring); animation: fx-shelf-in .4s var(--fx-ease-out) calc(var(--fx-i) * 60ms) backwards; }
+[data-fx="shelf-browse"] .fx-shb span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+[data-fx="shelf-browse"] .fx-shb button:hover { transform: translateY(-4px); }
+[data-fx="shelf-browse"] .fx-shb [aria-pressed="true"] { transform: translateY(-16px) rotate(-4deg); }
+[data-fx="shelf-browse"] output { min-height: 2.6em; }
+[data-fx="shelf-browse"] small { opacity: .6; }
+@keyframes fx-shelf-in { from { transform: translateY(20px); opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
