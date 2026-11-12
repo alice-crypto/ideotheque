@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="audio-guide" data-fx-data=\'{"12":"Commentaire…"}\'></div>',
     '<div data-fx="audio-guide" style="color:var(--ink)"></div>',
     { a11y: 'Touches en boutons nommés, numéro et commentaire annoncés.' }),
+  E('underdrawing-lens', 'Image',
+    'Une lentille suit le pointeur sur un tableau et révèle le dessin préparatoire caché dessous.',
+    'Voir ce que le peintre a effacé, comme au laboratoire.',
+    'Aucun réglage. Peinture et dessin sont des compositions fictives.',
+    'Musées, restauration, histoire de l\'art, vulgarisation.',
+    'De superposer des couches mal recalées : la comparaison perd tout son sens.',
+    '<div data-fx="underdrawing-lens"></div>',
+    '<div data-fx="underdrawing-lens"></div>',
+    { a11y: 'Image nommée, focalisable et pilotable aux flèches.' }),
 ];

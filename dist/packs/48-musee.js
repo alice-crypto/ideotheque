@@ -45,4 +45,17 @@
       });
     }
   });
+
+  // Une lentille qui révèle le dessin caché sous la peinture
+  FX.register('underdrawing-lens', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-udl-p"></div><svg class="fx-udl-u" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 Q25 38 50 44 T100 42 M8 44 L14 20 L22 44 M14 20 L28 30 M60 22 a10 10 0 1 0 0.1 0 M40 60 Q55 52 70 60 M5 10 L95 10 M30 50 l6 -4 l6 4"/><path d="M62 30 L74 44 M58 34 L48 44" stroke-dasharray="2 2"/></svg>';
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Paysage fictif. Une lentille révèle le dessin préparatoire caché sous la peinture.');
+      el.tabIndex = 0;
+      var x = 50, y = 50, put = function () { el.style.setProperty('--fx-x', x + '%'); el.style.setProperty('--fx-y', y + '%'); };
+      el.addEventListener('pointermove', function (e) { var R = el.getBoundingClientRect(); x = (e.clientX - R.left) / R.width * 100; y = (e.clientY - R.top) / R.height * 100; put(); });
+      el.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[e.key]; if (d) { e.preventDefault(); x = U.clamp(x + d[0], 0, 100); y = U.clamp(y + d[1], 0, 100); put(); } });
+      put();
+    }
+  });
 })(window.FX);
