@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="genre-filter" data-fx-items="Roman:Titre|Polar:Titre"></div>',
     '<div data-fx="genre-filter" style="color:var(--ink)"></div>',
     { a11y: 'Groupe de boutons `aria-pressed`, nombre de résultats annoncé.' }),
+  E('line-measure', 'Texte',
+    'On règle la largeur d\'un paragraphe et on voit s\'il reste entre 45 et 75 caractères par ligne.',
+    'La typographie qui se règle à l\'œil et au compte.',
+    '- `data-fx-width` : largeur de départ en pixels (235)',
+    'Éditeurs, outils de mise en page, cours de typographie.',
+    'D\'en faire un réglage imposé au lecteur : c\'est un outil de conception.',
+    '<div data-fx="line-measure"><p>…</p></div>',
+    '<div data-fx="line-measure" style="color:var(--ink)"><p>La mer montait doucement sur la grève, et les enfants regardaient les vagues effacer un à un les châteaux qu\'ils avaient bâtis tout l\'après-midi.</p></div>',
+    { a11y: 'Curseur nommé, diagnostic écrit et annoncé.' }),
 ];

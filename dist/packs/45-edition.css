@@ -86,3 +86,10 @@
 [data-fx="genre-filter"] li i { width: 54px; padding: 1px 0; border-radius: 3px; background: color-mix(in srgb, currentColor 10%, transparent); font: 700 9px system-ui, sans-serif; font-style: normal; text-align: center; text-transform: uppercase; }
 [data-fx="genre-filter"] p { margin: 0; font-size: 10px; opacity: .65; }
 @keyframes fx-genre-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* line-measure : la longueur des lignes */
+[data-fx="line-measure"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 245px)); font-size: 10px; }
+[data-fx="line-measure"] input { accent-color: var(--fx-accent); width: 180px; }
+[data-fx="line-measure"] p { margin: 0; font: 10px/14px Georgia, serif; padding-right: 4px; border-right: 2px solid var(--fx-up, #2eaf63); transition: width .15s, border-color .3s; }
+[data-fx="line-measure"].fx-bad p { border-color: var(--fx-warn, #e8930c); }
+[data-fx="line-measure"] output { font-weight: 700; }

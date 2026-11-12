@@ -136,4 +136,24 @@
       bar.firstChild.click();
     }
   });
+
+  // Régler la longueur des lignes, et voir si elle reste confortable
+  FX.register('line-measure', {
+    setup: function (el) {
+      var txt = el.querySelector('p') || el.firstElementChild, r = document.createElement('input'), o = U.make('output', '', el);
+      r.type = 'range'; r.min = 110; r.max = 240; r.value = U.num(el, 'fxWidth', 235);
+      r.setAttribute('aria-label', 'Largeur du texte');
+      el.insertBefore(r, txt);
+      o.setAttribute('aria-live', 'polite');
+      var upd = function () {
+        txt.style.width = r.value + 'px';
+        var lh = parseFloat(getComputedStyle(txt).lineHeight) || 18, lines = Math.max(1, Math.round(txt.offsetHeight / lh)), c = Math.round(txt.textContent.length / lines), ok = c >= 45 && c <= 75;
+        el.classList.toggle('fx-bad', !ok);
+        o.textContent = '≈ ' + c + ' caractères par ligne : ' + (c < 45 ? 'trop court' : c > 75 ? 'trop long' : 'confortable');
+      };
+      r.addEventListener('input', upd);
+      U.onResize(upd);
+      upd();
+    }
+  });
 })(window.FX);

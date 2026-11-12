@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1065<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1066<!-- /total --> effets.
 
 ## Règles
 
@@ -188,6 +188,7 @@ La bibliothèque contient <!-- total -->1065<!-- /total --> effets.
 | `beat-letters` | Texte | Les lettres du titre sautent au tempo, par groupes de quatre temps |
 | `dialog-box` | Texte | Une boîte de dialogue écrit chaque réplique lettre par lettre, et passe à la suivante d'un appui |
 | `press-start` | Texte | Un écran titre fait clignoter son invitation, et part au premier appui |
+| `line-measure` | Texte | On règle la largeur d'un paragraphe et on voit s'il reste entre 45 et 75 caractères par ligne |
 | `water-title` | Texte | Un grand titre rendu sous l'eau : il apparaît par grains, ondule en continu et se trouble autour du curseur |
 | `film-sheen` | Texte | Un reflet de nacre qui tourne vers le curseur, sur un texte ou sur la bordure d'une carte |
 | `count-up` | Présentation | Mettre en scène un chiffre clé en le faisant défiler de 0 jusqu'à sa valeur |
