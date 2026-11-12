@@ -72,3 +72,19 @@
 [data-fx="regex-tester"] small { opacity: .7; }
 [data-fx="regex-tester"] .fx-rgx-e { color: var(--fx-down, #d0261c); }
 @keyframes fx-regex-hit { from { background: #ffb000; } }
+
+/* git-graph : un graphe de branches */
+[data-fx="git-graph"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 235px)); font-size: 9px; }
+[data-fx="git-graph"] svg { width: 100%; overflow: visible; }
+[data-fx="git-graph"] path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-fx="git-graph"] .fx-ggr-m { stroke: var(--fx-accent-2, #2d6fd2); }
+[data-fx="git-graph"] .fx-ggr-b { stroke: var(--fx-accent); }
+.fx-in[data-fx="git-graph"] .fx-ggr-m { transition: stroke-dashoffset 1.4s var(--fx-ease-out); stroke-dashoffset: 0; }
+.fx-in[data-fx="git-graph"] .fx-ggr-b { transition: stroke-dashoffset 1.2s var(--fx-ease-out) .3s; stroke-dashoffset: 0; }
+[data-fx="git-graph"] circle { stroke: var(--fx-bg, #fff); stroke-width: 2; transform: scale(0); transform-box: fill-box; transform-origin: center; transition: transform .3s var(--fx-ease-spring) calc(var(--fx-i) * 220ms + 100ms); }
+.fx-in[data-fx="git-graph"] circle { transform: none; }
+[data-fx="git-graph"] .fx-ggr-p { fill: var(--fx-accent-2, #2d6fd2); }
+[data-fx="git-graph"] .fx-ggr-f { fill: var(--fx-accent); }
+[data-fx="git-graph"] text { fill: currentColor; font: 7px ui-monospace, monospace; opacity: .7; }
+[data-fx="git-graph"] ol { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0; padding-left: 14px; }
+[data-fx="git-graph"] ol small { opacity: .6; }
