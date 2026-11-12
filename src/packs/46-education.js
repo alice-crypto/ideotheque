@@ -235,4 +235,23 @@
       lab();
     }
   });
+
+  // Lever la main dans une classe virtuelle
+  FX.register('raise-hand', {
+    setup: function (el) {
+      var Q = (el.dataset.fxItems || 'Noa|Sami').split('|'), me = 'Vous';
+      el.innerHTML = '<button type="button" aria-pressed="false" class="fx-rhd">✋ Lever la main</button><ol aria-label="File de parole"></ol><p aria-live="polite"></p>';
+      var b = el.querySelector('.fx-rhd'), ol = el.querySelector('ol'), p = el.querySelector('p');
+      var draw = function () {
+        ol.innerHTML = Q.map(function (n, i) { return '<li class="' + (n === me ? 'fx-me' : '') + '">' + (i ? '' : '<em>parle</em>') + n + '</li>'; }).join('');
+        var i = Q.indexOf(me);
+        b.setAttribute('aria-pressed', i >= 0); b.textContent = i >= 0 ? 'Baisser la main' : '✋ Lever la main';
+        p.textContent = i < 0 ? '' : i === 0 ? 'C\'est à vous !' : 'Votre position : ' + (i + 1) + 'e';
+      };
+      b.addEventListener('click', function () { var i = Q.indexOf(me); if (i >= 0) Q.splice(i, 1); else Q.push(me); draw(); });
+      el._fxNext = function () { if (Q.length) Q.shift(); draw(); };
+      draw();
+    },
+    trigger: function (el) { el._fxNext(); }
+  });
 })(window.FX);
