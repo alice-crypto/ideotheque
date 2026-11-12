@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="hypothesis-card"></div>',
     '<div data-fx="hypothesis-card" style="color:var(--ink)"></div>',
     { trigger: 'Étape suivante', a11y: 'Onglets `aria-selected`, texte annoncé.' }),
+  E('citation-graph', 'Présentation',
+    'Les articles qui citent un travail se disposent en étoile autour de lui, et se nomment au clic.',
+    'L\'influence d\'une recherche, rendue visible.',
+    '- `data-fx-items` : « titre:année » séparés par `|`',
+    'Archives ouvertes, profils de chercheurs, bibliothèques.',
+    'De réduire la valeur d\'un travail à son nombre de citations.',
+    '<div data-fx="citation-graph" data-fx-items="Dunes et vent:2024|Érosion:2025"></div>',
+    '<div data-fx="citation-graph" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Chaque citation a un bouton nommé par son année, titre annoncé ; le dessin est décoratif.' }),
 ];
