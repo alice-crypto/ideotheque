@@ -196,4 +196,25 @@
       draw();
     }
   });
+
+  // Un nuage de points et sa droite de tendance
+  FX.register('scatter-fit', {
+    entrance: true,
+    setup: function (el) {
+      el.innerHTML = '<svg viewBox="0 0 100 70" aria-hidden="true"></svg><div><button type="button">Nouveau tirage</button><output aria-live="polite"></output></div>';
+      var svg = el.querySelector('svg'), o = el.querySelector('output');
+      var draw = function () {
+        var P = [], sl = U.rand(-.6, .9);
+        for (var i = 0; i < 24; i++) { var x = U.rand(5, 95); P.push([x, 35 + (x - 50) * sl * .6 + U.rand(-14, 14)]); }
+        var n = P.length, mx = 0, my = 0; P.forEach(function (p) { mx += p[0] / n; my += p[1] / n; });
+        var sxy = 0, sxx = 0, syy = 0; P.forEach(function (p) { sxy += (p[0] - mx) * (p[1] - my); sxx += (p[0] - mx) * (p[0] - mx); syy += (p[1] - my) * (p[1] - my); });
+        var a = sxy / sxx, b = my - a * mx, r = sxy / Math.sqrt(sxx * syy);
+        svg.innerHTML = '<line class="fx-scf-ax" x1="2" y1="68" x2="98" y2="68"/><line class="fx-scf-ax" x1="2" y1="2" x2="2" y2="68"/>' + P.map(function (p, i) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + (70 - p[1]).toFixed(1) + '" r="1.8" style="--fx-i:' + i + '"/>'; }).join('') + '<line class="fx-scf-l" x1="5" y1="' + (70 - (a * 5 + b)).toFixed(1) + '" x2="95" y2="' + (70 - (a * 95 + b)).toFixed(1) + '" pathLength="1"/>';
+        o.innerHTML = 'r = ' + r.toFixed(2).replace('.', ',') + ' · ' + (Math.abs(r) > .7 ? 'lien fort' : Math.abs(r) > .3 ? 'lien modéré' : 'lien faible');
+        el.classList.remove('fx-in'); void el.offsetWidth; el.classList.add('fx-in');
+      };
+      el.querySelector('button').addEventListener('click', draw);
+      draw();
+    }
+  });
 })(window.FX);

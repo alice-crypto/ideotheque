@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="histogram-bins" data-fx-bins="10"></div>',
     '<div data-fx="histogram-bins" style="color:var(--ink)"></div>',
     { a11y: 'Curseur étiqueté, valeur écrite ; le nombre de mesures est indiqué.' }),
+  E('scatter-fit', 'Présentation',
+    'Un nuage de points se dessine, puis sa droite de tendance et son coefficient de corrélation.',
+    'Voir un lien entre deux mesures, et sa force.',
+    'Aucun réglage. Les données sont tirées au hasard à chaque clic.',
+    'Cours de statistiques, vulgarisation, rapports.',
+    'De confondre corrélation et causalité : dites-le près du graphique.',
+    '<div data-fx="scatter-fit"></div>',
+    '<div data-fx="scatter-fit" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Le coefficient et sa lecture sont écrits et annoncés.' }),
 ];
