@@ -21063,6 +21063,21 @@
       draw();
     }
   });
+
+  // Trois scénarios, trois trajectoires
+  FX.register('scenario-toggle', {
+    setup: function (el) {
+      var S = { 'Prudent': [100, 104, 107, 109, 112], 'Central': [100, 108, 117, 126, 135], 'Ambitieux': [100, 114, 131, 150, 172] }, Y = ['2026', '2027', '2028', '2029', '2030'], M = 180;
+      el.innerHTML = '<div class="fx-scn" role="radiogroup" aria-label="Scénario"></div><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path class="fx-scn-o"/><path class="fx-scn-o"/><path class="fx-scn-l"/></svg><div class="fx-scn-x">' + Y.map(function (y) { return '<span>' + y + '</span>'; }).join('') + '</div><p aria-live="polite"></p>';
+      var g = el.querySelector('.fx-scn'), L = el.querySelector('.fx-scn-l'), O = el.querySelectorAll('.fx-scn-o'), p = el.querySelector('p');
+      var d = function (v) { return 'M' + v.map(function (x, i) { return (i / 4 * 100).toFixed(1) + ' ' + (48 - (x - 90) / (M - 90) * 46).toFixed(1); }).join('L'); };
+      Object.keys(S).forEach(function (k, i) {
+        var b = U.make('button', '', g); b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = k;
+        b.addEventListener('click', function () { g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); L.setAttribute('d', d(S[k])); var o = Object.keys(S).filter(function (x) { return x !== k; }); O.forEach(function (x, j) { x.setAttribute('d', d(S[o[j]])); }); p.innerHTML = 'Scénario ' + k.toLowerCase() + ' : indice <b>' + S[k][4] + '</b> en 2030 (base 100 en 2026, fictif)'; });
+        if (i === 1) b.click();
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

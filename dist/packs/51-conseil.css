@@ -248,3 +248,15 @@
 [data-fx="priority-matrix"] li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 [data-fx="priority-matrix"] input { accent-color: var(--fx-accent); margin: 0 1px 0 0; vertical-align: -2px; }
 @keyframes fx-priority-hop { from { transform: scale(.6); opacity: 0; } }
+
+/* scenario-toggle : des scénarios */
+[data-fx="scenario-toggle"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="scenario-toggle"] .fx-scn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+[data-fx="scenario-toggle"] [role="radio"] { padding: 3px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="scenario-toggle"] [aria-checked="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+[data-fx="scenario-toggle"] svg { width: 100%; height: 80px; border-bottom: 1px solid currentColor; }
+[data-fx="scenario-toggle"] path { fill: none; vector-effect: non-scaling-stroke; transition: d .6s var(--fx-ease-out); }
+[data-fx="scenario-toggle"] .fx-scn-l { stroke: var(--fx-accent); stroke-width: 2.5; }
+[data-fx="scenario-toggle"] .fx-scn-o { stroke: currentColor; stroke-width: 1; stroke-dasharray: 3 3; opacity: .35; }
+[data-fx="scenario-toggle"] .fx-scn-x { display: flex; justify-content: space-between; opacity: .6; font-size: 8px; }
+[data-fx="scenario-toggle"] p { margin: 0; }

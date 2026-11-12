@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="priority-matrix" data-fx-items="Répondre au client:11|Trier les courriels:10"></div>',
     '<div data-fx="priority-matrix" style="color:var(--ink)"></div>',
     { a11y: 'Cases à cocher étiquetées pour chaque tâche ; quadrants titrés.' }),
+  E('scenario-toggle', 'Présentation',
+    'Trois scénarios se comparent : la courbe choisie se transforme, les autres restent en filigrane.',
+    'Préparer l\'avenir sans parier sur une seule hypothèse.',
+    'Aucun réglage. Trajectoires décrites dans le code.',
+    'Plans d\'affaires, conseil financier, transition énergétique, collectivités.',
+    'De présenter un scénario comme une prévision certaine.',
+    '<div data-fx="scenario-toggle"></div>',
+    '<div data-fx="scenario-toggle" style="color:var(--ink)"></div>',
+    { a11y: 'Groupe radio nommé, valeur finale écrite et annoncée.' }),
 ];
