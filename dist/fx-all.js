@@ -19492,6 +19492,25 @@
       c.addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(function () { s.textContent = 'Copié dans le presse-papiers'; }, function () { s.textContent = 'Copie impossible : sélectionnez le texte'; }); c.classList.remove('fx-go'); void c.offsetWidth; c.classList.add('fx-go'); });
     }
   });
+
+  // Un résumé en bref, ou complet
+  FX.register('abstract-toggle', {
+    setup: function (el) {
+      var S = el.dataset.fxShort || 'Les marées lentes protègent mieux les dunes que prévu.', L = el.dataset.fxLong || 'Nous avons suivi douze plages pendant trois hivers. Lorsque la marée monte lentement, le sable se redépose davantage au pied des dunes, ce qui limite leur recul. L\'effet disparaît lors des tempêtes fortes. Données fictives.';
+      el.innerHTML = '<div class="fx-abt" role="tablist" aria-label="Résumé"><button type="button" role="tab" aria-selected="true">En bref</button><button type="button" role="tab" aria-selected="false">Résumé complet</button></div><div class="fx-abt-b"><p></p></div>';
+      var T = el.querySelectorAll('[role=tab]'), box = el.querySelector('.fx-abt-b'), p = box.querySelector('p');
+      var show = function (i) {
+        var h0 = box.offsetHeight;
+        T.forEach(function (t, j) { t.setAttribute('aria-selected', i === j); });
+        p.textContent = i ? L : S; p.className = i ? '' : 'fx-abt-s';
+        var h1 = box.scrollHeight;
+        if (!U.reduced) box.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 300, easing: 'ease-out' });
+        p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+      };
+      T.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
+      show(0);
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -12,4 +12,13 @@ module.exports = [
     '<div data-fx="citation-format" data-fx-data=\'{"nom":"…","prenom":"…"}\'></div>',
     '<div data-fx="citation-format" style="color:var(--ink)"></div>',
     { a11y: 'Groupe de styles nommé, référence focalisable, copie annoncée.' }),
+  E('abstract-toggle', 'Présentation',
+    'Un résumé bascule entre une phrase claire et la version complète, en s\'allongeant doucement.',
+    'Comprendre l\'essentiel avant d\'entrer dans le détail.',
+    '- `data-fx-short`, `data-fx-long`',
+    'Revues, archives ouvertes, vulgarisation, rapports.',
+    'Un résumé court qui exagère les conclusions de l\'étude.',
+    '<div data-fx="abstract-toggle" data-fx-short="…" data-fx-long="…"></div>',
+    '<div data-fx="abstract-toggle" style="color:var(--ink)"></div>',
+    { a11y: 'Onglets avec `aria-selected`, contenu textuel.' }),
 ];
