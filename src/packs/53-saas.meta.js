@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="plan-compare" data-fx-items="Projets illimités:011"></div>',
     '<div data-fx="plan-compare" style="color:var(--ink)"></div>',
     { a11y: 'Vrai tableau, coches nommées « inclus » ou « non inclus », colonnes en boutons `aria-pressed`.' }),
+  E('usage-quota', 'État',
+    'Les quotas d\'un forfait se remplissent, passent à l\'orange près du seuil et au rouge à la limite.',
+    'Ne jamais être bloqué par surprise.',
+    '- `data-fx-items` : « quota:utilisé:limite:unité » séparés par `|`',
+    'Logiciels en ligne, hébergement, forfaits mobiles.',
+    'De bloquer sans prévenir : l\'alerte doit venir avant la limite.',
+    '<div data-fx="usage-quota" data-fx-items="Stockage:3.1:5: Go"></div>',
+    '<div data-fx="usage-quota" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Valeurs et alertes écrites en texte.' }),
 ];

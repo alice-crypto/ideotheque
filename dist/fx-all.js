@@ -21440,6 +21440,15 @@
       pick('1');
     }
   });
+
+  // La consommation de son forfait, quota par quota
+  FX.register('usage-quota', {
+    entrance: true,
+    setup: function (el) {
+      var Q = (el.dataset.fxItems || 'Appels d\'API:8420:10000:|Stockage:3.1:5: Go|Membres:5:5:').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], +p[2], p[3]]; });
+      el.innerHTML = Q.map(function (q, i) { var r = q[1] / q[2], s = r >= 1 ? 'full' : r >= .8 ? 'warn' : 'ok'; return '<div class="fx-uq-' + s + '" style="--fx-q:' + Math.min(1, r) + ';--fx-i:' + i + '"><span>' + q[0] + '</span><em>' + q[1].toLocaleString('fr-FR') + ' / ' + q[2].toLocaleString('fr-FR') + q[3] + '</em><i></i>' + (s !== 'ok' ? '<small>' + (s === 'full' ? 'Limite atteinte' : 'Bientôt atteinte') + '</small>' : '') + '</div>'; }).join('') + '<a href="#">Augmenter mes limites</a>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
