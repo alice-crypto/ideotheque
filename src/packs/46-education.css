@@ -150,3 +150,16 @@
 [data-fx="conjugation-table"] td { font-family: Georgia, serif; font-size: 14px; }
 [data-fx="conjugation-table"] td b { display: inline-block; color: var(--fx-accent); animation: fx-conjug-drop .35s var(--fx-ease-spring) calc(var(--fx-i) * 70ms) backwards; }
 @keyframes fx-conjug-drop { from { transform: translateY(-10px); opacity: 0; } }
+
+/* hint-ladder : des indices progressifs */
+[data-fx="hint-ladder"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="hint-ladder"] p { margin: 0; font-weight: 700; font-size: 12px; }
+[data-fx="hint-ladder"] ol { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; counter-reset: fx-hint; }
+[data-fx="hint-ladder"] li { counter-increment: fx-hint; padding: 4px 8px; border-left: 3px solid var(--fx-accent); background: color-mix(in srgb, var(--fx-accent) 10%, transparent); animation: fx-hint-step .4s var(--fx-ease-out); }
+[data-fx="hint-ladder"] li:nth-child(2) { margin-left: 8px; }
+[data-fx="hint-ladder"] li:nth-child(3) { margin-left: 16px; }
+[data-fx="hint-ladder"] li::before { content: '💡 '; }
+[data-fx="hint-ladder"] .fx-ans { border-color: var(--fx-up, #2eaf63); background: color-mix(in srgb, var(--fx-up, #2eaf63) 18%, transparent); font-weight: 800; }
+[data-fx="hint-ladder"] .fx-ans::before { content: '✓ '; }
+[data-fx="hint-ladder"] button { justify-self: start; padding: 4px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+@keyframes fx-hint-step { from { opacity: 0; transform: translate(-8px, -4px); } }
