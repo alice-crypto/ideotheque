@@ -124,4 +124,19 @@
       if (b) b.addEventListener('click', function () { b.disabled = true; p.textContent = 'Session fermée et mot de passe à changer (démonstration).'; el.querySelector('.fx-alert').classList.add('fx-done'); });
     }
   });
+
+  // Un coffre qui se verrouille tout seul après inactivité
+  FX.register('vault-lock', {
+    setup: function (el) {
+      var D = U.num(el, 'fxSeconds', 20), left = D;
+      el.innerHTML = '<div class="fx-vlk"><span aria-hidden="true"></span><b></b></div><p aria-live="polite"></p><button type="button"></button>';
+      var b = el.querySelector('button'), p = el.querySelector('p'), t = el.querySelector('.fx-vlk b');
+      var draw = function () { var locked = left <= 0; el.classList.toggle('fx-locked', locked); el.style.setProperty('--fx-q', Math.max(0, left) / D); t.textContent = locked ? '' : left; b.textContent = locked ? 'Déverrouiller' : 'Verrouiller maintenant'; p.textContent = locked ? 'Coffre verrouillé.' : 'Verrouillage automatique dans ' + left + ' s'; };
+      var reset = function () { if (left > 0) { left = D; draw(); } };
+      b.addEventListener('click', function () { left = left <= 0 ? D : 0; draw(); });
+      ['pointermove', 'keydown'].forEach(function (e) { el.addEventListener(e, reset); });
+      setInterval(function () { if (left > 0) { left--; draw(); } }, 1000);
+      draw();
+    }
+  });
 })(window.FX);

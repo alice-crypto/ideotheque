@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="login-alerts"></div>',
     '<div data-fx="login-alerts" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Alerte écrite en mots, bouton explicite, réaction annoncée.' }),
+  E('vault-lock', 'État',
+    'Un coffre se verrouille seul après une période d\'inactivité ; chaque mouvement remet le compteur à zéro.',
+    'La sécurité qui ne dépend pas de la mémoire.',
+    '- `data-fx-seconds` (20)',
+    'Gestionnaires de mots de passe, banques, outils internes sensibles.',
+    'Un délai trop court qui déconnecte en pleine lecture.',
+    '<div data-fx="vault-lock" data-fx-seconds="300"></div>',
+    '<div data-fx="vault-lock" style="color:var(--ink)"></div>',
+    { a11y: 'État et compte à rebours écrits, bouton explicite.' }),
 ];

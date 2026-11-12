@@ -119,3 +119,15 @@
 [data-fx="login-alerts"] .fx-alert button:disabled { opacity: .5; }
 [data-fx="login-alerts"] p { margin: 0; min-height: 1.2em; }
 @keyframes fx-login-pulse { 50% { background: color-mix(in srgb, var(--fx-warn, #e8930c) 28%, transparent); } }
+
+/* vault-lock : un coffre qui se verrouille */
+[data-fx="vault-lock"] { display: grid; gap: 5px; justify-items: center; width: min(100%, var(--fx-w, 200px)); font-size: 10px; }
+[data-fx="vault-lock"] .fx-vlk { position: relative; width: 64px; height: 64px; border-radius: 50%; background: conic-gradient(var(--fx-accent) calc(var(--fx-q) * 360deg), color-mix(in srgb, currentColor 12%, transparent) 0); display: grid; place-items: center; transition: background .3s; }
+[data-fx="vault-lock"] .fx-vlk::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--fx-bg, #fff); }
+[data-fx="vault-lock"] .fx-vlk span { position: relative; width: 18px; height: 14px; margin-top: 6px; border-radius: 3px; background: #1b1b24; }
+[data-fx="vault-lock"] .fx-vlk span::before { content: ''; position: absolute; left: 3px; bottom: 11px; width: 8px; height: 9px; border: 2.5px solid #1b1b24; border-bottom: 0; border-radius: 6px 6px 0 0; transform-origin: 100% 100%; transform: rotate(30deg) translateY(-2px); transition: transform .3s cubic-bezier(.5, 0, .7, 1.6); }
+[data-fx="vault-lock"].fx-locked .fx-vlk span::before { transform: none; }
+[data-fx="vault-lock"].fx-locked .fx-vlk { background: var(--fx-up, #2eaf63); }
+[data-fx="vault-lock"] .fx-vlk b { position: absolute; bottom: 9px; font-size: 9px; color: #333; }
+[data-fx="vault-lock"] p { margin: 0; }
+[data-fx="vault-lock"] button { padding: 4px 12px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
