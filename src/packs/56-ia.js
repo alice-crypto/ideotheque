@@ -186,4 +186,16 @@
       run();
     }
   });
+
+  // Le ton d'un avis, mesuré mot à mot
+  FX.register('sentiment-meter', {
+    setup: function (el) {
+      var P = 'super génial parfait excellent bon bien rapide aimable merci agréable propre délicieux top ravi'.split(' '), N = 'nul mauvais lent sale froid cher décevant horrible retard bruyant impoli cassé jamais déçu'.split(' ');
+      el.innerHTML = '<textarea aria-label="Avis à analyser">Accueil aimable et plats délicieux, mais service un peu lent.</textarea><div class="fx-snm"><i></i></div><p aria-live="polite"></p>';
+      var t = el.querySelector('textarea'), p = el.querySelector('p');
+      var run = function () { var W = t.value.toLowerCase().match(/[\p{L}]+/gu) || [], pos = W.filter(function (w) { return P.indexOf(w) >= 0; }), neg = W.filter(function (w) { return N.indexOf(w) >= 0; }), s = pos.length + neg.length ? (pos.length - neg.length) / (pos.length + neg.length) : 0; el.style.setProperty('--fx-s', (s + 1) / 2); p.innerHTML = (s > .3 ? '😊 Plutôt positif' : s < -.3 ? '😞 Plutôt négatif' : '😐 Mitigé') + '<small>' + (pos.length ? '+ ' + pos.join(', ') : '') + (neg.length ? ' · − ' + neg.join(', ') : '') + '</small>'; };
+      t.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);
