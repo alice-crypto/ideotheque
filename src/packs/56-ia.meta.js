@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="context-gauge"></div>',
     '<div data-fx="context-gauge" style="color:var(--ink)"></div>',
     { a11y: 'État écrit et annoncé, détail des segments en info-bulle.' }),
+  E('agent-steps', 'État',
+    'Les étapes d\'un assistant s\'affichent une à une, jusqu\'à la décision laissée à l\'humain.',
+    'Savoir ce que fait l\'assistant, et garder la main.',
+    '- `data-fx-data` : JSON `[[icône, étape, résultat], …]`',
+    'Assistants, automatisations, démonstrations de produits.',
+    'De laisser un assistant agir sans montrer ce qu\'il fait ni demander confirmation.',
+    '<div data-fx="agent-steps"></div>',
+    '<div data-fx="agent-steps" style="color:var(--ink)"></div>',
+    { a11y: 'Étapes en liste ordonnée, état écrit, bouton explicite.' }),
 ];

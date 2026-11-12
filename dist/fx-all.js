@@ -22661,6 +22661,16 @@
       draw();
     }
   });
+
+  // Les étapes d'un assistant qui accomplit une tâche
+  FX.register('agent-steps', {
+    setup: function (el) {
+      var S = JSON.parse(el.dataset.fxData || '[["🧭","Comprendre la demande","Trouver un créneau commun mardi"],["📅","Consulter les agendas","3 agendas lus"],["🔍","Chercher les créneaux libres","2 créneaux trouvés"],["✋","Demander confirmation","En attente de votre choix"]]');
+      el.innerHTML = '<ol></ol><button type="button">Lancer la tâche</button><small>Déroulé simulé</small>';
+      var ol = el.querySelector('ol'), b = el.querySelector('button');
+      b.addEventListener('click', function () { b.disabled = true; ol.innerHTML = ''; var k = 0; (function next() { if (k >= S.length) { b.disabled = false; b.textContent = 'Relancer'; return; } var s = S[k++], li = U.make('li', 'fx-run', ol); li.innerHTML = '<i aria-hidden="true">' + s[0] + '</i><span><b>' + s[1] + '</b><small>…</small></span>'; setTimeout(function () { li.className = k === S.length ? 'fx-wait' : 'fx-done'; li.querySelector('small').textContent = s[2]; next(); }, U.reduced ? 50 : 800); })(); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
