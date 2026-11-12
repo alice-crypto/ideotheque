@@ -22031,6 +22031,20 @@
       setInterval(add, 1100);
     }
   });
+
+  // Construire un filtre condition par condition
+  FX.register('query-builder', {
+    setup: function (el) {
+      var F = ['ville', 'âge', 'abonné'], O = ['=', '≠', '>', '<'];
+      el.innerHTML = '<div class="fx-qbd"></div><div class="fx-qbd-a"><button type="button">+ Condition</button><select aria-label="Liaison"><option>ET</option><option>OU</option></select></div><pre aria-live="polite"></pre>';
+      var box = el.querySelector('.fx-qbd'), pre = el.querySelector('pre'), j = el.querySelector('.fx-qbd-a select');
+      var out = function () { var R = [].map.call(box.children, function (r) { var s = r.querySelectorAll('select'), v = r.querySelector('input').value || '…'; return s[0].value + ' ' + s[1].value + ' ' + (isNaN(v) || v === '…' ? '"' + v + '"' : v); }); pre.textContent = R.length ? 'OÙ ' + R.join('\n  ' + j.value + ' ') : '(aucun filtre)'; };
+      var add = function (f, o, v) { var r = U.make('div', 'fx-qbd-r', box); r.innerHTML = '<select aria-label="Champ">' + F.map(function (x) { return '<option' + (x === f ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select><select aria-label="Opérateur">' + O.map(function (x) { return '<option' + (x === o ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select><input aria-label="Valeur" value="' + (v || '') + '"><button type="button" aria-label="Retirer la condition">×</button>'; r.addEventListener('input', out); r.addEventListener('change', out); r.querySelector('button').addEventListener('click', function () { r.remove(); out(); }); out(); };
+      el.querySelector('.fx-qbd-a button').addEventListener('click', function () { add('ville', '=', ''); box.lastChild.querySelector('input').focus(); });
+      j.addEventListener('change', out);
+      add('ville', '=', 'Nantes'); add('âge', '>', '30');
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

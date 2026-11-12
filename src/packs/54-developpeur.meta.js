@@ -183,4 +183,13 @@ module.exports = [
     '<div data-fx="log-tail"></div>',
     '<div data-fx="log-tail" style="color:var(--ink)"></div>',
     { a11y: 'Filtres et pause en boutons `aria-pressed` ; niveau écrit sur chaque ligne ; arrêt si l\'animation est réduite.' }),
+  E('query-builder', 'Micro-interaction',
+    'Des conditions champ-opérateur-valeur s\'empilent, liées par ET ou OU, et la requête se réécrit en direct.',
+    'Filtrer finement, sans écrire de requête.',
+    'Aucun réglage. Champs et opérateurs décrits dans le code.',
+    'Logiciels en ligne, bases de données, tableaux de bord.',
+    'D\'envoyer la requête affichée telle quelle à une base : elle sert de lecture.',
+    '<div data-fx="query-builder"></div>',
+    '<div data-fx="query-builder" style="color:var(--ink)"></div>',
+    { a11y: 'Chaque champ est nommé, condition retirable par bouton nommé, requête annoncée.' }),
 ];
