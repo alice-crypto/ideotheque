@@ -13564,6 +13564,23 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="cancel-flow"] output { font-weight: 700; color: var(--fx-up, #2eaf63); }
 @keyframes fx-cancel-alt { from { opacity: 0; transform: translateY(-4px); } }
 
+/* deploy-pipeline : un déploiement */
+[data-fx="deploy-pipeline"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 230px)); font-size: 9px; }
+[data-fx="deploy-pipeline"] ol { display: flex; margin: 0; padding: 0; list-style: none; }
+[data-fx="deploy-pipeline"] li { position: relative; flex: 1; display: grid; justify-items: center; gap: 2px; text-align: center; }
+[data-fx="deploy-pipeline"] li + li::before { content: ''; position: absolute; top: 9px; right: 50%; width: 100%; height: 2px; background: color-mix(in srgb, currentColor 20%, transparent); z-index: -1; }
+[data-fx="deploy-pipeline"] li.fx-ok + li::before, [data-fx="deploy-pipeline"] li.fx-ok + li.fx-ok::before { background: var(--fx-up, #2eaf63); }
+[data-fx="deploy-pipeline"] li i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 35%, transparent); background: var(--fx-bg, #fff); box-sizing: border-box; }
+[data-fx="deploy-pipeline"] .fx-run i { border-color: var(--fx-accent); border-top-color: transparent; animation: fx-deploy-spin .7s linear infinite; }
+[data-fx="deploy-pipeline"] .fx-ok i { border-color: var(--fx-up, #2eaf63); background: var(--fx-up, #2eaf63) radial-gradient(circle, #fff 0 2px, transparent 2.5px); }
+[data-fx="deploy-pipeline"] .fx-ko i { border-color: var(--fx-down, #d0261c); background: var(--fx-down, #d0261c); animation: fx-deploy-ko .3s; }
+[data-fx="deploy-pipeline"] small { opacity: .6; min-height: 1.2em; }
+[data-fx="deploy-pipeline"] button { justify-self: start; padding: 4px 12px; border: 0; border-radius: 6px; background: #1b1b24; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="deploy-pipeline"] button:disabled { opacity: .5; }
+[data-fx="deploy-pipeline"] p { margin: 0; min-height: 1.2em; font-weight: 700; }
+@keyframes fx-deploy-spin { to { transform: rotate(360deg); } }
+@keyframes fx-deploy-ko { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

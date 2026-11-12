@@ -21644,6 +21644,20 @@
       go.addEventListener('click', function () { el.classList.add('fx-done'); o.textContent = 'Abonnement résilié. Vous gardez l\'accès jusqu\'à la fin de la période payée (démonstration).'; go.disabled = true; });
     }
   });
+
+  // Un déploiement, étape par étape
+  FX.register('deploy-pipeline', {
+    setup: function (el) {
+      var S = ['Construire', 'Tester', 'Vérifier', 'Déployer'];
+      el.innerHTML = '<ol>' + S.map(function (s) { return '<li><i aria-hidden="true"></i><span>' + s + '</span><small></small></li>'; }).join('') + '</ol><button type="button">Lancer</button><p role="status"></p>';
+      var L = el.querySelectorAll('li'), b = el.querySelector('button'), p = el.querySelector('p'), fail = false;
+      b.addEventListener('click', function () {
+        b.disabled = true; p.textContent = ''; L.forEach(function (l) { l.className = ''; l.querySelector('small').textContent = ''; });
+        var k = 0; fail = !fail && Math.random() < .35;
+        (function step() { var l = L[k], t = Math.round(U.rand(8, 40)); l.className = 'fx-run'; setTimeout(function () { var bad = fail && k === 1; l.className = bad ? 'fx-ko' : 'fx-ok'; l.querySelector('small').textContent = t + ' s'; if (bad) { p.textContent = 'Échec à l\'étape « ' + S[k] + ' » : 2 tests en erreur.'; b.disabled = false; b.textContent = 'Relancer'; return; } if (++k < S.length) step(); else { p.textContent = 'Version déployée.'; b.disabled = false; b.textContent = 'Relancer'; } }, U.reduced ? 80 : 650); })();
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

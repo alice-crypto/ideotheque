@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="cancel-flow"></div>',
     '<div data-fx="cancel-flow" style="color:var(--ink)"></div>',
     { a11y: 'Motif facultatif en groupe radio, confirmation en région `status`.' }),
+  E('deploy-pipeline', 'État',
+    'Un déploiement passe d\'étape en étape avec sa durée ; un échec l\'arrête net, en rouge.',
+    'Mettre en ligne en gardant un œil sur chaque étape.',
+    'Aucun réglage. Résultats simulés.',
+    'Outils techniques, documentation, pages de démonstration.',
+    'De simuler un vrai déploiement sans le préciser.',
+    '<div data-fx="deploy-pipeline"></div>',
+    '<div data-fx="deploy-pipeline" style="color:var(--ink)"></div>',
+    { a11y: 'Étapes en liste ordonnée, résultat annoncé en région `status`.' }),
 ];
