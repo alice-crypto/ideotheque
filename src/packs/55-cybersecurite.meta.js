@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="backup-rule"></div>',
     '<div data-fx="backup-rule" style="color:var(--ink)"></div>',
     { a11y: 'Cases étiquetées, conditions manquantes écrites et annoncées.' }),
+  E('privacy-blur', 'Micro-interaction',
+    'Les informations sensibles restent floutées, et se révèlent une à une ou toutes ensemble.',
+    'Consulter son compte dans le train, sans regards indiscrets.',
+    '- `data-fx-items` : « libellé:valeur » séparés par `|`',
+    'Banques, espaces clients, tableaux de bord partagés à l\'écran.',
+    'De croire la donnée protégée : elle reste dans la page, seul l\'affichage est flouté.',
+    '<div data-fx="privacy-blur" data-fx-items="Solde:2 418,30 €"></div>',
+    '<div data-fx="privacy-blur" style="color:var(--ink)"></div>',
+    { a11y: 'Valeurs masquées aussi aux lecteurs d\'écran tant qu\'elles ne sont pas révélées ; boutons `aria-pressed` explicites.' }),
 ];

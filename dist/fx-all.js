@@ -22279,6 +22279,18 @@
       run();
     }
   });
+
+  // Flouter les informations sensibles à l'écran
+  FX.register('privacy-blur', {
+    setup: function (el) {
+      var D = (el.dataset.fxItems || 'IBAN:FR76 0000 0000 0000 0000 0000 000|Solde:2 418,30 €|Téléphone:06 00 00 00 00').split('|').map(function (r) { var i = r.indexOf(':'); return [r.slice(0, i), r.slice(i + 1)]; });
+      el.innerHTML = '<button type="button" class="fx-pvb-all" aria-pressed="true">Mode discret activé</button><dl>' + D.map(function (d) { return '<div><dt>' + d[0] + '</dt><dd><button type="button" class="fx-pvb" aria-pressed="false" aria-label="Afficher ' + d[0] + '"><span aria-hidden="true">' + d[1] + '</span></button></dd></div>'; }).join('') + '</dl><small>Valeurs fictives</small>';
+      var all = el.querySelector('.fx-pvb-all'), B = el.querySelectorAll('.fx-pvb');
+      var set = function (b, on, i) { b.setAttribute('aria-pressed', on); b.querySelector('span').setAttribute('aria-hidden', !on); b.setAttribute('aria-label', (on ? 'Masquer ' : 'Afficher ') + D[i][0] + (on ? ' : ' + D[i][1] : '')); };
+      B.forEach(function (b, i) { b.addEventListener('click', function () { set(b, b.getAttribute('aria-pressed') !== 'true', i); }); });
+      all.addEventListener('click', function () { var on = all.getAttribute('aria-pressed') !== 'true'; all.setAttribute('aria-pressed', on); all.textContent = on ? 'Mode discret activé' : 'Mode discret désactivé'; B.forEach(function (b, i) { set(b, !on, i); }); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

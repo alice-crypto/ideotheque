@@ -14130,6 +14130,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="backup-rule"].fx-all p { color: var(--fx-up, #2eaf63); }
 @keyframes fx-backup-on { 50% { transform: scale(1.1); } }
 
+/* privacy-blur : flouter les informations sensibles */
+[data-fx="privacy-blur"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="privacy-blur"] .fx-pvb-all { justify-self: start; padding: 3px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="privacy-blur"] .fx-pvb-all[aria-pressed="true"] { background: #1b1b24; border-color: #1b1b24; color: #fff; }
+[data-fx="privacy-blur"] dl { display: grid; gap: 3px; margin: 0; }
+[data-fx="privacy-blur"] dl div { display: grid; grid-template-columns: 62px 1fr; align-items: center; padding: 4px 7px; border-radius: 6px; background: color-mix(in srgb, currentColor 6%, transparent); }
+[data-fx="privacy-blur"] dt { opacity: .65; }
+[data-fx="privacy-blur"] dd { margin: 0; }
+[data-fx="privacy-blur"] .fx-pvb { padding: 0; border: 0; background: none; color: inherit; font: 700 11px ui-monospace, monospace; text-align: left; cursor: pointer; }
+[data-fx="privacy-blur"] .fx-pvb span { display: inline-block; filter: blur(5px); transition: filter .35s; user-select: none; }
+[data-fx="privacy-blur"] .fx-pvb[aria-pressed="true"] span { filter: none; user-select: text; }
+[data-fx="privacy-blur"] small { opacity: .55; font-size: 8px; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
