@@ -140,4 +140,23 @@
       show();
     }
   });
+
+  // Une transcription qui s'écrit pendant qu'on parle
+  FX.register('speech-transcript', {
+    entrance: true,
+    setup: function (el) {
+      el._fxW = (el.dataset.fxText || 'Bonjour à tous, nous allons parler du port~porc de Saint-Malo et de ses marées.').split(' ');
+      el.innerHTML = '<div class="fx-spt"><i aria-hidden="true"></i><span>Transcription en direct (simulée)</span></div><p aria-live="off"></p>';
+    },
+    enter: function (el) {
+      var p = el.querySelector('p'), W = el._fxW, i = 0, run = (el._fxRun || 0) + 1; el._fxRun = run; p.innerHTML = '';
+      (function next() {
+        if (run !== el._fxRun) return;
+        if (i >= W.length) { el.classList.add('fx-end'); p.setAttribute('aria-live', 'polite'); return; }
+        var w = W[i++], s = document.createElement('span'), alt = w.split('~');
+        if (alt.length > 1) { s.className = 'fx-tmp'; s.textContent = alt[1] + ' '; setTimeout(function () { s.className = 'fx-fix'; s.textContent = alt[0] + ' '; }, U.reduced ? 0 : 700); } else s.textContent = w + ' ';
+        p.appendChild(s); setTimeout(next, U.reduced ? 0 : U.rand(160, 320));
+      })();
+    }
+  });
 })(window.FX);
