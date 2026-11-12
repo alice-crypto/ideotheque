@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="half-life"></div>',
     '<div data-fx="half-life" style="color:var(--ink)"></div>',
     { a11y: 'Vrais boutons, nombre restant et valeur attendue annoncés.' }),
+  E('petri-growth', 'Présentation',
+    'Une population double à chaque génération dans une boîte de Petri, jusqu\'à la remplir.',
+    'Comprendre la croissance exponentielle en la voyant déborder.',
+    'Aucun réglage. Sept générations au plus.',
+    'Cours de biologie, vulgarisation, explications sur l\'exponentielle.',
+    'D\'en tirer des durées réelles : la vitesse de croissance dépend des espèces et du milieu.',
+    '<div data-fx="petri-growth"></div>',
+    '<div data-fx="petri-growth" style="color:var(--ink)"></div>',
+    { a11y: 'Vrais boutons, population et génération annoncées.' }),
 ];

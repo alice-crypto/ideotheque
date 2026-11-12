@@ -202,3 +202,13 @@
 [data-fx="half-life"] .fx-hlf-b button { padding: 3px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
 [data-fx="half-life"] .fx-hlf-b button:first-child { background: var(--fx-accent); border-color: transparent; color: #fff; font-weight: 700; }
 @keyframes fx-halflife-flash { 0% { box-shadow: 0 0 8px 3px #fff8; } }
+
+/* petri-growth : une boîte de Petri */
+[data-fx="petri-growth"] { display: grid; gap: 6px; justify-items: center; width: min(100%, var(--fx-w, 210px)); font-size: 10px; }
+[data-fx="petri-growth"] .fx-ptg { position: relative; width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle, #f6efd4 60%, #e8dcb0); box-shadow: inset 0 0 0 4px #ffffffaa, inset 0 0 0 6px #c9d6dd, 0 4px 10px #0003; overflow: hidden; }
+[data-fx="petri-growth"] .fx-ptg i { position: absolute; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #9ad17b, #4c8f2e); }
+[data-fx="petri-growth"] .fx-ptg i[style*="--fx-a"] { animation: fx-petri-bud .45s var(--fx-ease-spring); }
+[data-fx="petri-growth"] .fx-ptg-b { display: flex; gap: 4px; }
+[data-fx="petri-growth"] .fx-ptg-b button { padding: 3px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="petri-growth"] .fx-ptg-b button:first-child { background: var(--fx-accent); border-color: transparent; color: #fff; font-weight: 700; }
+@keyframes fx-petri-bud { from { transform: scale(0); } }

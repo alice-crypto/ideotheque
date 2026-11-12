@@ -19764,6 +19764,25 @@
       count();
     }
   });
+
+  // Une boîte de Petri où la population double à chaque génération
+  FX.register('petri-growth', {
+    setup: function (el) {
+      var box = U.make('div', 'fx-ptg', el), bar = U.make('div', 'fx-ptg-b', el), o = U.make('output', '', el), gen = 0, P = [[0, 0]];
+      o.setAttribute('aria-live', 'polite');
+      bar.innerHTML = '<button type="button">Génération suivante</button><button type="button">Vider</button>';
+      var draw = function () { box.innerHTML = P.map(function (p, i) { return '<i style="left:' + (50 + p[0]) + '%;top:' + (50 + p[1]) + '%;' + (i >= P.length / 2 && gen ? '--fx-a:1' : '') + '"></i>'; }).join(''); o.innerHTML = 'Génération ' + gen + ' : <b>' + P.length + '</b> cellule' + (P.length > 1 ? 's' : '') + ' (2<sup>' + gen + '</sup>)'; };
+      var B = bar.querySelectorAll('button');
+      B[0].addEventListener('click', function () {
+        if (gen >= 7) { o.innerHTML += ' · la boîte est pleine'; return; }
+        gen++;
+        P = P.concat(P.map(function (p) { var a = U.rand(0, 6.28), d = U.rand(3, 9), x = U.clamp(p[0] + Math.cos(a) * d, -40, 40), y = U.clamp(p[1] + Math.sin(a) * d, -40, 40); var k = Math.hypot(x, y); if (k > 40) { x *= 40 / k; y *= 40 / k; } return [x, y]; }));
+        draw();
+      });
+      B[1].addEventListener('click', function () { gen = 0; P = [[0, 0]]; draw(); });
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
