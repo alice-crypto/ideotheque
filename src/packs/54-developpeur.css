@@ -186,3 +186,17 @@
 [data-fx="bundle-size"] p { margin: 0; }
 [data-fx="bundle-size"] small { opacity: .55; font-size: 8px; }
 @keyframes fx-bundle-grow { from { background-size: 0 100%; } }
+
+/* dep-tree : l'arbre des dépendances */
+[data-fx="dep-tree"] { width: min(100%, var(--fx-w, 220px)); font: 10px/1.7 ui-monospace, monospace; }
+[data-fx="dep-tree"] ul { margin: 0; padding: 0; list-style: none; }
+[data-fx="dep-tree"] ul ul { padding-left: 12px; border-left: 1px dashed color-mix(in srgb, currentColor 25%, transparent); margin-left: 4px; }
+[data-fx="dep-tree"] [aria-expanded="false"] > ul { display: none; }
+[data-fx="dep-tree"] [aria-expanded="true"] > ul { animation: fx-dep-open .25s var(--fx-ease-out); }
+[data-fx="dep-tree"] span { cursor: pointer; border-radius: 3px; outline: none; padding: 0 2px; }
+[data-fx="dep-tree"] span:focus-visible { box-shadow: 0 0 0 2px var(--fx-accent); }
+[data-fx="dep-tree"] i { display: inline-block; width: 10px; font-style: normal; transition: transform .2s; }
+[data-fx="dep-tree"] [aria-expanded="true"] > span i { transform: rotate(90deg); }
+[data-fx="dep-tree"] em { font-style: normal; opacity: .5; }
+[data-fx="dep-tree"] small { display: block; margin-top: 4px; font-family: system-ui, sans-serif; opacity: .6; }
+@keyframes fx-dep-open { from { opacity: 0; transform: translateY(-3px); } }
