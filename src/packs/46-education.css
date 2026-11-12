@@ -1,1 +1,17 @@
 /* Pack 46 — Éducation */
+
+/* quiz-feedback : un quiz qui explique */
+[data-fx="quiz-feedback"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 230px)); font-size: 11px; }
+[data-fx="quiz-feedback"] small { opacity: .65; }
+[data-fx="quiz-feedback"] p { margin: 0; font-weight: 700; font-size: 13px; }
+[data-fx="quiz-feedback"] .fx-qzf { display: grid; gap: 4px; }
+[data-fx="quiz-feedback"] .fx-qzf button { padding: 6px 9px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background .25s, border-color .25s; }
+[data-fx="quiz-feedback"] .fx-qzf button:disabled { cursor: default; opacity: .55; }
+[data-fx="quiz-feedback"] .fx-qzf .fx-good { opacity: 1; border-color: var(--fx-up, #2eaf63); background: color-mix(in srgb, var(--fx-up, #2eaf63) 25%, transparent); }
+[data-fx="quiz-feedback"] .fx-qzf .fx-good::after { content: ' ✓'; }
+[data-fx="quiz-feedback"] .fx-qzf .fx-bad { opacity: 1; border-color: var(--fx-down, #d0261c); background: color-mix(in srgb, var(--fx-down, #d0261c) 20%, transparent); animation: fx-quizfb-shake .3s; }
+[data-fx="quiz-feedback"] output { line-height: 1.4; animation: fx-quizfb-in .4s var(--fx-ease-out); }
+[data-fx="quiz-feedback"] output:empty { display: none; }
+[data-fx="quiz-feedback"] .fx-qzf-n { margin-left: 4px; padding: 2px 9px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+@keyframes fx-quizfb-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes fx-quizfb-in { from { opacity: 0; transform: translateY(-4px); } }
