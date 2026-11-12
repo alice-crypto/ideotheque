@@ -165,4 +165,13 @@ module.exports = [
     '<div data-fx="smart-replies" data-fx-message="On se retrouve à 18 h ?"></div>',
     '<div data-fx="smart-replies" style="color:var(--ink)"></div>',
     { a11y: 'Suggestions en boutons, champ et bouton d\'envoi nommés.' }),
+  E('human-review', 'État',
+    'Un brouillon généré passe par la relecture humaine : correction possible, puis validation visible.',
+    'Garder une personne aux commandes.',
+    'Aucun réglage. Le brouillon est modifiable directement.',
+    'Service client, rédaction assistée, communication institutionnelle.',
+    'D\'envoyer automatiquement sans validation humaine les messages sensibles.',
+    '<div data-fx="human-review"></div>',
+    '<div data-fx="human-review" style="color:var(--ink)"></div>',
+    { a11y: 'Zone modifiable nommée, statut écrit, validation annoncée.' }),
 ];

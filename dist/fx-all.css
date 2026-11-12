@@ -14465,6 +14465,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-reply-fill { from { box-shadow: 0 0 0 3px color-mix(in srgb, var(--fx-accent) 40%, transparent); } }
 @keyframes fx-reply-send { from { opacity: 0; transform: translateY(6px); } }
 
+/* human-review : la relecture humaine */
+[data-fx="human-review"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="human-review"] .fx-hrv { padding: 7px 9px; border: 2px dashed var(--fx-accent-2, #6b4fa0); border-radius: 8px; transition: border-color .3s, background .3s; }
+[data-fx="human-review"] .fx-hrv-s { display: block; margin-bottom: 3px; font-weight: 800; color: var(--fx-accent-2, #6b4fa0); }
+[data-fx="human-review"] p { margin: 0; font-size: 11px; line-height: 1.45; outline: none; }
+[data-fx="human-review"][data-fx-state="edit"] .fx-hrv { border-color: var(--fx-warn, #e8930c); }
+[data-fx="human-review"][data-fx-state="edit"] .fx-hrv-s { color: var(--fx-warn, #e8930c); }
+[data-fx="human-review"][data-fx-state="ok"] .fx-hrv { border-style: solid; border-color: var(--fx-up, #2eaf63); background: color-mix(in srgb, var(--fx-up, #2eaf63) 10%, transparent); animation: fx-review-ok .4s var(--fx-ease-spring); }
+[data-fx="human-review"][data-fx-state="ok"] .fx-hrv-s { color: var(--fx-up, #2eaf63); }
+[data-fx="human-review"] .fx-hrv-b { display: flex; gap: 3px; }
+[data-fx="human-review"] .fx-hrv-b button { flex: 1; padding: 4px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="human-review"] output { min-height: 1.2em; }
+@keyframes fx-review-ok { 50% { transform: scale(1.02); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

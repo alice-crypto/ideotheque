@@ -22636,6 +22636,19 @@
       f.addEventListener('submit', function (e) { e.preventDefault(); if (!i.value.trim()) return; var s = document.createElement('p'); s.className = 'fx-smr-s'; s.textContent = i.value; f.parentNode.insertBefore(s, f); i.value = ''; el.querySelector('.fx-smr').remove(); });
     }
   });
+
+  // Un brouillon généré, relu et validé par une personne
+  FX.register('human-review', {
+    setup: function (el) {
+      el.innerHTML = '<div class="fx-hrv"><small class="fx-hrv-s"></small><p contenteditable="true" aria-label="Brouillon à relire">Votre commande est arrivée et sera livrée demain entre 8 h et 12 h. N\'hésitez pas à nous contacter.</p></div><div class="fx-hrv-b"><button type="button" data-a="edit">✎ Corriger</button><button type="button" data-a="ok">✓ Valider</button></div><output aria-live="polite"></output>';
+      var s = el.querySelector('.fx-hrv-s'), p = el.querySelector('p'), o = el.querySelector('output'), st = 'draft';
+      var set = function (v) { st = v; el.dataset.fxState = v; s.textContent = { draft: 'Brouillon généré · à relire', edit: 'En cours de correction', ok: 'Validé par une personne' }[v]; p.contentEditable = v !== 'ok'; };
+      p.addEventListener('input', function () { if (st !== 'edit') set('edit'); });
+      el.querySelector('[data-a="edit"]').addEventListener('click', function () { set('edit'); p.focus(); });
+      el.querySelector('[data-a="ok"]').addEventListener('click', function () { set('ok'); o.textContent = 'Message validé, prêt à être envoyé (démonstration).'; });
+      set('draft');
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
