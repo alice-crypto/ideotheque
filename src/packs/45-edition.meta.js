@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="shelf-browse" data-fx-items="Le Phare:Noé Variel:#8c2f39:120"></div>',
     '<div data-fx="shelf-browse" style="color:var(--ink)"></div>',
     { a11y: 'Chaque dos est un bouton `aria-pressed`, la fiche est annoncée.' }),
+  E('chapter-list', 'Navigation',
+    'Un sommaire liste les chapitres avec leur durée, coche ceux qui sont lus et dit ce qui reste.',
+    'Savoir où l\'on en est, et combien il reste.',
+    '- `data-fx-items` : « chapitre:minutes » séparés par `|`\n- `data-fx-read` : chapitres déjà lus (1)',
+    'Livres numériques, formations, documentation longue.',
+    'De cacher les chapitres non lus : le sommaire reste complet.',
+    '<div data-fx="chapter-list" data-fx-items="Le départ:12|La traversée:18"></div>',
+    '<div data-fx="chapter-list" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Vraies cases à cocher étiquetées, résumé annoncé.' }),
 ];

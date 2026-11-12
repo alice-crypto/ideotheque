@@ -10964,6 +10964,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="shelf-browse"] small { opacity: .6; }
 @keyframes fx-shelf-in { from { transform: translateY(20px); opacity: 0; } }
 
+/* chapter-list : un sommaire */
+[data-fx="chapter-list"] { width: min(100%, var(--fx-w, 225px)); font-size: 12px; }
+[data-fx="chapter-list"] ol { margin: 0; padding: 0; list-style: none; counter-reset: fx-chap; }
+[data-fx="chapter-list"] li { counter-increment: fx-chap; border-bottom: 1px dotted color-mix(in srgb, currentColor 35%, transparent); opacity: 0; transform: translateX(-6px); transition: opacity .3s calc(var(--fx-i) * 80ms), transform .3s calc(var(--fx-i) * 80ms); }
+.fx-in[data-fx="chapter-list"] li { opacity: 1; transform: none; }
+[data-fx="chapter-list"] label { display: flex; gap: 6px; align-items: baseline; padding: 5px 0; cursor: pointer; }
+[data-fx="chapter-list"] label::before { content: counter(fx-chap, upper-roman) '.'; width: 22px; font-family: Georgia, serif; opacity: .6; }
+[data-fx="chapter-list"] input { accent-color: var(--fx-accent); order: 3; }
+[data-fx="chapter-list"] span { flex: 1; font-family: Georgia, serif; transition: opacity .3s; }
+[data-fx="chapter-list"] input:checked ~ span { opacity: .5; }
+[data-fx="chapter-list"] small { opacity: .65; }
+[data-fx="chapter-list"] p { margin: 6px 0 0; font-size: 10px; }
+[data-fx="chapter-list"] p i { display: block; height: 4px; margin-bottom: 4px; border-radius: 2px; background: linear-gradient(var(--fx-accent), var(--fx-accent)) no-repeat 0 0 / calc(var(--fx-p) * 100%) 100%, color-mix(in srgb, currentColor 12%, transparent); transition: background-size .4s; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -18651,6 +18651,28 @@
       });
     }
   });
+
+  // Un sommaire qui suit les chapitres lus
+  FX.register('chapter-list', {
+    entrance: true,
+    setup: function (el) {
+      var C = (el.dataset.fxItems || 'Le départ:12|La traversée:18|L\'île:15|Le retour:9').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1]]; }), done = U.num(el, 'fxRead', 1), ol = U.make('ol', '', el), f = U.make('p', '', el);
+      f.setAttribute('aria-live', 'polite');
+      var upd = function () {
+        var l = 0, n = 0;
+        ol.querySelectorAll('input').forEach(function (c, i) { if (!c.checked) l += C[i][1]; else n++; });
+        el.style.setProperty('--fx-p', n / C.length);
+        f.innerHTML = '<i></i>' + n + ' chapitre' + (n > 1 ? 's' : '') + ' lu' + (n > 1 ? 's' : '') + ' sur ' + C.length + ', encore ' + l + ' min';
+      };
+      C.forEach(function (c, i) {
+        var li = U.make('li', '', ol);
+        li.style.setProperty('--fx-i', i);
+        li.innerHTML = '<label><input type="checkbox"' + (i < done ? ' checked' : '') + '><span>' + c[0] + '</span><small>' + c[1] + ' min</small></label>';
+        li.querySelector('input').addEventListener('change', upd);
+      });
+      upd();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
