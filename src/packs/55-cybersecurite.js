@@ -235,4 +235,18 @@
       draw();
     }
   });
+
+  // La fiche réflexe en cas de piratage
+  FX.register('incident-playbook', {
+    setup: function (el) {
+      var S = JSON.parse(el.dataset.fxData || '[["Isoler","Débrancher l\'appareil du réseau|Ne pas l\'éteindre"],["Prévenir","Appeler le référent informatique|Noter l\'heure et ce qui a été vu"],["Protéger","Changer les mots de passe depuis un autre appareil"],["Signaler","Déclarer l\'incident aux autorités compétentes si nécessaire"]]');
+      el.innerHTML = '<ol>' + S.map(function (s, i) { return '<li><button type="button" aria-expanded="' + !i + '"><b>' + (i + 1) + '</b>' + s[0] + '<em></em></button><ul' + (i ? ' hidden' : '') + '>' + s[1].split('|').map(function (a) { return '<li><label><input type="checkbox"> ' + a + '</label></li>'; }).join('') + '</ul></li>'; }).join('') + '</ol>';
+      el.querySelectorAll('ol > li').forEach(function (li) {
+        var b = li.querySelector('button'), u = li.querySelector('ul'), C = u.querySelectorAll('input'), em = b.querySelector('em');
+        var upd = function () { var n = [].filter.call(C, function (c) { return c.checked; }).length; em.textContent = n + '/' + C.length; li.classList.toggle('fx-done', n === C.length); if (n === C.length && li.nextElementSibling) { var nb = li.nextElementSibling.querySelector('button'); if (nb.getAttribute('aria-expanded') === 'false') nb.click(); } };
+        b.addEventListener('click', function () { var o = u.hidden; u.hidden = !o; b.setAttribute('aria-expanded', o); });
+        C.forEach(function (c) { c.addEventListener('change', upd); }); upd();
+      });
+    }
+  });
 })(window.FX);
