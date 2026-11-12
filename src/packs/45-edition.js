@@ -156,4 +156,24 @@
       upd();
     }
   });
+
+  // Essayer des couples de polices sur un titre et un texte
+  FX.register('font-pairing', {
+    setup: function (el) {
+      var P = [['Classique', 'Georgia, serif', 'system-ui, sans-serif'], ['Moderne', 'system-ui, sans-serif', 'Georgia, serif'], ['Machine', '"Courier New", monospace', 'system-ui, sans-serif'], ['Élégant', '"Palatino Linotype", Palatino, serif', '"Palatino Linotype", Palatino, serif']], h = el.querySelector('h3') || U.make('h3', '', el), p = el.querySelector('p') || U.make('p', '', el), bar = document.createElement('div'), o = U.make('small', '', el);
+      bar.className = 'fx-fpr';
+      el.insertBefore(bar, el.firstChild);
+      P.forEach(function (x, i) {
+        var b = U.make('button', '', bar);
+        b.type = 'button'; b.textContent = x[0]; b.style.fontFamily = x[1];
+        b.addEventListener('click', function () {
+          bar.querySelectorAll('button').forEach(function (y) { y.setAttribute('aria-pressed', y === b); });
+          [h, p].forEach(function (n) { n.classList.remove('fx-go'); void n.offsetWidth; n.classList.add('fx-go'); });
+          h.style.fontFamily = x[1]; p.style.fontFamily = x[2];
+          o.textContent = 'Titre : ' + x[1].split(',')[0].replace(/"/g, '') + ' · Texte : ' + x[2].split(',')[0].replace(/"/g, '');
+        });
+        if (!i) b.click();
+      });
+    }
+  });
 })(window.FX);
