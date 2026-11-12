@@ -21745,6 +21745,22 @@
       show(C[st] ? st : 'JavaScript');
     }
   });
+
+  // Copier un bloc de code d'un clic
+  FX.register('snippet-copy', {
+    setup: function (el) {
+      var pre = el.querySelector('pre') || U.make('pre', '', el), b = document.createElement('button'), o = U.make('span', 'fx-snc-o', el);
+      if (!pre.textContent.trim()) pre.textContent = '$ npm install ideotheque\n$ npx ideotheque init';
+      b.type = 'button'; b.className = 'fx-snc'; b.innerHTML = '<span>Copier</span>'; b.setAttribute('aria-label', 'Copier le code');
+      el.appendChild(b); o.setAttribute('aria-live', 'polite');
+      U.ensurePositioned(el);
+      b.addEventListener('click', function () {
+        var t = pre.textContent.split('\n').map(function (l) { return l.replace(/^\$ /, ''); }).join('\n');
+        var done = function (ok) { b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); b.querySelector('span').textContent = ok ? 'Copié ✓' : 'Sélectionnez'; o.textContent = ok ? 'Code copié' : 'Copie impossible'; setTimeout(function () { b.querySelector('span').textContent = 'Copier'; }, 1800); };
+        if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); }); else done(false);
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

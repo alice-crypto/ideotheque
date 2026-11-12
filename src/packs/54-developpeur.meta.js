@@ -12,4 +12,13 @@ module.exports = [
     '<div data-fx="code-tabs"></div>',
     '<div data-fx="code-tabs"></div>',
     { a11y: 'Onglets `aria-selected`, bloc de code focalisable pour défiler au clavier.' }),
+  E('snippet-copy', 'Micro-interaction',
+    'Un bouton copie le bloc de code, sans les invites « $ », et confirme d\'une coche verte.',
+    'Copier, coller, lancer : sans erreur de sélection.',
+    'Aucun réglage. Copie le `pre` de l\'élément.',
+    'Documentations, tutoriels, pages d\'installation.',
+    'De copier aussi les invites de commande ou les numéros de ligne.',
+    '<div data-fx="snippet-copy"><pre>$ npm install ideotheque</pre></div>',
+    '<div data-fx="snippet-copy"><pre>$ npm install ideotheque\n$ npx ideotheque init</pre></div>',
+    { a11y: 'Bouton nommé, confirmation annoncée.' }),
 ];
