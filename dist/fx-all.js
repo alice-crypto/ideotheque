@@ -19553,6 +19553,22 @@
     },
     tick: function (el, dt) { if (el._fxSpin) el._fxSpin(dt); }
   });
+
+  // Des tubes à essai qui se remplissent selon leurs mesures
+  FX.register('sample-tubes', {
+    entrance: true,
+    setup: function (el) {
+      var T = (el.dataset.fxItems || 'A1:72:#4aa3df|A2:45:#7cc36b|A3:88:#e8930c|A4:30:#b36bd4|A5:60:#e0413a').split('|').map(function (r) { return r.split(':'); }), box = U.make('div', 'fx-smt', el), o = U.make('output', '', el);
+      o.setAttribute('aria-live', 'polite'); o.textContent = 'Touchez un tube · valeurs fictives';
+      T.forEach(function (t, i) {
+        var b = U.make('button', '', box);
+        b.type = 'button'; b.style.setProperty('--fx-v', t[1] / 100); b.style.setProperty('--fx-c', t[2]); b.style.setProperty('--fx-i', i);
+        b.setAttribute('aria-label', 'Échantillon ' + t[0] + ' : ' + t[1] + ' %');
+        b.innerHTML = '<i></i><span>' + t[0] + '</span>';
+        b.addEventListener('click', function () { o.innerHTML = 'Échantillon <b>' + t[0] + '</b> : ' + t[1] + ' % du seuil'; });
+      });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

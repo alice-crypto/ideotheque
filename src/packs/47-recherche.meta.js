@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="molecule-spin"></div>',
     '<div data-fx="molecule-spin" style="color:var(--ink)"></div>',
     { a11y: 'Image nommée avec la molécule, menu natif ; la rotation s\'arrête si l\'animation est réduite.' }),
+  E('sample-tubes', 'Présentation',
+    'Des tubes à essai se remplissent au niveau de leurs mesures, et livrent le détail au toucher.',
+    'Le labo, rendu lisible.',
+    '- `data-fx-items` : « nom:pourcentage:couleur » séparés par `|`',
+    'Laboratoires, vulgarisation, rapports d\'analyses.',
+    'D\'y lire des valeurs précises : préférez un tableau pour les chiffres exacts.',
+    '<div data-fx="sample-tubes" data-fx-items="A1:72:#4aa3df|A2:45:#7cc36b"></div>',
+    '<div data-fx="sample-tubes" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Chaque tube est un bouton nommé avec sa valeur.' }),
 ];
