@@ -21234,6 +21234,16 @@
       el.innerHTML = '<div class="fx-wan"><b>' + n + '</b><small>an' + (n > 1 ? 's' : '') + '</small></div><p><strong>Joyeux anniversaire d\'équipe, ' + who + ' !</strong><span>' + (el.dataset.fxMessage || 'Merci pour ta bonne humeur et tes idées.') + '</span></p>' + Array.from({ length: 10 }, function (_, i) { return '<i style="--fx-a:' + i * 36 + 'deg;--fx-c:' + ['#ff6a3d', '#ffd166', '#2eaf63', '#2d6fd2', '#b36bd4'][i % 5] + '" aria-hidden="true"></i>'; }).join('');
     }
   });
+
+  // Un mur de remerciements entre collègues
+  FX.register('kudos-wall', {
+    setup: function (el) {
+      var K = (el.dataset.fxItems || 'Lou → Noé:Merci pour l\'aide sur la démo !:4|Sami → Inès:Ton atelier était génial.:7|Inès → l\'équipe:Bravo pour le lancement !:12').split('|').map(function (r) { var p = r.split(':'); return { w: p[0], t: p[1], n: +p[2], me: false }; });
+      el.innerHTML = '<ul></ul>';
+      var ul = el.querySelector('ul');
+      K.forEach(function (k, i) { var li = U.make('li', '', ul); li.style.setProperty('--fx-i', i); li.innerHTML = '<small>' + k.w + '</small><p>' + k.t + '</p><button type="button" aria-pressed="false">👏 <b>' + k.n + '</b></button>'; var b = li.querySelector('button'); b.setAttribute('aria-label', 'Applaudir ce remerciement, ' + k.n + ' applaudissements'); b.addEventListener('click', function () { k.me = !k.me; k.n += k.me ? 1 : -1; b.querySelector('b').textContent = k.n; b.setAttribute('aria-pressed', k.me); b.setAttribute('aria-label', 'Applaudir ce remerciement, ' + k.n + ' applaudissements'); b.classList.remove('fx-go'); void b.offsetWidth; if (k.me) b.classList.add('fx-go'); }); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

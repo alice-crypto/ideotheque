@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="work-anniversary" data-fx-years="5" data-fx-name="Inès"></div>',
     '<div data-fx="work-anniversary" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Texte réel ; badge et confettis décoratifs.' }),
+  E('kudos-wall', 'Micro-interaction',
+    'Un mur affiche les remerciements entre collègues, et chacun peut applaudir.',
+    'Une culture où l\'on se dit merci.',
+    '- `data-fx-items` : « de → à:message:applaudissements » séparés par `|`',
+    'Intranets, messageries d\'équipe, associations.',
+    'D\'en faire un classement de popularité : pas de tableau des « plus applaudis ».',
+    '<div data-fx="kudos-wall" data-fx-items="Lou → Noé:Merci !:4"></div>',
+    '<div data-fx="kudos-wall" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons `aria-pressed` nommés avec le compte.' }),
 ];

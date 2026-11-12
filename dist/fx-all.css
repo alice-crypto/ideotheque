@@ -13088,6 +13088,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 .fx-in[data-fx="work-anniversary"] i { animation: fx-anniv-burst 1s ease-out .5s; }
 @keyframes fx-anniv-burst { 0% { opacity: 1; transform: rotate(var(--fx-a)) translateY(0); } 100% { opacity: 0; transform: rotate(var(--fx-a)) translateY(-56px) rotate(200deg); } }
 
+/* kudos-wall : un mur de remerciements */
+[data-fx="kudos-wall"] { width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="kudos-wall"] ul { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+[data-fx="kudos-wall"] li { display: grid; grid-template-columns: 1fr auto; gap: 0 6px; align-items: center; padding: 6px 8px; border-radius: 8px; background: linear-gradient(135deg, color-mix(in srgb, var(--fx-accent) 18%, transparent), color-mix(in srgb, #ffd166 18%, transparent)); animation: fx-kudos-in .45s var(--fx-ease-spring) calc(var(--fx-i) * 100ms) backwards; }
+[data-fx="kudos-wall"] li small { grid-column: 1; font-weight: 800; opacity: .75; }
+[data-fx="kudos-wall"] li p { grid-column: 1; margin: 1px 0 0; font-size: 11px; }
+[data-fx="kudos-wall"] li button { grid-column: 2; grid-row: 1 / span 2; padding: 3px 7px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="kudos-wall"] li [aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+[data-fx="kudos-wall"] li .fx-go { animation: fx-kudos-clap .45s var(--fx-ease-spring); }
+@keyframes fx-kudos-in { from { opacity: 0; transform: translateY(8px) rotate(-2deg); } }
+@keyframes fx-kudos-clap { 40% { transform: scale(1.3) rotate(-8deg); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
