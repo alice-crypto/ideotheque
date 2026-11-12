@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="vase-turntable"></div>',
     '<div data-fx="vase-turntable" style="color:var(--ink)"></div>',
     { a11y: 'Image nommée ; la rotation automatique s\'arrête si l\'animation est réduite.' }),
+  E('exhibit-dates', 'État',
+    'Une exposition temporaire situe aujourd\'hui entre ses dates et compte les jours restants.',
+    'Ne pas rater l\'exposition dont tout le monde parle.',
+    '- `data-fx-title`, `data-fx-start`, `data-fx-end` (dates ISO)',
+    'Musées, galeries, festivals, salons.',
+    'De créer une fausse urgence : le compte suit les vraies dates.',
+    '<div data-fx="exhibit-dates" data-fx-start="2026-09-01" data-fx-end="2027-01-12"></div>',
+    '<div data-fx="exhibit-dates" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Dates et jours restants écrits en toutes lettres.' }),
 ];
