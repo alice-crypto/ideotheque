@@ -190,4 +190,18 @@
     },
     trigger: function (el) { el._fxSwap(); }
   });
+
+  // Combien coûte cette réunion, à la seconde près ?
+  FX.register('meeting-cost', {
+    setup: function (el) {
+      var n = U.num(el, 'fxPeople', 6), rate = U.num(el, 'fxRate', 45), sec = 0, run = false, last = 0;
+      el.innerHTML = '<div class="fx-mtc"><b>0 €</b><span>00:00</span></div><label>Participants <input type="number" min="1" max="50" value="' + n + '"></label><label>Coût horaire moyen <input type="number" min="10" max="300" value="' + rate + '"> €</label><button type="button">▶ Démarrer</button>';
+      var b = el.querySelector('.fx-mtc b'), t = el.querySelector('.fx-mtc span'), I = el.querySelectorAll('input'), btn = el.querySelector('button');
+      var draw = function () { var c = I[0].value * I[1].value * sec / 3600; b.textContent = c.toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' €'; t.textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(Math.floor(sec % 60)).padStart(2, '0'); el.classList.toggle('fx-hot', c > 200); };
+      btn.addEventListener('click', function () { run = !run; last = performance.now(); btn.textContent = run ? '❚❚ Pause' : '▶ Reprendre'; });
+      I.forEach(function (x) { x.addEventListener('input', draw); });
+      (function loop(now) { if (run) { sec += (now - last) / 1000 * U.num(el, 'fxSpeed', 1); draw(); } last = now; requestAnimationFrame(loop); })(performance.now());
+      draw();
+    }
+  });
 })(window.FX);
