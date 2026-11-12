@@ -11481,6 +11481,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="reading-ruler"] .fx-rrl-b { justify-self: start; position: relative; z-index: 3; padding: 2px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: 10px system-ui, sans-serif; cursor: pointer; }
 [data-fx="reading-ruler"] .fx-rrl-b[aria-pressed="true"]::before { content: '✓ '; }
 
+/* syllable-split : des syllabes colorées */
+[data-fx="syllable-split"] { display: grid; gap: 6px; justify-items: start; width: min(100%, var(--fx-w, 220px)); }
+[data-fx="syllable-split"] button { padding: 2px 6px; border: 0; border-radius: 6px; background: none; color: inherit; font: 700 22px/1.2 Georgia, serif; cursor: pointer; }
+[data-fx="syllable-split"] button:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+[data-fx="syllable-split"] span { display: inline-block; opacity: 0; transform: translateY(6px); transition: opacity .3s calc(var(--fx-i) * 70ms), transform .3s calc(var(--fx-i) * 70ms), margin .25s; }
+.fx-in[data-fx="syllable-split"] span { opacity: 1; transform: none; }
+[data-fx="syllable-split"] span:nth-child(odd) { color: #2d6fd2; }
+[data-fx="syllable-split"] span:nth-child(even) { color: #d0261c; }
+[data-fx="syllable-split"] .fx-go span { animation: fx-syllable-gap .9s var(--fx-ease-out); }
+@keyframes fx-syllable-gap { 30%, 70% { margin: 0 5px; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

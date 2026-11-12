@@ -19438,6 +19438,16 @@
       go(0);
     }
   });
+
+  // Des mots découpés en syllabes colorées
+  FX.register('syllable-split', {
+    entrance: true,
+    setup: function (el) {
+      var W = (el.dataset.fxItems || 'pa-pil-lon|cho-co-lat|bi-bli-o-thè-que|to-bo-gan').split('|'), ok = !!window.speechSynthesis;
+      el.innerHTML = W.map(function (w, j) { var S = w.split('-'); return '<button type="button" aria-label="' + S.join('') + ', en ' + S.length + ' syllabes">' + S.map(function (s, i) { return '<span style="--fx-i:' + (j * 4 + i) + '">' + s + '</span>'; }).join('') + '</button>'; }).join('');
+      el.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); if (ok) { var u = new SpeechSynthesisUtterance(b.textContent); u.lang = 'fr-FR'; u.rate = .75; speechSynthesis.cancel(); speechSynthesis.speak(u); } }); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

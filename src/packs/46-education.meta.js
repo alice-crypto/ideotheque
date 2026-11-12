@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="reading-ruler"><p>…</p></div>',
     '<div data-fx="reading-ruler" style="color:var(--ink)"><p>La règle suit la ligne que vous lisez. Passez la souris sur le texte, ou utilisez les flèches du clavier après avoir cliqué dans le paragraphe.</p></div>',
     { a11y: 'Paragraphe focalisable, flèches haut et bas, bouton `aria-pressed` pour désactiver.' }),
+  E('syllable-split', 'Texte',
+    'Des mots s\'affichent en syllabes de couleurs alternées, et se lisent à voix haute au toucher.',
+    'Le déchiffrage rendu visible.',
+    '- `data-fx-items` : mots découpés par `-`, séparés par `|`',
+    'Apprentissage de la lecture, orthophonie, FLE.',
+    'D\'appliquer ces couleurs à un texte entier pour tout le monde : c\'est une aide ciblée.',
+    '<div data-fx="syllable-split" data-fx-items="pa-pil-lon|cho-co-lat"></div>',
+    '<div data-fx="syllable-split" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Chaque mot est un bouton nommé avec son nombre de syllabes.' }),
 ];
