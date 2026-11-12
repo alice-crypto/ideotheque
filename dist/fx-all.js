@@ -20331,6 +20331,18 @@
       f.addEventListener('submit', function (e) { e.preventDefault(); el.dispatchEvent(new CustomEvent('fx:feedback', { bubbles: true, detail: { note: k + 1, comment: f.querySelector('input').value } })); f.hidden = true; o.textContent = 'Avis envoyé, merci pour votre retour.'; el.classList.add('fx-sent'); });
     }
   });
+
+  // Un applaudimètre : chaque clic fait monter l'ambiance
+  FX.register('applause-meter', {
+    setup: function (el) {
+      var v = 0, best = 0;
+      el.innerHTML = '<div class="fx-apm"><i></i><b></b></div><button type="button">👏 Applaudir</button><small aria-live="polite">Record : 0 %</small>';
+      var i = el.querySelector('.fx-apm i'), rec = el.querySelector('.fx-apm b'), s = el.querySelector('small'), btn = el.querySelector('button');
+      btn.addEventListener('click', function () { v = Math.min(100, v + 9); if (v > best) { best = Math.round(v); s.textContent = 'Record : ' + best + ' %'; } btn.classList.remove('fx-go'); void btn.offsetWidth; btn.classList.add('fx-go'); });
+      el._fxDecay = function (dt) { v = Math.max(0, v - dt * .012); i.style.height = v + '%'; i.style.filter = 'hue-rotate(' + (-v * 1.2) + 'deg)'; rec.style.bottom = best + '%'; };
+    },
+    tick: function (el, dt) { if (el._fxDecay) el._fxDecay(dt); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -12190,6 +12190,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-feedback-hop { 40% { transform: scale(1.35) translateY(-6px); } }
 @keyframes fx-feedback-in { from { opacity: 0; transform: translateY(-4px); } }
 
+/* applause-meter : un applaudimètre */
+[data-fx="applause-meter"] { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; width: min(100%, var(--fx-w, 200px)); font-size: 11px; }
+[data-fx="applause-meter"] .fx-apm { position: relative; grid-row: span 2; width: 26px; height: 120px; border-radius: 13px; background: color-mix(in srgb, currentColor 10%, transparent); overflow: hidden; }
+[data-fx="applause-meter"] .fx-apm i { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(to top, #2eaf63, #8bd34a); }
+[data-fx="applause-meter"] .fx-apm b { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; }
+[data-fx="applause-meter"] button { justify-self: start; padding: 8px 14px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+[data-fx="applause-meter"] button.fx-go { animation: fx-applause-clap .25s; }
+[data-fx="applause-meter"] small { opacity: .75; }
+@keyframes fx-applause-clap { 50% { transform: scale(.9) rotate(-4deg); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

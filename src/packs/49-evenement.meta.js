@@ -102,4 +102,13 @@ module.exports = [
     '<div data-fx="session-feedback"></div>',
     '<div data-fx="session-feedback" style="color:var(--ink)"></div>',
     { a11y: 'Groupe radio nommé, chaque visage a un libellé en mots.' }),
+  E('applause-meter', 'Micro-interaction',
+    'Un applaudimètre monte à chaque clic, retombe peu à peu et garde la trace du record.',
+    'Le public qui fait du bruit, même à distance.',
+    'Aucun réglage.',
+    'Émissions en ligne, événements hybrides, jeux, animations.',
+    'D\'en faire un vote : un clic répété n\'est pas une mesure d\'opinion.',
+    '<div data-fx="applause-meter"></div>',
+    '<div data-fx="applause-meter" style="color:var(--ink)"></div>',
+    { a11y: 'Vrai bouton, record écrit et annoncé.' }),
 ];
