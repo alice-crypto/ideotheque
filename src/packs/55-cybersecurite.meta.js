@@ -48,4 +48,13 @@ module.exports = [
     '<div data-fx="app-permissions"></div>',
     '<div data-fx="app-permissions" style="color:var(--ink)"></div>',
     { a11y: 'Interrupteurs `role="switch"` nommés, total annoncé.' }),
+  E('encrypt-demo', 'Micro-interaction',
+    'Un message se chiffre réellement avec une phrase secrète, puis se déchiffre, ou échoue si la phrase est fausse.',
+    'Comprendre le chiffrement en le voyant faire.',
+    'Aucun réglage. Utilise l\'outil cryptographique du navigateur (AES-GCM).',
+    'Formations à la sécurité, vulgarisation, documentations.',
+    'D\'en faire un outil de protection réel : le sel est fixe et la démonstration simplifiée.',
+    '<div data-fx="encrypt-demo"></div>',
+    '<div data-fx="encrypt-demo" style="color:var(--ink)"></div>',
+    { a11y: 'Champs étiquetés, résultat annoncé, message clair si la fonction est indisponible.' }),
 ];

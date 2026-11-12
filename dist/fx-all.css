@@ -14024,6 +14024,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="app-permissions"] [aria-checked="true"]::after { transform: translateX(13px); }
 [data-fx="app-permissions"] p { margin: 0; opacity: .7; }
 
+/* encrypt-demo : chiffrer un message */
+[data-fx="encrypt-demo"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="encrypt-demo"] label { display: grid; gap: 1px; }
+[data-fx="encrypt-demo"] input { min-width: 0; padding: 4px; font: inherit; }
+[data-fx="encrypt-demo"] .fx-enc-b { display: flex; gap: 3px; }
+[data-fx="encrypt-demo"] .fx-enc-b button { flex: 1; padding: 5px; border: 0; border-radius: 6px; background: #1b1b24; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="encrypt-demo"] code { min-height: 34px; padding: 6px; border-radius: 6px; background: #14141c; color: #9fe8c3; font: 9px ui-monospace, monospace; word-break: break-all; }
+[data-fx="encrypt-demo"] code.fx-go { animation: fx-encrypt-scramble .5s steps(6); }
+[data-fx="encrypt-demo"] small { opacity: .6; font-size: 8px; }
+@keyframes fx-encrypt-scramble { 0% { filter: blur(3px); letter-spacing: 3px; } 100% { filter: none; letter-spacing: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
