@@ -322,4 +322,30 @@
       b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); el.classList.toggle('fx-done', on); b.textContent = on ? 'Revoir les corrections' : 'Appliquer les ' + n + ' corrections'; });
     }
   });
+
+  // Un texte découpé en pages, comme dans une liseuse
+  FX.register('ebook-pages', {
+    setup: function (el) {
+      var c = el.innerHTML;
+      el.innerHTML = '<div class="fx-ebk" tabindex="0" aria-label="Texte paginé, flèches pour tourner les pages"><div class="fx-ebk-t">' + c + '</div></div><nav><button type="button" aria-label="Page précédente">‹</button><span aria-live="polite"></span><button type="button" aria-label="Page suivante">›</button></nav>';
+      var v = el.querySelector('.fx-ebk'), t = el.querySelector('.fx-ebk-t'), s = el.querySelector('span'), B = el.querySelectorAll('nav button'), k = 0, n = 1, gap = 20;
+      var lay = function () {
+        var w = v.clientWidth;
+        t.style.columnWidth = w + 'px'; t.style.columnGap = gap + 'px';
+        n = Math.max(1, Math.round((t.scrollWidth + gap) / (w + gap)));
+        go(Math.min(k, n - 1));
+      };
+      var go = function (i) {
+        k = Math.max(0, Math.min(n - 1, i));
+        t.style.transform = 'translateX(' + -k * (v.clientWidth + gap) + 'px)';
+        s.textContent = 'Page ' + (k + 1) + ' / ' + n;
+        B[0].disabled = !k; B[1].disabled = k >= n - 1;
+      };
+      B[0].addEventListener('click', function () { go(k - 1); });
+      B[1].addEventListener('click', function () { go(k + 1); });
+      v.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(k + 1); if (e.key === 'ArrowLeft') go(k - 1); });
+      U.onResize(lay);
+      lay();
+    }
+  });
 })(window.FX);

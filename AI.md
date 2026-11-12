@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1075<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1076<!-- /total --> effets.
 
 ## Règles
 
@@ -909,6 +909,7 @@ La bibliothèque contient <!-- total -->1075<!-- /total --> effets.
 | `chapter-list` | Navigation | Un sommaire liste les chapitres avec leur durée, coche ceux qui sont lus et dit ce qui reste |
 | `genre-filter` | Navigation | Des boutons de genre filtrent un catalogue, et les livres restants réapparaissent en cascade |
 | `series-order` | Navigation | Une série liste ses tomes dans l'ordre, coche les tomes lus et met en avant le prochain |
+| `ebook-pages` | Navigation | Un texte se découpe en pages à la largeur de l'écran, et se tourne au bouton ou au clavier |
 | `scanlines` | Ambiance | Des lignes d'écran cathodique et un balayage lumineux passent sur un visuel, avec un léger scintillement |
 | `dot-grid` | Ambiance | Une trame de points recouvre le fond ; autour du curseur, les points grossissent et prennent la couleur d'accent |
 | `grain` | Ambiance | Un grain de pellicule animé recouvre le contenu, comme un film argentique |

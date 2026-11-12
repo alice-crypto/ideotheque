@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="proof-marks" data-fx-text="Le bateau [partis|partit] à l\'heure."></div>',
     '<div data-fx="proof-marks" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Balises `del` et `ins` réelles ; le bouton dit ce qu\'il fait.' }),
+  E('ebook-pages', 'Navigation',
+    'Un texte se découpe en pages à la largeur de l\'écran, et se tourne au bouton ou au clavier.',
+    'Lire un chapitre comme dans une liseuse.',
+    '- `--fx-h` : hauteur de page (110px)',
+    'Liseuses en ligne, nouvelles, extraits longs.',
+    'De paginer un article d\'actualité : le défilement y reste plus naturel.',
+    '<div data-fx="ebook-pages"><p>…</p><p>…</p></div>',
+    '<div data-fx="ebook-pages" style="color:var(--ink)"><p>Il pleuvait sur le port depuis trois jours, et personne ne savait plus très bien à quoi ressemblait le soleil.</p><p>Marin regardait les mâts se balancer. Le bateau du soir partirait-il quand même ? Au café, on pariait que non.</p><p>À six heures, pourtant, la cloche sonna, et le bateau quitta le quai sous les applaudissements.</p></div>',
+    { a11y: 'Boutons nommés, flèches du clavier, numéro de page annoncé.' }),
 ];
