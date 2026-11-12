@@ -230,4 +230,16 @@
       run();
     }
   });
+
+  // Combien de jours en télétravail ? La semaine se redessine
+  FX.register('remote-days', {
+    setup: function (el) {
+      var D = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'], pick = [4, 0, 2, 3, 1];
+      el.innerHTML = '<label>Jours de télétravail <input type="range" min="0" max="3" value="' + U.num(el, 'fxDays', 2) + '"> <b></b></label><div class="fx-rmd">' + D.map(function (d) { return '<span><i aria-hidden="true"></i>' + d + '</span>'; }).join('') + '</div><p aria-live="polite"></p>';
+      var r = el.querySelector('input'), b = el.querySelector('label b'), S = el.querySelectorAll('.fx-rmd span'), p = el.querySelector('p');
+      var run = function () { var n = +r.value, home = pick.slice(0, n); b.textContent = n; S.forEach(function (s, i) { var h = home.indexOf(i) >= 0; s.classList.toggle('fx-home', h); s.querySelector('i').textContent = h ? '🏡' : '🏢'; s.setAttribute('aria-label', D[i] + ' : ' + (h ? 'télétravail' : 'bureau')); }); p.textContent = (5 - n) + ' jour' + (5 - n > 1 ? 's' : '') + ' au bureau, ' + n + ' à distance (exemple de répartition)'; };
+      r.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);

@@ -192,4 +192,13 @@ module.exports = [
     '<div data-fx="job-alerts"></div>',
     '<div data-fx="job-alerts" style="color:var(--ink)"></div>',
     { a11y: 'Critères groupés par `fieldset` et `legend`, boutons `aria-pressed`, estimation annoncée.' }),
+  E('remote-days', 'Micro-interaction',
+    'Un curseur règle le nombre de jours de télétravail, et la semaine type se redessine jour par jour.',
+    'Se projeter dans sa semaine avant de signer l\'accord.',
+    '- `data-fx-days` (2)',
+    'Accords de télétravail, offres d\'emploi, intranets.',
+    'De présenter cette répartition comme imposée : elle est un exemple.',
+    '<div data-fx="remote-days" data-fx-days="2"></div>',
+    '<div data-fx="remote-days" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur étiqueté, chaque jour nommé en mots, résumé annoncé.' }),
 ];
