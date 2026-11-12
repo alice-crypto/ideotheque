@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1215<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1216<!-- /total --> effets.
 
 ## Règles
 
@@ -1235,6 +1235,7 @@ La bibliothèque contient <!-- total -->1215<!-- /total --> effets.
 | `initial-pages` | État | Chaque page se paraphe d'un toucher ; la signature ne s'active qu'une fois toutes les pages paraphées |
 | `signature-status` | État | Le suivi d'un document montre qui a signé, qui doit encore signer, et permet de relancer |
 | `hearing-countdown` | État | Les jours avant une audience se comptent, avec les échéances préparatoires placées sur une frise |
+| `okr-progress` | État | Un objectif affiche l'avancement moyen de ses résultats clés, chacun avec sa barre colorée |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)

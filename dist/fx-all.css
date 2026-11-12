@@ -12824,6 +12824,26 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="benchmark-bars"] .fx-dn em { color: var(--fx-warn, #e8930c); }
 [data-fx="benchmark-bars"] small { opacity: .6; font-size: 9px; }
 
+/* okr-progress : objectif et résultats clés */
+[data-fx="okr-progress"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="okr-progress"] .fx-okr-h { display: grid; grid-template-columns: 44px 1fr; gap: 0 8px; align-items: center; }
+[data-fx="okr-progress"] .fx-okr-h svg { grid-row: span 2; width: 44px; transform: rotate(-90deg); }
+[data-fx="okr-progress"] circle { fill: none; stroke: color-mix(in srgb, currentColor 14%, transparent); stroke-width: 4; }
+[data-fx="okr-progress"] circle + circle { stroke: var(--fx-accent); stroke-linecap: round; stroke-dasharray: 0 100; transition: stroke-dasharray 1s var(--fx-ease-out); }
+.fx-in[data-fx="okr-progress"] circle + circle { stroke-dasharray: calc(var(--fx-a) * 100) 100; }
+[data-fx="okr-progress"] .fx-okr-h b { font-size: 15px; }
+[data-fx="okr-progress"] .fx-okr-h p { margin: 0; font-weight: 700; font-size: 11px; line-height: 1.25; }
+[data-fx="okr-progress"] ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+[data-fx="okr-progress"] li { display: grid; grid-template-columns: 1fr 32px; gap: 1px 6px; }
+[data-fx="okr-progress"] li span { grid-column: 1 / -1; }
+[data-fx="okr-progress"] li i { height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 10%, transparent); }
+[data-fx="okr-progress"] li i::before { content: ''; display: block; height: 100%; width: 0; border-radius: inherit; background: var(--fx-c); transition: width .6s var(--fx-ease-out) calc(.4s + var(--fx-i) * .1s); }
+.fx-in[data-fx="okr-progress"] li i::before { width: calc(var(--fx-q) * 100%); }
+[data-fx="okr-progress"] li em { margin-top: -4px; font-style: normal; font-weight: 800; text-align: right; }
+[data-fx="okr-progress"] .fx-ok { --fx-c: var(--fx-up, #2eaf63); }
+[data-fx="okr-progress"] .fx-mid { --fx-c: var(--fx-warn, #e8930c); }
+[data-fx="okr-progress"] .fx-low { --fx-c: color-mix(in srgb, currentColor 45%, transparent); }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

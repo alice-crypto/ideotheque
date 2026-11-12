@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="benchmark-bars" data-fx-items="Satisfaction:82:74"></div>',
     '<div data-fx="benchmark-bars" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Critères et écarts écrits, avec le signe.' }),
+  E('okr-progress', 'État',
+    'Un objectif affiche l\'avancement moyen de ses résultats clés, chacun avec sa barre colorée.',
+    'Une équipe alignée, qui voit où elle en est.',
+    '- `data-fx-objective`, `data-fx-items` : « résultat:avancement 0-1 » séparés par `|`',
+    'Pilotage d\'équipe, conseil en organisation, start-up, associations.',
+    'De lier ces chiffres à l\'évaluation individuelle : ce n\'est pas leur rôle.',
+    '<div data-fx="okr-progress" data-fx-objective="…" data-fx-items="Résultat:0.8"></div>',
+    '<div data-fx="okr-progress" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Avancements écrits en pourcentage.' }),
 ];

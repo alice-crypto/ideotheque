@@ -166,4 +166,14 @@
       el.innerHTML = D.map(function (d, i) { var e = d[1] - d[2]; return '<div style="--fx-v:' + d[1] / 100 + ';--fx-m:' + d[2] / 100 + ';--fx-i:' + i + '" class="' + (e >= 0 ? 'fx-up' : 'fx-dn') + '"><span>' + d[0] + '</span><i><b></b></i><em>' + (e >= 0 ? '+' : '') + e + '</em></div>'; }).join('') + '<small><b>|</b> moyenne du secteur · données fictives</small>';
     }
   });
+
+  // Un objectif et ses résultats clés, avec leur avancement
+  FX.register('okr-progress', {
+    entrance: true,
+    setup: function (el) {
+      var O = el.dataset.fxObjective || 'Rendre le service client irréprochable', K = (el.dataset.fxItems || 'Répondre en moins de 2 h:0.8|Satisfaction au-dessus de 90 %:0.55|Zéro ticket de plus d\'une semaine:0.3').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1]]; }), avg = K.reduce(function (a, k) { return a + k[1]; }, 0) / K.length;
+      el.style.setProperty('--fx-a', avg);
+      el.innerHTML = '<div class="fx-okr-h"><svg viewBox="0 0 36 36" aria-hidden="true"><circle r="15" cx="18" cy="18"/><circle r="15" cx="18" cy="18" pathLength="100"/></svg><b>' + Math.round(avg * 100) + ' %</b><p>' + O + '</p></div><ul>' + K.map(function (k, i) { return '<li style="--fx-q:' + k[1] + ';--fx-i:' + i + '" class="' + (k[1] >= .7 ? 'fx-ok' : k[1] >= .4 ? 'fx-mid' : 'fx-low') + '"><span>' + k[0] + '</span><i></i><em>' + Math.round(k[1] * 100) + ' %</em></li>'; }).join('') + '</ul>';
+    }
+  });
 })(window.FX);
