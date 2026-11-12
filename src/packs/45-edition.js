@@ -296,4 +296,18 @@
       upd();
     }
   });
+
+  // Un ruban de signet qui descend sur la page
+  FX.register('bookmark-ribbon', {
+    setup: function (el) {
+      var pg = el.dataset.fxPage || '128', b = document.createElement('button'), o = U.make('small', '', el);
+      b.type = 'button'; b.className = 'fx-bkr'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Marquer la page ' + pg);
+      el.insertBefore(b, el.firstChild);
+      o.setAttribute('aria-live', 'polite');
+      o.textContent = 'Page ' + pg;
+      el._fxMark = function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); o.textContent = on ? 'Page ' + pg + ' marquée' : 'Page ' + pg; };
+      b.addEventListener('click', el._fxMark);
+    },
+    trigger: function (el) { el._fxMark(); }
+  });
 })(window.FX);
