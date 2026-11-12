@@ -11941,6 +11941,15 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="exhibit-dates"][data-fx-state="last"] p { color: var(--fx-warn, #e8930c); animation: fx-exhibit-last 2s infinite; }
 @keyframes fx-exhibit-last { 50% { opacity: .6; } }
 
+/* guestbook-wall : un livre d'or */
+[data-fx="guestbook-wall"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 230px)); font-size: 11px; }
+[data-fx="guestbook-wall"] .fx-gbw { display: flex; flex-wrap: wrap; gap: 6px; min-height: 90px; padding: 6px; border-radius: 6px; background: #e9e1d2; align-content: flex-start; }
+[data-fx="guestbook-wall"] .fx-gbw p { max-width: 96px; margin: 0; padding: 6px 7px; color: #3a2f1a; font: 12px/1.25 "Segoe Print", "Comic Sans MS", cursive; box-shadow: 0 2px 4px #0003; transform: rotate(var(--fx-r)); animation: fx-guest-stick .5s var(--fx-ease-spring); }
+[data-fx="guestbook-wall"] form { display: flex; gap: 3px; }
+[data-fx="guestbook-wall"] input { flex: 1; min-width: 0; padding: 5px; font: inherit; }
+[data-fx="guestbook-wall"] button { padding: 4px 10px; border: 0; border-radius: 5px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+@keyframes fx-guest-stick { from { opacity: 0; transform: translateY(-24px) rotate(calc(var(--fx-r) * -4)) scale(1.2); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

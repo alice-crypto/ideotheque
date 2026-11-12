@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="exhibit-dates" data-fx-start="2026-09-01" data-fx-end="2027-01-12"></div>',
     '<div data-fx="exhibit-dates" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Dates et jours restants écrits en toutes lettres.' }),
+  E('guestbook-wall', 'Micro-interaction',
+    'Les visiteurs collent un petit mot sur un mur de papillons colorés, en sortie d\'exposition.',
+    'Laisser une trace de sa visite.',
+    '- `data-fx-items` : mots de départ séparés par `|`',
+    'Musées, mariages, événements, départs à la retraite.',
+    'De publier les mots sans modération sur un site public.',
+    '<div data-fx="guestbook-wall" data-fx-items="Magnifique !"></div>',
+    '<div data-fx="guestbook-wall" style="color:var(--ink)"></div>',
+    { a11y: 'Champ nommé, nouveaux mots annoncés.' }),
 ];
