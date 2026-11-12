@@ -8,3 +8,16 @@
 [data-fx="defined-terms"] .fx-dft { min-height: 1.3em; font-size: 11px; }
 [data-fx="defined-terms"] .fx-dft.fx-go { padding: 6px 8px; border-left: 3px solid var(--fx-accent); background: color-mix(in srgb, currentColor 6%, transparent); animation: fx-defterm-in .3s var(--fx-ease-out); }
 @keyframes fx-defterm-in { from { opacity: 0; transform: translateY(-4px); } }
+
+/* initial-pages : parapher chaque page */
+[data-fx="initial-pages"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 230px)); font-size: 10px; }
+[data-fx="initial-pages"] .fx-inp { display: flex; gap: 4px; }
+[data-fx="initial-pages"] .fx-inp button { position: relative; flex: 1; height: 62px; padding: 4px; border: 0; border-radius: 3px; background: repeating-linear-gradient(transparent 0 6px, #0001 6px 7px) 4px 12px / calc(100% - 8px) 30px no-repeat, #fbfaf7; color: #333; box-shadow: 0 2px 5px #0003; font: inherit; cursor: pointer; }
+[data-fx="initial-pages"] .fx-inp span { position: absolute; top: 2px; left: 4px; font-size: 7px; opacity: .6; }
+[data-fx="initial-pages"] .fx-inp i { position: absolute; right: 4px; bottom: 3px; font: italic 11px "Segoe Script", "Brush Script MT", cursive; color: #1d3a6e; clip-path: inset(0 100% 0 0); transition: clip-path .5s ease-out; }
+[data-fx="initial-pages"] .fx-inp [aria-pressed="true"] i { clip-path: inset(0); }
+[data-fx="initial-pages"] .fx-inp button:not([aria-pressed="true"])::after { content: ''; position: absolute; right: 4px; bottom: 4px; width: 20px; height: 9px; border: 1px dashed #c94d27; border-radius: 2px; }
+[data-fx="initial-pages"] .fx-inp-s { padding: 6px; border: 0; border-radius: 6px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 800; cursor: pointer; transition: opacity .3s; }
+[data-fx="initial-pages"] .fx-inp-s:disabled { opacity: .4; cursor: not-allowed; }
+[data-fx="initial-pages"].fx-signed .fx-inp-s { background: var(--fx-up, #2eaf63); opacity: 1; }
+[data-fx="initial-pages"] p { margin: 0; }

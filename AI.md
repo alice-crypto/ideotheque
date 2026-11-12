@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1179<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1180<!-- /total --> effets.
 
 ## Règles
 
@@ -1199,6 +1199,7 @@ La bibliothèque contient <!-- total -->1179<!-- /total --> effets.
 | `session-clash` | État | On coche ses sessions ; celles qui se chevauchent se signalent en orange, avec le compte |
 | `livestream-badge` | État | Une pastille « en direct » pulse, avec la durée de la retransmission et son audience |
 | `stage-clock` | État | L'horloge de l'intervenant décompte son temps de parole, passe à l'orange, au rouge, puis signale le dépassement |
+| `initial-pages` | État | Chaque page se paraphe d'un toucher ; la signature ne s'active qu'une fois toutes les pages paraphées |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)
