@@ -16,4 +16,17 @@
       });
     }
   });
+
+  // Parapher chaque page avant de signer
+  FX.register('initial-pages', {
+    setup: function (el) {
+      var n = U.num(el, 'fxPages', 5), ini = el.dataset.fxInitials || 'C.O.';
+      el.innerHTML = '<div class="fx-inp"></div><button type="button" class="fx-inp-s" disabled>Signer le document</button><p aria-live="polite"></p>';
+      var box = el.querySelector('.fx-inp'), s = el.querySelector('.fx-inp-s'), p = el.querySelector('p');
+      var upd = function () { var k = box.querySelectorAll('[aria-pressed="true"]').length; s.disabled = k < n; p.textContent = k < n ? k + ' page' + (k > 1 ? 's' : '') + ' paraphée' + (k > 1 ? 's' : '') + ' sur ' + n : 'Toutes les pages sont paraphées.'; };
+      for (var i = 0; i < n; i++) (function (i) { var b = U.make('button', '', box); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Parapher la page ' + (i + 1)); b.innerHTML = '<span>p. ' + (i + 1) + '</span><i>' + ini + '</i>'; b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); upd(); }); })(i);
+      s.addEventListener('click', function () { el.classList.add('fx-signed'); s.textContent = 'Signé ✓'; s.disabled = true; p.textContent = 'Document signé (démonstration).'; });
+      upd();
+    }
+  });
 })(window.FX);
