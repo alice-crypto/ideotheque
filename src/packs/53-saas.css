@@ -197,3 +197,16 @@
 [data-fx="data-export"] p { margin: 0; min-height: 1.3em; }
 [data-fx="data-export"] p a { color: inherit; font-weight: 800; animation: fx-export-ready .4s var(--fx-ease-spring); display: inline-block; }
 @keyframes fx-export-ready { from { transform: scale(.7); opacity: 0; } }
+
+/* role-permissions : les droits par rôle */
+[data-fx="role-permissions"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="role-permissions"] table { border-collapse: collapse; }
+[data-fx="role-permissions"] th { padding: 3px; font-weight: 700; text-align: left; }
+[data-fx="role-permissions"] tr:first-child th { text-align: center; font-size: 9px; }
+[data-fx="role-permissions"] td { padding: 3px; text-align: center; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); position: relative; }
+[data-fx="role-permissions"] input { width: 15px; height: 15px; accent-color: var(--fx-accent); cursor: pointer; }
+[data-fx="role-permissions"] input:disabled { opacity: .5; cursor: not-allowed; }
+[data-fx="role-permissions"] td:has(input:disabled)::after { content: '🔒'; position: absolute; font-size: 7px; transform: translate(-3px, -2px); }
+[data-fx="role-permissions"] td.fx-go input { animation: fx-perm-halo .45s; }
+[data-fx="role-permissions"] p { margin: 0; opacity: .75; }
+@keyframes fx-perm-halo { from { box-shadow: 0 0 0 6px color-mix(in srgb, var(--fx-accent) 40%, transparent); } }
