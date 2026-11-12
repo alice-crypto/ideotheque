@@ -14374,6 +14374,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="attention-weights"] p .fx-src { outline: 2px solid currentColor; }
 [data-fx="attention-weights"] output { min-height: 1.3em; }
 
+/* answer-feedback : l'avis sur une réponse */
+[data-fx="answer-feedback"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="answer-feedback"] .fx-afb { display: flex; gap: 4px; align-items: center; }
+[data-fx="answer-feedback"] .fx-afb span { flex: 1; }
+[data-fx="answer-feedback"] .fx-afb button { width: 30px; height: 30px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 8px; background: none; font-size: 15px; cursor: pointer; filter: grayscale(1); transition: filter .2s, background .2s; }
+[data-fx="answer-feedback"] .fx-afb [aria-pressed="true"] { filter: none; background: color-mix(in srgb, var(--fx-accent) 18%, transparent); }
+[data-fx="answer-feedback"] .fx-afb .fx-go { animation: fx-thumb-hop .45s var(--fx-ease-spring); }
+[data-fx="answer-feedback"] .fx-afb-r { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; animation: fx-thumb-reasons .3s var(--fx-ease-out); }
+[data-fx="answer-feedback"] .fx-afb-r[hidden] { display: none; }
+[data-fx="answer-feedback"] .fx-afb-r button { padding: 2px 8px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="answer-feedback"] output { min-height: 1.2em; font-weight: 700; }
+@keyframes fx-thumb-hop { 40% { transform: translateY(-6px) rotate(-12deg) scale(1.15); } }
+@keyframes fx-thumb-reasons { from { opacity: 0; transform: translateY(-4px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

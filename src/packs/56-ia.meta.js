@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="attention-weights"></div>',
     '<div data-fx="attention-weights" style="color:var(--ink)"></div>',
     { a11y: 'Mots cliquables en boutons, conclusion écrite et annoncée.' }),
+  E('answer-feedback', 'Micro-interaction',
+    'Un pouce levé ou baissé note la réponse ; un avis négatif propose d\'en préciser le motif.',
+    'Aider l\'outil à s\'améliorer, en un geste.',
+    'Aucun réglage. Événement `fx:feedback`.',
+    'Assistants, aides en ligne, documentations, moteurs de recherche internes.',
+    'D\'obliger à justifier un avis : le motif reste facultatif.',
+    '<div data-fx="answer-feedback"></div>',
+    '<div data-fx="answer-feedback" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons nommés `aria-pressed`, remerciement annoncé.' }),
 ];
