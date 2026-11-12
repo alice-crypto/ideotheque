@@ -11443,6 +11443,22 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="certificate-seal"] i { position: absolute; right: 6px; top: 6px; display: grid; place-items: center; width: 28px; height: 28px; font-size: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d3343a, #8e1418); color: #fff; font-style: normal; font-weight: 900; box-shadow: 0 0 0 3px #b0242a55; transform: scale(2.5) rotate(-20deg); }
 .fx-in[data-fx="certificate-seal"] i { transform: rotate(-12deg); transition: opacity .2s .9s, transform .35s cubic-bezier(.5, 0, .7, 1.5) .9s; }
 
+/* word-builder : reconstituer un mot */
+[data-fx="word-builder"] { display: grid; gap: 8px; justify-items: center; width: min(100%, var(--fx-w, 210px)); font-size: 12px; }
+[data-fx="word-builder"] .fx-wbd-w { display: flex; min-width: 140px; min-height: 40px; padding: 4px; border-bottom: 3px solid color-mix(in srgb, currentColor 30%, transparent); justify-content: center; }
+[data-fx="word-builder"] .fx-wbd-w span { font: 700 24px Georgia, serif; animation: fx-builder-slot .3s var(--fx-ease-spring); }
+[data-fx="word-builder"] .fx-wbd-w span:nth-child(odd) { color: #2d6fd2; }
+[data-fx="word-builder"] .fx-wbd-w span:nth-child(even) { color: #d0261c; }
+[data-fx="word-builder"] .fx-wbd-w.fx-ok { border-color: var(--fx-up, #2eaf63); animation: fx-builder-win .5s var(--fx-ease-spring); }
+[data-fx="word-builder"] .fx-wbd-w.fx-ko { border-color: var(--fx-warn, #e8930c); animation: fx-builder-ko .3s; }
+[data-fx="word-builder"] .fx-wbd-s { display: flex; gap: 5px; }
+[data-fx="word-builder"] .fx-wbd-s button { padding: 6px 10px; border: 0; border-radius: 8px; background: #fffbe8; color: #3a2f1a; font: 700 16px Georgia, serif; box-shadow: 0 3px 0 #d9c98f; cursor: pointer; transition: opacity .2s, transform .2s; }
+[data-fx="word-builder"] .fx-wbd-s button:disabled { opacity: .2; transform: translateY(3px); box-shadow: none; }
+[data-fx="word-builder"] .fx-wbd-r { padding: 2px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: 10px system-ui, sans-serif; cursor: pointer; }
+@keyframes fx-builder-slot { from { transform: translateY(14px); opacity: 0; } }
+@keyframes fx-builder-win { 50% { transform: scale(1.12); } }
+@keyframes fx-builder-ko { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

@@ -19381,6 +19381,23 @@
       el.innerHTML = '<small>Certificat de réussite</small><b>' + n + '</b><span>a suivi avec succès la formation</span><em>' + c + '</em><small>' + d + ' · exemple fictif</small><i aria-hidden="true">✓</i>';
     }
   });
+
+  // Reconstituer un mot avec ses syllabes
+  FX.register('word-builder', {
+    setup: function (el) {
+      var W = (el.dataset.fxItems || 'é-lé-phant|pa-pil-lon|cho-co-lat|to-ma-te').split('|'), k = 0;
+      el.innerHTML = '<div class="fx-wbd-w" aria-live="polite"></div><div class="fx-wbd-s"></div><button type="button" class="fx-wbd-r">Effacer</button>';
+      var w = el.querySelector('.fx-wbd-w'), s = el.querySelector('.fx-wbd-s');
+      var load = function () {
+        var S = W[k].split('-'), M = S.slice().sort(function () { return Math.random() - .5; });
+        if (M.join('') === S.join('') && S.length > 1) M.reverse();
+        w.innerHTML = ''; w.classList.remove('fx-ok'); s.innerHTML = '';
+        M.forEach(function (x) { var b = U.make('button', '', s); b.type = 'button'; b.textContent = x; b.addEventListener('click', function () { b.disabled = true; U.make('span', '', w).textContent = x; if (!s.querySelector('button:not(:disabled)')) { var ok = w.textContent === S.join(''); w.classList.add(ok ? 'fx-ok' : 'fx-ko'); w.setAttribute('aria-label', ok ? 'Bravo : ' + S.join('') : 'Essayez encore'); setTimeout(function () { w.classList.remove('fx-ko'); if (ok) k = (k + 1) % W.length; load(); }, 1200); } }); });
+      };
+      el.querySelector('.fx-wbd-r').addEventListener('click', load);
+      load();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

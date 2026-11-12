@@ -174,4 +174,13 @@ module.exports = [
     '<div data-fx="certificate-seal" data-fx-name="Alex Martin" data-fx-course="Typographie"></div>',
     '<div data-fx="certificate-seal"></div>',
     { trigger: 'Rejouer', a11y: 'Texte réel, le sceau est décoratif.' }),
+  E('word-builder', 'Micro-interaction',
+    'Des syllabes mélangées se touchent dans l\'ordre pour reconstituer un mot, syllabes en couleurs alternées.',
+    'Apprendre à lire comme on assemble un puzzle.',
+    '- `data-fx-items` : mots découpés par `-`, séparés par `|`',
+    'Apprentissage de la lecture, orthophonie, FLE.',
+    'Des découpages approximatifs : faites-les relire par un enseignant.',
+    '<div data-fx="word-builder" data-fx-items="é-lé-phant|pa-pil-lon"></div>',
+    '<div data-fx="word-builder" style="color:var(--ink)"></div>',
+    { a11y: 'Syllabes en vrais boutons, résultat annoncé.' }),
 ];
