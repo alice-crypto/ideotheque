@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="security-score"></div>',
     '<div data-fx="security-score" style="color:var(--ink)"></div>',
     { a11y: 'Cases à cocher étiquetées, score et conseil annoncés.' }),
+  E('firewall-flow', 'Ambiance',
+    'Des paquets filent vers un pare-feu : les verts le traversent, les rouges rebondissent, et les compteurs tournent.',
+    'Voir le filtrage invisible qui nous protège.',
+    'Aucun réglage. Flux simulé.',
+    'Vulgarisation, pages produit de sécurité, formations.',
+    'De présenter ces chiffres comme une activité réelle.',
+    '<div data-fx="firewall-flow"></div>',
+    '<div data-fx="firewall-flow" style="color:var(--ink)"></div>',
+    { a11y: 'Image nommée ; compteurs en texte ; animation absente si le mouvement est réduit.' }),
 ];
