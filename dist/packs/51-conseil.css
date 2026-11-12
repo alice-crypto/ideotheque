@@ -96,3 +96,17 @@
 [data-fx="roadmap-lanes"] .fx-rml i { padding: 3px 5px; border-radius: 4px; background: var(--fx-accent-2, #2d6fd2); color: #fff; font-style: normal; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: scaleX(0); transform-origin: left; transition: transform .5s var(--fx-ease-out) calc(var(--fx-i) * 110ms); }
 .fx-in[data-fx="roadmap-lanes"] .fx-rml i { transform: none; }
 [data-fx="roadmap-lanes"] small { display: block; margin-top: 4px; opacity: .55; }
+
+/* risk-matrix : une matrice des risques */
+[data-fx="risk-matrix"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 215px)); font-size: 9px; }
+[data-fx="risk-matrix"] .fx-rkm { position: relative; padding: 0 0 12px 12px; }
+[data-fx="risk-matrix"] .fx-rkm-g { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; aspect-ratio: 1.4; }
+[data-fx="risk-matrix"] .fx-rkm-g i { border-radius: 2px; }
+[data-fx="risk-matrix"] .fx-rk1 { background: #2eaf6340; }
+[data-fx="risk-matrix"] .fx-rk2 { background: #e8930c55; }
+[data-fx="risk-matrix"] .fx-rk3 { background: #d0261c66; }
+[data-fx="risk-matrix"] .fx-rkm-g button { position: absolute; left: calc((var(--fx-x) - .5) * 20%); top: calc((5.5 - var(--fx-y)) * 20%); width: 24px; height: 18px; margin: -9px 0 0 -12px; padding: 0; border: 2px solid #fff; border-radius: 9px; background: #1b1b24; color: #fff; font: 800 8px system-ui, sans-serif; cursor: pointer; opacity: 0; transform: translateY(-14px); transition: opacity .3s calc(var(--fx-i) * 100ms + 200ms), transform .4s var(--fx-ease-spring) calc(var(--fx-i) * 100ms + 200ms); }
+.fx-in[data-fx="risk-matrix"] .fx-rkm-g button { opacity: 1; transform: none; }
+[data-fx="risk-matrix"] .fx-rkm-y { position: absolute; left: 0; top: 40%; writing-mode: vertical-rl; transform: rotate(180deg); opacity: .65; }
+[data-fx="risk-matrix"] .fx-rkm-x { position: absolute; bottom: 0; left: 45%; opacity: .65; }
+[data-fx="risk-matrix"] output { min-height: 1.3em; font-size: 10px; }

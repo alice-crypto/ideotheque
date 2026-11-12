@@ -66,4 +66,13 @@ module.exports = [
     '<div data-fx="roadmap-lanes" data-fx-now="1"></div>',
     '<div data-fx="roadmap-lanes" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Chantiers et couloirs en texte, dans l\'ordre de lecture.' }),
+  E('risk-matrix', 'Présentation',
+    'Des risques se placent dans une matrice probabilité × impact, et livrent leur criticité au toucher.',
+    'Voir d\'un coup d\'œil ce qui doit empêcher de dormir.',
+    '- `data-fx-items` : « code:risque:probabilité 1-5:impact 1-5 » séparés par `|`',
+    'Audits, gestion de projet, conformité, comités des risques.',
+    'De considérer la matrice comme une vérité : les notes sont des estimations.',
+    '<div data-fx="risk-matrix" data-fx-items="R1:Panne serveur:2:4"></div>',
+    '<div data-fx="risk-matrix" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Chaque risque est un bouton nommé avec ses notes, criticité annoncée en mots.' }),
 ];
