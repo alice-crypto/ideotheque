@@ -20308,6 +20308,18 @@
       el.innerHTML = C.map(function (c, i) { return '<i style="--fx-c:' + c + ';--fx-i:' + i + ';left:' + (20 + i * 30) + '%" aria-hidden="true"></i>'; }).join('') + '<div class="fx-stl">' + t + '</div><b aria-hidden="true"></b>';
     }
   });
+
+  // Sa place sur la liste d'attente, qui avance
+  FX.register('waitlist-position', {
+    setup: function (el) {
+      var n = U.num(el, 'fxPosition', 14), start = n, rate = U.num(el, 'fxEvery', 2500);
+      el.innerHTML = '<small>Liste d\'attente</small><b aria-live="polite"></b><div class="fx-wlp"><i></i></div><p></p>';
+      var b = el.querySelector('b'), p = el.querySelector('p');
+      var draw = function () { b.textContent = n ? n + 'e' : 'Place obtenue !'; el.style.setProperty('--fx-q', 1 - n / start); p.textContent = n ? (n <= 5 ? 'Très bonnes chances' : n <= 15 ? 'Chances raisonnables' : 'Chances faibles') + ' · simulation' : 'Un e-mail de confirmation vous attend.'; el.classList.toggle('fx-won', !n); b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); };
+      var iv = setInterval(function () { if (U.reduced) return; if (n > 0) { n--; draw(); } else clearInterval(iv); }, rate);
+      draw();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

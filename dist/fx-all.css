@@ -12162,6 +12162,18 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-stage-sweep { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
 @media (prefers-reduced-motion: reduce) { [data-fx="stage-lights"] i { animation: none; } }
 
+/* waitlist-position : une liste d'attente */
+[data-fx="waitlist-position"] { display: grid; gap: 3px; justify-items: center; width: min(100%, var(--fx-w, 200px)); font-size: 11px; text-align: center; }
+[data-fx="waitlist-position"] small { text-transform: uppercase; letter-spacing: .1em; opacity: .65; font-size: 9px; }
+[data-fx="waitlist-position"] b { font: 900 34px/1.1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[data-fx="waitlist-position"] b.fx-go { animation: fx-wait-drop .4s var(--fx-ease-out); }
+[data-fx="waitlist-position"] .fx-wlp { width: 100%; height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 12%, transparent); }
+[data-fx="waitlist-position"] .fx-wlp i { display: block; height: 100%; width: calc(var(--fx-q) * 100%); border-radius: inherit; background: var(--fx-accent); transition: width .5s var(--fx-ease-out); }
+[data-fx="waitlist-position"] p { margin: 0; }
+[data-fx="waitlist-position"].fx-won b { font-size: 20px; color: var(--fx-up, #2eaf63); }
+[data-fx="waitlist-position"].fx-won .fx-wlp i { background: var(--fx-up, #2eaf63); }
+@keyframes fx-wait-drop { from { transform: translateY(-12px); opacity: 0; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

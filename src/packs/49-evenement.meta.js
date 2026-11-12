@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="stage-lights">Ce soir</div>',
     '<div data-fx="stage-lights">Ce soir</div>',
     { a11y: 'Le titre reste du texte ; les faisceaux sont masqués et s\'arrêtent si l\'animation est réduite.' }),
+  E('waitlist-position', 'État',
+    'Sa position sur la liste d\'attente descend, la jauge avance, jusqu\'à la place obtenue.',
+    'L\'espoir qui monte, cran par cran.',
+    '- `data-fx-position` (14), `data-fx-every` (2500 ms, simulation)',
+    'Événements complets, restaurants, lancements de produits, inscriptions.',
+    'De simuler un mouvement : branchez la vraie position.',
+    '<div data-fx="waitlist-position" data-fx-position="14"></div>',
+    '<div data-fx="waitlist-position" style="color:var(--ink)"></div>',
+    { a11y: 'Rang annoncé, chances écrites en toutes lettres.' }),
 ];
