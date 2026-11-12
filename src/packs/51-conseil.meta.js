@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="stakeholder-map" data-fx-items="Élus:3|Riverains:1"></div>',
     '<div data-fx="stakeholder-map" style="color:var(--ink)"></div>',
     { a11y: 'Boutons nommés avec leur quadrant et sa signification, focus conservé.' }),
+  E('cohort-grid', 'Présentation',
+    'Une grille de cohortes colore la part de clients restants, mois après mois, pour chaque mois d\'arrivée.',
+    'Voir si les nouveaux clients restent mieux que les anciens.',
+    '- `data-fx-data` : JSON `[[cohorte, [taux…]], …]`',
+    'Conseil en croissance, produits par abonnement, associations.',
+    'De comparer des cohortes de tailles trop différentes sans le dire.',
+    '<div data-fx="cohort-grid"></div>',
+    '<div data-fx="cohort-grid" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Vrai tableau avec légende et en-têtes, valeurs écrites dans chaque case.' }),
 ];

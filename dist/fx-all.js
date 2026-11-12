@@ -20941,6 +20941,15 @@
       S.forEach(function (s) { var b = document.createElement('button'); b.type = 'button'; b.textContent = s[0]; place(s, b); b.addEventListener('click', function () { s[1] = (s[1] + 1) % 4; b.classList.remove('fx-go'); void b.offsetWidth; b.classList.add('fx-go'); place(s, b); b.focus(); p.innerHTML = '<b>' + s[0] + '</b> → ' + Q[s[1]][0] + ' (' + Q[s[1]][1] + ')'; }); });
     }
   });
+
+  // Une grille de cohortes : combien de clients restent, mois après mois ?
+  FX.register('cohort-grid', {
+    entrance: true,
+    setup: function (el) {
+      var C = JSON.parse(el.dataset.fxData || '[["Janv.",[100,62,48,41,37]],["Févr.",[100,58,45,39]],["Mars",[100,66,52]],["Avril",[100,70]],["Mai",[100]]]'), k = 0;
+      el.innerHTML = '<table><caption>Clients restants (%) · données fictives</caption><tr><th></th>' + C[0][1].map(function (v, i) { return '<th>M' + i + '</th>'; }).join('') + '</tr>' + C.map(function (c) { return '<tr><th>' + c[0] + '</th>' + c[1].map(function (v) { return '<td style="--fx-v:' + v / 100 + ';--fx-i:' + (k++) + ';color:' + (v >= 45 ? '#fff' : '#1b1b1b') + '">' + v + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

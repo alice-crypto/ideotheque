@@ -121,3 +121,11 @@
 [data-fx="stakeholder-map"] .fx-skm .fx-go { animation: fx-stake-hop .4s var(--fx-ease-spring); }
 [data-fx="stakeholder-map"] p { margin: 0; font-size: 10px; }
 @keyframes fx-stake-hop { from { transform: scale(.4); opacity: .3; } }
+
+/* cohort-grid : une grille de cohortes */
+[data-fx="cohort-grid"] { width: min(100%, var(--fx-w, 225px)); font-size: 9px; }
+[data-fx="cohort-grid"] table { width: 100%; border-collapse: separate; border-spacing: 2px; }
+[data-fx="cohort-grid"] caption { text-align: left; opacity: .6; padding-bottom: 2px; }
+[data-fx="cohort-grid"] th { font-weight: 700; text-align: left; opacity: .75; }
+[data-fx="cohort-grid"] td { height: 20px; border-radius: 3px; text-align: center; font-weight: 700; background: color-mix(in srgb, #2d6fd2 calc(var(--fx-v) * 100%), #e8f0fa); opacity: 0; transform: scale(.7); transition: opacity .3s calc(var(--fx-i) * 30ms), transform .3s var(--fx-ease-spring) calc(var(--fx-i) * 30ms); }
+.fx-in[data-fx="cohort-grid"] td { opacity: 1; transform: none; }
