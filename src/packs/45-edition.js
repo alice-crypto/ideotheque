@@ -412,4 +412,13 @@
       show();
     }
   });
+
+  // L'achevé d'imprimer d'un livre, ligne après ligne
+  FX.register('colophon-card', {
+    entrance: true,
+    setup: function (el) {
+      var L = (el.dataset.fxItems || 'Composé en Georgia|Papier Munken 90 g|Achevé d\'imprimer en mars 2027|par un imprimeur fictif|Dépôt légal : avril 2027').split('|');
+      el.innerHTML = '<p class="fx-cpc-o" aria-hidden="true">❦</p>' + L.map(function (l, i) { return '<p style="--fx-i:' + i + '">' + l + '</p>'; }).join('');
+    }
+  });
 })(window.FX);
