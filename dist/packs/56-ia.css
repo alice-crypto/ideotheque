@@ -43,3 +43,13 @@
 [data-fx="token-counter"] p { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 [data-fx="token-counter"][data-fx-state="over"] p { color: var(--fx-down, #d0261c); font-weight: 700; }
 [data-fx="token-counter"] small { opacity: .55; font-size: 8px; }
+
+/* temperature-demo : le réglage de créativité */
+[data-fx="temperature-demo"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 10px; }
+[data-fx="temperature-demo"] p { margin: 0; font-weight: 700; }
+[data-fx="temperature-demo"] label { display: flex; gap: 6px; align-items: center; }
+[data-fx="temperature-demo"] input { flex: 1; accent-color: color-mix(in srgb, #2d6fd2, #ff3d3d calc(var(--fx-t) * 100%)); }
+[data-fx="temperature-demo"] ol { display: grid; gap: 3px; margin: 0; padding-left: 16px; }
+[data-fx="temperature-demo"] li { padding: 3px 6px; border-radius: 6px; background: color-mix(in srgb, color-mix(in srgb, #2d6fd2, #ff6a3d calc(var(--fx-t) * 100%)) 18%, transparent); transform: rotate(calc((var(--fx-i) - 1) * var(--fx-t) * 2deg)); animation: fx-temp-in .35s var(--fx-ease-out) calc(var(--fx-i) * 70ms) backwards; transition: transform .3s; }
+[data-fx="temperature-demo"] small { opacity: .55; font-size: 8px; }
+@keyframes fx-temp-in { from { opacity: 0; transform: translateY(-5px); } }

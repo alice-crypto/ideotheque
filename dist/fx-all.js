@@ -22462,6 +22462,18 @@
       run();
     }
   });
+
+  // Le réglage de « température », expliqué par l'exemple
+  FX.register('temperature-demo', {
+    setup: function (el) {
+      var V = [['Le chat dort.', 'Le chat dort.', 'Le chat dort.'], ['Le chat dort.', 'Le chat somnole.', 'Le chat se repose.'], ['Le chat rêve de sardines.', 'Le chat ronronne au soleil.', 'Le chat médite sur le canapé.'], ['Le chat compose une symphonie de ronrons.', 'Le chat négocie avec la lune.', 'Le chat, philosophe, ignore le lundi.']];
+      el.innerHTML = '<p>Complétez : « Le chat… »</p><label>Température <input type="range" min="0" max="3" value="1" aria-valuetext="modérée"></label><ol aria-live="polite"></ol><small>Exemples rédigés pour illustrer</small>';
+      var r = el.querySelector('input'), ol = el.querySelector('ol'), N = ['très basse', 'modérée', 'élevée', 'très élevée'];
+      var run = function () { var k = +r.value; r.setAttribute('aria-valuetext', N[k]); el.style.setProperty('--fx-t', k / 3); ol.innerHTML = V[k].map(function (v, i) { return '<li style="--fx-i:' + i + '">' + v + '</li>'; }).join(''); };
+      r.addEventListener('input', run);
+      run();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

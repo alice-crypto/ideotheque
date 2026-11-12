@@ -39,4 +39,13 @@ module.exports = [
     '<div data-fx="token-counter" data-fx-limit="200"></div>',
     '<div data-fx="token-counter" style="color:var(--ink)"></div>',
     { a11y: 'Champ nommé, compte annoncé, avertissement écrit.' }),
+  E('temperature-demo', 'Micro-interaction',
+    'Un curseur de « température » montre des réponses identiques au froid, et de plus en plus inventives au chaud.',
+    'Comprendre un réglage abscons en trois exemples.',
+    'Aucun réglage. Exemples rédigés à l\'avance.',
+    'Vulgarisation de l\'IA, documentations, formations.',
+    'De présenter ces exemples comme générés par un vrai modèle.',
+    '<div data-fx="temperature-demo"></div>',
+    '<div data-fx="temperature-demo" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur nommé avec une valeur en mots, variantes annoncées.' }),
 ];
