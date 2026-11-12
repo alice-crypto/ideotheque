@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="gilded-frame"><img src="…" alt="…"></div>',
     '<div data-fx="gilded-frame"><img src="assets/wave.svg" alt="Des vagues au lever du jour" style="width:170px"></div>',
     { trigger: 'Rejouer', a11y: 'Le contenu garde sa sémantique ; ornements masqués.' }),
+  E('provenance-trail', 'Présentation',
+    'La provenance d\'une œuvre se déroule, propriétaire après propriétaire, lacunes comprises.',
+    'L\'honnêteté d\'une histoire avec ses trous.',
+    '- `data-fx-items` : « année:propriétaire » séparés par `|` (année `?` pour une lacune)',
+    'Musées, ventes, recherches de provenance, archives.',
+    'De masquer une lacune : elle est souvent l\'information la plus importante.',
+    '<div data-fx="provenance-trail" data-fx-items="1890:Atelier|?:Lacune documentaire|1978:Musée"></div>',
+    '<div data-fx="provenance-trail" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Liste ordonnée, lacune écrite en toutes lettres.' }),
 ];
