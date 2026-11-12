@@ -46,4 +46,15 @@
       el.innerHTML = K.map(function (k, i) { var d = (k[1] - k[2]) / k[2] * 100, good = d * k[4] >= 0, pts = []; for (var j = 0; j < 8; j++) pts.push((j / 7 * 60).toFixed(0) + ' ' + (18 - (k[2] + (k[1] - k[2]) * j / 7 + Math.sin(j * 1.7 + i) * Math.abs(k[1] - k[2]) * .25 - Math.min(k[1], k[2])) / (Math.abs(k[1] - k[2]) * 1.6 || 1) * 14).toFixed(1)); return '<div style="--fx-i:' + i + '" class="' + (good ? 'fx-good' : 'fx-bad') + '"><span>' + k[0] + '</span><b>' + k[1].toLocaleString('fr-FR') + k[3] + '</b><em>' + (d >= 0 ? '▲ +' : '▼ ') + d.toFixed(1).replace('.', ',') + ' %</em><svg viewBox="0 0 60 20" aria-hidden="true"><path d="M' + pts.join('L') + '" pathLength="1"/></svg></div>'; }).join('') + '<small>Par rapport au mois précédent · données fictives</small>';
     }
   });
+
+  // Un organigramme dépliable
+  FX.register('org-chart', {
+    setup: function (el) {
+      var T = JSON.parse(el.dataset.fxData || '["Direction",[["Commercial",["Ventes","Partenariats"]],["Produit",["Design","Développement"]],["Opérations",["Logistique"]]]]');
+      var h = '<div class="fx-orc"><b class="fx-orc-r">' + T[0] + '</b><ul>';
+      T[1].forEach(function (t, i) { h += '<li style="--fx-i:' + i + '"><button type="button" aria-expanded="false">' + t[0] + ' <small>(' + t[1].length + ')</small></button><ul hidden>' + t[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></li>'; });
+      el.innerHTML = h + '</ul></div><small>Organisation fictive</small>';
+      el.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { var u = b.nextElementSibling, o = u.hidden; u.hidden = !o; b.setAttribute('aria-expanded', o); }); });
+    }
+  });
 })(window.FX);
