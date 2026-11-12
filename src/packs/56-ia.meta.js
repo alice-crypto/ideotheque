@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="uncertain-spans"></div>',
     '<div data-fx="uncertain-spans" style="color:var(--ink)"></div>',
     { a11y: 'Passages en boutons, explication annoncée, affichage désactivable.' }),
+  E('blind-compare', 'Micro-interaction',
+    'Deux réponses se comparent sans connaître leur source ; après le vote, l\'auteur de chacune est révélé.',
+    'Juger sur le fond, pas sur l\'étiquette.',
+    'Aucun réglage. Réponses d\'exemple.',
+    'Ateliers sur l\'IA, évaluations de qualité, cours d\'esprit critique.',
+    'D\'en tirer des statistiques sur quelques votes.',
+    '<div data-fx="blind-compare"></div>',
+    '<div data-fx="blind-compare" style="color:var(--ink)"></div>',
+    { a11y: 'Réponses en boutons, révélation annoncée.' }),
 ];
