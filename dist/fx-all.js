@@ -21318,6 +21318,15 @@
       el.innerHTML = '<div class="fx-hcb">' + Y.map(function (y, i) { var t = y[1].reduce(function (a, b) { return a + b; }); return '<div style="--fx-i:' + i + '"><b>' + t + '</b><span style="height:' + t / M * 100 + '%">' + y[1].map(function (v, j) { return '<i style="flex:' + v + ';background:' + C[j] + '" title="' + T[j] + ' : ' + v + '"></i>'; }).join('') + '</span><small>' + y[0] + '</small></div>'; }).join('') + '</div><div class="fx-hcb-l">' + T.map(function (t, j) { return '<span><i style="background:' + C[j] + '"></i>' + t + '</span>'; }).join('') + '</div><small>Effectifs fictifs</small>';
     }
   });
+
+  // Son regard sur soi, et celui de l'équipe
+  FX.register('feedback-compare', {
+    entrance: true,
+    setup: function (el) {
+      var C = (el.dataset.fxItems || 'Communication:3:4.2|Organisation:4:3.1|Entraide:4:4.5|Prise d\'initiative:2:3.6').split('|').map(function (r) { var p = r.split(':'); return [p[0], +p[1], +p[2]]; });
+      el.innerHTML = C.map(function (c, i) { var d = c[2] - c[1]; return '<div style="--fx-sv:' + (c[1] - 1) / 4 + ';--fx-tv:' + (c[2] - 1) / 4 + ';--fx-i:' + i + '"><span>' + c[0] + (Math.abs(d) >= 1 ? ' <em>' + (d > 0 ? 'vous vous sous-estimez' : 'écart à discuter') + '</em>' : '') + '</span><i><b class="fx-fbc-s" title="Vous : ' + c[1] + '"></b><b class="fx-fbc-t" title="Équipe : ' + c[2] + '"></b></i></div>'; }).join('') + '<p><b class="fx-fbc-s"></b> Vous <b class="fx-fbc-t"></b> Équipe (moyenne) · sur 5, fictif</p>';
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1243<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1244<!-- /total --> effets.
 
 ## Règles
 
@@ -443,6 +443,7 @@ La bibliothèque contient <!-- total -->1243<!-- /total --> effets.
 | `cv-scan` | Présentation | Une ligne de lecture balaye un CV, et les rubriques s'encadrent une à une, listées à côté |
 | `benefits-flip` | Présentation | Les avantages d'un poste s'affichent en cartes qui se retournent sur leur détail concret |
 | `headcount-bars` | Présentation | Les effectifs montent en piles année après année, chaque équipe dans sa couleur, avec le total au-dessus |
+| `feedback-compare` | Présentation | Sur chaque critère, l'autoévaluation et la moyenne de l'équipe se placent sur la même échelle, l'écart souligné |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |

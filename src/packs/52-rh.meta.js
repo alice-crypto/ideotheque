@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="headcount-bars"></div>',
     '<div data-fx="headcount-bars" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Totaux écrits, détail par équipe dans les info-bulles, légende en texte.' }),
+  E('feedback-compare', 'Présentation',
+    'Sur chaque critère, l\'autoévaluation et la moyenne de l\'équipe se placent sur la même échelle, l\'écart souligné.',
+    'Une discussion d\'entretien fondée sur deux regards.',
+    '- `data-fx-items` : « critère:soi:équipe » (sur 5) séparés par `|`',
+    'Entretiens annuels, coaching, développement personnel.',
+    'D\'afficher des retours individuels identifiables : seule la moyenne est montrée.',
+    '<div data-fx="feedback-compare" data-fx-items="Communication:3:4.2"></div>',
+    '<div data-fx="feedback-compare" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Écarts notables écrits en mots, valeurs dans les info-bulles ; formes différentes pour les deux séries.' }),
 ];
