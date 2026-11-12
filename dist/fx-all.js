@@ -20705,6 +20705,25 @@
       run();
     }
   });
+
+  // Qui a signé, qui doit encore signer ?
+  FX.register('signature-status', {
+    setup: function (el) {
+      var S = (el.dataset.fxItems || 'Camille Orsel:signé:12 mars|Noé Variel:en attente:|Lou Berthe:signé:13 mars').split('|').map(function (r) { return r.split(':'); });
+      el.innerHTML = '<div class="fx-sgs"><i></i></div><ul></ul><p aria-live="polite"></p>';
+      var ul = el.querySelector('ul'), p = el.querySelector('p');
+      var draw = function () {
+        var n = S.filter(function (s) { return s[1] === 'signé'; }).length;
+        el.style.setProperty('--fx-q', n / S.length);
+        ul.innerHTML = S.map(function (s, i) { return '<li class="fx-' + (s[1] === 'signé' ? 'ok' : 'wait') + '"><b>' + s[0] + '</b><span>' + (s[1] === 'signé' ? '✓ Signé le ' + s[2] : s[1] === 'relancé' ? '↻ Relancé' : '… En attente') + '</span>' + (s[1] !== 'signé' ? '<button type="button" data-i="' + i + '">Relancer</button>' : '') + '</li>'; }).join('');
+        p.textContent = n === S.length ? 'Document signé par toutes les parties.' : n + ' signature' + (n > 1 ? 's' : '') + ' sur ' + S.length;
+      };
+      ul.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S[+b.dataset.i][1] = 'relancé'; draw(); p.textContent = 'Relance envoyée (démonstration).'; });
+      el._fxSign = function () { var w = S.filter(function (s) { return s[1] !== 'signé'; })[0]; if (w) { w[1] = 'signé'; w[2] = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }); } draw(); };
+      draw();
+    },
+    trigger: function (el) { el._fxSign(); }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

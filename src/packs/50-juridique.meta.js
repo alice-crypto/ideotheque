@@ -120,4 +120,13 @@ module.exports = [
     '<div data-fx="faq-filter"></div>',
     '<div data-fx="faq-filter" style="color:var(--ink)"></div>',
     { a11y: 'Champ de recherche nommé, `details` natifs, nombre de résultats annoncé.' }),
+  E('signature-status', 'État',
+    'Le suivi d\'un document montre qui a signé, qui doit encore signer, et permet de relancer.',
+    'Boucler un contrat sans courir après les signatures.',
+    '- `data-fx-items` : « nom:état:date » séparés par `|`',
+    'Signature électronique, ressources humaines, immobilier, associations.',
+    'De relancer en boucle : limitez le nombre de relances automatiques.',
+    '<div data-fx="signature-status" data-fx-items="Camille Orsel:signé:12 mars|Noé Variel:en attente:"></div>',
+    '<div data-fx="signature-status" style="color:var(--ink)"></div>',
+    { trigger: 'Signature suivante', a11y: 'États écrits en toutes lettres, boutons nommés, avancement annoncé.' }),
 ];
