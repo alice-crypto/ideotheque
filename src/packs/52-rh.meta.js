@@ -210,4 +210,13 @@ module.exports = [
     '<div data-fx="culture-values"></div>',
     '<div data-fx="culture-values" style="color:var(--ink)"></div>',
     { trigger: 'Valeur suivante', a11y: 'Zone annoncée, défilement suspendu au survol et au focus, points nommés.' }),
+  E('desk-booking', 'Micro-interaction',
+    'Un plan d\'étage montre les postes libres et occupés ; on réserve le sien d\'un toucher.',
+    'Arriver au bureau en sachant où s\'asseoir.',
+    '- `data-fx-items` : rangées de postes (`1` occupé, `0` libre) séparées par `|`',
+    'Bureaux partagés, espaces de coworking, bibliothèques.',
+    'D\'afficher qui occupe quel poste sans l\'accord des personnes.',
+    '<div data-fx="desk-booking" data-fx-items="0110|1001"></div>',
+    '<div data-fx="desk-booking" style="color:var(--ink)"></div>',
+    { a11y: 'Postes en boutons nommés avec leur état, occupés désactivés, réservation annoncée.' }),
 ];

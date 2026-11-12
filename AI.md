@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1249<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1250<!-- /total --> effets.
 
 ## Règles
 
@@ -814,6 +814,7 @@ La bibliothèque contient <!-- total -->1249<!-- /total --> effets.
 | `timesheet-week` | Micro-interaction | Une feuille de temps additionne les heures de la semaine, compare au contrat et signale les heures en plus |
 | `job-alerts` | Micro-interaction | On choisit métier, lieu et contrat ; l'alerte estime le volume d'offres, puis se crée d'un clic |
 | `remote-days` | Micro-interaction | Un curseur règle le nombre de jours de télétravail, et la semaine type se redessine jour par jour |
+| `desk-booking` | Micro-interaction | Un plan d'étage montre les postes libres et occupés ; on réserve le sien d'un toucher |
 | `glow-wake` | Micro-interaction | Le curseur laisse derrière lui un sillage de grains lumineux qui remontent et s'éteignent |
 | `tide-score` | Micro-interaction | Un bouton lance une musique générée sur place, sans fichier : un fond grave, une houle et des notes rares |
 | `scroll-expand` | Défilement | Un visuel encadré, aux coins arrondis, s'agrandit jusqu'au plein cadre au fil du défilement, pendant que l'image se recadre doucement |

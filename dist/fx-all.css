@@ -13280,6 +13280,17 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="culture-values"] .fx-cuv-n [aria-current="true"] { width: 20px; background: var(--fx-accent); }
 @keyframes fx-values-up { from { opacity: 0; transform: translateY(8px); } }
 
+/* desk-booking : réserver un bureau */
+[data-fx="desk-booking"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 215px)); font-size: 10px; }
+[data-fx="desk-booking"] .fx-dkb { display: grid; gap: 10px; padding: 10px; border-radius: 8px; background: color-mix(in srgb, currentColor 5%, transparent); }
+[data-fx="desk-booking"] .fx-dkb > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+[data-fx="desk-booking"] .fx-dkb button { position: relative; height: 30px; padding: 0; border: 1.5px solid var(--fx-up, #2eaf63); border-radius: 4px; background: color-mix(in srgb, var(--fx-up, #2eaf63) 12%, transparent); color: inherit; font: 700 9px system-ui, sans-serif; cursor: pointer; }
+[data-fx="desk-booking"] .fx-dkb button::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 10px; height: 5px; margin-left: -5px; border-radius: 3px 3px 0 0; background: currentColor; opacity: .3; transition: transform .3s var(--fx-ease-spring), opacity .3s; }
+[data-fx="desk-booking"] .fx-dkb button:disabled { border-color: color-mix(in srgb, currentColor 25%, transparent); background: color-mix(in srgb, currentColor 10%, transparent); opacity: .5; cursor: not-allowed; }
+[data-fx="desk-booking"] .fx-dkb [aria-pressed="true"] { border-color: var(--fx-accent); background: var(--fx-accent); color: #fff; }
+[data-fx="desk-booking"] .fx-dkb [aria-pressed="true"]::after { opacity: 1; background: var(--fx-accent); transform: translateY(-2px); }
+[data-fx="desk-booking"] p { margin: 0; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */
