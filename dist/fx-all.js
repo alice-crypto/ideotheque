@@ -19749,6 +19749,21 @@
       put();
     }
   });
+
+  // La demi-vie, simulée noyau par noyau
+  FX.register('half-life', {
+    setup: function (el) {
+      var N = 100, g = U.make('div', 'fx-hlf', el), bar = U.make('div', 'fx-hlf-b', el), o = U.make('output', '', el), step = 0;
+      o.setAttribute('aria-live', 'polite');
+      for (var i = 0; i < N; i++) U.make('i', '', g);
+      bar.innerHTML = '<button type="button">+ 1 demi-vie</button><button type="button">Recommencer</button>';
+      var B = bar.querySelectorAll('button');
+      var count = function () { var n = g.querySelectorAll('i:not(.fx-gone)').length; o.innerHTML = 'Après ' + step + ' demi-vie' + (step > 1 ? 's' : '') + ' : <b>' + n + '</b> noyaux restants (attendu ≈ ' + Math.round(N / Math.pow(2, step)) + ')'; };
+      B[0].addEventListener('click', function () { step++; g.querySelectorAll('i:not(.fx-gone)').forEach(function (a) { if (Math.random() < .5) a.classList.add('fx-gone'); }); count(); });
+      B[1].addEventListener('click', function () { step = 0; g.querySelectorAll('i').forEach(function (a) { a.classList.remove('fx-gone'); }); count(); });
+      count();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

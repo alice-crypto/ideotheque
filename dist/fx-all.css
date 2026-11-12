@@ -11700,6 +11700,16 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="telescope-view"] .fx-tlv { position: absolute; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 3px solid #c9d1e0; box-shadow: 0 0 0 2px #0008, 0 0 20px #6c5ce766, inset 0 0 18px #000c; background-repeat: no-repeat; pointer-events: none; }
 [data-fx="telescope-view"] .fx-tlv::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border: 1px solid #ffffff55; border-radius: 50%; }
 
+/* half-life : la demi-vie */
+[data-fx="half-life"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 220px)); font-size: 10px; }
+[data-fx="half-life"] .fx-hlf { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; width: 150px; justify-self: center; }
+[data-fx="half-life"] .fx-hlf i { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe680, #e8930c); transition: background .3s, transform .3s; }
+[data-fx="half-life"] .fx-hlf .fx-gone { background: color-mix(in srgb, currentColor 12%, transparent); transform: scale(.6); animation: fx-halflife-flash .4s; }
+[data-fx="half-life"] .fx-hlf-b { display: flex; gap: 4px; }
+[data-fx="half-life"] .fx-hlf-b button { padding: 3px 9px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="half-life"] .fx-hlf-b button:first-child { background: var(--fx-accent); border-color: transparent; color: #fff; font-weight: 700; }
+@keyframes fx-halflife-flash { 0% { box-shadow: 0 0 8px 3px #fff8; } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

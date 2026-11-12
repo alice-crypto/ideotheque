@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="telescope-view"></div>',
     '<div data-fx="telescope-view"></div>',
     { a11y: 'Image nommée, focalisable et pilotable aux flèches.' }),
+  E('half-life', 'Présentation',
+    'Cent noyaux se désintègrent au hasard, la moitié environ à chaque demi-vie, comparés à l\'attendu.',
+    'Le hasard qui, en nombre, devient une loi.',
+    'Aucun réglage. Cent noyaux.',
+    'Cours de physique, vulgarisation, musées des sciences.',
+    'De l\'utiliser pour des calculs réels : c\'est une simulation pédagogique.',
+    '<div data-fx="half-life"></div>',
+    '<div data-fx="half-life" style="color:var(--ink)"></div>',
+    { a11y: 'Vrais boutons, nombre restant et valeur attendue annoncés.' }),
 ];
