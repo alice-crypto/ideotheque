@@ -71,4 +71,13 @@
       check();
     }
   });
+
+  // Une feuille de route par couloirs et trimestres
+  FX.register('roadmap-lanes', {
+    entrance: true,
+    setup: function (el) {
+      var Q = ['T1', 'T2', 'T3', 'T4'], L = JSON.parse(el.dataset.fxData || '[["Produit",[[0,2,"Nouveau site"],[2,2,"Appli mobile"]]],["Données",[[1,2,"Tableau de bord"]]],["Équipe",[[0,1,"Recrutement"],[3,1,"Formation"]]]]'), now = U.num(el, 'fxNow', 1), k = 0;
+      el.innerHTML = '<div class="fx-rml"><span></span>' + Q.map(function (q, i) { return '<b class="' + (i === now ? 'fx-now' : '') + '">' + q + '</b>'; }).join('') + L.map(function (l) { return '<span>' + l[0] + '</span><div>' + l[1].map(function (x) { return '<i style="grid-column:' + (x[0] + 1) + ' / span ' + x[1] + ';--fx-i:' + (k++) + '">' + x[2] + '</i>'; }).join('') + '</div>'; }).join('') + '</div><small>Feuille de route fictive</small>';
+    }
+  });
 })(window.FX);

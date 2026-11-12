@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="raci-matrix"></div>',
     '<div data-fx="raci-matrix" style="color:var(--ink)"></div>',
     { a11y: 'Vrai tableau, chaque case est un bouton nommé avec la tâche, la personne et le rôle en mots.' }),
+  E('roadmap-lanes', 'Présentation',
+    'Une feuille de route place chaque chantier dans son couloir et sur ses trimestres, le trimestre en cours teinté.',
+    'Une stratégie lisible sur une seule ligne de temps.',
+    '- `data-fx-data` : JSON `[[couloir, [[début, durée, chantier], …]], …]`\n- `data-fx-now` : trimestre en cours, de 0 à 3 (1)',
+    'Conseil stratégique, produits numériques, collectivités.',
+    'De la présenter comme un engagement ferme : une feuille de route évolue.',
+    '<div data-fx="roadmap-lanes" data-fx-now="1"></div>',
+    '<div data-fx="roadmap-lanes" style="color:var(--ink)"></div>',
+    { trigger: 'Rejouer', a11y: 'Chantiers et couloirs en texte, dans l\'ordre de lecture.' }),
 ];

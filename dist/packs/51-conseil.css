@@ -85,3 +85,14 @@
 [data-fx="raci-matrix"] p { margin: 0; font-weight: 700; color: var(--fx-up, #2eaf63); }
 [data-fx="raci-matrix"].fx-err p { color: var(--fx-warn, #e8930c); }
 @keyframes fx-raci-flip { from { transform: rotateX(90deg); } }
+
+/* roadmap-lanes : une feuille de route */
+[data-fx="roadmap-lanes"] { width: min(100%, var(--fx-w, 235px)); font-size: 9px; }
+[data-fx="roadmap-lanes"] .fx-rml { display: grid; grid-template-columns: 46px repeat(4, 1fr); gap: 3px; align-items: center; }
+[data-fx="roadmap-lanes"] .fx-rml > b { padding: 2px; border-radius: 3px; text-align: center; opacity: .6; }
+[data-fx="roadmap-lanes"] .fx-rml > b.fx-now { opacity: 1; background: color-mix(in srgb, var(--fx-accent) 25%, transparent); }
+[data-fx="roadmap-lanes"] .fx-rml > span { font-weight: 700; }
+[data-fx="roadmap-lanes"] .fx-rml > div { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; min-height: 22px; padding: 2px 0; border-radius: 4px; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), color-mix(in srgb, currentColor 12%, transparent) calc(25% - 1px) 25%); }
+[data-fx="roadmap-lanes"] .fx-rml i { padding: 3px 5px; border-radius: 4px; background: var(--fx-accent-2, #2d6fd2); color: #fff; font-style: normal; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: scaleX(0); transform-origin: left; transition: transform .5s var(--fx-ease-out) calc(var(--fx-i) * 110ms); }
+.fx-in[data-fx="roadmap-lanes"] .fx-rml i { transform: none; }
+[data-fx="roadmap-lanes"] small { display: block; margin-top: 4px; opacity: .55; }
