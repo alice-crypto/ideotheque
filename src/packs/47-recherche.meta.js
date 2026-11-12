@@ -93,4 +93,13 @@ module.exports = [
     '<div data-fx="citation-graph" data-fx-items="Dunes et vent:2024|Érosion:2025"></div>',
     '<div data-fx="citation-graph" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Chaque citation a un bouton nommé par son année, titre annoncé ; le dessin est décoratif.' }),
+  E('spectrum-slider', 'Présentation',
+    'On parcourt le spectre visible au curseur, et une pastille prend la couleur de la longueur d\'onde.',
+    'La lumière décomposée, à portée de doigt.',
+    '- `data-fx-wave` : longueur d\'onde de départ en nm (520)',
+    'Cours de physique, vulgarisation, musées des sciences.',
+    'D\'y voir une couleur exacte : l\'écran ne reproduit qu\'une approximation.',
+    '<div data-fx="spectrum-slider" data-fx-wave="520"></div>',
+    '<div data-fx="spectrum-slider" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur natif nommé, longueur d\'onde et bande écrites.' }),
 ];

@@ -19628,6 +19628,24 @@
       C.forEach(function (c, i) { var b = U.make('button', '', L); b.type = 'button'; b.textContent = c[1]; b.addEventListener('click', function () { el.querySelectorAll('svg circle:not(.fx-ctg-c)').forEach(function (x, j) { x.classList.toggle('fx-sel', j === i); }); o.innerHTML = '<b>' + c[0] + '</b> (' + c[1] + ') cite l\'article central'; }); });
     }
   });
+
+  // Parcourir le spectre visible, nanomètre par nanomètre
+  FX.register('spectrum-slider', {
+    setup: function (el) {
+      var rgb = function (w) {
+        var r = 0, g = 0, b = 0;
+        if (w < 440) { r = (440 - w) / 60; b = 1; } else if (w < 490) { g = (w - 440) / 50; b = 1; } else if (w < 510) { g = 1; b = (510 - w) / 20; } else if (w < 580) { r = (w - 510) / 70; g = 1; } else if (w < 645) { r = 1; g = (645 - w) / 65; } else r = 1;
+        var f = w < 420 ? .3 + .7 * (w - 380) / 40 : w > 700 ? .3 + .7 * (750 - w) / 50 : 1;
+        return 'rgb(' + [r, g, b].map(function (c) { return Math.round(255 * Math.pow(c * f, .8)); }).join(',') + ')';
+      };
+      var g = 'linear-gradient(90deg'; for (var w = 380; w <= 750; w += 10) g += ',' + rgb(w); g += ')';
+      el.innerHTML = '<div class="fx-spc" style="background:' + g + '"></div><input type="range" min="380" max="750" value="' + U.num(el, 'fxWave', 520) + '" aria-label="Longueur d\'onde en nanomètres"><div class="fx-spc-o"><i></i><output aria-live="polite"></output></div>';
+      var r = el.querySelector('input'), i = el.querySelector('.fx-spc-o i'), o = el.querySelector('output');
+      var upd = function () { var w = +r.value, n = w < 450 ? 'violet' : w < 495 ? 'bleu' : w < 570 ? 'vert' : w < 590 ? 'jaune' : w < 620 ? 'orange' : 'rouge'; i.style.background = rgb(w); i.style.boxShadow = '0 0 16px ' + rgb(w); o.innerHTML = '<b>' + w + ' nm</b> · ' + n; };
+      r.addEventListener('input', upd);
+      upd();
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */
