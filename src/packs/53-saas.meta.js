@@ -30,4 +30,13 @@ module.exports = [
     '<div data-fx="usage-quota" data-fx-items="Stockage:3.1:5: Go"></div>',
     '<div data-fx="usage-quota" style="color:var(--ink)"></div>',
     { trigger: 'Rejouer', a11y: 'Valeurs et alertes écrites en texte.' }),
+  E('integration-toggles', 'Micro-interaction',
+    'Des interrupteurs connectent des services ; chacun hésite le temps de la connexion, puis passe au vert.',
+    'Brancher ses outils sans configuration compliquée.',
+    '- `data-fx-items` : « service:couleur:0 ou 1 » séparés par `|`',
+    'Logiciels en ligne, applications, tableaux de bord.',
+    'De connecter un service sans écran d\'autorisation explicite.',
+    '<div data-fx="integration-toggles" data-fx-items="Agenda:#2d6fd2:1"></div>',
+    '<div data-fx="integration-toggles" style="color:var(--ink)"></div>',
+    { a11y: 'Interrupteurs `role="switch"` nommés, état écrit.' }),
 ];
