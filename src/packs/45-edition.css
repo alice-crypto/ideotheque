@@ -164,3 +164,14 @@
 [data-fx="series-order"] .fx-next span::after { content: ' →'; color: var(--fx-accent); font-weight: 800; animation: fx-series-nudge 1.2s infinite; display: inline-block; }
 [data-fx="series-order"] p { margin: 6px 0 0; font-weight: 700; font-size: 11px; }
 @keyframes fx-series-nudge { 50% { transform: translateX(3px); } }
+
+/* library-due : un prêt de bibliothèque */
+[data-fx="library-due"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="library-due"] > b { font: 700 14px Georgia, serif; }
+[data-fx="library-due"] .fx-ldu { height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 12%, transparent); }
+[data-fx="library-due"] .fx-ldu i { display: block; height: 100%; width: calc(var(--fx-q) * 100%); border-radius: inherit; background: var(--fx-up, #2eaf63); transition: width .6s var(--fx-ease-out), background .3s; }
+[data-fx="library-due"][data-fx-state="soon"] .fx-ldu i { background: var(--fx-warn, #e8930c); }
+[data-fx="library-due"][data-fx-state="late"] .fx-ldu i { background: var(--fx-down, #d0261c); width: 100%; }
+[data-fx="library-due"] p { margin: 0; }
+[data-fx="library-due"] button { justify-self: start; padding: 4px 10px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="library-due"] button:disabled { opacity: .4; cursor: default; }
