@@ -129,4 +129,13 @@ module.exports = [
     '<div data-fx="series-order" data-fx-items="Le Port|La Brume|Les Phares"></div>',
     '<div data-fx="series-order" style="color:var(--ink)"></div>',
     { a11y: 'Cases à cocher étiquetées, prochain tome annoncé.' }),
+  E('library-due', 'État',
+    'Un prêt affiche sa date de retour et une jauge, et se prolonge dans la limite permise.',
+    'Rendre ses livres à l\'heure, sans stress.',
+    '- `data-fx-title`, `data-fx-days` (3), `data-fx-renew` (2)',
+    'Bibliothèques, médiathèques, location de matériel.',
+    'De prolonger un document réservé par quelqu\'un d\'autre : le bouton doit le refuser côté serveur.',
+    '<div data-fx="library-due" data-fx-title="Les Marées lentes" data-fx-days="3"></div>',
+    '<div data-fx="library-due" style="color:var(--ink)"></div>',
+    { a11y: 'État écrit en toutes lettres et annoncé, bouton désactivé quand la limite est atteinte.' }),
 ];

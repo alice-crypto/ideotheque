@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1072<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1073<!-- /total --> effets.
 
 ## Règles
 
@@ -1092,6 +1092,7 @@ La bibliothèque contient <!-- total -->1072<!-- /total --> effets.
 | `word-goal` | État | Un anneau se remplit à mesure qu'on écrit, jusqu'à l'objectif de mots de la séance |
 | `manuscript-status` | État | Le suivi d'un manuscrit montre les étapes franchies et celle en cours, avec les dates |
 | `reading-challenge` | État | Un défi de lecture colore un dos de livre par lecture, et compare au rythme de l'année |
+| `library-due` | État | Un prêt affiche sa date de retour et une jauge, et se prolonge dans la limite permise |
 <!-- catalogue:end -->
 
 ## Réglages communs (variables CSS)
