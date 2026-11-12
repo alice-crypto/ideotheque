@@ -13464,6 +13464,23 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 @keyframes fx-chip-pop { from { transform: scale(.5); opacity: 0; } }
 @keyframes fx-chip-shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 
+/* workspace-switcher : changer d'espace */
+[data-fx="workspace-switcher"] { position: relative; width: min(100%, var(--fx-w, 200px)); font-size: 10px; }
+[data-fx="workspace-switcher"] .fx-wss, [data-fx="workspace-switcher"] li { display: flex; gap: 7px; align-items: center; width: 100%; padding: 5px 7px; border: 0; border-radius: 8px; background: color-mix(in srgb, currentColor 7%, transparent); color: inherit; font: inherit; text-align: left; cursor: pointer; box-sizing: border-box; }
+[data-fx="workspace-switcher"] .fx-wss.fx-go span { animation: fx-ws-in .35s var(--fx-ease-out); }
+[data-fx="workspace-switcher"] i { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 7px; color: #fff; font: 900 12px system-ui, sans-serif; font-style: normal; }
+[data-fx="workspace-switcher"] span { display: grid; flex: 1; }
+[data-fx="workspace-switcher"] small { opacity: .6; }
+[data-fx="workspace-switcher"] em { font-style: normal; transition: transform .25s; }
+[data-fx="workspace-switcher"] [aria-expanded="true"] em { transform: rotate(180deg); }
+[data-fx="workspace-switcher"] ul { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 5; display: grid; gap: 2px; margin: 0; padding: 4px; border-radius: 10px; background: #fff; color: #1b1b1b; box-shadow: 0 8px 20px #0004; list-style: none; animation: fx-ws-open .25s var(--fx-ease-out); transform-origin: top; }
+[data-fx="workspace-switcher"] ul[hidden] { display: none; }
+[data-fx="workspace-switcher"] li { background: none; }
+[data-fx="workspace-switcher"] li:hover, [data-fx="workspace-switcher"] li:focus { background: #0000000d; outline: none; }
+[data-fx="workspace-switcher"] li[aria-selected="true"]::after { content: '✓'; color: var(--fx-accent); font-weight: 900; }
+@keyframes fx-ws-open { from { opacity: 0; transform: scaleY(.85); } }
+@keyframes fx-ws-in { from { opacity: 0; transform: translateY(-5px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

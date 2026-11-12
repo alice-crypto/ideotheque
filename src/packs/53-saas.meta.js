@@ -111,4 +111,13 @@ module.exports = [
     '<div data-fx="invite-chips"></div>',
     '<div data-fx="invite-chips" style="color:var(--ink)"></div>',
     { a11y: 'Champ et menu nommés, étiquettes retirables par bouton nommé, retours annoncés.' }),
+  E('workspace-switcher', 'Navigation',
+    'Un bouton ouvre la liste des espaces de travail ; on change d\'espace et il glisse à sa place.',
+    'Jongler entre ses équipes sans se perdre.',
+    '- `data-fx-items` : « espace:couleur:membres » séparés par `|`',
+    'Outils collaboratifs, logiciels en ligne, messageries.',
+    'De mélanger espace et compte : chaque espace doit indiquer clairement où l\'on est.',
+    '<div data-fx="workspace-switcher" data-fx-items="Atelier Sel:#ff6a3d:12"></div>',
+    '<div data-fx="workspace-switcher" style="color:var(--ink);margin-bottom:110px"></div>',
+    { a11y: 'Bouton `aria-expanded`, liste `listbox` pilotable aux flèches, Échap pour fermer.' }),
 ];
