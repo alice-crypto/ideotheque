@@ -64,4 +64,16 @@
       el.innerHTML = '<p>' + out.join(' ') + '</p><small>' + k + ' modification' + (k > 1 ? 's' : '') + ' · <del>retiré</del> · <ins>ajouté</ins></small>';
     }
   });
+
+  // Le consentement, finalité par finalité, sans piège
+  FX.register('consent-purposes', {
+    setup: function (el) {
+      var P = JSON.parse(el.dataset.fxData || '[["Nécessaire","Fonctionnement du site.",true],["Mesure d\'audience","Statistiques anonymes de visite.",false],["Personnalisation","Contenus adaptés à vos lectures.",false],["Publicité","Annonces ciblées par des partenaires.",false]]');
+      el.innerHTML = '<ul>' + P.map(function (p, i) { return '<li><label><span><b>' + p[0] + '</b><small>' + p[1] + '</small></span><input type="checkbox" role="switch"' + (p[2] ? ' checked disabled' : '') + '></label></li>'; }).join('') + '</ul><div class="fx-cnp"><button type="button" data-a="0">Tout refuser</button><button type="button" data-a="1">Tout accepter</button></div><button type="button" class="fx-cnp-s">Enregistrer mes choix</button><output aria-live="polite"></output>';
+      var I = el.querySelectorAll('input:not(:disabled)'), o = el.querySelector('output');
+      var save = function () { var c = [].filter.call(I, function (x) { return x.checked; }).length; o.textContent = 'Choix enregistrés : ' + c + ' finalité' + (c > 1 ? 's' : '') + ' acceptée' + (c > 1 ? 's' : '') + ' sur ' + I.length + '.'; el.dispatchEvent(new CustomEvent('fx:consent', { bubbles: true, detail: [].map.call(I, function (x, i) { return [P[i + 1][0], x.checked]; }) })); };
+      el.querySelectorAll('.fx-cnp button').forEach(function (b) { b.addEventListener('click', function () { I.forEach(function (x) { x.checked = b.dataset.a === '1'; }); save(); }); });
+      el.querySelector('.fx-cnp-s').addEventListener('click', save);
+    }
+  });
 })(window.FX);
