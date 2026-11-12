@@ -11283,6 +11283,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="homework-check"].fx-all p { color: var(--fx-up, #2eaf63); animation: fx-homework-done .5s var(--fx-ease-spring); }
 @keyframes fx-homework-done { from { transform: scale(.8); } }
 
+/* dictation-check : une dictée */
+[data-fx="dictation-check"] { display: grid; gap: 6px; width: min(100%, var(--fx-w, 220px)); font-size: 11px; }
+[data-fx="dictation-check"] .fx-dct-s { justify-self: start; padding: 6px 12px; border: 0; border-radius: 99px; background: var(--fx-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+[data-fx="dictation-check"] form { display: flex; gap: 3px; }
+[data-fx="dictation-check"] input { flex: 1 1 0; width: 0; min-width: 0; padding: 6px; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 6px; font: 15px Georgia, serif; }
+[data-fx="dictation-check"] form button { padding: 4px 10px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="dictation-check"].fx-ok input { border-color: var(--fx-up, #2eaf63); animation: fx-dictation-ok .4s var(--fx-ease-spring); }
+[data-fx="dictation-check"].fx-ko input { border-color: var(--fx-warn, #e8930c); animation: fx-dictation-ko .3s; }
+[data-fx="dictation-check"] output { min-height: 1.3em; }
+[data-fx="dictation-check"] output b { font: 700 14px Georgia, serif; }
+@keyframes fx-dictation-ok { 50% { transform: scale(1.04); } }
+@keyframes fx-dictation-ko { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

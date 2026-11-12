@@ -57,4 +57,13 @@ module.exports = [
     '<div data-fx="homework-check" data-fx-items="Maths:Exercices p. 52:1"></div>',
     '<div data-fx="homework-check" style="color:var(--ink)"></div>',
     { a11y: 'Cases à cocher étiquetées, reste à faire annoncé.' }),
+  E('dictation-check', 'Micro-interaction',
+    'Un mot est lu à voix haute, on l\'écrit, et la correction montre l\'orthographe juste.',
+    'La dictée, sans le stress du stylo rouge.',
+    '- `data-fx-items` : mots séparés par `|`',
+    'Applications d\'orthographe, soutien scolaire, apprentissage du français.',
+    'De compter une faute d\'accent comme une faute grave sans l\'expliquer.',
+    '<div data-fx="dictation-check" data-fx-items="éléphant|parapluie"></div>',
+    '<div data-fx="dictation-check" style="color:var(--ink)"></div>',
+    { a11y: 'Champ nommé, correction annoncée ; le mot est écrit si la synthèse vocale manque.' }),
 ];
