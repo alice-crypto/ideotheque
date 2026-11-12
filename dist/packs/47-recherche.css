@@ -245,3 +245,11 @@
 [data-fx="unit-prefix"] input { accent-color: var(--fx-accent); }
 [data-fx="unit-prefix"] p { margin: 0; min-height: 2.8em; text-align: center; line-height: 1.4; }
 @keyframes fx-prefix-zoom { from { transform: scale(calc(1 + var(--fx-z) * .5)); opacity: .3; } }
+
+/* orbit-model : des orbites */
+[data-fx="orbit-model"] { display: grid; gap: 4px; justify-items: center; width: min(100%, var(--fx-w, 200px)); font-size: 10px; }
+[data-fx="orbit-model"] .fx-orm { position: relative; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, #10142a, #05060f); }
+[data-fx="orbit-model"] .fx-orm-s { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: radial-gradient(circle, #fff6c2, #f6b21a); box-shadow: 0 0 14px #f6b21a; }
+[data-fx="orbit-model"] .fx-orm-r { position: absolute; left: 50%; top: 50%; width: calc(var(--fx-d) * 128px); height: calc(var(--fx-d) * 128px); margin: calc(var(--fx-d) * -64px); border: 1px solid #ffffff22; border-radius: 50%; }
+[data-fx="orbit-model"] .fx-orm-r i { position: absolute; left: 50%; top: 0; width: var(--fx-s); height: var(--fx-s); margin: calc(var(--fx-s) / -2); border-radius: 50%; }
+[data-fx="orbit-model"] input { width: 130px; accent-color: var(--fx-accent); }

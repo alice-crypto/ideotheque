@@ -201,4 +201,13 @@ module.exports = [
     '<div data-fx="unit-prefix"></div>',
     '<div data-fx="unit-prefix" style="color:var(--ink)"></div>',
     { a11y: 'Curseur nommé, préfixe et exemple écrits et annoncés.' }),
+  E('orbit-model', 'Ambiance',
+    'Quatre planètes tournent autour du Soleil, les plus proches plus vite, selon la troisième loi de Kepler.',
+    'Le ballet du système solaire, en miniature.',
+    'Aucun réglage. Vitesse réglable au curseur.',
+    'Vulgarisation, cours de physique, planétariums.',
+    'De la présenter à l\'échelle des tailles : seules les distances sont proportionnelles.',
+    '<div data-fx="orbit-model"></div>',
+    '<div data-fx="orbit-model" style="color:var(--ink)"></div>',
+    { a11y: 'Dessin nommé, curseur de vitesse nommé ; mouvement arrêté si l\'animation est réduite.' }),
 ];
