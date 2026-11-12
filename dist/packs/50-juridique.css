@@ -21,3 +21,16 @@
 [data-fx="initial-pages"] .fx-inp-s:disabled { opacity: .4; cursor: not-allowed; }
 [data-fx="initial-pages"].fx-signed .fx-inp-s { background: var(--fx-up, #2eaf63); opacity: 1; }
 [data-fx="initial-pages"] p { margin: 0; }
+
+/* deadline-calc : calculer un délai */
+[data-fx="deadline-calc"] { display: grid; gap: 5px; width: min(100%, var(--fx-w, 225px)); font-size: 11px; }
+[data-fx="deadline-calc"] label { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+[data-fx="deadline-calc"] label:nth-of-type(3) { justify-content: flex-start; }
+[data-fx="deadline-calc"] input[type="date"], [data-fx="deadline-calc"] input[type="number"] { padding: 3px; font: inherit; }
+[data-fx="deadline-calc"] input[type="number"] { width: 52px; }
+[data-fx="deadline-calc"] input[type="checkbox"] { accent-color: var(--fx-accent); }
+[data-fx="deadline-calc"] .fx-ddc { padding: 7px 9px; border: 2px solid var(--fx-accent); border-radius: 6px; font-size: 11px; }
+[data-fx="deadline-calc"] .fx-ddc b { display: block; font-size: 13px; text-transform: capitalize; }
+[data-fx="deadline-calc"] .fx-ddc.fx-go { animation: fx-deadline-stamp .35s cubic-bezier(.5, 0, .7, 1.5); }
+[data-fx="deadline-calc"] small { opacity: .6; font-size: 9px; }
+@keyframes fx-deadline-stamp { from { transform: scale(1.15) rotate(-2deg); opacity: .4; } }

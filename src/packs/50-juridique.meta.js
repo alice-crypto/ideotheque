@@ -21,4 +21,13 @@ module.exports = [
     '<div data-fx="initial-pages" data-fx-pages="5" data-fx-initials="C.O."></div>',
     '<div data-fx="initial-pages" style="color:var(--ink)"></div>',
     { a11y: 'Pages en boutons `aria-pressed` nommés, signature désactivée tant que tout n\'est pas paraphé.' }),
+  E('deadline-calc', 'Micro-interaction',
+    'On saisit un point de départ et un délai ; la date limite s\'affiche, en jours calendaires ou ouvrés.',
+    'Ne plus compter sur ses doigts devant un calendrier.',
+    '- `data-fx-days` : délai par défaut (14)',
+    'Cabinets, services clients, ressources humaines, administrations.',
+    'De le présenter comme un calcul juridique certain : chaque délai a ses règles propres.',
+    '<div data-fx="deadline-calc" data-fx-days="14"></div>',
+    '<div data-fx="deadline-calc" style="color:var(--ink)"></div>',
+    { a11y: 'Champs étiquetés, résultat annoncé, mention d\'avertissement visible.' }),
 ];
