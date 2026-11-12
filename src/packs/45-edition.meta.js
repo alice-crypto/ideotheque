@@ -3,4 +3,13 @@ const E = (id, cat, intent, feel, params, use, avoid, code, demo, extra) =>
   Object.assign({ id, cat, intent, feel, params, use, avoid, code, demo }, extra || {});
 
 module.exports = [
+  E('book-spin', 'Micro-interaction',
+    'Un livre en volume pivote pour montrer son dos, au survol ou au clic.',
+    'Prendre le livre en main, comme en librairie.',
+    '- `data-fx-title`, `data-fx-author`, `data-fx-color`',
+    'Maisons d\'édition, librairies, auteurs indépendants.',
+    'De remplacer une vraie photo de couverture quand elle existe.',
+    '<div data-fx="book-spin" data-fx-title="Les Marées lentes" data-fx-author="Camille Orsel"></div>',
+    '<div data-fx="book-spin" style="color:var(--ink)"></div>',
+    { trigger: 'Retourner', a11y: 'Bouton nommé `aria-pressed`, titre et auteur écrits sous le livre.' }),
 ];
