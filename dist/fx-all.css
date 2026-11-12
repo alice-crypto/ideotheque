@@ -11416,6 +11416,19 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="letter-sound"] output span { font: italic 15px Georgia, serif; }
 @keyframes fx-letter-jump { 40% { transform: translateY(-8px) scale(1.15); } }
 
+/* angle-gauge : un angle mesuré */
+[data-fx="angle-gauge"] { display: grid; gap: 4px; width: min(100%, var(--fx-w, 210px)); font-size: 12px; }
+[data-fx="angle-gauge"] svg { width: 170px; justify-self: center; overflow: visible; }
+[data-fx="angle-gauge"] .fx-agg-p { fill: color-mix(in srgb, currentColor 6%, transparent); stroke: color-mix(in srgb, currentColor 25%, transparent); stroke-dasharray: 2 3; }
+[data-fx="angle-gauge"] line { stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+[data-fx="angle-gauge"] .fx-agg-r { stroke: var(--fx-accent); }
+[data-fx="angle-gauge"] .fx-agg-a { fill: none; stroke: var(--fx-up, #2eaf63); stroke-width: 2.5; transition: stroke .3s; }
+[data-fx="angle-gauge"][data-fx-kind="obtus"] .fx-agg-a { stroke: var(--fx-warn, #e8930c); }
+[data-fx="angle-gauge"][data-fx-kind="droit"] .fx-agg-a { stroke: #2d6fd2; }
+[data-fx="angle-gauge"] text { fill: currentColor; font: 800 9px system-ui, sans-serif; text-anchor: middle; }
+[data-fx="angle-gauge"] input { accent-color: var(--fx-accent); }
+[data-fx="angle-gauge"] output { font-weight: 800; text-align: center; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

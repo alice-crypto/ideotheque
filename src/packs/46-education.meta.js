@@ -156,4 +156,13 @@ module.exports = [
     '<div data-fx="letter-sound"></div>',
     '<div data-fx="letter-sound" style="color:var(--ink)"></div>',
     { a11y: 'Chaque lettre est un bouton nommé avec son mot, réponse écrite et annoncée.' }),
+  E('angle-gauge', 'Présentation',
+    'Un angle s\'ouvre au curseur, se mesure en degrés et se nomme : aigu, droit, obtus ou plat.',
+    'Le rapporteur, sans le perdre au fond du cartable.',
+    '- `data-fx-angle` : angle de départ (60)',
+    'Cours de géométrie, soutien scolaire, outils techniques.',
+    'De l\'utiliser comme vrai rapporteur à l\'écran : sa taille dépend de l\'appareil.',
+    '<div data-fx="angle-gauge" data-fx-angle="60"></div>',
+    '<div data-fx="angle-gauge" style="color:var(--ink)"></div>',
+    { a11y: 'Curseur natif nommé, mesure et nature écrites.' }),
 ];

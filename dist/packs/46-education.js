@@ -310,4 +310,24 @@
       });
     }
   });
+
+  // Un angle à ouvrir, mesuré et nommé
+  FX.register('angle-gauge', {
+    setup: function (el) {
+      el.innerHTML = '<svg viewBox="-10 -100 120 108" aria-hidden="true"><path class="fx-agg-p" d="M-5 0A105 105 0 0 1 105 0" /><line x1="0" y1="0" x2="100" y2="0"/><line class="fx-agg-r" x1="0" y1="0" x2="100" y2="0"/><path class="fx-agg-a"/><text x="30" y="-8"></text></svg><input type="range" min="0" max="180" value="' + U.num(el, 'fxAngle', 60) + '" aria-label="Ouverture de l\'angle"><output aria-live="polite"></output>';
+      var r = el.querySelector('input'), ray = el.querySelector('.fx-agg-r'), arc = el.querySelector('.fx-agg-a'), tx = el.querySelector('text'), o = el.querySelector('output');
+      var upd = function () {
+        var a = +r.value, rad = a * Math.PI / 180, x = Math.cos(rad), y = -Math.sin(rad);
+        ray.setAttribute('x2', (100 * x).toFixed(2)); ray.setAttribute('y2', (100 * y).toFixed(2));
+        arc.setAttribute('d', a === 90 ? 'M18 0L18 -18L0 -18' : 'M25 0A25 25 0 ' + (a > 180 ? 1 : 0) + ' 0 ' + (25 * x).toFixed(2) + ' ' + (25 * y).toFixed(2));
+        tx.setAttribute('x', (36 * Math.cos(rad / 2)).toFixed(1)); tx.setAttribute('y', (-36 * Math.sin(rad / 2) + 3).toFixed(1));
+        tx.textContent = a + '°';
+        var n = a === 0 ? 'nul' : a < 90 ? 'aigu' : a === 90 ? 'droit' : a < 180 ? 'obtus' : 'plat';
+        el.dataset.fxKind = n;
+        o.textContent = 'Angle ' + n + ' : ' + a + '°';
+      };
+      r.addEventListener('input', upd);
+      upd();
+    }
+  });
 })(window.FX);
