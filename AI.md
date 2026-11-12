@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1067<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1068<!-- /total --> effets.
 
 ## Règles
 
@@ -365,6 +365,7 @@ La bibliothèque contient <!-- total -->1067<!-- /total --> effets.
 | `hemicycle` | Présentation | Un hémicycle se remplit siège par siège, groupe par groupe, avec la majorité indiquée |
 | `poll-margin` | Présentation | Un sondage montre chaque résultat avec sa marge d'erreur, et dit si l'écart est significatif |
 | `region-tiles` | Présentation | Une carte en tuiles colore chaque région selon sa valeur, à consulter au toucher |
+| `print-preview` | Présentation | Une page change de format, et affiche à la demande ses marges et son fond perdu |
 | `underline-draw` | Micro-interaction | Un lien qui se souligne au survol depuis la gauche, puis repart vers la droite |
 | `roll-text` | Micro-interaction | Au survol, chaque lettre roule vers le haut et laisse la place à son double, avec un léger décalage entre les lettres |
 | `magnetic` | Micro-interaction | Un bouton attiré par le curseur, qui invite au clic |

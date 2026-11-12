@@ -18793,6 +18793,27 @@
       });
     }
   });
+
+  // Un aperçu de page : format, marges et fond perdu
+  FX.register('print-preview', {
+    setup: function (el) {
+      var F = { 'Poche': [110, 178], 'A5': [148, 210], 'Carré': [170, 170] };
+      el.innerHTML = '<div class="fx-ppv-c"><div class="fx-ppv"><div class="fx-ppv-m"><b>Chapitre premier</b><p>Il pleuvait sur le port depuis trois jours, et personne ne savait plus très bien à quoi ressemblait le soleil.</p></div></div></div><div class="fx-ppv-b"></div><label><input type="checkbox"> Repères</label><small aria-live="polite"></small>';
+      var pg = el.querySelector('.fx-ppv'), bar = el.querySelector('.fx-ppv-b'), s = el.querySelector('small');
+      Object.keys(F).forEach(function (k, i) {
+        var b = U.make('button', '', bar);
+        b.type = 'button'; b.textContent = k;
+        b.addEventListener('click', function () {
+          bar.querySelectorAll('button').forEach(function (y) { y.setAttribute('aria-pressed', y === b); });
+          var f = F[k], sc = 120 / Math.max(f[0], f[1]);
+          pg.style.width = f[0] * sc + 'px'; pg.style.height = f[1] * sc + 'px';
+          s.textContent = k + ' : ' + f[0] + ' × ' + f[1] + ' mm';
+        });
+        if (!i) b.click();
+      });
+      el.querySelector('input').addEventListener('change', function (e) { el.classList.toggle('fx-guides', e.target.checked); });
+    }
+  });
 })(window.FX);
 
 /* Pack 90 — Lumière : la matière irisée, la plongée et la remontée */

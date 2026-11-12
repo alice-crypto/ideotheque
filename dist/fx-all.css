@@ -11044,6 +11044,20 @@ details[data-fx="accordion"][open] > summary::after { transform: rotate(135deg);
 [data-fx="font-pairing"] small { font-size: 9px; opacity: .6; }
 @keyframes fx-pairing-fade { from { opacity: 0; transform: translateY(3px); } }
 
+/* print-preview : un aperçu de page */
+[data-fx="print-preview"] { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; width: min(100%, var(--fx-w, 235px)); font-size: 10px; }
+[data-fx="print-preview"] .fx-ppv-c { grid-row: span 3; display: grid; place-items: center; width: 130px; height: 130px; }
+[data-fx="print-preview"] .fx-ppv { position: relative; background: #fff; color: #222; box-shadow: 0 3px 10px #0004; outline: 0 dashed #d0261c; outline-offset: 0; transition: width .45s var(--fx-ease-out), height .45s var(--fx-ease-out), outline-offset .3s; }
+[data-fx="print-preview"].fx-guides .fx-ppv { outline: 1px dashed #d0261c; outline-offset: 4px; }
+[data-fx="print-preview"] .fx-ppv-m { position: absolute; inset: 12% 13% 14%; overflow: hidden; font: 6px/1.35 Georgia, serif; transition: box-shadow .3s; }
+[data-fx="print-preview"].fx-guides .fx-ppv-m { box-shadow: 0 0 0 1px #2d6fd2; }
+[data-fx="print-preview"] .fx-ppv-m b { display: block; margin-bottom: 3px; font-size: 8px; }
+[data-fx="print-preview"] .fx-ppv-m p { margin: 0; }
+[data-fx="print-preview"] .fx-ppv-b { display: flex; flex-direction: column; gap: 3px; }
+[data-fx="print-preview"] .fx-ppv-b button { padding: 3px 6px; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-fx="print-preview"] .fx-ppv-b [aria-pressed="true"] { background: var(--fx-accent); border-color: transparent; color: #fff; }
+[data-fx="print-preview"] small { opacity: .7; }
+
 /* Pack 90 — Lumière */
 
 /* pearl-orb : le canvas occupe l'élément ; sans WebGL, une perle en dégradés prend le relais */

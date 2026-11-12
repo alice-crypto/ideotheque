@@ -84,4 +84,13 @@ module.exports = [
     '<div data-fx="font-pairing"><h3>Titre</h3><p>Texte…</p></div>',
     '<div data-fx="font-pairing" style="color:var(--ink)"><h3>Les Marées lentes</h3><p>Le phare clignotait encore quand le bateau quitta le port.</p></div>',
     { a11y: 'Boutons `aria-pressed`, familles écrites en clair.' }),
+  E('print-preview', 'Présentation',
+    'Une page change de format, et affiche à la demande ses marges et son fond perdu.',
+    'Voir l\'objet imprimé avant de lancer la presse.',
+    'Aucun réglage. Formats proposés : poche, A5, carré.',
+    'Éditeurs, imprimeurs en ligne, outils de mise en page.',
+    'De le présenter comme un bon à tirer : c\'est un aperçu à l\'échelle, pas une épreuve.',
+    '<div data-fx="print-preview"></div>',
+    '<div data-fx="print-preview" style="color:var(--ink)"></div>',
+    { a11y: 'Boutons `aria-pressed`, case des repères étiquetée, format annoncé.' }),
 ];
