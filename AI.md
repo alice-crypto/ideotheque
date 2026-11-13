@@ -4,7 +4,7 @@ Ce fichier explique à une IA (Claude, Copilot, Cursor…) comment utiliser Idé
 
 > « Utilise `curtain-soft` pour l'entrée des sections et `magnetic` sur le bouton principal. »
 
-La bibliothèque contient <!-- total -->1350<!-- /total --> effets.
+La bibliothèque contient <!-- total -->1351<!-- /total --> effets.
 
 ## Règles
 
@@ -956,6 +956,7 @@ La bibliothèque contient <!-- total -->1350<!-- /total --> effets.
 | `depth-meter` | Défilement | Une règle graduée glisse sur le côté et compte les mètres : la page devient une distance à parcourir |
 | `chapter-pin` | Défilement | Un récit en chapitres tenu à l'écran : le défilement fait passer de l'un à l'autre, et une frise segmentée montre l'avancement |
 | `spark-path` | Défilement | Des grains s'allument un à un le long d'un tracé, comme des bulles qui montent au fil du défilement |
+| `pearl-journey` | Défilement | Une perle nacrée flotte derrière la page et voyage de section en section : elle se déplace, grandit ou rétrécit, et change de forme (perle, perle baroque, goutte, anneau, flacon) au fil du défilement |
 | `page-wipe` | Transition | Deux panneaux (couleur d'accent, puis couleur de fond) montent pour recouvrir l'écran, puis repartent par le haut sur la page suivante |
 | `bands` | Transition | Cinq bandes verticales de couleurs vives tombent l'une après l'autre pour couvrir l'écran, puis continuent leur chute |
 | `circle-expand` | Transition | Un cercle grandit depuis le point exact du clic jusqu'à couvrir l'écran, puis se referme au centre |

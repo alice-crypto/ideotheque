@@ -14726,6 +14726,18 @@ html.fx-di-lock { overflow: hidden; }
   .fx-nb-n, .fx-nb-c, [data-fx="node-bloom"] path, [data-fx="spark-path"] circle { transition: none; }
 }
 
+/* Pack 91 — Perle voyageuse */
+
+/* pearl-journey : une perle qui voyage dans la page */
+[data-fx="pearl-journey"].fx-pj-page { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+[data-fx="pearl-journey"].fx-pj-front { z-index: 40; }
+[data-fx="pearl-journey"].fx-pj-box { position: relative; display: block; width: min(100%, var(--fx-w, 230px)); aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: radial-gradient(circle at 50% 38%, #1d3550, #050912 78%); }
+[data-fx="pearl-journey"] canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+[data-fx="pearl-journey"] .fx-pj-ball { position: absolute; left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 0 7%, #f4eeea 22%, #ddd0e4 55%, #9296b8 100%); box-shadow: inset -8px -10px 22px #2a2d4a44, 0 0 46px #b9d4ff55; transition: border-radius .6s; will-change: transform; }
+[data-fx="pearl-journey"] .fx-pj-ball::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: conic-gradient(from 0deg, #ffd6e855, #c9fff055, #d3ccff55, #ffd6e855); mix-blend-mode: soft-light; animation: fx-pearl-iris 9s linear infinite; }
+@keyframes fx-pearl-iris { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { [data-fx="pearl-journey"] .fx-pj-ball::after { animation: none; } }
+
 
 /* ------------------------------------------------------------------ */
 /* ACCESSIBILITÉ — mouvement réduit                                    */
